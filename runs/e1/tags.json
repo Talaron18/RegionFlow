@@ -1,122 +1,122 @@
 {
  "T-tsurugi-umbrella": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-alps3-wine": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-alps4-flag": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-alps5-mug": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-alps6-guitar": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-apls1-umbrella": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-army-flag": {
-  "repose": null,
+  "repose": false,
   "note": ""
  },
  "T-byern-trophy": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-byern1-ball": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-grad1-diploma": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-grad3-diploma": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-hsm1-balloon": {
-  "repose": null,
+  "repose": false,
   "note": ""
  },
  "T-hsm2-bouquet": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-nasdaq-mic": {
-  "repose": null,
+  "repose": false,
   "note": ""
  },
  "T-spb1-helmet": {
-  "repose": null,
+  "repose": false,
   "note": ""
  },
  "T-spb3-football": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-tsurugidake-flag": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-kon1-tea": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-kon2-branch": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-yama1-umbrella": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-yama3-icecream": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-yama4-flag": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-yama5-camera": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-botticelli-basket": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-davinci1-candle": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-monet1-bouquet": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-monet2-balloon": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-nemzeti-flag": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-rambrandt1-lantern": {
-  "repose": null,
+  "repose": true,
   "note": ""
  },
  "T-rambrandt2-book": {
-  "repose": null,
+  "repose": true,
   "note": ""
  }
 }
