@@ -267,9 +267,27 @@ OminiControl (map as tokens + LoRA on FLUX), ControlNet, PartEdit (learned token
 edits one part), SGEdit (scene graph + masks, per-image fine-tune), LAION-SG / SDXL-SG
 (text scene graphs), Spatial CoT (coordinate layouts in Qwen-Image-Edit), MIRAGE
 (VLM-planned regions), HOI-Edit / MPIE-Bench (interaction and anatomy evaluation).
-**MLLM-planned mask + caption → inpainting** (BrushEdit and similar; to be looked up and
-summarised — not yet read here): if E1 passes, this is what a reviewer will say the method is,
-so the contribution must be the graph-derived R (E1-abl.). Not found:
+**MLLM-planned mask + caption → inpainting** — what a reviewer will say the method "just" is.
+Read 2026-12-01 (BrushEdit paper HTML + repo code, via a summarising fetch; others from
+abstracts/snippets only):
+- **BrushEdit** (arXiv 2412.10316): a VLM (Qwen2-VL default, GPT-4o recommended) picks one of
+  add / remove / local / background / global and a target noun. Mask: remove/local/background →
+  GroundingDINO + SAM on the noun; **add → a VLM-predicted rectangle** (no detector path; on a
+  parse failure it asks the user to draw). Inpainter: BrushNet on SD1.5. Composite: 21×21 blurred
+  mask remapped to 0.5·blur + 0.5, so pixels outside the mask are still 50 % generated (not exact
+  preservation). Benchmarks PIE-Bench / BrushBench / EditBench; no multi-person, referring,
+  body-part or anatomy cases, no failure analysis of the planner.
+- Same family: InstructEdit (ChatGPT + Grounded-SAM + DiffEdit-style), LMD (LLM box layout,
+  generation), RPG (MLLM regional prompts, generation), GenArtist (MLLM agent calling detectors
+  and LaMa / AnyDoor), SmartEdit (MLLM + diffusion trained jointly; SAM only for data),
+  Inst-Inpaint (mask-free removal). All are object- or box-level; none model parts, hidden extents
+  or attachment.
+
+Where we differ, and what E1-abl. must show: for an **add / attach** edit the object does not
+exist yet, so prior work's region is a noun's mask or an LLM-guessed box. Ours is derived from
+the part graph (old ∪ new amodal part footprints ∪ joint discs ∪ shadows), and the source is
+kept exactly outside R. The claim stands only if that R beats a box- or instance-level region
+on attach cases (the bbox ∪ object arm stands for BrushEdit's add path). Not found:
 editing through a part graph with attachment edges, or rendered multi-person hand–object edit
 pairs with per-part labels.
 
