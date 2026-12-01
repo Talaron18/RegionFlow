@@ -2147,3 +2147,17 @@ lets R count as an oracle region. A within-R failure can now come from a badly d
 well as from the inpainter, so any case where the user changed R, and any doubt about a
 region, is noted per case. Where a neighbour's hand or body falls inside the 1.5%-diagonal
 dilation, that is noted too.
+
+**E1 frozen inputs (2026-12-01, before any E1 case is generated).**
+- Tags (user): 26 `repose`, 4 `no_repose` (army-flag, hsm1-balloon, nasdaq-mic, spb1-helmet).
+  With n = 4, the `no_repose` group reads only descriptively (the "≤ 1 within-R failure" clause
+  of the inconclusive branch is too weak to rest on; it is reported, not used to route).
+- Settings smoke (yamanosusume ice axe, alps2 shirt; both outside the 30), user ran, Claude
+  viewed: distilled `FLUX.2-klein-4B` (`is_distilled = True`), 4 steps, guidance 1.0 — axe
+  drawn and held inside R, shirt recoloured with straps / hands / print kept, no seam or copied
+  old content. (The axe glove came out green because Claude's smoke prompt said "green
+  mitten"; a prompt error, not a settings one.) Frozen: `runs/e1/settings.json`.
+- Prompts written by Claude from the instructions and region previews (no outputs exist):
+  `runs/e1/prompts.json`, sha256 prefix `f026da07e1dff75b`. Core describes the hand, the object and the
+  arm pose in the source's medium; the person suffix (inst / bbox only) describes the rest of
+  the target.
