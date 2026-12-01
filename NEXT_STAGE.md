@@ -15,7 +15,7 @@ editors make on multi-person attachment edits. Light, style and scale are later 
 | finding | evidence |
 |---|---|
 | Picking the referred instance is solved by segment-then-paste | Sa2VA finds the target 137/151 (RefEdit-Bench), 64/70 (arm T); MIRAGE does the same in-sampler |
-| What remains is attachment: an object that must go to one person's body | arm T, same people: clothing controls pass, attachment fails — klein crop-box 7 vs 0 discordant pairs, Qwen plain 6 vs 0 |
+| What remains is attachment: an object that must go to one person's body | arm T, same people: clothing controls pass, attachment fails — klein crop-box 7 vs 0 discordant pairs (registered test met). Qwen plain 6 vs 0, but the registered "pattern holds" test is **not met** on Qwen (owner + anatomy 35% of failures, needs ≥ 50%; reading mixed, post hoc): Qwen's attach failures are mostly preservation (`identity`), not attachment |
 | Failure mode depends on the editor | klein crop-box (user-judged): A 29/45 = 64%, mostly **wrong owner** / invented holder (5/5 invented holders failed). Qwen plain (Claude-judged, user-checked): A 22/45 = 49%, mostly **identity**: right person, redrawn (15/45) |
 | Region rules cannot fix it | paste, crop-box, attribution, erase-then-redraw only keep or cut what the editor drew |
 | Structure given zero-shot is ignored | stick-figure reference: 0/8 with, 0/8 without |
@@ -49,7 +49,10 @@ Edges:
 
 **Rules** checked by a program on any edited graph, before rendering: each person has two arms
 and two hands; each hand ends one arm of one person; a held object touches exactly one hand;
-a part not named by the edit keeps its mask.
+a part not named by the edit keeps its mask. These rules check G', **not pixels**: they cannot
+catch a third arm drawn inside R (the guitar case). A pixel-side check is needed too; a pose
+estimator run on the output (count arms/hands per person, hand on the object) is the candidate,
+untested — score it on known-good and known-bad outputs before trusting it (habit 1).
 
 **Three views of the same graph**
 
@@ -133,8 +136,10 @@ generation. What it requires:
    instance/part carries a code from the source image; edits copy codes for untouched nodes.
 3. **Cycle check as a training signal**: parse(render(G)) ≈ G on renders, where G is known.
 
-For the demo, reversibility is shown on renders (where G is ground truth) and on a few real
-images with hand-made graphs; a general real-image parser is later work.
+**Out of the demo's scope (2026-12-01).** Reversibility asks for one model that parses as well
+as generates, which pulls against §3's division of labour, and the demo's objective (§ top)
+does not need it. It is kept as later work (E5), not cut. When it is taken up, it is shown
+first on renders (where G is ground truth); a general real-image parser is later still.
 
 ### 3.4 Lessons from the puppet test: move geometry, never move pixels
 
@@ -201,17 +206,33 @@ regions after re-posing.
 
 ## 5. Experiments, in order of risk (kill rules fixed before each runs)
 
+**Order (revised 2026-12-01).** E1 comes first: it needs no renders and not even a full graph,
+only a hand-drawn region R and a prompt on the arm-T attach cases that already exist, and it is
+the cheapest step that can confirm or kill the thesis. Renders (E0) are needed only for E1b and
+E5, so E0 waits on E1's result.
+
 | step | question | pass | stop |
 |---|---|---|---|
-| **E0 render smoke** | do IDs, joints (with visibility), graph JSON and one attach pair come out right? | all correct on 1 scene, viewed | IDs or joints wrong → fix before any scale-up |
-| **E1 LLM plan + zero-shot inpaint** | on real arm-T attach cases with hand-made graphs: LLM writes G', region R and prompt; klein inpaint fills R | right owner by construction; question is the drawing inside R: no added/shared limb, object held, edit happens, no residue at old footprint / joints (§3.4); results read against the disoccluded fraction of R | structure wrong inside R in most cases → E1b |
+| **E1 region + zero-shot inpaint** | on real arm-T attach cases: hand-drawn R (§3.4 recipe) and a prompt; klein inpaint fills R | right owner by construction; question is the drawing inside R: no added/shared limb, object held, edit happens, no residue at old footprint / joints (§3.4); results read against the disoccluded fraction of R | structure wrong inside R in most cases → E1b (then E0) |
+| E1-abl. where R comes from | same inpainter, same prompt, same cases; R = §3.4 recipe vs the target's instance mask vs its bbox | the recipe beats both on owner + anatomy + added limb | no difference → the part graph adds nothing over an MLLM-picked mask (BrushEdit-style, §7); say so |
+| E0 render smoke (only if E1 → E1b) | do IDs, joints (with visibility), graph JSON and one attach pair come out right? | all correct on 1 scene, viewed | IDs or joints wrong → fix before any scale-up |
 | E1b map guidance / LoRA | does the image model draw the right structure inside R when given map(G')? rendered pairs, held-out scenes | clearly better than E1 without the map | map ignored → ControlNet branch once; if still equal, the image-side route is closed (the LLM side still stands) |
 | E2 copy check (only if E1b trains a LoRA) | does it edit, or copy the source? | edits happen at the rate the pairs demand | copying → change pair design (OminiControl §4.3) |
-| E3 real images | 10–20 arm-T cases with hand-made G' | beats klein crop-box and Qwen plain on owner + anatomy + identity, blind-judged | synthetic gains vanish on real → renders premise fails, part-graph idea does not |
-| E4 coarse editor | LLM writes graph ops for the 70 arm-T instructions | ops correct on most, rules catch the rest | — |
-| E5 reversibility | parse(render(G)) ≈ G on renders; then the full loop | — | — |
+| E3 real images | 10–20 arm-T cases with hand-made G' | beats the baselines **given the same hand-drawn R** (klein crop-box and Qwen with that region) on owner + anatomy + identity, blind-judged by the user; against instruction-only klein crop-box / Qwen plain it is reported as an **upper bound** (oracle structure), not a win | synthetic gains vanish on real → renders premise fails, part-graph idea does not |
+| E4 coarse editor | LLM writes graph ops for the 70 arm-T instructions | ops correct on most, rules catch the rest; **and** where it moves joints, the new joint positions land within a set distance of a hand-placed reference on a small subset (LLMs are weakest at 2D placement) | — |
+| E5 reversibility (later; outside the demo, §3.3) | parse(render(G)) ≈ G on renders; then the full loop | — | — |
 
-Numbers for the "pass" columns are set when each test set exists, before the run.
+**E1 details fixed before the first E1 image is generated** (in a dated section of
+`MODERN_BASE_EVAL.md`): n (which aimed attach cases); the pass threshold on owner + anatomy +
+added/shared limb, stated against klein crop-box's measured rate; the identity rule (same as
+arm T); the judge — **the user, blind** (my eye missed small face and accessory changes in the
+Qwen sitting). Cases are split into **no re-pose** (the hand is already where the object goes;
+R = hand + object footprint) and **re-pose** (arm moves; larger R, disocclusion), reported
+separately, to locate the §3.4 cliff. Before specifying E1, check that
+`Flux2KleinInpaintPipeline` imports in the venv to be used (stated from research, not run here).
+
+Numbers for the other "pass" columns are set when each test set exists, before the run. With
+hand-made G', E1 and E3 do not test the LLM; only E4 does.
 
 ## 6. Risks
 
@@ -231,12 +252,22 @@ Numbers for the "pass" columns are set when each test set exists, before the run
 OminiControl (map as tokens + LoRA on FLUX), ControlNet, PartEdit (learned token per part,
 edits one part), SGEdit (scene graph + masks, per-image fine-tune), LAION-SG / SDXL-SG
 (text scene graphs), Spatial CoT (coordinate layouts in Qwen-Image-Edit), MIRAGE
-(VLM-planned regions), HOI-Edit / MPIE-Bench (interaction and anatomy evaluation). Not found:
+(VLM-planned regions), HOI-Edit / MPIE-Bench (interaction and anatomy evaluation).
+**MLLM-planned mask + caption → inpainting** (BrushEdit and similar; to be looked up and
+summarised — not yet read here): if E1 passes, this is what a reviewer will say the method is,
+so the contribution must be the graph-derived R (E1-abl.). Not found:
 editing through a part graph with attachment edges, or rendered multi-person hand–object edit
 pairs with per-part labels.
 
 ## 8. Immediate next step
 
-E0: a Blender 5.2 + MPFB2 script (headless, Cycles) that builds one scene — two or three
-copies of one clothed character, one prop — and writes RGB, part-ID pass, depth, 2D joints with
-visibility and the graph JSON, then applies `attach(prop, char_2.hand_L)` and renders the pair.
+E1 (revised 2026-12-01; E0 moved behind it):
+1. Check `Flux2KleinInpaintPipeline` imports and runs on one case in the venv to be used.
+2. Read BrushEdit (and similar MLLM-mask-then-inpaint work) for §7 and for the E1-abl. baseline.
+3. Write E1's dated section in `MODERN_BASE_EVAL.md`: case list (no re-pose / re-pose), how R
+   is drawn by the §3.4 recipe, the instance-mask and bbox ablation regions, prompts, pass and
+   stop numbers, the user as blind judge.
+4. Then run (the user), build blind panels, judge.
+
+E0 (Blender 5.2 + MPFB2, one scene, IDs / depth / joints / graph JSON, one attach pair) is
+built only if E1 sends us to E1b.
