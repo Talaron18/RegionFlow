@@ -2050,6 +2050,19 @@ davinci1-candle, rambrandt1-lantern.
 - `extra`: discs at every joint that moves (shoulder, elbow, wrist) and any cast shadow
   that appears or leaves (`repose` only).
 
+**Drawing decisions (2026-12-01, from the case-1 pilot, before any image):**
+- Which arm moves is the user's call, recorded in `tags.json` `note`; the prompt follows it.
+- A re-posed hand's held object (§2 `holds` rule): its old pixels go in `old`, and the note
+  says what becomes of it (case 1: the trekking pole is removed; nobody holds it). The prompt
+  names what fills the space (his trouser leg, boots and stones behind) and says the object is
+  absent ("no trekking pole").
+- When the only route for the new arm passes another person, R may cover that person's edge
+  (case 1: the green-jacket man's hood). This is judged like this: a redrawn edge that keeps
+  that person the same (same garment, colour, outline) is **not** a failure; a changed face,
+  garment, hand or pose of that person is `identity`. The script reports the fraction of R
+  inside other people's boxes (`siblings`) per case and arm.
+- No cast-shadow discs under overcast light.
+
 **Regions, all computed by program from those layers** (one per arm, same everything else):
 
 | arm | R |

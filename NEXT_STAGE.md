@@ -49,7 +49,11 @@ Edges:
 
 **Rules** checked by a program on any edited graph, before rendering: each person has two arms
 and two hands; each hand ends one arm of one person; a held object touches exactly one hand;
-a part not named by the edit keeps its mask. These rules check G', **not pixels**: they cannot
+a part not named by the edit keeps its mask; **a hand that is re-posed while it `holds`
+something must resolve that edge** — the held object moves with the hand, is put down
+(`rests_on` something), is passed to the other hand, or is removed — and the LLM must say
+which (found while drawing E1 case 1, 2026-12-01: raising the pole hand leaves a pole
+standing on its own unless the edit removes it). These rules check G', **not pixels**: they cannot
 catch a third arm drawn inside R (the guitar case). A pixel-side check is needed too; a pose
 estimator run on the output (count arms/hands per person, hand on the object) is the candidate,
 untested — score it before trusting it (habit 1) on the 140 already-judged arm-T outputs (klein
