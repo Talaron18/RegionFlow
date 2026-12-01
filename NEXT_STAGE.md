@@ -174,6 +174,33 @@ Consequences:
 5. A puppet is a cheap generator of E1 inputs: pose a part, take the new footprint, compute R
    and the disoccluded fraction, then ask the inpainter to fill it.
 
+### 3.5 Lessons from Live2D textures (learn, don't copy)
+
+A Live2D texture atlas (user's example, 2026-12-01) cuts one character into ~80 pieces: most
+of them face (eyes, lids, brows, several mouths, blush) and hair strands; few for the body;
+hands drawn **several times in different poses**; the staff a separate piece.
+
+What it does right, and what we take:
+1. **Pieces are painted in full, hidden parts included** (whole face under the fringe, neck
+   under the chin, sleeve and arm overlapping with margin). The artist solves disocclusion in
+   advance. That is the amodal mask of §2; on renders it is free, on real images the detail
+   model does it on demand by generating R.
+2. **Overlap margins hide seams**: the cuff overlaps the arm. Our dilation of R is the same trick.
+3. **Hands are swapped, not bent**: open, pointing and fist are separate drawings. Hand pose
+   is a discrete state, too hard to deform. For us the hand that holds is generated, never
+   warped.
+4. **Granularity follows what moves**: fine where the rig animates (face, hair), coarse
+   elsewhere.
+
+What we do not copy:
+1. **A fixed rig with parameter ranges.** Live2D moves only within what was drawn (the
+   puppet's safe range); new poses, new objects, and holding need new art. We regenerate
+   R, so a pose is not limited by the drawing.
+2. **Many fixed parts.** Each part is a boundary the detail model would have to respect, and
+   80 of them would burden it. The graph keeps one coarse level (instance → limbs, hands,
+   garments, held objects); finer parts are created only where an edit lands, and the
+   detail model sees the parts inside R, not the whole atlas.
+
 ## 4. Training data from 3D assets
 
 Why renders: they give the full graph for free — per-part ID pass, depth, 2D bone projections
@@ -216,7 +243,7 @@ E5, so E0 waits on E1's result.
 | step | question | pass | stop |
 |---|---|---|---|
 | **E1 region + zero-shot inpaint** | on real arm-T attach cases: hand-drawn R (§3.4 recipe) and a prompt; klein inpaint fills R | owner is right by construction, so owner is **not** scored. **Within-R score**: no added/shared limb, object held by the named hand, edit happens, no residue at old footprint / joints (§3.4); read against the disoccluded fraction of R | structure wrong inside R in most cases → E1b (then E0) |
-| E1-abl. where R comes from | same inpainter, same prompt, same cases; R = §3.4 recipe vs (target's instance mask ∪ object footprint) vs (target's bbox ∪ object footprint) — the object footprint is in all three, so the only difference is the part-level shape (hand/arm + joint discs vs whole person) | the recipe beats both on the within-R score (below) | no difference → the part graph adds nothing over an MLLM-picked mask (BrushEdit-style, §7); say so |
+| E1-abl. where R comes from | same inpainter, same prompt, same cases; R = §3.4 recipe vs (target's instance mask ∪ object footprint) vs (target's bbox ∪ object footprint) — the object footprint is in all three, so the only difference is the part-level shape (hand/arm + joint discs vs whole person); and vs a **VLM-predicted box** (BrushEdit's add path, its own prompt) — the region prior work actually uses | the recipe beats both on the within-R score (below) | no difference → the part graph adds nothing over an MLLM-picked mask (BrushEdit-style, §7); say so |
 | E0 render smoke (only if E1 → E1b) | do IDs, joints (with visibility), graph JSON and one attach pair come out right? | all correct on 1 scene, viewed | IDs or joints wrong → fix before any scale-up |
 | E1b map guidance / LoRA | does the image model draw the right structure inside R when given map(G')? rendered pairs, held-out scenes | clearly better than E1 without the map | map ignored → ControlNet branch once; if still equal, the image-side route is closed (the LLM side still stands) |
 | E2 copy check (only if E1b trains a LoRA) | does it edit, or copy the source? | edits happen at the rate the pairs demand | copying → change pair design (OminiControl §4.3) |
@@ -224,7 +251,7 @@ E5, so E0 waits on E1's result.
 | E4 coarse editor | LLM writes graph ops for the 70 arm-T instructions | ops correct on most, rules catch the rest; **and** where it moves joints, the new joint positions land within a set distance of a hand-placed reference on a small subset (LLMs are weakest at 2D placement) | — |
 | E5 reversibility (later; outside the demo, §3.3) | parse(render(G)) ≈ G on renders; then the full loop | — | — |
 
-**E1 details fixed before the first E1 image is generated** (in a dated section of
+**E1 details fixed before the first E1 image is generated** — written 2026-12-01: `MODERN_BASE_EVAL.md`, "E1 — region + zero-shot inpaint" (30 hold cases, four region arms, pass ≥ 24/30 edit-right with ≤ 7/30 within-R failures; E1b if ≥ 15/30). Original spec (in a dated section of
 `MODERN_BASE_EVAL.md`): n (which aimed attach cases); the pass threshold on the within-R score,
 compared only with klein crop-box's rate of `anatomy` + added/shared-limb failures (its `wrong_owner`
 failures are excluded: E1 cannot make them, and counting them would inflate E1's lead); the identity rule (same as

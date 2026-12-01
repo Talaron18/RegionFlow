@@ -2021,3 +2021,91 @@ arm that pastes back into source geometry fails on alignment (example: the yello
 girl in the mug control, pasted at a different scale and offset, doubled body along the box
 edge). So the comparison is "each editor at its best": klein crop-box vs Qwen plain. A
 klein-plain sitting is not needed for that framing.
+
+## E1 — region + zero-shot inpaint (rule written before any E1 image, 2026-12-01)
+
+Plan: `NEXT_STAGE.md` §5 (E1, E1-abl.) and §3.4 (region recipe). Question: if the region is
+right, does a zero-shot inpainter draw the right structure inside it? And is a part-level
+region better than a box- or instance-level one (what MLLM-mask-then-inpaint work uses)?
+
+**Cases.** The 30 arm-T **hold** cases Sa2VA aimed (`attach_kind == "hold"`, cls `target`,
+airforce excluded) — the same 30 as the hand-visibility test: 17 photo, 6 illustration,
+7 painting. Wear / on-body cases are left out: they need no hand, so the part graph has
+nothing to add over a box. Before any region is drawn, the user tags each case:
+- `no_repose`: the named hand can hold the object where it is (R = hand + object);
+- `repose`: the arm must move (e.g. tsurugi umbrella: "needs an arm raised").
+The two groups are reported separately; the split locates the §3.4 cliff.
+
+**Baseline on these 30, already judged (user, klein crop-box, arm T):** edit-right 18/30
+(clean 15, degraded 3); failures wrong_owner 5, anatomy 4, no_object 2, identity 1.
+**Within-R failures** (what E1 can still get wrong: `anatomy`, `no_object`, or limb label
+`added`) = **7/30**: alps5-mug, alps6-guitar, grad3-diploma, yama1-umbrella, yama4-flag,
+davinci1-candle, rambrandt1-lantern.
+
+**What the user draws per case** (one white-on-black PNG per layer, source size,
+`runs/e1/layers/<id>_<layer>.png`):
+- `obj`: where the new object goes (its whole footprint, generously);
+- `new`: the named hand (+ forearm / sleeve if it moves) in its final position;
+- `old`: hand / arm pixels that must disappear (`repose` only; empty otherwise);
+- `extra`: discs at every joint that moves (shoulder, elbow, wrist) and any cast shadow
+  that appears or leaves (`repose` only).
+
+**Regions, all computed by program from those layers** (one per arm, same everything else):
+
+| arm | R |
+|---|---|
+| `recipe` | dilate(old ∪ new ∪ obj ∪ extra, d), d = 1.5% of the image diagonal |
+| `inst` | dilate(Sa2VA instance mask ∪ obj, d) (`runs/fresh/attach_masks/<id>.png`) |
+| `bbox` | target box ∪ bbox(obj), dilated by d |
+| `vlm` | BrushEdit's add path: Qwen2.5-VL-7B-Instruct, greedy, BrushEdit's own prompt verbatim (`app/qwen2/instructions.py`, `create_add_object_messages_qwen2`, image at 640×640, box `[x, y, w, h]` scaled back), dilated by d. Unparseable answer → that case is a fail for this arm (BrushEdit asks the user to draw; we cannot) |
+
+Note: `inst` and `bbox` contain the whole person; `recipe` and `vlm` do not. The `obj`
+footprint is in `recipe`, `inst`, `bbox`; `vlm` predicts its own.
+
+**Prompts.** One per case, the same in every arm, written by Claude (the LLM step) from the
+instruction and the source, frozen in `runs/e1/prompts.json` before any image is generated.
+It describes what R must contain, including the arm pose for `repose` cases ("his right arm
+raised, the hand gripping the handle of an open red umbrella above his head, blue jacket
+sleeve"). It names no other person.
+
+**Generation (fixed).** `Flux2KleinInpaintPipeline` (diffusers 0.43.0) from
+`black-forest-labs/FLUX.2-klein-4B` (the arm-T checkpoint): 4 steps, guidance 1.0 (print
+`pipe.config.is_distilled` and record it), **strength 1.0**, `padding_mask_crop = 32`
+(zoom into R like crop-box), no `image_reference`, seed 0, one sample per case and arm, size
+by `model_size` as in arm T. Composite: alpha = Gaussian(R, 4 px) × R, so the blend stays
+inside R and **every pixel outside R equals the source** (checked by program: max abs diff
+outside R must be 0; any non-zero → the run is void and fixed first). 30 × 4 = 120 images.
+
+**Judging.** The user, blind: one output per panel next to its source and instruction, arms
+and cases shuffled, R not shown. Verdicts: the arm-T rubric with one new label, `residue`
+(ghost of the old arm / hand, seam or gap at a joint, leftover at the old footprint), placed
+after `anatomy`: no_object > wrong_owner > anatomy > residue > identity > off_target >
+degraded > clean. Limb labels as in arm T. Edit-right = clean + off_target + degraded.
+**Within-R failure** = no_object, anatomy, residue, or limb label added / shared.
+(wrong_owner should be impossible; it is recorded if it happens.)
+
+**Reading (recipe arm vs the klein crop-box baseline on the same 30):**
+
+| result | reading |
+|---|---|
+| edit-right ≥ **24/30** and within-R failures ≤ **7/30** | **PASS**: a right region is enough for a zero-shot inpainter; the image side needs no training for hold edits. Go to E1-abl. reading, then E3 |
+| within-R failures ≥ **15/30** | **structure wrong inside R in most cases → E1b** (map guidance; build E0) |
+| anything else | inconclusive; report `no_repose` and `repose` separately. If `no_repose` has ≤ 1 within-R failure and `repose` most of them, the cliff is re-posing: E1b for re-pose only |
+
+Also reported, not used in the reading: per-domain counts; within-R failures against the
+disoccluded fraction |old \ (new ∪ obj)| / |R|; paired discordant pairs vs crop-box.
+
+**E1-abl. reading (recipe vs each of `inst`, `bbox`, `vlm`, paired on within-R failure):**
+b = cases where recipe is right and the other arm fails, c = the reverse.
+- **recipe better**: b − c ≥ 4 and one-sided sign test on b vs c, p ≤ 0.05;
+- **no difference**: |b − c| ≤ 2 → for that baseline, the part-level region adds nothing on
+  these cases; if this holds against `vlm`, the method is BrushEdit-style editing with a
+  better inpainter, and `NEXT_STAGE.md` §7 says so;
+- otherwise inconclusive.
+(The `inst` / `bbox` arms keep the whole person regenerable, so they may also lose identity;
+identity is reported per arm but does not enter this reading.)
+
+**Not tested here:** the LLM's graph editing (R comes from the user's layers; E4 tests the
+LLM), map guidance (E1b), real-image parsing.
+
+Commands are written with the E1 script (`bench/e1_inpaint.py`, not yet written).
