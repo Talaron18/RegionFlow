@@ -2057,22 +2057,38 @@ davinci1-candle, rambrandt1-lantern.
 | `recipe` | dilate(old ∪ new ∪ obj ∪ extra, d), d = 1.5% of the image diagonal |
 | `inst` | dilate(Sa2VA instance mask ∪ obj, d) (`runs/fresh/attach_masks/<id>.png`) |
 | `bbox` | target box ∪ bbox(obj), dilated by d |
-| `vlm` | BrushEdit's add path: Qwen2.5-VL-7B-Instruct, greedy, BrushEdit's own prompt verbatim (`app/qwen2/instructions.py`, `create_add_object_messages_qwen2`, image at 640×640, box `[x, y, w, h]` scaled back), dilated by d. Unparseable answer → that case is a fail for this arm (BrushEdit asks the user to draw; we cannot) |
+| `vlm` | BrushEdit's add path: Qwen2.5-VL-7B-Instruct, greedy, BrushEdit's own prompt verbatim (`app/qwen2/instructions.py`, `create_add_object_messages_qwen2`) and its preprocessing as read in its code (`app/src/brushedit_app.py`, `vlm_pipeline.py`): image resized keeping aspect so the short side is 640, its real height/width put in the prompt, box `[x, y, w, h]` parsed with BrushEdit's regex (1–3-digit numbers), scaled back to the source, dilated by d. Unparseable answer → that case is a fail for this arm (BrushEdit asks the user to draw; we cannot) |
 
 Note: `inst` and `bbox` contain the whole person; `recipe` and `vlm` do not. The `obj`
 footprint is in `recipe`, `inst`, `bbox`; `vlm` predicts its own.
 
-**Prompts.** One per case, the same in every arm, written by Claude (the LLM step) from the
-instruction and the source, frozen in `runs/e1/prompts.json` before any image is generated.
-It describes what R must contain, including the arm pose for `repose` cases ("his right arm
-raised, the hand gripping the handle of an open red umbrella above his head, blue jacket
-sleeve"). It names no other person.
+**Prompts.** Written by Claude (the LLM step) from the instruction and the source, frozen
+in `runs/e1/prompts.json` before any image is generated. Each case has:
+- a **core** prompt for the hand and the object, the same in every arm, including the arm
+  pose for `repose` cases ("his right arm raised, the hand gripping the handle of an open red
+  umbrella above his head, blue jacket sleeve"); it names no other person;
+- a **person** suffix describing the rest of the target (hair, face, clothes, pose), appended
+  for `inst` and `bbox` only, because those regions regenerate the whole person and a
+  hand-only prompt would lose them for a reason unrelated to region shape.
+`recipe` and `vlm` use the core prompt (for `vlm`, not BrushEdit's own caption step: the
+arm tests BrushEdit's *region*, with the inpainter and prompt held fixed).
 
-**Generation (fixed).** `Flux2KleinInpaintPipeline` (diffusers 0.43.0) from
-`black-forest-labs/FLUX.2-klein-4B` (the arm-T checkpoint): 4 steps, guidance 1.0 (print
-`pipe.config.is_distilled` and record it), **strength 1.0**, `padding_mask_crop = 32`
-(zoom into R like crop-box), no `image_reference`, seed 0, one sample per case and arm, size
-by `model_size` as in arm T. Composite: alpha = Gaussian(R, 4 px) × R, so the blend stays
+**Generation.** `Flux2KleinInpaintPipeline` (diffusers 0.43.0; read in the source: the
+source image enters both as reference tokens and by latent blending outside the mask), seed 0,
+one sample per case and arm, **strength 1.0**, no `image_reference`, `padding_mask_crop=None`.
+**One crop window per case, shared by all four arms**: the bbox of the union of the four Rs,
+plus 10% margin, cropped from the source by the script, sized by `model_size`, inpainted, and
+pasted back. So every arm generates the hand at the same resolution; only R's shape differs
+(per-arm zoom would let `recipe` win on resolution alone, which is what made crop-box better
+in arm T).
+
+**Settings smoke, before any E1 case.** Checkpoint, steps and guidance are fixed on two
+images **outside the 30** (the yamanosusume ice-axe poster, one hold edit; one arm-T
+in-body control), viewed by the user: first `black-forest-labs/FLUX.2-klein-4B` (the arm-T
+checkpoint), 4 steps, guidance 1.0, `pipe.config.is_distilled` printed and recorded; if R
+shows seams, mush or the old content copied from the reference tokens, fallback
+`FLUX.2-klein-base-4B`, 28 steps, guidance 4.0. Whatever passes the smoke is frozen here
+(dated line) before the 30 are run; settings are not changed after. Composite: alpha = Gaussian(R, 4 px) × R, so the blend stays
 inside R and **every pixel outside R equals the source** (checked by program: max abs diff
 outside R must be 0; any non-zero → the run is void and fixed first). 30 × 4 = 120 images.
 
@@ -2088,7 +2104,7 @@ degraded > clean. Limb labels as in arm T. Edit-right = clean + off_target + deg
 
 | result | reading |
 |---|---|
-| edit-right ≥ **24/30** and within-R failures ≤ **7/30** | **PASS**: a right region is enough for a zero-shot inpainter; the image side needs no training for hold edits. Go to E1-abl. reading, then E3 |
+| edit-right ≥ **24/30** and within-R failures ≤ **7/30** | **PASS (non-inferiority with an oracle region)**: a right region is enough for a zero-shot inpainter; the image side needs no training for hold edits. Note: crop-box's 12 failures include 6 (wrong_owner 5, identity 1) that a hand-drawn R removes by construction, so 24/30 is reached with **no** improvement inside R; this result is never reported as "beats crop-box". Go to E1-abl. reading, then E3 |
 | within-R failures ≥ **15/30** | **structure wrong inside R in most cases → E1b** (map guidance; build E0) |
 | anything else | inconclusive; report `no_repose` and `repose` separately. If `no_repose` has ≤ 1 within-R failure and `repose` most of them, the cliff is re-posing: E1b for re-pose only |
 
