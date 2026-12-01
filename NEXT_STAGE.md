@@ -52,7 +52,9 @@ and two hands; each hand ends one arm of one person; a held object touches exact
 a part not named by the edit keeps its mask. These rules check G', **not pixels**: they cannot
 catch a third arm drawn inside R (the guitar case). A pixel-side check is needed too; a pose
 estimator run on the output (count arms/hands per person, hand on the object) is the candidate,
-untested — score it on known-good and known-bad outputs before trusting it (habit 1).
+untested — score it before trusting it (habit 1) on the 140 already-judged arm-T outputs (klein
+crop-box + Qwen plain; `anatomy` vs `clean` verdicts are the labels), per domain: pose estimators
+are weaker on illustrations and paintings; use it only where it agrees with the user's verdicts.
 
 **Three views of the same graph**
 
@@ -213,23 +215,35 @@ E5, so E0 waits on E1's result.
 
 | step | question | pass | stop |
 |---|---|---|---|
-| **E1 region + zero-shot inpaint** | on real arm-T attach cases: hand-drawn R (§3.4 recipe) and a prompt; klein inpaint fills R | right owner by construction; question is the drawing inside R: no added/shared limb, object held, edit happens, no residue at old footprint / joints (§3.4); results read against the disoccluded fraction of R | structure wrong inside R in most cases → E1b (then E0) |
-| E1-abl. where R comes from | same inpainter, same prompt, same cases; R = §3.4 recipe vs the target's instance mask vs its bbox | the recipe beats both on owner + anatomy + added limb | no difference → the part graph adds nothing over an MLLM-picked mask (BrushEdit-style, §7); say so |
+| **E1 region + zero-shot inpaint** | on real arm-T attach cases: hand-drawn R (§3.4 recipe) and a prompt; klein inpaint fills R | owner is right by construction, so owner is **not** scored. **Within-R score**: no added/shared limb, object held by the named hand, edit happens, no residue at old footprint / joints (§3.4); read against the disoccluded fraction of R | structure wrong inside R in most cases → E1b (then E0) |
+| E1-abl. where R comes from | same inpainter, same prompt, same cases; R = §3.4 recipe vs (target's instance mask ∪ object footprint) vs (target's bbox ∪ object footprint) — the object footprint is in all three, so the only difference is the part-level shape (hand/arm + joint discs vs whole person) | the recipe beats both on the within-R score (below) | no difference → the part graph adds nothing over an MLLM-picked mask (BrushEdit-style, §7); say so |
 | E0 render smoke (only if E1 → E1b) | do IDs, joints (with visibility), graph JSON and one attach pair come out right? | all correct on 1 scene, viewed | IDs or joints wrong → fix before any scale-up |
 | E1b map guidance / LoRA | does the image model draw the right structure inside R when given map(G')? rendered pairs, held-out scenes | clearly better than E1 without the map | map ignored → ControlNet branch once; if still equal, the image-side route is closed (the LLM side still stands) |
 | E2 copy check (only if E1b trains a LoRA) | does it edit, or copy the source? | edits happen at the rate the pairs demand | copying → change pair design (OminiControl §4.3) |
-| E3 real images | 10–20 arm-T cases with hand-made G' | beats the baselines **given the same hand-drawn R** (klein crop-box and Qwen with that region) on owner + anatomy + identity, blind-judged by the user; against instruction-only klein crop-box / Qwen plain it is reported as an **upper bound** (oracle structure), not a win | synthetic gains vanish on real → renders premise fails, part-graph idea does not |
+| E3 real images | 10–20 arm-T cases with hand-made G' | beats the baselines **given the same hand-drawn R** — klein crop-box cropped to R's bbox and pasted back inside R; Qwen plain (it takes no mask) pasted back inside R — on owner + anatomy + identity, blind-judged by the user; against instruction-only klein crop-box / Qwen plain it is reported as an **upper bound** (oracle structure), not a win | synthetic gains vanish on real → renders premise fails, part-graph idea does not |
 | E4 coarse editor | LLM writes graph ops for the 70 arm-T instructions | ops correct on most, rules catch the rest; **and** where it moves joints, the new joint positions land within a set distance of a hand-placed reference on a small subset (LLMs are weakest at 2D placement) | — |
 | E5 reversibility (later; outside the demo, §3.3) | parse(render(G)) ≈ G on renders; then the full loop | — | — |
 
 **E1 details fixed before the first E1 image is generated** (in a dated section of
-`MODERN_BASE_EVAL.md`): n (which aimed attach cases); the pass threshold on owner + anatomy +
-added/shared limb, stated against klein crop-box's measured rate; the identity rule (same as
+`MODERN_BASE_EVAL.md`): n (which aimed attach cases); the pass threshold on the within-R score,
+compared only with klein crop-box's rate of `anatomy` + added/shared-limb failures (its `wrong_owner`
+failures are excluded: E1 cannot make them, and counting them would inflate E1's lead); the identity rule (same as
 arm T); the judge — **the user, blind** (my eye missed small face and accessory changes in the
 Qwen sitting). Cases are split into **no re-pose** (the hand is already where the object goes;
 R = hand + object footprint) and **re-pose** (arm moves; larger R, disocclusion), reported
-separately, to locate the §3.4 cliff. Before specifying E1, check that
-`Flux2KleinInpaintPipeline` imports in the venv to be used (stated from research, not run here).
+separately, to locate the §3.4 cliff. In re-pose cases the prompt must say where the arm goes
+(R gives the inpainter an empty region with no layout inside it); an arm drawn in the wrong
+place, or an extra arm, there is the signal for E1b.
+
+**Pipeline facts** (read from the diffusers 0.43.0 source, 2026-12-01; not run):
+`Flux2KleinInpaintPipeline(prompt, image, image_reference, mask_image, strength=0.8,
+padding_mask_crop, guidance_scale=8.0, num_inference_steps=50, ...)`; the docstring examples
+use `FLUX.2-klein-base-9B`; an `is_distilled` config disables CFG. Fixed in E1's section before
+the run: the checkpoint (distilled 4B or base 4B) with its steps and guidance; **`strength=1.0`**
+(0.8 keeps 20% of the source structure in R, so the old arm ghosts through — the puppet
+residue); `padding_mask_crop` (zooms into R like crop-box; fix or test both). `image_reference`
+makes E1b option 2 (map as reference, no training) cheap to try; note its example uses the
+reference for appearance, so a map may be copied as colours rather than read as structure.
 
 Numbers for the other "pass" columns are set when each test set exists, before the run. With
 hand-made G', E1 and E3 do not test the LLM; only E4 does.
@@ -262,7 +276,8 @@ pairs with per-part labels.
 ## 8. Immediate next step
 
 E1 (revised 2026-12-01; E0 moved behind it):
-1. Check `Flux2KleinInpaintPipeline` imports and runs on one case in the venv to be used.
+1. Check `Flux2KleinInpaintPipeline` runs on one case in the venv to be used (exists in diffusers
+   0.43.0, source read; arguments above).
 2. Read BrushEdit (and similar MLLM-mask-then-inpaint work) for §7 and for the E1-abl. baseline.
 3. Write E1's dated section in `MODERN_BASE_EVAL.md`: case list (no re-pose / re-pose), how R
    is drawn by the §3.4 recipe, the instance-mask and bbox ablation regions, prompts, pass and
