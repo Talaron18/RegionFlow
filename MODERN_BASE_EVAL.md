@@ -2125,3 +2125,12 @@ identity is reported per arm but does not enter this reading.)
 LLM), map guidance (E1b), real-image parsing.
 
 Commands are written with the E1 script (`bench/e1_inpaint.py`, not yet written).
+
+**Who draws R (changed 2026-12-01, before any E1 image).** At the user's request, Claude
+paints the obj / new / old / extra layers instead of the user. The `repose` tags in
+`runs/e1/tags.json` stay the user's. The user checks every overlay (source beside the
+painted layers) and corrects or rejects them before anything is generated. Only that check
+lets R count as an oracle region. A within-R failure can now come from a badly drawn R as
+well as from the inpainter, so any case where the user changed R, and any doubt about a
+region, is noted per case. Where a neighbour's hand or body falls inside the 1.5%-diagonal
+dilation, that is noted too.
