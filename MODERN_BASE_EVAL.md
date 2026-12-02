@@ -2455,3 +2455,20 @@ top + bottom pair under the keywords, so every person gets a full outfit + shoes
 +4; 5 dropped for a toon skin anywhere in the scene; remaining: 3 hands hidden, 1 object
 touching another person's hand). Gate ≥ 80%: **passed** (82%; new samples cannot draw toon
 skins, so ~46/50 is expected). Pending for the gate: the user views 16 samples.
+
+**E1b v2 gate — user's view found a floating object (sample 31, 2026-12-03).** A book hung
+beside the hand, not in it, yet passed every check: palm-held objects were placed 5 cm out from
+the fist centre with a fixed 40° curl, and `grip` only asked that the 2D masks come within 3 px
+(the E0 lesson again: contact is not grip). Fixed (generator version `2026-12-03b`):
+- the object is placed against the palm (palm centre, out along the palm normal by its half
+  size; a book's flat side and a mug's axis turned to the hand); the palm normal is now
+  orthogonal to both the knuckle line and the hand axis (the old one pointed mostly along the
+  hand, which put objects behind the knuckles);
+- each finger is curled until its tip reaches the object's surface;
+- `grip` (palm-held) additionally needs ≥ 3 of 4 fingertips within 2 cm of the object's surface
+  (3D, `fingertip_contacts`).
+Test (bpy wheel, 768 px): book / ball / mug 7/9 pass (2 rejected: object also touching the
+person's other hand), viewed — objects now in the hand; umbrella (pole grip) 3/3 unchanged.
+**The 50 gate samples used the old palm placement: they are void.** The dataset folder now
+records the generator version and refuses a second one, so the run restarts in a new folder;
+the ≥ 80% gate and the 16-sample view are re-done on its first 50.

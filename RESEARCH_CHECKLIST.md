@@ -40,8 +40,10 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - [x] **Assets decision**: **v2** = MPFB makehuman_system_assets + 13 Poly Haven HDRIs
       (`/data/scene`); generator supports it (`--assets pack --hdri-dir`); pack path untested
       here (site blocked) — the first 50 real samples are the test.
-- [~] v2 gate (first 50, 2026-12-03): 41/50 after `--recheck` (grip bug on outfit cuffs
-      fixed; toon skins excluded) → **≥ 80%, passed**; user still views 16 samples.
+- [~] v2 gate (first 50, 2026-12-03): 41/50 after recheck, but the user's view found a book
+      floating beside the hand (sample 31) → palm grips rebuilt (placed against the palm,
+      fingers closed to contact, 3D fingertip check), generator `2026-12-03b`. **Gate samples
+      void; redo the first 50 in a new folder** (≥ 80% + 16 viewed).
 - [ ] Generate the rest: 2,000 `ok` training pairs + 50 validation pairs (`--start 100000`).
 - [ ] LoRA trainer script (`bench/e1b_train.py`) — not written yet.
 - [ ] Train, sanity-check 8 validation pairs, run the three arms, blind sitting, score.
@@ -63,6 +65,7 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 
 ## Lessons recorded (habits that cost time)
 - Look at a model's raw answers before building on them (VLM box format, E1).
+- Every 2D "touches" check let a non-grip through (E0 pole, E1b sample 31): check grips in 3D.
 - A contact check is not a grip check: look at the hands (E0).
 - The inpainter's reference tokens see the unmasked source (diffusers 0.43.0).
 - A zero-shot map in the source's colour space gets pasted as paint.

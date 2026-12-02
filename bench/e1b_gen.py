@@ -36,6 +36,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+# bumped whenever the generated pairs change; a dataset folder holds one version only
+GEN_VERSION = "2026-12-03b"   # b: palm grips placed against the palm, fingers closed to contact
 MAP_GREY, MAP_OBJ, MAP_ARM = (128, 128, 128), (220, 30, 30), (40, 80, 230)   # = e1_inpaint
 D_FRAC = 0.015                                                                 # = e1_inpaint
 COLOURS = {"red": (0.75, 0.08, 0.07), "blue": (0.08, 0.25, 0.75), "green": (0.15, 0.55, 0.25),
@@ -154,8 +156,10 @@ def palm_normal(rig, s):
     """Unit vector from the knuckles into the palm (where the curled fingers point)."""
     from e0_render import bone_head, bone_tail  # noqa: PLC0415
     _, d = fist_axis_safe(rig, s)
+    h = (bone_tail(rig, f"hand_{s}") - bone_head(rig, f"hand_{s}")).normalized()
+    h = (h - d * h.dot(d)).normalized()
     v = bone_tail(rig, f"middle_03_{s}") - bone_head(rig, f"middle_01_{s}")
-    v = v - d * v.dot(d)
+    v = v - d * v.dot(d) - h * v.dot(h)     # neither along the knuckles nor along the hand
     return v.normalized()
 
 
@@ -164,19 +168,43 @@ def fist_axis_safe(rig, s):
     return fist_axis(rig, s)
 
 
-def place_prop(rig, root, s, grip, size):
-    """Pole grip: the root's z axis along the knuckle line through the fist centre (the
-    E0 placement). Wrap grip: the object centred `size` m from the fist centre into the palm."""
+def place_prop(rig, root, s, grip, size, main=None, kind=""):
+    """Pole grip: the root's z axis along the knuckle line through the fist centre (the E0
+    placement); returns the axis-to-fist-centre distance (m).
+    Wrap grip (ball, book, mug): the object against the palm — centred `size` m out along the
+    palm normal from the palm centre, a book's flat side and a mug's axis turned to the hand —
+    then each finger is closed until its tip reaches the object's surface; returns None (the
+    grip is checked by `fingertip_contacts`). Placing the object near the fist with a fixed
+    curl left a book floating beside the fingers (v2 gate, sample 31)."""
     import bpy  # noqa: PLC0415
     import mathutils  # noqa: PLC0415
-    from e0_render import roll_hand_upright  # noqa: PLC0415
+    from e0_render import bone_head, bone_tail, curl_fingers, roll_hand_upright  # noqa: PLC0415
     bpy.context.view_layer.update()
     if grip == "pole":
+        curl_fingers(rig, s, 70)
         roll_hand_upright(rig, s)
-    c, d = fist_axis_safe(rig, s)
-    root.rotation_mode = "QUATERNION"
-    root.rotation_quaternion = mathutils.Vector((0, 0, 1)).rotation_difference(d)
-    root.location = c if grip == "pole" else c + palm_normal(rig, s) * size
+        c, d = fist_axis_safe(rig, s)
+        root.rotation_mode = "QUATERNION"
+        root.rotation_quaternion = mathutils.Vector((0, 0, 1)).rotation_difference(d)
+        root.location = c
+    else:
+        curl_fingers(rig, s, 60)             # the palm normal is read from the curl direction,
+        n = palm_normal(rig, s)              # so the fingers must be bent when it is taken
+        curl_fingers(rig, s, 0)
+        hand_dir = (bone_tail(rig, f"hand_{s}") - bone_head(rig, f"hand_{s}")).normalized()
+        knuckles = (bone_head(rig, f"pinky_01_{s}") - bone_head(rig, f"index_01_{s}")).normalized()
+        palm = bone_head(rig, f"hand_{s}") * 0.35 + bone_tail(rig, f"hand_{s}") * 0.65
+        if kind == "book":       # local x (thin) -> palm normal, local z (long) -> hand direction
+            z = (hand_dir - n * hand_dir.dot(n)).normalized()     # orthonormal frame
+            M = mathutils.Matrix((n, z.cross(n), z)).transposed()
+            q = M.to_quaternion()
+        elif kind == "mug":      # mug axis along the knuckle line, as a cup is held
+            q = mathutils.Vector((0, 0, 1)).rotation_difference(knuckles)
+        else:
+            q = mathutils.Quaternion()
+        root.rotation_mode = "QUATERNION"
+        root.rotation_quaternion = q
+        root.location = palm + n * size
     bpy.context.view_layer.update()
     m = root.matrix_world.copy()
     root.parent = rig
@@ -185,10 +213,51 @@ def place_prop(rig, root, s, grip, size):
     bpy.context.view_layer.update()
     root.matrix_world = m
     bpy.context.view_layer.update()
+    if grip != "pole":
+        close_on(rig, s, main)
+        return None
+    c, d = fist_axis_safe(rig, s)
     o = root.matrix_world.translation
     ax = (root.matrix_world.to_3x3() @ mathutils.Vector((0, 0, 1))).normalized()
     v = c - o
-    return round((v - ax * v.dot(ax)).length, 4) if grip == "pole" else None
+    return round((v - ax * v.dot(ax)).length, 4)
+
+
+FINGERS = ("index", "middle", "ring", "pinky")
+
+
+def surface_distance(obj, p):
+    """World distance from point p to the evaluated surface of obj."""
+    import bpy  # noqa: PLC0415
+    ev = obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    inv = ev.matrix_world.inverted()
+    ok, loc, _, _ = ev.closest_point_on_mesh(inv @ p)
+    return (ev.matrix_world @ loc - p).length if ok else float("inf")
+
+
+def close_on(rig, s, obj, tol=0.012, max_deg=95, step=5):
+    """Curl each finger (all three joints together) in steps until its tip is within `tol`
+    of the object's surface or the finger is fully closed; thumb likewise, half the angle."""
+    import bpy  # noqa: PLC0415
+    import mathutils  # noqa: PLC0415
+    from e0_render import bone_tail  # noqa: PLC0415
+    for f in FINGERS + ("thumb",):
+        segs = ("02", "03") if f == "thumb" else ("01", "02", "03")
+        for deg in range(0, max_deg + 1, step):
+            for n in segs:
+                pb = rig.pose.bones.get(f"{f}_{n}_{s}")
+                if pb is not None:
+                    pb.rotation_mode = "XYZ"
+                    pb.rotation_euler = mathutils.Euler((math.radians(deg / (2 if f == "thumb" else 1)), 0, 0))
+            bpy.context.view_layer.update()
+            if surface_distance(obj, bone_tail(rig, f"{f}_03_{s}")) <= tol:
+                break
+
+
+def fingertip_contacts(rig, s, obj, tol=0.02):
+    """How many of the four fingertips lie within `tol` m of the object's surface."""
+    from e0_render import bone_tail  # noqa: PLC0415
+    return sum(surface_distance(obj, bone_tail(rig, f"{f}_03_{s}")) <= tol for f in FINGERS)
 
 
 # ------------------------------------------------------------------ scene ---
@@ -467,7 +536,8 @@ def one_sample(n, args, mp):
     pal = dict(zip(sorted(meta), palette(len(meta))))
     out = Path(args.out) / f"sample_{n:05d}"
     out.mkdir(parents=True, exist_ok=True)
-    rec = {"n": n, "id": out.name, "asset_version": asset_version(args), "hdri": scene["e1b_hdri"],
+    rec = {"n": n, "id": out.name, "gen_version": GEN_VERSION, "asset_version": asset_version(args),
+           "hdri": scene["e1b_hdri"],
            "pack_assets": {k: c.get("assets") for k, c in chars.items() if c.get("assets")},
            "target": tgt, "arm": side, "object": obj_kind,
            "colour": obj_col, "grip": grip, "pose_before": pose_before, "pose_after": pose_after,
@@ -483,11 +553,15 @@ def one_sample(n, args, mp):
         else:
             if repose:
                 pose_arm(rig, s, pose_after, rng, jitter=0.1)
-            curl_fingers(rig, s, 70 if grip == "pole" else 40)
             for ob, _ in parts:
                 ob.hide_render = False
-            rec["grip_axis_m"] = place_prop(rig, root, s, grip, {"ball": 0.12, "book": 0.05,
-                                                                 "mug": 0.05}.get(obj_kind, 0))
+            main = parts[0][0]
+            rec["grip_axis_m"] = place_prop(rig, root, s, grip,
+                                            {"ball": 0.115, "book": 0.02, "mug": 0.05}.get(obj_kind, 0),
+                                            main=main, kind=obj_kind)
+            if grip == "wrap":
+                bpy.context.view_layer.update()
+                rec["fingertip_contacts"] = fingertip_contacts(rig, s, main)
         bpy.context.view_layer.update()
         dg = bpy.context.evaluated_depsgraph_get()
         render_rgb(scene, out / f"{state}_rgb.png", args.samples)
@@ -560,7 +634,7 @@ def finish(out, rec, states, pal, tgt, side, obj_kind, obj_col, phrase, chars):
     else:
         hands = [k for k in a["masks"] if k.split(".")[-1] in ("hand_L", "hand_R")]
         touch = sorted(k for k in hands if (disk_dilate(obj, 3) & a["masks"][k]).any())
-        grip_ok = wrap_grip_ok(touch, tgt, side)
+        grip_ok = wrap_grip_ok(touch, tgt, side) and rec.get("fingertip_contacts", 0) >= 3
         rec["touches"] = touch
     checks = {"ids_exact": bool(unknown <= 0.001), "geom_in_R": bool(in_R >= 0.99),
               # the hand may be largely covered by what it holds (a ball, a bottle): require it
@@ -701,11 +775,12 @@ def main(argv):
     a.out = str(Path(a.out).resolve())
     Path(a.out).mkdir(parents=True, exist_ok=True)
     man = Path(a.out) / "manifest.jsonl"
-    vf = Path(a.out) / "asset_version.txt"     # one dataset = one asset version, never mixed
-    if vf.exists() and vf.read_text().strip() != asset_version(a):
-        raise SystemExit(f"{a.out} holds asset version {vf.read_text().strip()}, "
-                         f"this run would add {asset_version(a)}")
-    vf.write_text(asset_version(a) + "\n")
+    vf = Path(a.out) / "asset_version.txt"     # one dataset = one asset + generator version
+    tag = f"{asset_version(a)} {GEN_VERSION}"
+    if vf.exists() and vf.read_text().strip() != tag:
+        raise SystemExit(f"{a.out} holds '{vf.read_text().strip()}', this run would add '{tag}': "
+                         f"use a new --out folder")
+    vf.write_text(tag + "\n")
     done = {json.loads(l)["n"] for l in man.read_text().splitlines() if l.strip()} if man.exists() else set()
     for n in range(a.start, a.start + a.n):
         if n in done:
