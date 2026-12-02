@@ -3,10 +3,10 @@
   "repose": true,
   "d": 27,
   "window": [
-   856,
+   833,
    0,
-   1245,
-   818
+   1440,
+   1012
   ],
   "disoccluded_frac": 0.11914848673324492,
   "arms": {
@@ -22,16 +22,19 @@
     "area_frac": 0.11889789094650206,
     "in_siblings_frac": 0.21383916499918879
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.2360493827160494,
+    "in_siblings_frac": 0.11160325139470013
+   }
   }
  },
  "T-alps3-wine": {
   "repose": true,
   "d": 29,
   "window": [
-   1081,
-   395,
-   1580,
+   0,
+   311,
+   1620,
    1080
   ],
   "disoccluded_frac": 0.18333445991618225,
@@ -48,16 +51,19 @@
     "area_frac": 0.1453938042981253,
     "in_siblings_frac": 0.27747748456056076
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.22109053497942388,
+    "in_siblings_frac": 0.6208701721731038
+   }
   }
  },
  "T-alps4-flag": {
   "repose": true,
   "d": 29,
   "window": [
-   1068,
-   409,
-   1408,
+   1044,
+   405,
+   1620,
    1080
   ],
   "disoccluded_frac": 0.058258471938094816,
@@ -74,17 +80,20 @@
     "area_frac": 0.06558413351623228,
     "in_siblings_frac": 0.1669077789203981
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.14784636488340192,
+    "in_siblings_frac": 0.07271757283354982
+   }
   }
  },
  "T-alps5-mug": {
   "repose": true,
   "d": 29,
   "window": [
-   1093,
-   528,
-   1602,
-   965
+   1087,
+   511,
+   1620,
+   1080
   ],
   "disoccluded_frac": 0.054077084425799685,
   "arms": {
@@ -100,16 +109,19 @@
     "area_frac": 0.07336991312299954,
     "in_siblings_frac": 0.24558301134239063
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.13403349336991313,
+    "in_siblings_frac": 0.1124538922411036
+   }
   }
  },
  "T-alps6-guitar": {
   "repose": true,
   "d": 37,
   "window": [
-   351,
-   148,
-   1453,
+   219,
+   146,
+   1934,
    1365
   ],
   "disoccluded_frac": 0.15112224769419416,
@@ -126,16 +138,19 @@
     "area_frac": 0.09605654761904762,
     "in_siblings_frac": 0.4262944646368349
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.5661436870421246,
+    "in_siblings_frac": 0.47829169262497584
+   }
   }
  },
  "T-apls1-umbrella": {
   "repose": true,
   "d": 28,
   "window": [
-   998,
-   195,
-   1403,
+   974,
+   189,
+   1500,
    1125
   ],
   "disoccluded_frac": 0.04912988722880531,
@@ -152,16 +167,19 @@
     "area_frac": 0.12259377777777777,
     "in_siblings_frac": 0.21578039124697285
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.20439525925925925,
+    "in_siblings_frac": 0.16630957592696213
+   }
   }
  },
  "T-army-flag": {
   "repose": false,
   "d": 35,
   "window": [
-   743,
+   667,
    45,
-   1390,
+   1920,
    1280
   ],
   "disoccluded_frac": 0.0,
@@ -178,16 +196,19 @@
     "area_frac": 0.24148478190104167,
     "in_siblings_frac": 0.36822736670412975
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.5194181315104167,
+    "in_siblings_frac": 0.5484378647606544
+   }
   }
  },
  "T-byern-trophy": {
   "repose": true,
   "d": 10,
   "window": [
-   202,
-   64,
-   348,
+   181,
+   62,
+   547,
    365
   ],
   "disoccluded_frac": 0.07314982379274217,
@@ -204,16 +225,19 @@
     "area_frac": 0.1329593548871804,
     "in_siblings_frac": 0.3591501544488812
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.4461145475946007,
+    "in_siblings_frac": 0.6516745444542995
+   }
   }
  },
  "T-byern1-ball": {
   "repose": true,
   "d": 10,
   "window": [
-   330,
+   324,
    0,
-   509,
+   515,
    388
   ],
   "disoccluded_frac": 0.23002421307506055,
@@ -230,16 +254,19 @@
     "area_frac": 0.26018416574917425,
     "in_siblings_frac": 0.32602423542989034
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.3176809128215394,
+    "in_siblings_frac": 0.2885678728398368
+   }
   }
  },
  "T-grad1-diploma": {
   "repose": true,
   "d": 21,
   "window": [
-   448,
+   393,
    462,
-   784,
+   1140,
    855
   ],
   "disoccluded_frac": 0.009656052988588302,
@@ -256,16 +283,19 @@
     "area_frac": 0.10121165486816457,
     "in_siblings_frac": 0.34613942078640864
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.21628398481584077,
+    "in_siblings_frac": 0.5048431778077149
+   }
   }
  },
  "T-grad3-diploma": {
   "repose": true,
   "d": 29,
   "window": [
-   818,
+   795,
    130,
-   1413,
+   1600,
    1050
   ],
   "disoccluded_frac": 0.18673331401526128,
@@ -282,16 +312,19 @@
     "area_frac": 0.17408214285714285,
     "in_siblings_frac": 0.8164864698520813
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.2016375,
+    "in_siblings_frac": 0.8670764071545176
+   }
   }
  },
  "T-hsm1-balloon": {
   "repose": false,
   "d": 13,
   "window": [
-   266,
+   193,
    0,
-   519,
+   661,
    415
   ],
   "disoccluded_frac": 0.0,
@@ -308,16 +341,19 @@
     "area_frac": 0.2083734124590378,
     "in_siblings_frac": 0.3952742351928644
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.3605001874887914,
+    "in_siblings_frac": 0.7662717076700434
+   }
   }
  },
  "T-hsm2-bouquet": {
   "repose": true,
   "d": 12,
   "window": [
-   283,
-   49,
-   490,
+   264,
+   25,
+   655,
    468
   ],
   "disoccluded_frac": 0.18769205887109816,
@@ -334,15 +370,18 @@
     "area_frac": 0.2080968226006394,
     "in_siblings_frac": 0.6148299106443016
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.45604162588895414,
+    "in_siblings_frac": 0.6777781751850924
+   }
   }
  },
  "T-nasdaq-mic": {
   "repose": false,
   "d": 20,
   "window": [
-   860,
-   46,
+   858,
+   45,
    1100,
    734
   ],
@@ -360,7 +399,10 @@
     "area_frac": 0.14183799851374784,
     "in_siblings_frac": 0.11449528466643381
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.1502823879118157,
+    "in_siblings_frac": 0.043786777431637246
+   }
   }
  },
  "T-spb1-helmet": {
@@ -394,8 +436,8 @@
   "d": 17,
   "window": [
    0,
-   111,
-   293,
+   0,
+   907,
    548
   ],
   "disoccluded_frac": 0.30150002411614335,
@@ -412,17 +454,20 @@
     "area_frac": 0.19724856407801844,
     "in_siblings_frac": 0.12341466188932491
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.30544005025726934,
+    "in_siblings_frac": 0.4463100805563037
+   }
   }
  },
  "T-tsurugidake-flag": {
   "repose": true,
   "d": 20,
   "window": [
-   675,
-   8,
-   982,
-   699
+   658,
+   0,
+   1100,
+   733
   ],
   "disoccluded_frac": 0.06680169264711201,
   "arms": {
@@ -438,16 +483,19 @@
     "area_frac": 0.13254619868535283,
     "in_siblings_frac": 0.11129201287521522
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.28754557856877094,
+    "in_siblings_frac": 0.055398364445671304
+   }
   }
  },
  "T-kon1-tea": {
   "repose": true,
   "d": 19,
   "window": [
-   202,
-   37,
-   487,
+   175,
+   36,
+   785,
    675
   ],
   "disoccluded_frac": 0.19011079018838642,
@@ -464,16 +512,19 @@
     "area_frac": 0.14452400548696845,
     "in_siblings_frac": 0.3228421192505552
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.383079561042524,
+    "in_siblings_frac": 0.6817109197357348
+   }
   }
  },
  "T-kon2-branch": {
   "repose": true,
   "d": 35,
   "window": [
-   668,
+   610,
    217,
-   1679,
+   1920,
    1320
   ],
   "disoccluded_frac": 0.03858867592605729,
@@ -490,7 +541,10 @@
     "area_frac": 0.3230954071969697,
     "in_siblings_frac": 0.31455096335972393
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.4698165246212121,
+    "in_siblings_frac": 0.49726422122057307
+   }
   }
  },
  "T-yama1-umbrella": {
@@ -498,9 +552,9 @@
   "d": 12,
   "window": [
    0,
-   26,
-   201,
-   652
+   20,
+   207,
+   659
   ],
   "disoccluded_frac": 0.07644736216164788,
   "arms": {
@@ -516,17 +570,20 @@
     "area_frac": 0.22881198296539235,
     "in_siblings_frac": 0.17030349706201153
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.2762576076492568,
+    "in_siblings_frac": 0.3393538479711771
+   }
   }
  },
  "T-yama3-icecream": {
   "repose": true,
   "d": 20,
   "window": [
-   261,
-   449,
-   516,
-   1028
+   232,
+   436,
+   784,
+   1108
   ],
   "disoccluded_frac": 0.02911156474660513,
   "arms": {
@@ -542,7 +599,10 @@
     "area_frac": 0.11738838134531791,
     "in_siblings_frac": 0.7450672733691601
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.22895177926766375,
+    "in_siblings_frac": 0.7398584099273948
+   }
   }
  },
  "T-yama4-flag": {
@@ -550,9 +610,9 @@
   "d": 12,
   "window": [
    267,
-   55,
+   43,
    466,
-   472
+   609
   ],
   "disoccluded_frac": 0.016548463356973995,
   "arms": {
@@ -568,16 +628,19 @@
     "area_frac": 0.18927103753248192,
     "in_siblings_frac": 0.2596173697612002
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.18807922004337435,
+    "in_siblings_frac": 0.4558502718238166
+   }
   }
  },
  "T-yama5-camera": {
   "repose": true,
   "d": 10,
   "window": [
-   67,
+   56,
    6,
-   240,
+   357,
    547
   ],
   "disoccluded_frac": 0.005644811115935736,
@@ -594,14 +657,17 @@
     "area_frac": 0.293962084595928,
     "in_siblings_frac": 0.7502853929904074
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.4219077909393704,
+    "in_siblings_frac": 0.805617550690916
+   }
   }
  },
  "T-botticelli-basket": {
   "repose": true,
   "d": 68,
   "window": [
-   2111,
+   1906,
    0,
    3840,
    2412
@@ -620,17 +686,20 @@
     "area_frac": 0.30533778589690436,
     "in_siblings_frac": 0.029891837628793983
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.4204953962824765,
+    "in_siblings_frac": 0.15241194229435057
+   }
   }
  },
  "T-davinci1-candle": {
   "repose": true,
   "d": 21,
   "window": [
-   545,
-   591,
-   921,
-   976
+   534,
+   584,
+   1000,
+   984
   ],
   "disoccluded_frac": 0.09130793847424383,
   "arms": {
@@ -646,17 +715,20 @@
     "area_frac": 0.1000040650406504,
     "in_siblings_frac": 0.20705459127677736
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.1452571138211382,
+    "in_siblings_frac": 0.3377806384809666
+   }
   }
  },
  "T-monet1-bouquet": {
   "repose": true,
   "d": 12,
   "window": [
-   58,
-   18,
-   254,
-   510
+   45,
+   9,
+   347,
+   613
   ],
   "disoccluded_frac": 0.02869631318890156,
   "arms": {
@@ -672,17 +744,20 @@
     "area_frac": 0.21183148894015824,
     "in_siblings_frac": 0.10714395594252839
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.41245323844158555,
+    "in_siblings_frac": 0.3947002496602724
+   }
   }
  },
  "T-monet2-balloon": {
   "repose": true,
   "d": 31,
   "window": [
-   148,
-   743,
-   493,
-   1200
+   121,
+   700,
+   795,
+   1590
   ],
   "disoccluded_frac": 0.06105384559936568,
   "arms": {
@@ -698,16 +773,19 @@
     "area_frac": 0.04363649764150943,
     "in_siblings_frac": 0.04945444718440699
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.1912745676100629,
+    "in_siblings_frac": 0.25698850704630577
+   }
   }
  },
  "T-nemzeti-flag": {
   "repose": true,
   "d": 14,
   "window": [
-   30,
+   29,
    46,
-   217,
+   235,
    455
   ],
   "disoccluded_frac": 0.035575934856510394,
@@ -724,16 +802,19 @@
     "area_frac": 0.09641133773975102,
     "in_siblings_frac": 0.2704407806191117
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.15202411364772989,
+    "in_siblings_frac": 0.3883455437797852
+   }
   }
  },
  "T-rambrandt1-lantern": {
   "repose": true,
   "d": 37,
   "window": [
-   566,
+   490,
    554,
-   1158,
+   1920,
    1562
   ],
   "disoccluded_frac": 0.09283871691341408,
@@ -750,16 +831,19 @@
     "area_frac": 0.10721897673922322,
     "in_siblings_frac": 0.11777804039134951
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.33933458706786174,
+    "in_siblings_frac": 0.30201399656865924
+   }
   }
  },
  "T-rambrandt2-book": {
   "repose": true,
   "d": 36,
   "window": [
-   878,
+   847,
    245,
-   1682,
+   1920,
    1233
   ],
   "disoccluded_frac": 0.050639588553343,
@@ -776,7 +860,10 @@
     "area_frac": 0.14707162271570667,
     "in_siblings_frac": 0.08016839270003391
    },
-   "vlm": null
+   "vlm": {
+    "area_frac": 0.2135846778857275,
+    "in_siblings_frac": 0.01096409213289583
+   }
   }
  }
 }
