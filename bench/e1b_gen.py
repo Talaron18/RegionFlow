@@ -37,7 +37,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 # bumped whenever the generated pairs change; a dataset folder holds one version only
-GEN_VERSION = "2026-12-03c"   # b: palm grips against the palm, fingers to contact; c: no fingers inside objects
+GEN_VERSION = "2026-12-03d"   # b: palm grips against the palm, fingers to contact; c: no fingers inside objects;
+# d: the curl and the push-out share one 2 mm inside-tolerance
 MAP_GREY, MAP_OBJ, MAP_ARM = (128, 128, 128), (220, 30, 30), (40, 80, 230)   # = e1_inpaint
 D_FRAC = 0.015                                                                 # = e1_inpaint
 COLOURS = {"red": (0.75, 0.08, 0.07), "blue": (0.08, 0.25, 0.75), "green": (0.15, 0.55, 0.25),
@@ -221,7 +222,7 @@ def place_prop(rig, root, s, grip, size, main=None, kind=""):
     # push the object out along the palm normal until no point of the open hand is inside it
     # (a book's or a bottle's surface otherwise started inside the fingers and the palm)
     for _ in range(40):
-        if penetration(rig, s, main) <= 0.002:
+        if penetration(rig, s, main) <= PEN_TOL:
             break
         root.matrix_world = mathutils.Matrix.Translation(n * 0.003) @ root.matrix_world
         bpy.context.view_layer.update()
@@ -235,6 +236,9 @@ def place_prop(rig, root, s, grip, size, main=None, kind=""):
 
 
 FINGERS = ("index", "middle", "ring", "pinky")
+# one tolerance for "inside": the push-out stops at <= 2 mm, so the curl must accept 2 mm too;
+# with zero tolerance a finger starting 1 mm inside never bent (V-sign candle grips, v2c gate)
+PEN_TOL = 0.002
 
 
 def surface_distance(obj, p):
@@ -297,7 +301,8 @@ def close_on(rig, s, obj, tol=0.012, max_deg=95, step=5):
         last = 0
         for deg in range(0, max_deg + 1, step):
             set_deg(deg)
-            if any(signed_distance(obj, p)[1] for p in finger_points(rig, s, f)):
+            if any(inside and d > PEN_TOL for d, inside in
+                   (signed_distance(obj, p) for p in finger_points(rig, s, f))):
                 set_deg(last)
                 break
             last = deg

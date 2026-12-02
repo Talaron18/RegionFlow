@@ -2492,3 +2492,16 @@ Test (bpy wheel, 768 px, 3 scenes per object): 19/27 pass; failures = the other 
 touching (scene 0 of several objects), 2-finger contact on a mug, balloon out of frame.
 Viewed close-ups of all 9 objects: no fingers inside objects; grips wrap the object.
 The gate is re-run on the first 50 samples of a new folder.
+
+**E1b v2c gate (user, 50 samples, 2026-12-03): 39/50 = 78% — below the 80% gate.** Grip
+failed 11: 7 with only two fingertips on the object (candles, mugs), 2 with another person's
+hand also touching, 1 balloon string not reaching the hand mask, 1 other. Viewed: most rejects
+are bad grips the check should reject (a candle held in a V-sign hand with two fingers
+straight; a hand on top of a mug), so the check is kept. Cause of the straight fingers: a bug —
+the push-out stopped at ≤ 2 mm penetration but the curl stopped any finger with a point inside
+at zero tolerance, so a finger starting 1 mm inside never bent. Fixed with one shared 2 mm
+tolerance (generator `2026-12-03d`). Test (bpy wheel, 5 scenes each): candle 4/5 (all with 4
+fingertips; the reject is the other hand touching), book 4/5, microphone 4/5, mug 2/5 (two
+fingertips on a 9 cm mug — four fingers along a 10 cm mug do not all reach the far side; the
+threshold is not lowered for one object, mugs are simply rarer in the data). Gate re-run on a
+new folder.
