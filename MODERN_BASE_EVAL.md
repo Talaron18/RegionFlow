@@ -2513,3 +2513,14 @@ fingertips; the reject is the other hand touching), book 4/5, microphone 4/5, mu
 fingertips on a 9 cm mug — four fingers along a 10 cm mug do not all reach the far side; the
 threshold is not lowered for one object, mugs are simply rarer in the data). Gate re-run on a
 new folder.
+
+**E1b v2d gate (user, 50 samples, generator `2026-12-03d`, 2026-12-03): 42/50 = 84% — GATE
+PASSED.** Failures: 5 mugs with two fingertips on the object, 2 objects also touched by another
+person's hand, 1 balloon out of view. Viewed by Claude: the contact sheet (8 triples: maps on the
+right arm and object, real outfits and HDRI backgrounds) and 12 random passing hands up close
+(flag, umbrella, candle, microphone, balloon string held in a closed fist, no fingers inside).
+Noted, not blocking: balls are mostly clutched from above (a claw grip; the ball hangs below the
+palm in raised poses); mugs pass 2/7, so they will be ~4% of the data (others ~11%). The user's
+edit to the generator (use Blender's own Pillow over a broken extension copy) does not change
+the data. Next: generate the rest into the same folder (2,000 `ok` training pairs) and 60
+validation scenes into a separate folder (`--start 100000`).

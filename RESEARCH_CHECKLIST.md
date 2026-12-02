@@ -40,13 +40,9 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - [x] **Assets decision**: **v2** = MPFB makehuman_system_assets + 13 Poly Haven HDRIs
       (`/data/scene`); generator supports it (`--assets pack --hdri-dir`); pack path untested
       here (site blocked) — the first 50 real samples are the test.
-- [~] v2 gate (first 50, 2026-12-03): 41/50 after recheck, but the user's view found a book
-      floating beside the hand (sample 31) → palm grips rebuilt (placed against the palm,
-      fingers closed to contact, 3D fingertip check), generator `2026-12-03b`; then fingers cut
-      into books → no-penetration curl, push-out, baked scales, one 3D grip check for all
-      objects: generator `2026-12-03c` → v2c gate 39/50 = 78% (fail);
-      curl/push-out tolerance bug fixed → **`2026-12-03d`**; **redo the first 50 in a new
-      folder** (≥ 80% + 16 viewed).
+- [x] v2 gate: after three generator fixes (`b` palm grips, `c` no penetration, `d` shared
+      tolerance), **v2d gate 42/50 = 84% — passed** (viewed: sheet + 12 hands). Balls mostly
+      held from above; mugs ~4% of the data.
 - [ ] Generate the rest: 2,000 `ok` training pairs + 50 validation pairs (`--start 100000`).
 - [ ] LoRA trainer script (`bench/e1b_train.py`) — not written yet.
 - [ ] Train, sanity-check 8 validation pairs, run the three arms, blind sitting, score.
