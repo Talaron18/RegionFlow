@@ -1,0 +1,62 @@
+{
+ "n": 16,
+ "id": "sample_00016",
+ "gen_version": "2026-12-03c",
+ "asset_version": "v2",
+ "hdri": "meadow_2_2k.exr",
+ "pack_assets": {
+  "char_1": {
+   "skin": "young_caucasian_female.mhmat",
+   "hair": "braid01.mhclo",
+   "clothes": {
+    "outfit": "male_casualsuit01.mhclo",
+    "shoes": "shoes05.mhclo"
+   }
+  },
+  "char_2": {
+   "skin": "young_caucasian_male_special_suit.mhmat",
+   "hair": "afro01.mhclo",
+   "clothes": {
+    "outfit": "male_casualsuit06.mhclo",
+    "shoes": "shoes04.mhclo"
+   }
+  }
+ },
+ "target": "char_2",
+ "arm": "L",
+ "object": "umbrella",
+ "colour": "orange",
+ "grip": "pole",
+ "pose_before": "raise",
+ "pose_after": "raise",
+ "repose": false,
+ "n_people": 2,
+ "res": [
+  768,
+  576
+ ],
+ "grip_axis_m": 0.0,
+ "fingertip_contacts": 4,
+ "finger_penetration_m": 0.0,
+ "touches": [
+  "char_2.hand_L"
+ ],
+ "prompt": "the person's left arm raised up to the side, the hand gripping the handle of an open orange umbrella, 3D render",
+ "checks": {
+  "ids_exact": true,
+  "geom_in_R": true,
+  "hand_visible": true,
+  "object_visible": true,
+  "grip": true,
+  "R_nonempty": true,
+  "realistic_skins": true,
+  "map_colours_absent_from_target": true
+ },
+ "ok": true,
+ "R_frac": 0.1242,
+ "geom_in_R": 1.0,
+ "shadow_px": 249,
+ "hand_visible_px": 324,
+ "hand_amodal_px": 412,
+ "object_visible_px": 36329
+}
