@@ -24,8 +24,15 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - [x] **E1b-zero** layout map via `image_reference` (2026-12-02): **helps, not a pass** —
       18/30 edit-right, 12/30 within-R, b = 10 vs c = 3 (p = 0.046). 7 of the 12 failures are
       the map copied as paint. → E0 + LoRA.
-- [ ] **E0** Blender 5.2.2 render smoke: one scene, MPFB2 characters + prop; IDs, depth,
-      joints with visibility, graph JSON, one attach pair. First check: MPFB2 loads on 5.x.
+- [~] **E0** render smoke (2026-12-02): `bench/e0_render.py` + `bench/e0_check.py`. Run by
+      Claude with the `bpy` 5.2.2 LTS wheel + MPFB 2.0.18 (from source, as an extension):
+      **MPFB2 works on Blender 5.2.2**; 3 humans (game_engine rig), synthetic skinned shirt /
+      trousers, flag prop; all 12 checks pass (exact IDs, visible ⊆ amodal, 2 arms / hands each,
+      joints on their person, graph edges, handle touches only char_2's left hand, pair changes
+      inside R). Cast-shadow changes fall outside R (413 px) → R must include shadows (§3.4).
+      **Open:** user views the sheet on their own Blender 5.2.2; depth pass not written (joint
+      visibility uses ray casts); MPFB clothes need the makehuman_system_assets pack (assets
+      CC0 per LICENSE.ASSETS.md); no eyes / hair yet (same pack).
 - [ ] **E1b trained**: map-conditioned LoRA (klein-base-4B) on rendered pairs; same 30 cases,
       same sitting design. Kill: if it does not beat E1b-zero on within-R (b − c ≥ 4,
       p ≤ 0.05), the image-side route is closed and the demo is the zero-shot pipeline.
@@ -42,7 +49,7 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - [ ] Pixel-side pose checker (third-arm detector): score it on the judged arm-T outputs
       (`anatomy` vs `clean`) per domain before trusting it.
 - [ ] Tag notes in `runs/e1/tags.json` are empty: which arm moves was read from the drawings.
-- [ ] MPFB2 clothing licence (CC0?) before any rendered data is released.
+- [x] MPFB2 asset licence: CC0 (LICENSE.ASSETS.md in the MPFB2 repo; system-assets pack itself still to confirm).
 - [ ] 24 GB enough for klein-base-4B LoRA with two references — unverified.
 
 ## Lessons recorded (habits that cost time)
