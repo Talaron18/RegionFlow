@@ -1,0 +1,526 @@
+"""E1b training-pair generator (NEXT_STAGE.md §4; pre-registration in MODERN_BASE_EVAL.md,
+"E1b trained"). Builds on bench/e0_render.py (E0 passed 2026-12-02); runs in Blender 5.2 +
+MPFB2, or with the `bpy` wheel:
+
+    blender -b -P bench/e1b_gen.py -- --out runs/e1b_data --start 0 --n 200 [--samples 64]
+    python bench/e1b_gen.py --summary runs/e1b_data      # CPU: pass rates, contact sheet
+
+One sample = one random scene rendered twice from one camera:
+  source  = "before": the target person's arm in some pose, hand open, no object
+  target  = "after":  the arm re-posed (or, for no_repose samples, already there), the hand
+            closed on an object
+  R       = dilate(amodal masks of every part that moved in either state ∪ the object ∪
+            cast-shadow changes, d = 1.5% of the image diagonal) — the §3.4 recipe, from the
+            renderer instead of hand-drawn layers
+  map     = the E1b-zero layout map, same format as at test time (`e1_inpaint.layout_map`):
+            source outside R; inside R grey, the object red, the target arm / hand blue.
+            None of the map's flat colours appear in the target: copying them is penalised.
+  prompt  = a template naming the arm pose and the object (medium "3D render")
+
+Per sample, sample_<n>/: source.png target.png map.png R.png prompt.txt meta.json, and one
+line in manifest.jsonl with the checks: ids exact, part-label changes ⊆ R (>= 99%), target
+hand and object visible, grip (pole axis within 1.5 cm of the fist centre, or a held object
+touching only the target hand). `ok` = all checks; training uses `ok` samples only.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import random
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+MAP_GREY, MAP_OBJ, MAP_ARM = (128, 128, 128), (220, 30, 30), (40, 80, 230)   # = e1_inpaint
+D_FRAC = 0.015                                                                 # = e1_inpaint
+COLOURS = {"red": (0.75, 0.08, 0.07), "blue": (0.08, 0.25, 0.75), "green": (0.15, 0.55, 0.25),
+           "yellow": (0.85, 0.65, 0.05), "white": (0.85, 0.85, 0.85), "black": (0.05, 0.05, 0.06),
+           "grey": (0.35, 0.35, 0.37), "orange": (0.9, 0.35, 0.05), "purple": (0.4, 0.15, 0.55),
+           "pink": (0.9, 0.45, 0.6), "brown": (0.35, 0.22, 0.12), "beige": (0.7, 0.6, 0.45)}
+# object: (grip, prompt phrase); grip "pole" = along the knuckle line through the fist,
+# "wrap" = held against the palm
+OBJECTS = {"flag": ("pole", "the pole of a small {c} flag"),
+           "umbrella": ("pole", "the handle of an open {c} umbrella"),
+           "candle": ("pole", "a tall lit white candle"),
+           "microphone": ("pole", "a black handheld microphone"),
+           "bottle": ("pole", "a {c} glass bottle"),
+           "balloon": ("pole", "the string of a round {c} balloon"),
+           "ball": ("wrap", "a {c} ball"),
+           "book": ("wrap", "a closed {c} book"),
+           "mug": ("wrap", "a {c} mug")}
+POSES = {  # upper-arm and forearm world directions for the LEFT arm; x is mirrored for right
+    "down": ((0.18, 0.02, -1), (0.08, -0.12, -1)),
+    "raise": ((0.8, -0.45, 0.35), (0.25, -0.35, 1.0)),
+    "high": ((0.35, -0.25, 1.0), (0.15, -0.2, 1.0)),
+    "chest": ((0.25, -0.3, -1), (-0.35, -1, 0.2)),
+    "side_low": ((0.3, 0.0, -1), (0.35, -0.6, -0.55)),
+    "forward": ((0.2, -1, -0.15), (0.1, -1, 0.25)),
+}
+POSE_WORDS = {"raise": "raised up to the side", "high": "raised straight up",
+              "chest": "bent in front of the chest", "side_low": "lowered at the side, slightly forward",
+              "forward": "held out forward", "down": "hanging down"}
+TARGET_POSES = ("raise", "high", "chest", "side_low", "forward")
+
+
+# ------------------------------------------------------------------ props ---
+def make_prop(kind, colour, name):
+    """Procedural prop. Returns (root, [(object, part)]) with the grip point at the root's
+    origin and the grip axis along the root's local z."""
+    import bpy  # noqa: PLC0415
+    from e0_render import look  # noqa: PLC0415
+    rgb = COLOURS[colour]
+    made = []
+
+    def add(op, part, mat, scale=None, **kw):
+        getattr(bpy.ops.mesh, op)(**kw)
+        ob = bpy.context.active_object
+        if scale is not None:            # set after creation (the operator's own scale
+            ob.scale = scale             # argument did not size the flag cloth)
+        ob.name = f"{name}.{part}"
+        ob.data.materials.append(mat)
+        made.append((ob, part))
+        return ob
+
+    if kind == "flag":
+        root = add("primitive_cylinder_add", "handle", look(f"{name}.pole", (0.55, 0.5, 0.45)),
+                   radius=0.015, depth=0.8, location=(0, 0, 0.25))
+        add("primitive_plane_add", "cloth", look(f"{name}.cloth", rgb), size=1,
+            location=(0.17, 0, 0.5), rotation=(math.radians(90), 0, 0), scale=(0.32, 0.2, 1))
+    elif kind == "umbrella":
+        root = add("primitive_cylinder_add", "handle", look(f"{name}.shaft", (0.15, 0.15, 0.15)),
+                   radius=0.012, depth=0.85, location=(0, 0, 0.3))
+        add("primitive_cone_add", "canopy", look(f"{name}.canopy", rgb), radius1=0.55,
+            radius2=0.02, depth=0.25, location=(0, 0, 0.68))
+    elif kind == "candle":
+        root = add("primitive_cylinder_add", "body", look(f"{name}.wax", (0.9, 0.88, 0.8)),
+                   radius=0.02, depth=0.3, location=(0, 0, 0.05))
+        add("primitive_uv_sphere_add", "flame", emission_mat(f"{name}.flame"), radius=0.015,
+            location=(0, 0, 0.22), scale=(0.6, 0.6, 1.4))
+    elif kind == "microphone":
+        root = add("primitive_cylinder_add", "body", look(f"{name}.mic", (0.05, 0.05, 0.05), 0.3),
+                   radius=0.018, depth=0.2, location=(0, 0, 0.03))
+        add("primitive_uv_sphere_add", "head", look(f"{name}.grille", (0.3, 0.3, 0.32), 0.3),
+            radius=0.032, location=(0, 0, 0.15))
+    elif kind == "bottle":
+        root = add("primitive_cylinder_add", "body", look(f"{name}.glass", rgb, 0.1),
+                   radius=0.035, depth=0.22, location=(0, 0, 0.0))
+        add("primitive_cylinder_add", "neck", look(f"{name}.neck", rgb, 0.1), radius=0.013,
+            depth=0.09, location=(0, 0, 0.15))
+    elif kind == "balloon":
+        root = add("primitive_cylinder_add", "string", look(f"{name}.string", (0.9, 0.9, 0.9)),
+                   radius=0.003, depth=0.6, location=(0, 0, 0.3))
+        add("primitive_uv_sphere_add", "balloon", look(f"{name}.rubber", rgb, 0.25), radius=0.15,
+            location=(0, 0, 0.72), scale=(1, 1, 1.2))
+    elif kind == "ball":
+        root = add("primitive_uv_sphere_add", "ball", look(f"{name}.ball", rgb, 0.4),
+                   radius=0.11, location=(0, 0, 0))
+    elif kind == "book":
+        root = add("primitive_cube_add", "book", look(f"{name}.cover", rgb, 0.5), size=1,
+                   location=(0, 0, 0), scale=(0.03, 0.16, 0.22))
+    elif kind == "mug":
+        root = add("primitive_cylinder_add", "body", look(f"{name}.mug", rgb, 0.3),
+                   radius=0.045, depth=0.1, location=(0, 0, 0))
+        add("primitive_torus_add", "handle", look(f"{name}.mug2", rgb, 0.3),
+            major_radius=0.03, minor_radius=0.007, location=(0.05, 0, 0),
+            rotation=(math.radians(90), 0, 0))
+    else:
+        raise ValueError(kind)
+    bpy.context.view_layer.update()
+    pivot = bpy.data.objects.new(f"{name}.root", None)
+    bpy.context.scene.collection.objects.link(pivot)
+    for ob, _ in made:
+        m = ob.matrix_world.copy()
+        ob.parent = pivot
+        ob.matrix_world = m
+    return pivot, made
+
+
+def emission_mat(name):
+    from e0_render import emission  # noqa: PLC0415
+    m = emission(name, (255, 200, 80))
+    m.node_tree.nodes["Emission"].inputs["Strength"].default_value = 6.0
+    return m
+
+
+def palm_normal(rig, s):
+    """Unit vector from the knuckles into the palm (where the curled fingers point)."""
+    from e0_render import bone_head, bone_tail  # noqa: PLC0415
+    _, d = fist_axis_safe(rig, s)
+    v = bone_tail(rig, f"middle_03_{s}") - bone_head(rig, f"middle_01_{s}")
+    v = v - d * v.dot(d)
+    return v.normalized()
+
+
+def fist_axis_safe(rig, s):
+    from e0_render import fist_axis  # noqa: PLC0415
+    return fist_axis(rig, s)
+
+
+def place_prop(rig, root, s, grip, size):
+    """Pole grip: the root's z axis along the knuckle line through the fist centre (the
+    E0 placement). Wrap grip: the object centred `size` m from the fist centre into the palm."""
+    import bpy  # noqa: PLC0415
+    import mathutils  # noqa: PLC0415
+    from e0_render import roll_hand_upright  # noqa: PLC0415
+    bpy.context.view_layer.update()
+    if grip == "pole":
+        roll_hand_upright(rig, s)
+    c, d = fist_axis_safe(rig, s)
+    root.rotation_mode = "QUATERNION"
+    root.rotation_quaternion = mathutils.Vector((0, 0, 1)).rotation_difference(d)
+    root.location = c if grip == "pole" else c + palm_normal(rig, s) * size
+    bpy.context.view_layer.update()
+    m = root.matrix_world.copy()
+    root.parent = rig
+    root.parent_type = "BONE"
+    root.parent_bone = f"hand_{s}"
+    bpy.context.view_layer.update()
+    root.matrix_world = m
+    bpy.context.view_layer.update()
+    o = root.matrix_world.translation
+    ax = (root.matrix_world.to_3x3() @ mathutils.Vector((0, 0, 1))).normalized()
+    v = c - o
+    return round((v - ax * v.dot(ax)).length, 4) if grip == "pole" else None
+
+
+# ------------------------------------------------------------------ scene ---
+def pose_arm(rig, s, pose, rng, jitter=0.12):
+    from e0_render import aim_bone  # noqa: PLC0415
+    up, fo = POSES[pose]
+    sx = 1 if s == "l" else -1
+    j = lambda v: tuple(c + rng.uniform(-jitter, jitter) for c in (v[0] * sx, v[1], v[2]))  # noqa: E731
+    aim_bone(rig, f"upperarm_{s}", j(up))
+    aim_bone(rig, f"lowerarm_{s}", j(fo))
+
+
+def build_scene(rng, args, mp):
+    import bpy  # noqa: PLC0415
+    from e0_render import cloth_from_body, look  # noqa: PLC0415
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    from e0_render import enable_mpfb  # noqa: PLC0415
+    mp = enable_mpfb()
+    HS = mp["HumanService"]
+    scene = bpy.context.scene
+    n = rng.randint(2, 4)
+    spacing = rng.uniform(0.55, 0.85)
+    chars = {}
+    for k in range(n):
+        inst = f"char_{k + 1}"
+        body = HS.create_human()
+        try:
+            for key, lo, hi in (("gender", 0, 1), ("age", 0.3, 0.9), ("muscle", 0.3, 0.7),
+                                ("weight", 0.3, 0.7), ("height", 0.3, 0.8)):
+                mp["Props"].set_value(key, rng.uniform(lo, hi), entity_reference=body)
+            mp["TargetService"].reapply_macro_details(body)
+        except Exception as e:  # noqa: BLE001
+            print(f"  {inst}: macro change skipped ({e})")
+        rig = HS.add_builtin_rig(body, "game_engine")
+        rig.name, body.name = f"{inst}.rig", f"{inst}.body"
+        rig.location = ((k - (n - 1) / 2) * spacing + rng.uniform(-0.1, 0.1),
+                        rng.uniform(-0.35, 0.35), 0)
+        rig.rotation_euler = (0, 0, math.radians(rng.uniform(-30, 30)))
+        tone = rng.uniform(0.25, 0.85)
+        skin = look(f"{inst}.skin", (0.35 + 0.5 * tone, 0.22 + 0.4 * tone, 0.15 + 0.35 * tone), 0.5)
+        shirt_c, trou_c = rng.sample(sorted(COLOURS), 2)
+        sleeve = rng.choice(("long", "long", "short"))
+        keep = {"torso", "upper_arm", "forearm"} if sleeve == "long" else {"torso", "upper_arm"}
+        shirt = cloth_from_body(body, rig, f"{inst}.shirt", keep, 0.008,
+                                look(f"{inst}.shirt_mat", COLOURS[shirt_c], 0.8))
+        trousers = cloth_from_body(body, rig, f"{inst}.trousers", {"thigh", "shin"}, 0.009,
+                                   look(f"{inst}.trousers_mat", COLOURS[trou_c], 0.8))
+        chars[inst] = {"rig": rig, "body": body, "skin": skin, "cloth": [shirt, trousers],
+                       "shirt": shirt_c, "sleeve": sleeve}
+    # camera
+    W, H = (args.res, int(args.res * 0.75)) if rng.random() < 0.6 else (int(args.res * 0.75), args.res)
+    cam_data = bpy.data.cameras.new("cam")
+    cam_data.lens = rng.uniform(32, 60)
+    cam = bpy.data.objects.new("cam", cam_data)
+    scene.collection.objects.link(cam)
+    yaw = math.radians(rng.uniform(-35, 35))
+    dist = rng.uniform(2.6, 4.2) * (1 + 0.15 * (n - 2))
+    height = rng.uniform(0.9, 2.0)
+    cam.location = (dist * math.sin(yaw), -dist * math.cos(yaw), height)
+    tgt = rng.choice(sorted(chars))                     # camera aims at the target person
+    tl = chars[tgt]["rig"].location
+    target = __import__("mathutils").Vector((tl.x + rng.uniform(-0.3, 0.3), tl.y,
+                                             rng.uniform(1.0, 1.4)))
+    cam.location = (cam.location[0] + tl.x, cam.location[1] + tl.y, cam.location[2])
+    cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
+    scene.camera = cam
+    sun_d = bpy.data.lights.new("sun", "SUN")
+    sun_d.energy = rng.uniform(1.5, 4.5)
+    sun = bpy.data.objects.new("sun", sun_d)
+    scene.collection.objects.link(sun)
+    sun.rotation_euler = (math.radians(rng.uniform(20, 65)), 0, math.radians(rng.uniform(0, 360)))
+    world = bpy.data.worlds.new("world")
+    scene.world = world
+    world.use_nodes = True
+    world.node_tree.nodes["Background"].inputs["Color"].default_value = (
+        *[rng.uniform(0.3, 0.8) for _ in range(3)], 1)
+    bpy.ops.mesh.primitive_plane_add(size=20, location=(0, 0, 0))
+    floor = bpy.context.active_object
+    floor.name = "floor"
+    floor.data.materials.append(look("floor_mat", tuple(rng.uniform(0.2, 0.6) for _ in range(3)), 0.9))
+    scene.render.resolution_x, scene.render.resolution_y = W, H
+    scene.render.resolution_percentage = 100
+    scene.render.engine = "CYCLES"
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.image_settings.color_mode = "RGB"
+    return scene, cam, chars, floor, world, tgt
+
+
+def label(chars, prop_parts, obj_inst):
+    from e0_render import assign_part_slots, face_parts  # noqa: PLC0415
+    objs_slots, meta = [], {}
+    for inst, c in chars.items():
+        rig = c["rig"]
+        for ob, kind in [(c["body"], "body")] + [(o, "cloth") for o in c["cloth"]]:
+            mat = c["skin"] if kind == "body" else ob.data.materials[0]
+            fp = face_parts(ob, rig)
+            if kind == "cloth":
+                g = ob.name.split(".")[-1]
+                fp = [(f"{g}.{p[0]}", p[1]) if p else None for p in fp]
+            slots = assign_part_slots(ob, fp, inst, mat)
+            objs_slots.append((ob, slots))
+            for key in slots.values():
+                tail = key.split(".", 1)[1]
+                garment, part = tail.split(".", 1) if kind == "cloth" else (None, tail)
+                base, side = part.rsplit("_", 1) if part.endswith(("_L", "_R")) else (part, "")
+                meta[key] = {"instance": inst, "kind": kind, "garment": garment,
+                             "part": base, "side": side}
+    for ob, part in prop_parts:
+        key = f"{obj_inst}.{part}"
+        objs_slots.append((ob, {0: key}))
+        meta[key] = {"instance": obj_inst, "kind": "prop", "garment": None, "part": part, "side": ""}
+    return objs_slots, meta
+
+
+# ------------------------------------------------------------------ one sample ---
+def disk_dilate(m, d):
+    from e1_inpaint import disk_dilate as dd  # noqa: PLC0415
+    return dd(m, d)
+
+
+def decode(idmap, pal, tol=3):
+    keys = list(pal)
+    cols = np.array([pal[k] for k in keys])
+    dd = np.abs(idmap[:, :, None, :].astype(int) - cols[None, None]).max(-1)
+    lab = np.where(dd.min(-1) <= tol, dd.argmin(-1), -1)
+    lab[idmap.max(-1) <= tol] = -2
+    return keys, lab
+
+
+def one_sample(n, args, mp):
+    import bpy  # noqa: PLC0415
+    from PIL import Image  # noqa: PLC0415
+    from e0_render import (amodal_masks, curl_fingers, palette, render_id,  # noqa: PLC0415
+                           render_rgb)
+    rng = random.Random(args.seed * 1_000_003 + n)
+    scene, cam, chars, floor, world, tgt = build_scene(rng, args, mp)
+    s = rng.choice("lr")
+    side = "L" if s == "l" else "R"
+    obj_kind = args.only_object or rng.choice(sorted(OBJECTS))
+    grip, phrase = OBJECTS[obj_kind]
+    obj_col = rng.choice(sorted(COLOURS))
+    root, parts = make_prop(obj_kind, obj_col, "obj_1")
+    pose_after = rng.choice(TARGET_POSES)
+    repose = rng.random() >= args.p_no_repose
+    pose_before = rng.choice(("down", "down", "side_low", "chest")) if repose else pose_after
+    if repose and pose_before == pose_after:
+        pose_before = "down"
+    for inst, c in chars.items():                       # everyone's arms; target arm later
+        for ss in "lr":
+            if inst == tgt and ss == s:
+                continue
+            pose_arm(c["rig"], ss, rng.choice(("down", "down", "down", "chest", "side_low")), rng)
+    rig = chars[tgt]["rig"]
+    objs_slots, meta = label(chars, parts, "obj_1")
+    pal = dict(zip(sorted(meta), palette(len(meta))))
+    out = Path(args.out) / f"sample_{n:05d}"
+    out.mkdir(parents=True, exist_ok=True)
+    rec = {"n": n, "id": out.name, "target": tgt, "arm": side, "object": obj_kind,
+           "colour": obj_col, "grip": grip, "pose_before": pose_before, "pose_after": pose_after,
+           "repose": repose, "n_people": len(chars), "res": [scene.render.resolution_x,
+                                                             scene.render.resolution_y]}
+    states = {}
+    for state in ("before", "after"):
+        if state == "before":
+            pose_arm(rig, s, pose_before, rng, jitter=0.0)
+            for ob, _ in parts:
+                ob.hide_render = True
+            root.location = (50, 50, -50)
+        else:
+            if repose:
+                pose_arm(rig, s, pose_after, rng, jitter=0.1)
+            curl_fingers(rig, s, 70 if grip == "pole" else 40)
+            for ob, _ in parts:
+                ob.hide_render = False
+            rec["grip_axis_m"] = place_prop(rig, root, s, grip, {"ball": 0.12, "book": 0.05,
+                                                                 "mug": 0.05}.get(obj_kind, 0))
+        bpy.context.view_layer.update()
+        dg = bpy.context.evaluated_depsgraph_get()
+        render_rgb(scene, out / f"{state}_rgb.png", args.samples)
+        render_id(scene, objs_slots, pal, world, floor, out / f"{state}_id.png")
+        live = [(ob, sl) for ob, sl in objs_slots if not ob.hide_render]
+        states[state] = {"masks": amodal_masks(live, cam, scene, dg),
+                         "id": np.asarray(Image.open(out / f"{state}_id.png").convert("RGB")),
+                         "rgb": np.asarray(Image.open(out / f"{state}_rgb.png").convert("RGB"))}
+    return finish(out, rec, states, pal, tgt, side, obj_kind, obj_col, phrase, chars)
+
+
+def finish(out, rec, states, pal, tgt, side, obj_kind, obj_col, phrase, chars):
+    """R, map, prompt, checks; writes the sample files."""
+    from PIL import Image  # noqa: PLC0415
+    b, a = states["before"], states["after"]
+    H, W = b["rgb"].shape[:2]
+    d = int(round(D_FRAC * math.hypot(W, H)))
+    _, lb = decode(b["id"], pal)
+    _, la = decode(a["id"], pal)
+    geom = lb != la
+    # §3.4 recipe: old ∪ new amodal masks of the target arm (body + sleeve parts), the object,
+    # every pixel whose part label changed (shoulder / torso deformation), cast shadows; then
+    # dilate (covers the joint discs). Whole-part masks of torso / legs are NOT included:
+    # re-posing an arm moves them by a few pixels, which would make R the whole person.
+    arm_parts = (f"hand_{side}", f"forearm_{side}", f"upper_arm_{side}")
+    moved = geom.copy()
+    for st in (b, a):
+        for k, m in st["masks"].items():
+            if (k.startswith(f"{tgt}.") and k.split(".")[-1] in arm_parts) or k.startswith("obj_1."):
+                moved |= m
+    R0 = disk_dilate(moved, d)
+    shade = (np.abs(b["rgb"].astype(int) - a["rgb"].astype(int)).max(-1) > 24) & ~geom & ~R0
+    R = disk_dilate(moved | shade, d)
+    arm_keys = [k for k in a["masks"] if k.startswith(f"{tgt}.") and k.split(".")[-1] in
+                (f"hand_{side}", f"forearm_{side}", f"upper_arm_{side}")]
+    obj_keys = [k for k in a["masks"] if k.startswith("obj_1.")]
+    arm = np.zeros((H, W), bool)
+    for k in arm_keys:
+        arm |= a["masks"][k]
+    obj = np.zeros((H, W), bool)
+    for k in obj_keys:
+        obj |= a["masks"][k]
+    mp = b["rgb"].copy()
+    mp[R] = MAP_GREY
+    mp[obj & R] = MAP_OBJ
+    mp[arm & R] = MAP_ARM
+    keys = list(pal)
+    vis = lambda lab, key: int((lab == keys.index(key)).sum()) if key in keys else 0  # noqa: E731
+    hand_vis = vis(la, f"{tgt}.hand_{side}")
+    obj_vis = sum(vis(la, k) for k in obj_keys)
+    unknown = max(((lb == -1).sum() / max(1, (lb != -2).sum())),
+                  ((la == -1).sum() / max(1, (la != -2).sum())))
+    in_R = (geom & R).sum() / max(1, geom.sum())
+    if rec["grip"] == "pole":
+        grip_ok = rec["grip_axis_m"] is not None and rec["grip_axis_m"] <= 0.015
+    else:
+        hands = [k for k in a["masks"] if k.split(".")[-1] in ("hand_L", "hand_R")
+                 and ".shirt." not in k]
+        touch = sorted(k for k in hands if (disk_dilate(obj, 3) & a["masks"][k]).any())
+        grip_ok = touch == [f"{tgt}.hand_{side}"]
+        rec["touches"] = touch
+    checks = {"ids_exact": bool(unknown <= 0.001), "geom_in_R": bool(in_R >= 0.99),
+              "hand_visible": bool(hand_vis >= 40), "object_visible": bool(obj_vis >= 150),
+              "grip": bool(grip_ok), "R_nonempty": bool(R.any()),
+              "map_colours_absent_from_target": bool(not any(
+                  (np.abs(a["rgb"].astype(int) - np.array(c)).max(-1) <= 2).mean() > 0.002
+                  for c in (MAP_OBJ, MAP_ARM)))}
+    sleeve = chars[tgt]["sleeve"]
+    arm_word = "left" if side == "L" else "right"
+    prompt = (f"the person's {arm_word} arm {POSE_WORDS[rec['pose_after']]}, the hand gripping "
+              f"{phrase.format(c=obj_col)}, {chars[tgt]['shirt']} "
+              f"{'sleeve' if sleeve == 'long' else 'short sleeve and bare forearm'}, 3D render")
+    Image.fromarray(b["rgb"]).save(out / "source.png")
+    Image.fromarray(a["rgb"]).save(out / "target.png")
+    Image.fromarray(mp).save(out / "map.png")
+    Image.fromarray(R.astype(np.uint8) * 255).save(out / "R.png")
+    (out / "prompt.txt").write_text(prompt + "\n")
+    for f in ("before_rgb.png", "after_rgb.png"):
+        (out / f).unlink(missing_ok=True)
+    rec.update(prompt=prompt, checks=checks, ok=all(checks.values()),
+               R_frac=round(float(R.mean()), 4), geom_in_R=round(float(in_R), 4),
+               shadow_px=int(shade.sum()), hand_visible_px=hand_vis, object_visible_px=obj_vis)
+    (out / "meta.json").write_text(json.dumps(rec, indent=1))
+    return rec
+
+
+# ------------------------------------------------------------------ summary (CPU) ---
+def summary(d: Path):
+    from collections import Counter  # noqa: PLC0415
+    from PIL import Image, ImageDraw  # noqa: PLC0415
+    recs = [json.loads(l) for l in (d / "manifest.jsonl").read_text().splitlines() if l.strip()]
+    ok = [r for r in recs if r["ok"]]
+    print(f"{len(ok)}/{len(recs)} samples pass all checks")
+    for c in recs[0]["checks"]:
+        print(f"  {c:<32} fail {sum(not r['checks'][c] for r in recs)}")
+    print("  objects:", dict(Counter(r["object"] for r in ok)))
+    print("  poses:", dict(Counter(r["pose_after"] for r in ok)), " repose:",
+          dict(Counter(r["repose"] for r in ok)))
+    pick = random.Random(0).sample(ok, min(8, len(ok)))
+    tiles = []
+    for r in pick:
+        s = d / r["id"]
+        ims = [Image.open(s / f).convert("RGB") for f in ("source.png", "map.png", "target.png")]
+        h = 220
+        ims = [im.resize((int(im.width * h / im.height), h)) for im in ims]
+        row = Image.new("RGB", (sum(i.width for i in ims) + 12, h + 16), "white")
+        ImageDraw.Draw(row).text((2, 2), f"{r['id']} {r['object']} {r['pose_before']}->{r['pose_after']}",
+                                 fill=(0, 0, 0))
+        x = 0
+        for im in ims:
+            row.paste(im, (x, 16))
+            x += im.width + 6
+        tiles.append(row)
+    if tiles:
+        Wd = max(t.width for t in tiles)
+        sheet = Image.new("RGB", (Wd * 2, sum(t.height for t in tiles[::2])), "white")
+        y = 0
+        for i in range(0, len(tiles), 2):
+            sheet.paste(tiles[i], (0, y))
+            if i + 1 < len(tiles):
+                sheet.paste(tiles[i + 1], (Wd, y))
+            y += tiles[i].height
+        sheet.save(d / "sheet.png")
+        print(f"contact sheet -> {d / 'sheet.png'} (source | map | target)")
+
+
+def main(argv):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="runs/e1b_data")
+    ap.add_argument("--start", type=int, default=0)
+    ap.add_argument("--n", type=int, default=10)
+    ap.add_argument("--res", type=int, default=768)
+    ap.add_argument("--samples", type=int, default=64)
+    ap.add_argument("--seed", type=int, default=20261202)
+    ap.add_argument("--p-no-repose", type=float, default=0.3)
+    ap.add_argument("--summary", metavar="DIR")
+    ap.add_argument("--only-object", choices=sorted(OBJECTS), default=None, help="testing only")
+    a = ap.parse_args(argv)
+    if a.summary:
+        return summary(Path(a.summary))
+    a.out = str(Path(a.out).resolve())
+    Path(a.out).mkdir(parents=True, exist_ok=True)
+    man = Path(a.out) / "manifest.jsonl"
+    done = {json.loads(l)["n"] for l in man.read_text().splitlines() if l.strip()} if man.exists() else set()
+    for n in range(a.start, a.start + a.n):
+        if n in done:
+            continue
+        try:
+            rec = one_sample(n, a, None)
+        except Exception as e:  # noqa: BLE001
+            import traceback  # noqa: PLC0415
+            traceback.print_exc()
+            rec = {"n": n, "id": f"sample_{n:05d}", "ok": False, "error": repr(e), "checks": {}}
+        with man.open("a") as fh:
+            fh.write(json.dumps(rec) + "\n")
+        print(f"sample {n}: ok={rec['ok']} {rec.get('object')} "
+              f"{rec.get('pose_before')}->{rec.get('pose_after')} "
+              f"{ {k: v for k, v in rec.get('checks', {}).items() if not v} }")
+
+
+if __name__ == "__main__":
+    main(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])

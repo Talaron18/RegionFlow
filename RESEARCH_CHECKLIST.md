@@ -31,12 +31,17 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       shading (cast shadows outside R, ~900 px → R must include shadows). Re-rendered by the
       user with the fix: **all 13 checks pass, viewed — E0 PASSES.** No depth image;
       synthetic clothes.
-- [ ] **Dataset generator** for E1b trained: many scenes / poses / props / cameras → (source,
-      map, target) pairs; map colours never appear in the target. Pre-register E1b trained
-      (with the kill rule below) before generating.
-- [ ] **E1b trained**: map-conditioned LoRA (klein-base-4B) on rendered pairs; same 30 cases,
-      same sitting design. Kill: if it does not beat E1b-zero on within-R (b − c ≥ 4,
-      p ≤ 0.05), the image-side route is closed and the demo is the zero-shot pipeline.
+- [x] **Dataset generator** `bench/e1b_gen.py` (2026-12-02): random scenes (2–4 people, 9
+      objects, 5 poses, 30% no-repose, random camera / light) → source, map, target, R, prompt,
+      checks. Tested with the bpy wheel: 7/8 pass (failure: target hand hidden).
+- [x] **E1b trained pre-registered** (MODERN_BASE_EVAL.md "E1b trained"): 2,000 pairs, base-4B
+      LoRA r16, 3,000 steps, final checkpoint; 3 arms (E1b-zero / base no LoRA / base + LoRA),
+      90 panels. Kill: C does not beat E1b-zero → image side closed.
+- [ ] **Assets decision** (v1 synthetic, or v2 with MPFB system assets + HDRIs) — fixed before
+      generating, recorded in the manifest.
+- [ ] Generate 2,000 + 50 pairs; gate: pass rate ≥ 80% and 16 samples viewed.
+- [ ] LoRA trainer script (`bench/e1b_train.py`) — not written yet.
+- [ ] Train, sanity-check 8 validation pairs, run the three arms, blind sitting, score.
 - [ ] **E2** copy check (only if E1b trains a LoRA): does it edit, or copy the source?
 - [ ] **E3** real images with hand-made G': vs baselines given the same R; vs instruction-only
       editors reported as an upper bound only.

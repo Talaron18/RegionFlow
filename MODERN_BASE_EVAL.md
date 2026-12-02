@@ -2364,3 +2364,59 @@ person; part-label changes 100% inside R; ~960 px of cast-shadow changes outside
 `pair_shadow.png`). Viewed: the pole runs through the closed fist of the raised left hand.
 **E0 passes.** (The user also made the output path absolute in `e0_render.py`,
 `Path(a.out).resolve()`, so Blender writes where asked.)
+
+## E1b trained — map-conditioned LoRA on rendered pairs (rule written before any training data, 2026-12-02)
+
+**Question.** E1b-zero showed the layout map helps (18/30 vs 11/30) but is often pasted as
+paint (7 of its 12 within-R failures). Does a LoRA trained on rendered (source, map → target)
+pairs, where the map's colours never appear in the target, make the inpainter read the map as
+layout — enough to pass, or at least to beat the zero-shot map?
+
+**Data** (`bench/e1b_gen.py`, seed 20261202; generator tested by Claude with the `bpy` 5.2.2
+wheel: 7/8 test samples pass all checks, the failure a target hand hidden from the camera).
+- 2,000 training pairs with `ok = true` (all checks: exact IDs, part-label changes ⊆ R ≥ 99%,
+  target hand ≥ 40 px and object ≥ 150 px visible, grip, map colours absent from the target),
+  rendered at 768 px long side, 64 samples; plus 50 held-out validation pairs from a disjoint
+  index range (`--start 100000`).
+- 2–4 MPFB people per scene, random body macros, synthetic skinned shirt (long / short sleeve)
+  and trousers, 9 procedural objects (flag, umbrella, candle, microphone, bottle, balloon:
+  pole grip; ball, book, mug: palm grip), 5 target arm poses, 30% no-repose pairs, random
+  camera aimed at the target person, sun and plain world colour. R = the §3.4 recipe from the
+  renderer (target arm parts and object in both states, part-label changes, cast shadows,
+  dilated 1.5% of the diagonal). The map is the E1b-zero format (`layout_map`).
+- **Asset version is fixed before generation and recorded in the manifest**: v1 = as above;
+  v2 = v1 + MPFB `makehuman_system_assets` (clothes, hair, eyes, skins) + Poly Haven HDRI
+  backgrounds. Whichever is generated first is the E1b dataset; switching after training starts
+  is a new test.
+- Gate before training: `--summary` pass rate ≥ 80%, and the user views 16 random samples
+  (source | map | target). Below that, fix the generator; no training on it.
+
+**Training (fixed):** `FLUX.2-klein-base-4B` (undistilled) + LoRA rank 16 on the transformer's
+attention and MLP linear layers; reference tokens = [source image, map] (the same two
+conditions the inpaint pipeline gets at test time), noisy latent = target; flow-matching loss,
+weighted ×3 inside R; crops = bbox(R) + 25% margin, resized to ~768² pixels; 3,000 steps,
+effective batch 4, AdamW lr 1e-4, bf16, prompt = the generator's template. **Final checkpoint
+only** (no picking by any test case). Sanity check on 8 validation pairs, viewed: if the map's
+colours show in ≥ 4/8 or R is left unchanged in ≥ 4/8, training failed (a bug to fix, not an
+E1b result). 24 GB for this is unverified; fallback fixed now: rank 8, ~512² crops, gradient
+checkpointing.
+
+**Test (frozen):** the same 30 hold cases, E1's recipe R and crop windows, the E1b-zero maps
+(`runs/e1/out_map/<n>_<id>_map.png`), the frozen core prompt + the E1b-zero map sentence,
+`Flux2KleinInpaintPipeline`, strength 1.0, seed 0. Three arms, one blind sitting (90 panels,
+shuffled), same rubric and limb labels, "map colour" noted:
+- **A** E1b-zero outputs (distilled klein-4B, 4 steps; re-judged),
+- **B** klein-base-4B, no LoRA, 28 steps, guidance 4.0 (controls for the change of base model),
+- **C** klein-base-4B + the LoRA, 28 steps, guidance 4.0.
+Within-R failure = no_object, wrong_owner, anatomy, residue, or limb added / shared.
+
+| result (arm C; b / c paired on within-R failure) | reading |
+|---|---|
+| edit-right ≥ 24/30 and within-R ≤ 7/30 | **PASS** → the image side of the demo is done; E3 |
+| else C beats A (b − c ≥ 4, one-sided sign p ≤ 0.05) and beats B the same way | **LoRA helps, not enough** → one scaled iteration (more data / steps), pre-registered before it runs |
+| C beats A but not B | the gain is the base model, not the LoRA: no LoRA claim; the demo uses B |
+| C does not beat A | **KILL: the image-side route is closed**; the demo is the zero-shot pipeline (E1b-zero) with the graph / LLM side |
+
+Also reported: map-colour copying per arm; per-domain counts (renders → photo / illustration /
+painting is the sim-to-real question — if validation renders look right and the real cases do
+not improve, the renders premise fails for this use, NEXT_STAGE §6 risk 2).
