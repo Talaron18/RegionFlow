@@ -321,12 +321,12 @@ exist yet, so prior work's region is a noun's mask or an LLM-guessed box. Ours i
 the part graph (old ∪ new amodal part footprints ∪ joint discs ∪ shadows), and the source is
 kept exactly outside R. The claim stands only if that R beats a box- or instance-level region
 on attach cases (the bbox ∪ object arm stands for BrushEdit's add path).
-**E1 result (2026-12-02): on the pre-registered metric (failures inside R) the graph-derived
-region showed no difference from BrushEdit's VLM box (b = 9, c = 11).** As pre-registered, the
-method as tested is therefore BrushEdit-style region-then-inpaint with a different inpainter;
-what the part-level region did change is preservation (0 `identity` failures vs 5 for the VLM
-box; descriptive, not pre-registered). A pending implementation check (the inpainter's
-reference tokens show the unmasked source; E1g) could change this. Not found:
+**E1 result (2026-12-02):** the E1-abl. comparison with BrushEdit's VLM box is **void**:
+Qwen2.5-VL answered in `[x1, y1, x2, y2]`, BrushEdit's parser read `[x, y, w, h]`, so the box
+was oversized (MODERN_BASE_EVAL.md, "E1 — failure sort"). The question "does the graph-derived
+region beat a box-level region on attach cases" is still open. What the part-level region did
+show is preservation: 0 `identity` failures vs 9 (instance) and 15 (box) — descriptive, and
+partly by construction since those arms regenerate the whole person. Not found:
 editing through a part graph with attachment edges, or rendered multi-person hand–object edit
 pairs with per-part labels.
 

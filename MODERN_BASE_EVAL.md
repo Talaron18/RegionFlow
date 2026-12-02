@@ -2226,3 +2226,33 @@ anatomy, residue, or limb added / shared.
 Also: paired vs the re-judged E1 recipe on within-R (b = grey right & ref wrong, c = reverse);
 "greying helped" if b − c ≥ 4 and one-sided sign test p ≤ 0.05. E1 itself stays **inconclusive**
 whatever E1g shows; E1g is a new test of an implementation fix.
+
+## E1 — failure sort, E1g decision, and a VLM-arm defect (2026-12-02, Claude, from the outputs and the user's notes)
+
+**Sort of the 19 recipe failures** (the E1g rule said "16"; the count is 19 = 30 − 11):
+- (a) R repainted with source content, no object — **5**: alps3-wine, army-flag, kon1-tea,
+  nemzeti-flag, spb3-football (viewed: output ≈ source inside R).
+- (b) object drawn, not in the named hand — **6**: tsurugi (umbrella floats), yama3 (cone
+  floats), kon2 (sprig in her hair), grad1 and grad3 (held by a hand from the row behind),
+  rambrandt1 (held by the lieutenant's sleeve). Three of these are neighbours' hands inside R.
+- (c)/(d) object partial or malformed, or anatomy — **8**: hsm1 (string, no balloon), monet2
+  (stick, no balloon), alps5 (steam and a blob), byern-trophy (twisted torso), yama4 (hand
+  removed, no flag), alps4 and alps6 (added hand), byern1 (partial ball).
+
+**E1g does not run**: (a) = 5 < 8, by the rule written before any E1g image. Copying from the
+unmasked reference is not the main failure. Routing: E1 is inconclusive, and the plan sends an
+inconclusive E1 to **E1b**.
+
+**Defect in the `vlm` arm (found while checking windows).** Qwen2.5-VL-7B answered every
+parseable case in its own grounding format, `[x1, y1, x2, y2]`, not the `[x, y, w, h]` the
+BrushEdit prompt asks for (29/29 answers have x2 > x1 and y2 > y1; 25/29 overflow the image if
+read as x, y, w, h). BrushEdit's parser, used verbatim, read them as width / height, so the
+`vlm` regions are far too large (often most of the image). Consequences:
+- **The E1-abl. result "recipe vs vlm: no difference" is void.** It compared the recipe with an
+  oversized box, not with BrushEdit's region. §7's sentence based on it is withdrawn.
+- The shared crop window included the oversized box, so all arms were generated at a wider
+  window (median 43% of the image) than intended. Descriptively, this did not separate
+  successes from failures on the recipe arm: R / window median 0.063 (edit-right, n = 11) vs
+  0.060 (failures, n = 19).
+- The recipe, inst and bbox verdicts stand; the recipe reading (inconclusive) stands.
+- Lesson (habit 1): the VLM answers were not looked at before generation.
