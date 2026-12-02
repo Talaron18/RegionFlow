@@ -65,6 +65,9 @@ POSE_WORDS = {"raise": "raised up to the side", "high": "raised straight up",
               "chest": "bent in front of the chest", "side_low": "lowered at the side, slightly forward",
               "forward": "held out forward", "down": "hanging down"}
 TARGET_POSES = ("raise", "high", "chest", "side_low", "forward")
+# objects held overhead are only held overhead (a low umbrella / flag / balloon hides the hand
+# and is not how people hold them: 3/4 such samples failed `hand_visible` in a test run)
+POSES_FOR = {"umbrella": ("raise", "high"), "flag": ("raise", "high"), "balloon": ("raise", "high")}
 
 
 # ------------------------------------------------------------------ props ---
@@ -224,6 +227,9 @@ def build_scene(rng, args, mp):
         rig.location = ((k - (n - 1) / 2) * spacing + rng.uniform(-0.1, 0.1),
                         rng.uniform(-0.35, 0.35), 0)
         rig.rotation_euler = (0, 0, math.radians(rng.uniform(-30, 30)))
+        if args.assets == "pack":
+            chars[inst] = dress_from_pack(body, rig, inst, rng, mp)
+            continue
         tone = rng.uniform(0.25, 0.85)
         skin = look(f"{inst}.skin", (0.35 + 0.5 * tone, 0.22 + 0.4 * tone, 0.15 + 0.35 * tone), 0.5)
         shirt_c, trou_c = rng.sample(sorted(COLOURS), 2)
@@ -262,16 +268,100 @@ def build_scene(rng, args, mp):
     world.use_nodes = True
     world.node_tree.nodes["Background"].inputs["Color"].default_value = (
         *[rng.uniform(0.3, 0.8) for _ in range(3)], 1)
-    bpy.ops.mesh.primitive_plane_add(size=20, location=(0, 0, 0))
+    bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, 0))
     floor = bpy.context.active_object
     floor.name = "floor"
     floor.data.materials.append(look("floor_mat", tuple(rng.uniform(0.2, 0.6) for _ in range(3)), 0.9))
+    hdri = None
+    if args.hdri_dir:
+        hdri = hdri_world(world, args.hdri_dir, rng)
+        floor.is_shadow_catcher = True       # HDRI ground shows through, people still cast shadows
+        sun_d.energy *= 0.5
     scene.render.resolution_x, scene.render.resolution_y = W, H
     scene.render.resolution_percentage = 100
     scene.render.engine = "CYCLES"
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"
+    scene["e1b_hdri"] = hdri or ""
     return scene, cam, chars, floor, world, tgt
+
+
+def hdri_world(world, hdri_dir, rng):
+    """Environment texture from a random .exr / .hdr in hdri_dir, random yaw and strength.
+    render_id still blacks it out (it sets the Background node's strength to 0)."""
+    import bpy  # noqa: PLC0415
+    files = sorted(p for p in Path(hdri_dir).iterdir() if p.suffix.lower() in (".exr", ".hdr"))
+    if not files:
+        raise SystemExit(f"no .exr / .hdr in {hdri_dir}")
+    f = rng.choice(files)
+    nt = world.node_tree
+    env = nt.nodes.new("ShaderNodeTexEnvironment")
+    env.image = bpy.data.images.load(str(f), check_existing=True)
+    mapping = nt.nodes.new("ShaderNodeMapping")
+    coord = nt.nodes.new("ShaderNodeTexCoord")
+    mapping.inputs["Rotation"].default_value = (0, 0, math.radians(rng.uniform(0, 360)))
+    nt.links.new(coord.outputs["Generated"], mapping.inputs["Vector"])
+    nt.links.new(mapping.outputs["Vector"], env.inputs["Vector"])
+    bg = nt.nodes["Background"]
+    nt.links.new(env.outputs["Color"], bg.inputs["Color"])
+    bg.inputs["Strength"].default_value = rng.uniform(0.7, 1.4)
+    return f.name
+
+
+TOPS = ("shirt", "tshirt", "t-shirt", "sweater", "hoodie", "jacket", "top", "blouse", "tank")
+BOTTOMS = ("pants", "jeans", "trousers", "shorts", "skirt")
+FULL = ("dress", "suit", "jumpsuit", "overall")
+
+
+def dress_from_pack(body, rig, inst, rng, mp):
+    """v2: MPFB makehuman_system_assets — a random skin, eyes / brows / lashes, hair, and
+    clothes (one full-body item, or a top + a bottom), each fitted and rigged by MPFB.
+    Clothes are chosen by keywords in their asset labels; no match -> SystemExit (a dataset
+    must not silently mix asset versions)."""
+    HS, AS = mp["HumanService"], mp["AssetService"]
+
+    def pick(subdir, kind, words=None):
+        AS.update_asset_list(asset_subdir=subdir, asset_type=kind)
+        items = AS.get_asset_list(asset_subdir=subdir, asset_type=kind)
+        names = sorted(k for k in items if words is None or any(w in k.lower() for w in words))
+        return items[rng.choice(names)]["full_path"] if names else None
+
+    skin = pick("skins", "mhmat")
+    if skin:
+        HS.set_character_skin(skin, body)
+    for subdir, atype in (("eyes", "Eyes"), ("eyebrows", "Eyebrows"), ("eyelashes", "Eyelashes")):
+        p = pick(subdir, "mhclo")
+        if p:
+            HS.add_mhclo_asset(p, body, asset_type=atype)
+    hair = pick("hair", "mhclo") if rng.random() < 0.85 else None
+    if hair:
+        HS.add_mhclo_asset(hair, body, asset_type="Hair")
+    chosen = []
+    full = pick("clothes", "mhclo", FULL) if rng.random() < 0.25 else None
+    if full:
+        chosen.append(("outfit", full))
+    else:
+        top, bottom = pick("clothes", "mhclo", TOPS), pick("clothes", "mhclo", BOTTOMS)
+        if not top or not bottom:
+            raise SystemExit("makehuman_system_assets: no clothes matching the top / bottom "
+                             "keywords — install the pack, or extend TOPS / BOTTOMS")
+        chosen += [("top", top), ("bottom", bottom)]
+    before = {o.name for o in rig.children_recursive}
+    for slot, path in chosen:
+        HS.add_mhclo_asset(path, body, asset_type="Clothes")
+        new = [o for o in rig.children_recursive if o.name not in before and o.type == "MESH"]
+        for o in new:
+            o.name = f"{inst}.{slot}"
+        before |= {o.name for o in rig.children_recursive}
+    extras = [o for o in rig.children_recursive if o.type == "MESH" and o is not body]
+    for o in extras:                         # hair / eyes / brows / lashes / clothes
+        if not o.name.startswith(f"{inst}."):
+            o.name = f"{inst}.{o.name.split('.')[0].lower().replace(' ', '_')}"
+    return {"rig": rig, "body": body, "skin": body.data.materials[0], "cloth": extras,
+            "shirt": "", "sleeve": "pack",
+            "assets": {"skin": Path(skin).name if skin else None,
+                       "hair": Path(hair).name if hair else None,
+                       "clothes": [Path(p).name for _, p in chosen]}}
 
 
 def label(chars, prop_parts, obj_inst):
@@ -322,13 +412,16 @@ def one_sample(n, args, mp):
                            render_rgb)
     rng = random.Random(args.seed * 1_000_003 + n)
     scene, cam, chars, floor, world, tgt = build_scene(rng, args, mp)
-    s = rng.choice("lr")
+    from e0_render import bone_head  # noqa: PLC0415
+    near = min("lr", key=lambda x: (bone_head(chars[tgt]["rig"], f"hand_{x}")
+                                    - cam.location).length)
+    s = near if rng.random() < 0.8 else ("r" if near == "l" else "l")   # mostly the camera-side arm
     side = "L" if s == "l" else "R"
     obj_kind = args.only_object or rng.choice(sorted(OBJECTS))
     grip, phrase = OBJECTS[obj_kind]
     obj_col = rng.choice(sorted(COLOURS))
     root, parts = make_prop(obj_kind, obj_col, "obj_1")
-    pose_after = rng.choice(TARGET_POSES)
+    pose_after = rng.choice(POSES_FOR.get(obj_kind, TARGET_POSES))
     repose = rng.random() >= args.p_no_repose
     pose_before = rng.choice(("down", "down", "side_low", "chest")) if repose else pose_after
     if repose and pose_before == pose_after:
@@ -343,7 +436,9 @@ def one_sample(n, args, mp):
     pal = dict(zip(sorted(meta), palette(len(meta))))
     out = Path(args.out) / f"sample_{n:05d}"
     out.mkdir(parents=True, exist_ok=True)
-    rec = {"n": n, "id": out.name, "target": tgt, "arm": side, "object": obj_kind,
+    rec = {"n": n, "id": out.name, "asset_version": asset_version(args), "hdri": scene["e1b_hdri"],
+           "pack_assets": {k: c.get("assets") for k, c in chars.items() if c.get("assets")},
+           "target": tgt, "arm": side, "object": obj_kind,
            "colour": obj_col, "grip": grip, "pose_before": pose_before, "pose_after": pose_after,
            "repose": repose, "n_people": len(chars), "res": [scene.render.resolution_x,
                                                              scene.render.resolution_y]}
@@ -373,6 +468,19 @@ def one_sample(n, args, mp):
     return finish(out, rec, states, pal, tgt, side, obj_kind, obj_col, phrase, chars)
 
 
+def shading_change(x, y, radius=3, thr=18):
+    """Cast-shadow changes: mean-luminance difference after a Gaussian blur, so render noise
+    (8-sample test renders speckled R with grey blobs) does not count; blobs < 0.02% of the
+    image are dropped."""
+    from PIL import Image, ImageFilter  # noqa: PLC0415
+    lum = lambda im: np.asarray(Image.fromarray(im).convert("L").filter(  # noqa: E731
+        ImageFilter.GaussianBlur(radius)), np.float32)
+    m = np.abs(lum(x) - lum(y)) > thr
+    if m.sum() < 2e-4 * m.size:
+        return np.zeros_like(m)
+    return m
+
+
 def finish(out, rec, states, pal, tgt, side, obj_kind, obj_col, phrase, chars):
     """R, map, prompt, checks; writes the sample files."""
     from PIL import Image  # noqa: PLC0415
@@ -393,7 +501,7 @@ def finish(out, rec, states, pal, tgt, side, obj_kind, obj_col, phrase, chars):
             if (k.startswith(f"{tgt}.") and k.split(".")[-1] in arm_parts) or k.startswith("obj_1."):
                 moved |= m
     R0 = disk_dilate(moved, d)
-    shade = (np.abs(b["rgb"].astype(int) - a["rgb"].astype(int)).max(-1) > 24) & ~geom & ~R0
+    shade = (shading_change(b["rgb"], a["rgb"]) & ~geom & ~R0)
     R = disk_dilate(moved | shade, d)
     arm_keys = [k for k in a["masks"] if k.startswith(f"{tgt}.") and k.split(".")[-1] in
                 (f"hand_{side}", f"forearm_{side}", f"upper_arm_{side}")]
@@ -411,6 +519,7 @@ def finish(out, rec, states, pal, tgt, side, obj_kind, obj_col, phrase, chars):
     keys = list(pal)
     vis = lambda lab, key: int((lab == keys.index(key)).sum()) if key in keys else 0  # noqa: E731
     hand_vis = vis(la, f"{tgt}.hand_{side}")
+    hand_amodal = int(a["masks"].get(f"{tgt}.hand_{side}", np.zeros(1, bool)).sum())
     obj_vis = sum(vis(la, k) for k in obj_keys)
     unknown = max(((lb == -1).sum() / max(1, (lb != -2).sum())),
                   ((la == -1).sum() / max(1, (la != -2).sum())))
@@ -424,16 +533,20 @@ def finish(out, rec, states, pal, tgt, side, obj_kind, obj_col, phrase, chars):
         grip_ok = touch == [f"{tgt}.hand_{side}"]
         rec["touches"] = touch
     checks = {"ids_exact": bool(unknown <= 0.001), "geom_in_R": bool(in_R >= 0.99),
-              "hand_visible": bool(hand_vis >= 40), "object_visible": bool(obj_vis >= 150),
+              # the hand may be largely covered by what it holds (a ball, a bottle): require it
+              # big enough in frame (amodal) and not hidden (>= 10 px seen); scaled with size
+              "hand_visible": bool(hand_amodal >= 1.5e-4 * H * W and hand_vis >= 10),
+              "object_visible": bool(obj_vis >= 4e-4 * H * W),
               "grip": bool(grip_ok), "R_nonempty": bool(R.any()),
               "map_colours_absent_from_target": bool(not any(
                   (np.abs(a["rgb"].astype(int) - np.array(c)).max(-1) <= 2).mean() > 0.002
                   for c in (MAP_OBJ, MAP_ARM)))}
     sleeve = chars[tgt]["sleeve"]
     arm_word = "left" if side == "L" else "right"
+    garment = ("" if sleeve == "pack" else f", {chars[tgt]['shirt']} " +
+               ("sleeve" if sleeve == "long" else "short sleeve and bare forearm"))
     prompt = (f"the person's {arm_word} arm {POSE_WORDS[rec['pose_after']]}, the hand gripping "
-              f"{phrase.format(c=obj_col)}, {chars[tgt]['shirt']} "
-              f"{'sleeve' if sleeve == 'long' else 'short sleeve and bare forearm'}, 3D render")
+              f"{phrase.format(c=obj_col)}{garment}, 3D render")
     Image.fromarray(b["rgb"]).save(out / "source.png")
     Image.fromarray(a["rgb"]).save(out / "target.png")
     Image.fromarray(mp).save(out / "map.png")
@@ -443,7 +556,8 @@ def finish(out, rec, states, pal, tgt, side, obj_kind, obj_col, phrase, chars):
         (out / f).unlink(missing_ok=True)
     rec.update(prompt=prompt, checks=checks, ok=all(checks.values()),
                R_frac=round(float(R.mean()), 4), geom_in_R=round(float(in_R), 4),
-               shadow_px=int(shade.sum()), hand_visible_px=hand_vis, object_visible_px=obj_vis)
+               shadow_px=int(shade.sum()), hand_visible_px=hand_vis, hand_amodal_px=hand_amodal,
+               object_visible_px=obj_vis)
     (out / "meta.json").write_text(json.dumps(rec, indent=1))
     return rec
 
@@ -488,6 +602,11 @@ def summary(d: Path):
         print(f"contact sheet -> {d / 'sheet.png'} (source | map | target)")
 
 
+def asset_version(args):
+    return {("synthetic", False): "v1", ("synthetic", True): "v1+hdri",
+            ("pack", False): "v2-nohdri", ("pack", True): "v2"}[(args.assets, bool(args.hdri_dir))]
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="runs/e1b_data")
@@ -498,6 +617,9 @@ def main(argv):
     ap.add_argument("--seed", type=int, default=20261202)
     ap.add_argument("--p-no-repose", type=float, default=0.3)
     ap.add_argument("--summary", metavar="DIR")
+    ap.add_argument("--assets", choices=("synthetic", "pack"), default="synthetic",
+                    help="pack = MPFB makehuman_system_assets (skins, hair, eyes, clothes)")
+    ap.add_argument("--hdri-dir", default="", help="folder of .exr / .hdr environment maps")
     ap.add_argument("--only-object", choices=sorted(OBJECTS), default=None, help="testing only")
     a = ap.parse_args(argv)
     if a.summary:
@@ -505,6 +627,11 @@ def main(argv):
     a.out = str(Path(a.out).resolve())
     Path(a.out).mkdir(parents=True, exist_ok=True)
     man = Path(a.out) / "manifest.jsonl"
+    vf = Path(a.out) / "asset_version.txt"     # one dataset = one asset version, never mixed
+    if vf.exists() and vf.read_text().strip() != asset_version(a):
+        raise SystemExit(f"{a.out} holds asset version {vf.read_text().strip()}, "
+                         f"this run would add {asset_version(a)}")
+    vf.write_text(asset_version(a) + "\n")
     done = {json.loads(l)["n"] for l in man.read_text().splitlines() if l.strip()} if man.exists() else set()
     for n in range(a.start, a.start + a.n):
         if n in done:

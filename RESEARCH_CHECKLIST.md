@@ -37,8 +37,9 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - [x] **E1b trained pre-registered** (MODERN_BASE_EVAL.md "E1b trained"): 2,000 pairs, base-4B
       LoRA r16, 3,000 steps, final checkpoint; 3 arms (E1b-zero / base no LoRA / base + LoRA),
       90 panels. Kill: C does not beat E1b-zero → image side closed.
-- [ ] **Assets decision** (v1 synthetic, or v2 with MPFB system assets + HDRIs) — fixed before
-      generating, recorded in the manifest.
+- [x] **Assets decision**: **v2** = MPFB makehuman_system_assets + 13 Poly Haven HDRIs
+      (`/data/scene`); generator supports it (`--assets pack --hdri-dir`); pack path untested
+      here (site blocked) — the first 50 real samples are the test.
 - [ ] Generate 2,000 + 50 pairs; gate: pass rate ≥ 80% and 16 samples viewed.
 - [ ] LoRA trainer script (`bench/e1b_train.py`) — not written yet.
 - [ ] Train, sanity-check 8 validation pairs, run the three arms, blind sitting, score.

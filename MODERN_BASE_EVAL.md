@@ -2420,3 +2420,24 @@ Within-R failure = no_object, wrong_owner, anatomy, residue, or limb added / sha
 Also reported: map-colour copying per arm; per-domain counts (renders → photo / illustration /
 painting is the sim-to-real question — if validation renders look right and the real cases do
 not improve, the renders premise fails for this use, NEXT_STAGE §6 risk 2).
+
+**E1b trained — amendments to the data spec, before any training data (2026-12-02).** The user
+downloaded the MPFB `makehuman_system_assets` pack and 13 Poly Haven 2K HDRIs
+(`/data/scene`, CC0). Generator changes, each found on Claude's test renders (bpy 5.2.2 wheel;
+the HDRI path tested with a synthetic EXR, **the pack path not testable here** — the asset site
+is blocked from this container):
+- `--assets pack` (skins, eyes / brows / lashes, hair 85%, clothes: a full outfit 25% or a top
+  + a bottom chosen by label keywords; hard error if none match) and `--hdri-dir` (random HDRI,
+  yaw, strength; floor = shadow catcher). The asset version (`v1`, `v1+hdri`, `v2`) is written
+  per sample and in `asset_version.txt`; a dataset folder refuses a second version.
+- **Dataset version for E1b: v2** (`--assets pack --hdri-dir /data/scene`), fixed now.
+- umbrella / flag / balloon only in raised poses (held low, they hid the hand: 3/4 failed);
+  the target arm is the camera-side arm 80% of the time.
+- `hand_visible` was "≥ 40 visible px"; it rejected natural grips where the held object covers
+  the hand, and depended on resolution. Now: hand amodal mask ≥ 1.5e-4 of the image and ≥ 10 px
+  visible; object visible ≥ 4e-4 of the image.
+- Cast-shadow detection on blurred luminance (Gaussian r = 3, > 18), blobs < 0.02% dropped:
+  raw RGB differences put render-noise speckles into R.
+Test: v1+hdri, 768 px, 8 render samples: **16/20 pass** (failures: 3 hands hidden, 1 object
+touching both hands) — meets the ≥ 80% gate on this test; the gate is re-checked on the real
+v2 run (first 50 samples) before generating the rest.
