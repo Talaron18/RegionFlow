@@ -2297,3 +2297,26 @@ inside R.
 "map colour" in ≥ 10/30 map panels is reported with the reading (the map was read as
 appearance). Not tested here: where the map comes from (hand-drawn layers, i.e. an oracle
 graph; E4 tests the LLM).
+
+## E1b-zero — result (2026-12-02, user-judged blind, 60 panels; `--score --followup map`)
+
+| arm (same sitting) | edit-right | within-R fail | verdicts |
+|---|---|---|---|
+| E1 recipe, re-judged | 11/30 | 19/30 | no_object 10, wrong_owner 6, anatomy 2, residue 1, degraded 5, clean 6 |
+| **recipe + layout map** | **18/30** | **12/30** | clean 10, degraded 8, anatomy 5, residue 4, no_object 2, wrong_owner 1 |
+
+Paired on within-R failure: map right & E1 wrong b = 10, reverse c = 3, one-sided sign test
+p = 0.046. Map colours copied into the picture in 11/30 map panels.
+
+**Reading by the rule fixed before the run: map helps but is not enough → E0 renders +
+map-conditioned LoRA (E1b trained).** (p = 0.046 is just inside the 0.05 line.)
+
+Seen (descriptive): the map removes the failures it targets — missing object 10 → 2, object
+not in the named hand 6 → 1 — and the failures left are hand structure and finish: anatomy 5,
+residue 4, and colour copying (most of the 8 `degraded`). Edit-right 18/30 equals klein
+crop-box's 18/30 on the same cases (arm T), with the owner given by R and no identity loss;
+it is not reported as "beats crop-box". The re-judged E1 recipe verdicts moved slightly from the
+first sitting (clean 8 → 6, degraded 3 → 5; edit-right 11 both times).
+
+What E0 + LoRA must fix: read the map as layout, not appearance (11/30 copied), and draw the
+gripping hand (anatomy + residue 9/30).

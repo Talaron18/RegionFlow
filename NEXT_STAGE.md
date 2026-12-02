@@ -333,6 +333,18 @@ pairs with per-part labels.
 
 ## 8. Immediate next step
 
+**Updated 2026-12-02 after E1 and E1b-zero** (MODERN_BASE_EVAL.md): a right region alone gets
+11/30; adding a zero-shot layout map gets 18/30 (b = 10 vs c = 3, p = 0.046), with missing and
+unheld objects mostly gone. What is left is the hand (anatomy / residue 9/30) and the map being
+copied as colour (11/30). That is what a map-conditioned LoRA trained on rendered pairs should
+fix, so **E0 (render smoke) is next**, then E1b trained on the same 30 cases with the same
+sitting design. Kill rule for the trained step (to be written into its pre-registration): if the
+trained map does not beat E1b-zero on within-R failures (b − c ≥ 4, p ≤ 0.05), the image-side
+route is closed and the demo is the zero-shot pipeline.
+
+(Superseded plan, kept for the record:)
+
+
 E1 (revised 2026-12-01; E0 moved behind it):
 1. Check `Flux2KleinInpaintPipeline` runs on one case in the venv to be used (exists in diffusers
    0.43.0, source read; arguments above).
