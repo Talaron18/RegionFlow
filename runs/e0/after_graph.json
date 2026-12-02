@@ -394,7 +394,7 @@
     215
    ],
    "visible_px": 4,
-   "amodal_px": 1525
+   "amodal_px": 1476
   },
   {
    "key": "char_2.forearm_R",
@@ -423,8 +423,8 @@
     215,
     170
    ],
-   "visible_px": 613,
-   "amodal_px": 680
+   "visible_px": 373,
+   "amodal_px": 613
   },
   {
    "key": "char_2.hand_R",
@@ -498,8 +498,8 @@
     255,
     170
    ],
-   "visible_px": 1392,
-   "amodal_px": 1884
+   "visible_px": 1672,
+   "amodal_px": 1825
   },
   {
    "key": "char_2.shirt.forearm_R",
@@ -1053,8 +1053,8 @@
     80,
     215
    ],
-   "visible_px": 7212,
-   "amodal_px": 7560
+   "visible_px": 4347,
+   "amodal_px": 4483
   },
   {
    "key": "flag_1.handle",
@@ -1068,8 +1068,8 @@
     215,
     170
    ],
-   "visible_px": 2251,
-   "amodal_px": 2824
+   "visible_px": 1778,
+   "amodal_px": 2129
   }
  ],
  "joints": [
@@ -1298,8 +1298,8 @@
     169.0
    ],
    "in_frame": true,
-   "visible": false,
-   "first_hit": "flag_1.pole"
+   "visible": true,
+   "first_hit": "char_2.body"
   },
   {
    "instance": "char_2",
@@ -2268,24 +2268,22 @@
    "type": "occludes",
    "a": "char_2.hand_L",
    "b": "flag_1.handle",
-   "px": 298
+   "px": 141
   },
   {
    "type": "occludes",
    "a": "flag_1.handle",
-   "b": "char_2.forearm_L",
-   "px": 274
-  },
-  {
-   "type": "occludes",
-   "a": "flag_1.handle",
-   "b": "char_2.shirt.forearm_L",
-   "px": 369
+   "b": "char_2.hand_L",
+   "px": 199
   },
   {
    "type": "holds",
    "a": "char_2.hand_L",
    "b": "flag_1.handle"
   }
- ]
+ ],
+ "grip": {
+  "hand": "hand_l",
+  "axis_to_fist_centre_m": 0.0
+ }
 }
