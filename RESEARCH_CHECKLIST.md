@@ -24,15 +24,15 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - [x] **E1b-zero** layout map via `image_reference` (2026-12-02): **helps, not a pass** —
       18/30 edit-right, 12/30 within-R, b = 10 vs c = 3 (p = 0.046). 7 of the 12 failures are
       the map copied as paint. → E0 + LoRA.
-- [~] **E0** render smoke (2026-12-02): `bench/e0_render.py` + `bench/e0_check.py`. Run by
-      Claude with the `bpy` 5.2.2 LTS wheel + MPFB 2.0.18 (from source, as an extension):
-      **MPFB2 works on Blender 5.2.2**; 3 humans (game_engine rig), synthetic skinned shirt /
-      trousers, flag prop; all 12 checks pass (exact IDs, visible ⊆ amodal, 2 arms / hands each,
-      joints on their person, graph edges, handle touches only char_2's left hand, pair changes
-      inside R). Cast-shadow changes fall outside R (413 px) → R must include shadows (§3.4).
-      **Open:** user views the sheet on their own Blender 5.2.2; depth pass not written (joint
-      visibility uses ray casts); MPFB clothes need the makehuman_system_assets pack (assets
-      CC0 per LICENSE.ASSETS.md); no eyes / hair yet (same pack).
+- [x] **E0** render smoke (2026-12-02): `bench/e0_render.py` + `bench/e0_check.py`. MPFB2 works
+      on Blender 5.2.2; user's run (`runs/e0`) passes all checks. Viewing found the pole beside
+      the fist, not in it (the `hold` check only tests contact) → fixed (hand rolled, pole along
+      the knuckle line) + new `grip` check; pair check split into geometry (100% in R) and
+      shading (cast shadows outside R, ~900 px → R must include shadows). **Re-render once
+      with the fix** (`runs/e0` predates it). No depth image; synthetic clothes.
+- [ ] **Dataset generator** for E1b trained: many scenes / poses / props / cameras → (source,
+      map, target) pairs; map colours never appear in the target. Pre-register E1b trained
+      (with the kill rule below) before generating.
 - [ ] **E1b trained**: map-conditioned LoRA (klein-base-4B) on rendered pairs; same 30 cases,
       same sitting design. Kill: if it does not beat E1b-zero on within-R (b − c ≥ 4,
       p ≤ 0.05), the image-side route is closed and the demo is the zero-shot pipeline.
@@ -54,5 +54,6 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 
 ## Lessons recorded (habits that cost time)
 - Look at a model's raw answers before building on them (VLM box format, E1).
+- A contact check is not a grip check: look at the hands (E0).
 - The inpainter's reference tokens see the unmasked source (diffusers 0.43.0).
 - A zero-shot map in the source's colour space gets pasted as paint.

@@ -2335,3 +2335,25 @@ hand became a blue blob).
 
 What E0 + LoRA must fix: **read the map as a layout, not as paint** (7 of 12 failures; 11/30
 panels show map colours). Hand drawing itself is a smaller problem (about 5/30).
+
+## E0 — render smoke result (2026-12-02)
+
+User ran `bench/e0_render.py` on Blender 5.2.2 LTS + MPFB2 (960×720, 64 samples; `runs/e0`,
+commit f2fd10d); Claude re-ran `bench/e0_check.py` on those files: all 12 checks pass (exact
+part IDs, visible ⊆ amodal for every part, 2 upper arms / forearms / hands per person, 41–42
+visible joints all on their own person, graph edges, handle touches only char_2's left hand,
+pair changes inside R). The user's render matches Claude's (same scene, same checks).
+
+**Viewing found what the checks missed:** in the "after" close-up the pole ran *beside* the
+fist (fingers closed on air; the pole behind the wrist). `hold` passed because it only asks
+that the handle mask comes within 3 px of the hand mask. Fixed in the script: the hand is
+rolled so its knuckle line points up, and the pole is placed along the knuckle line through
+the fist centre; new check `grip` (pole axis within 1.5 cm of the fist centre, from the rig —
+it checks the placement code, not the pixels). The pair check now separates geometry (part
+label changes: 100% inside R) from shading (RGB-only changes outside R = cast shadows, incl. the
+flag's shadow on char_1's shoulder: ~900 px), which go to `pair_shadow.png`.
+
+**Reading: E0 passes** (all checks + viewed) once re-rendered with the grip fix; open items do
+not block the generator: no depth image (visibility by ray casts), synthetic clothes (MPFB
+clothes, eyes and hair need the makehuman_system_assets pack), cosmetic jagged shirt neckline.
+Lesson: a contact check ("touches") is not a grip check; look at the hands.

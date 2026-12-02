@@ -12,10 +12,12 @@ Checks, per state (before / after):
   graph    rules: every part is part_of an instance; each sleeve part is attached_to its arm
            part; holds edges only in `after`, from char_2.hand_L to flag_1.handle
   hold     (after) the handle's amodal mask touches char_2's left-hand mask and no other hand
-  pair     changed pixels ON PEOPLE / PROPS (non-black in either ID map) lie inside
-           R = dilate(changed parts' amodal masks in either state, 15 px): >= 99%;
-           changed pixels on floor / background outside R are cast-shadow changes, reported
-           and written to pair_shadow.png (they belong in R, NEXT_STAGE §3.4)
+  grip     (after) the pole axis passes within 1.5 cm of the fist centre (3D, from the rig);
+           added 2026-12-02 after the user's run: `hold` passed while the pole ran beside the fist
+  pair     pixels whose part-ID label changes between before and after lie inside
+           R = dilate(moved parts' amodal masks in either state, 15 px): >= 99%;
+           RGB-only changes outside R (label unchanged) are cast shadows — on the floor or on
+           other people — reported and written to pair_shadow.png (they belong in R, §3.4)
 """
 
 from __future__ import annotations
@@ -115,33 +117,41 @@ def check_state(d: Path, state, pal, results):
         hands = {k: m for k, m in masks.items() if k.endswith(("hand_L", "hand_R")) and ".shirt." not in k}
         touch = sorted(k for k, m in hands.items() if h is not None and (dilate(h, 3) & m).any())
         results.append((state, "hold", touch == ["char_2.hand_L"], f"handle touches {touch}"))
+        gr = g.get("grip", {}).get("axis_to_fist_centre_m")
+        results.append((state, "grip", gr is not None and gr <= 0.015,
+                        f"pole axis to fist centre {gr} m (<= 0.015 m: the pole is inside the fist)"))
     return masks
 
 
-def check_pair(d: Path, mb, ma, results):
+def check_pair(d: Path, mb, ma, pal, results):
+    """Geometry vs shading. A pixel whose part-ID label differs between the two ID maps is a
+    geometry change and must lie in R; a pixel whose RGB changes while its label stays the
+    same is a shading change (cast shadows, incl. on other people) — reported, saved to
+    pair_shadow.png (NEXT_STAGE §3.4: R must include shadows)."""
     from PIL import Image  # noqa: PLC0415
     a, b = load(d / "before_rgb.png"), load(d / "after_rgb.png")
-    fg = (load(d / "before_id.png").max(-1) > 3) | (load(d / "after_id.png").max(-1) > 3)
-    changed = np.abs(a - b).max(-1) > 24
+    _, la = decode(load(d / "before_id.png"), pal)
+    _, lb = decode(load(d / "after_id.png"), pal)
+    geom = la != lb
+    rgb_changed = np.abs(a - b).max(-1) > 24
     moved = set()
     for k in set(mb) | set(ma):
         x, y = mb.get(k), ma.get(k)
         if x is None or y is None or (x ^ y).sum() > 20:
             moved.add(k)
-    R = np.zeros(changed.shape, bool)
+    R = np.zeros(geom.shape, bool)
     for k in moved:
         for m in (mb.get(k), ma.get(k)):
             if m is not None:
                 R |= m
     R = dilate(R, 15)
-    on = changed & fg
-    frac = (on & R).sum() / max(1, on.sum())
-    shadow = changed & ~fg & ~R
-    Image.fromarray(shadow.astype(np.uint8) * 255).save(d / "pair_shadow.png")
-    results.append(("pair", "pair", frac >= 0.99, f"{frac:.1%} of changed person/prop pixels "
-                    f"inside R; shadow-only changes outside R: {int(shadow.sum())} px "
+    frac = (geom & R).sum() / max(1, geom.sum())
+    shade = rgb_changed & ~geom & ~R
+    Image.fromarray(shade.astype(np.uint8) * 255).save(d / "pair_shadow.png")
+    results.append(("pair", "pair", frac >= 0.99, f"{frac:.1%} of part-label changes inside R; "
+                    f"shading-only changes outside R (shadows): {int(shade.sum())} px "
                     f"(moved parts: {sorted(moved)})"))
-    return R, changed
+    return R, geom | (rgb_changed & ~R)
 
 
 def sheet(d: Path, R, changed):
@@ -193,7 +203,7 @@ def main():
     results = []
     mb = check_state(d, "before", pal, results)
     ma = check_state(d, "after", pal, results)
-    R, changed = check_pair(d, mb, ma, results)
+    R, changed = check_pair(d, mb, ma, pal, results)
     for state, name, ok, msg in results:
         print(f"{'PASS' if ok else 'FAIL'}  {state:<6} {name:<7} {msg}")
     print("ALL CHECKS PASS (now view the sheet)" if all(r[2] for r in results)

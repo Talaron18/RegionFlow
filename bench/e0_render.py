@@ -521,22 +521,69 @@ def curl_fingers(rig, s, deg):
     bpy.context.view_layer.update()
 
 
-def place_in_hand(rig, pole):
-    """Pole through the palm: centred on the hand bone's midpoint, along world z."""
+def fist_axis(rig, s="l"):
+    """Grip centre and pole direction for a curled hand: centre = mean of the middle-phalanx
+    heads and fingertip tails of index..pinky; direction = the knuckle line (index_01 head ->
+    pinky_01 head), oriented upward. A pole along this line through this centre lies inside
+    the fist."""
+    fingers = ("index", "middle", "ring", "pinky")
+    pts = [bone_head(rig, f"{f}_02_{s}") for f in fingers] + \
+          [bone_tail(rig, f"{f}_03_{s}") for f in fingers]
+    c = sum(pts, pts[0] * 0) / len(pts)
+    d = (bone_head(rig, f"pinky_01_{s}") - bone_head(rig, f"index_01_{s}")).normalized()
+    if d.z < 0:
+        d = -d
+    return c, d
+
+
+def roll_hand_upright(rig, s="l"):
+    """Roll the hand about its own bone axis so the knuckle line points as close to world up
+    as the bone axis allows (an upright pole held in a raised hand)."""
+    import mathutils  # noqa: PLC0415
+    bpy, _ = bpy_mods()
+    pb = rig.pose.bones[f"hand_{s}"]
+    M = rig.matrix_world @ pb.matrix
+    a = (M.to_3x3() @ mathutils.Vector((0, 1, 0))).normalized()          # bone axis
+    _, d = fist_axis(rig, s)
+    up = mathutils.Vector((0, 0, 1))
+    dp, upp = d - a * d.dot(a), up - a * up.dot(a)
+    if dp.length < 1e-6 or upp.length < 1e-6:
+        return
+    ang = dp.normalized().angle(upp.normalized())
+    if dp.cross(upp).dot(a) < 0:
+        ang = -ang
+    head = M.translation.copy()
+    R = (mathutils.Matrix.Translation(head) @ mathutils.Matrix.Rotation(ang, 4, a)
+         @ mathutils.Matrix.Translation(-head))
+    pb.matrix = rig.matrix_world.inverted() @ (R @ M)
+    bpy.context.view_layer.update()
+
+
+def place_in_hand(rig, pole, s="l"):
+    """Pole through the fist along the knuckle line; returns the grip record (distance from
+    the pole axis to the fist centre, in metres) for the graph."""
     import mathutils  # noqa: PLC0415
     bpy, _ = bpy_mods()
     bpy.context.view_layer.update()
-    mid = (bone_head(rig, "hand_l") + bone_tail(rig, "hand_l")) / 2
+    roll_hand_upright(rig, s)
+    c, d = fist_axis(rig, s)
     pole.parent = None
-    pole.location = mid + mathutils.Vector((0, 0, 0.05))
-    pole.rotation_euler = (0, 0, 0)
+    pole.rotation_mode = "QUATERNION"
+    pole.rotation_quaternion = mathutils.Vector((0, 0, 1)).rotation_difference(d)
+    pole.location = c + d * 0.25            # most of the pole (and the flag) above the hand
     bpy.context.view_layer.update()
     m = pole.matrix_world.copy()
     pole.parent = rig
     pole.parent_type = "BONE"
-    pole.parent_bone = "hand_l"
+    pole.parent_bone = f"hand_{s}"
     bpy.context.view_layer.update()
     pole.matrix_world = m
+    bpy.context.view_layer.update()
+    o = pole.matrix_world.translation
+    ax = (pole.matrix_world.to_3x3() @ mathutils.Vector((0, 0, 1))).normalized()
+    v = c - o
+    dist = (v - ax * v.dot(ax)).length
+    return {"hand": f"hand_{s}", "axis_to_fist_centre_m": round(dist, 4)}
 
 
 def main(argv):
@@ -570,7 +617,7 @@ def main(argv):
             pose_raise_left(rig2)
             for ob in (prop["pole"], prop["cloth"]):
                 ob.hide_render = False
-            place_in_hand(rig2, prop["pole"])
+            grip = place_in_hand(rig2, prop["pole"])
             held = [("char_2.hand_L", "flag_1.handle")]
         bpy.context.view_layer.update()
         dg = bpy.context.evaluated_depsgraph_get()
@@ -585,6 +632,8 @@ def main(argv):
         jts = joints(chars, cam, scene, dg)
         live_meta = {k: v for k, v in meta.items() if k in masks or v["kind"] != "prop"}
         g = graph(live_meta, pal, masks, idmap, jts, held)
+        if state == "after":
+            g["grip"] = grip
         (out / f"{state}_graph.json").write_text(json.dumps(g, indent=1))
         print(f"{state}: {len(g['parts'])} parts, {len(jts)} joints, {len(g['edges'])} edges")
     print(f"-> {out}; now run: python bench/e0_check.py {out}")
