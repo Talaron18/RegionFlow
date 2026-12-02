@@ -2357,3 +2357,10 @@ flag's shadow on char_1's shoulder: ~900 px), which go to `pair_shadow.png`.
 not block the generator: no depth image (visibility by ray casts), synthetic clothes (MPFB
 clothes, eyes and hair need the makehuman_system_assets pack), cosmetic jagged shirt neckline.
 Lesson: a contact check ("touches") is not a grip check; look at the hands.
+
+**E0 re-render with the grip fix (user, commit 2f4de1c; checked by Claude 2026-12-02): all 13
+checks pass** (incl. `grip`: pole axis through the fist centre; 42/42 visible joints on their
+person; part-label changes 100% inside R; ~960 px of cast-shadow changes outside R, saved to
+`pair_shadow.png`). Viewed: the pole runs through the closed fist of the raised left hand.
+**E0 passes.** (The user also made the output path absolute in `e0_render.py`,
+`Path(a.out).resolve()`, so Blender writes where asked.)

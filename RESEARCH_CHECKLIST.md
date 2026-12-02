@@ -28,8 +28,9 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       on Blender 5.2.2; user's run (`runs/e0`) passes all checks. Viewing found the pole beside
       the fist, not in it (the `hold` check only tests contact) → fixed (hand rolled, pole along
       the knuckle line) + new `grip` check; pair check split into geometry (100% in R) and
-      shading (cast shadows outside R, ~900 px → R must include shadows). **Re-render once
-      with the fix** (`runs/e0` predates it). No depth image; synthetic clothes.
+      shading (cast shadows outside R, ~900 px → R must include shadows). Re-rendered by the
+      user with the fix: **all 13 checks pass, viewed — E0 PASSES.** No depth image;
+      synthetic clothes.
 - [ ] **Dataset generator** for E1b trained: many scenes / poses / props / cameras → (source,
       map, target) pairs; map colours never appear in the target. Pre-register E1b trained
       (with the kill rule below) before generating.
