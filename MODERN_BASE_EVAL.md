@@ -2161,3 +2161,36 @@ dilation, that is noted too.
   `runs/e1/prompts.json`, sha256 prefix `f026da07e1dff75b`. Core describes the hand, the object and the
   arm pose in the source's medium; the person suffix (inst / bbox only) describes the rest of
   the target.
+
+## E1 — result (2026-12-02, user-judged blind, 120 panels; scored by `e1_inpaint.py --score`)
+
+| arm | edit-right | within-R fail | verdicts |
+|---|---|---|---|
+| **recipe** | **11/30** | **13/30** | no_object 10, wrong_owner 6, anatomy 2, residue 1, degraded 3, clean 8 |
+| inst | 5/30 | — | identity 9, wrong_owner 6, anatomy 4, no_object 3, residue 3, degraded 3, off_target 1, clean 1 |
+| bbox | 2/30 | — | identity 15, wrong_owner 5, anatomy 4, no_object 2, residue 2, degraded 1, off_target 1 |
+| vlm | 5/30 | — | wrong_owner 9, identity 5, anatomy 4, no_object 3, residue 3, degraded 2, off_target 1, clean 2, no_region 1 |
+| klein crop-box (arm T, same 30) | 18/30 | 7/30 | — |
+
+Split (recipe): no_repose n=4: edit-right 2, within-R fail 2; repose n=26: edit-right 9, within-R
+fail 11. Domain: photo 5/17, illustration 2/6, painting 4/7.
+
+**Reading by the rule fixed before the run: inconclusive.** Not PASS (11 < 24); not the E1b
+branch (13 < 15). The no_repose clause does not apply (2 within-R failures of 4; and n = 4 was
+declared descriptive only).
+
+**E1-abl. (pre-registered, paired on within-R failure):** recipe vs inst b=5, c=8, inconclusive;
+vs bbox b=3, c=8, inconclusive; **vs vlm b=9, c=11: no difference** — on the pre-registered
+metric the part-level region adds nothing over BrushEdit's VLM box.
+
+**Seen, not pre-registered (descriptive only):**
+- The recipe arm has **no `identity` failures** (inst 9, bbox 15, vlm 5); on edit-right it is
+  11 vs 5 / 2 / 5. The part-level region keeps the person; it does not make the object appear.
+- The recipe arm's main failure is **`no_object` (10/30)**: the inpainter fills R without
+  drawing the object. Anatomy (2) and residue (1) are rare: the feared third arm is not the
+  problem; a missing object is.
+- **`wrong_owner` 6/30 on recipe**, which was expected to be impossible. Under the arm-T rubric
+  `wrong_owner` also covers "held by no one (floating, lying)". If these six are floating
+  objects, they are failures inside R, and within-R would be 19/30, past the E1b line. This is
+  NOT how the rule was written (wrong_owner was outside within-R), so the reading above stands;
+  the six panels are to be checked and reported.
