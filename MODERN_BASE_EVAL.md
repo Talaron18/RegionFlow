@@ -2442,6 +2442,14 @@ Test: v1+hdri, 768 px, 8 render samples: **16/20 pass** (failures: 3 hands hidde
 touching both hands) — meets the ≥ 80% gate on this test; the gate is re-checked on the real
 v2 run (first 50 samples) before generating the rest.
 
+**E1b v2 — clothes amendment, before any v2 sample (2026-12-03).** The `makehuman_system_assets`
+pack on the user's PC ships only full-body clothes (10 suits: casual / elegant / sport / work),
+6 shoes and 2 fedoras — no separate tops or bottoms, so the first `--assets pack` run stopped on
+the "no top / bottom" error. Change (`choose_clothes` in `bench/e1b_gen.py`): a full outfit 25%
+when a top + bottom pair exists, **always** when none exists (so v2 people wear a suit); shoes
+always added when any exist; hats never. The manifest's `pack_assets.<char>.clothes` is now
+`{slot: file}`. Asset version stays `v2` (no v2 sample existed before this change).
+
 **E1b v2 gate — first 50 samples (user, Blender 5.2.2 + MPFB system assets + 13 HDRIs,
 2026-12-03; pushed to `tmp/e1b_v2`).** Summary as generated: 42/50 pass. Claude viewed 6
 samples + the sheet: real outfits, hair, skins and HDRI backgrounds; R and maps in place.

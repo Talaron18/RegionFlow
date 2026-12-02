@@ -809,6 +809,8 @@ def self_test():
 
 
 def main(argv):
+    from e0_render import use_blender_pillow  # noqa: PLC0415
+    use_blender_pillow()
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="runs/e1b_data")
     ap.add_argument("--start", type=int, default=0)

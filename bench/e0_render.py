@@ -586,7 +586,51 @@ def place_in_hand(rig, pole, s="l"):
     return {"hand": f"hand_{s}", "axis_to_fist_centre_m": round(dist, 4)}
 
 
+def use_blender_pillow():
+    """Make Blender's own Pillow win over a half-deleted one in extensions\\.local (Molecular
+    Nodes wheels). No-op outside Blender."""
+    if "bpy" not in sys.modules:
+        try:
+            import bpy  # noqa: F401, PLC0415
+        except ImportError:
+            return
+    import sysconfig  # noqa: PLC0415
+
+    own = Path(sysconfig.get_paths()["purelib"]).resolve()
+    if not own.is_dir():
+        return
+    if str(own) in sys.path:
+        sys.path.remove(str(own))
+    sys.path.insert(0, str(own))
+
+    def under_own(p):
+        try:
+            Path(p).resolve().relative_to(own)
+            return True
+        except (ValueError, OSError):
+            return False
+
+    pil = sys.modules.get("PIL")
+    if pil is not None and not under_own(getattr(pil, "__file__", None) or "."):
+        for k in [k for k in sys.modules if k == "PIL" or k.startswith("PIL.")]:
+            del sys.modules[k]
+    try:
+        import PIL  # noqa: PLC0415
+        import PIL.ImageFilter  # noqa: F401, PLC0415
+        bad = not under_own(PIL.__file__ or ".")
+        err = ""
+    except Exception as e:  # noqa: BLE001
+        bad, err = True, f" ({type(e).__name__}: {e})"
+    if bad:
+        raise SystemExit(
+            f"Pillow is broken{err}: wanted it under Blender's own site-packages {own}, got "
+            f"{getattr(sys.modules.get('PIL'), '__file__', None)}. Uninstall the Molecular Nodes "
+            "extension in Blender and delete the folder "
+            "%APPDATA%\\Blender Foundation\\Blender\\<ver>\\extensions\\.local\\lib")
+
+
 def main(argv):
+    use_blender_pillow()
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="runs/e0")
     ap.add_argument("--res-x", type=int, default=960)

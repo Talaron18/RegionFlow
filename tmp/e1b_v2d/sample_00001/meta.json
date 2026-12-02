@@ -1,0 +1,63 @@
+{
+ "n": 1,
+ "id": "sample_00001",
+ "gen_version": "2026-12-03d",
+ "asset_version": "v2",
+ "hdri": "meadow_2k.exr",
+ "pack_assets": {
+  "char_1": {
+   "skin": "middleage_asian_female.mhmat",
+   "hair": null,
+   "clothes": {
+    "outfit": "male_casualsuit05.mhclo",
+    "shoes": "shoes06.mhclo"
+   }
+  },
+  "char_2": {
+   "skin": "young_caucasian_female2.mhmat",
+   "hair": "long01.mhclo",
+   "clothes": {
+    "outfit": "male_casualsuit03.mhclo",
+    "shoes": "shoes06.mhclo"
+   }
+  }
+ },
+ "target": "char_1",
+ "arm": "L",
+ "object": "umbrella",
+ "colour": "grey",
+ "grip": "pole",
+ "pose_before": "down",
+ "pose_after": "raise",
+ "repose": true,
+ "n_people": 2,
+ "res": [
+  768,
+  576
+ ],
+ "grip_axis_m": 0.0,
+ "fingertip_contacts": 4,
+ "finger_penetration_m": 0.0,
+ "touches": [
+  "char_1.hand_L",
+  "char_1.outfit.hand_L"
+ ],
+ "prompt": "the person's left arm raised up to the side, the hand gripping the handle of an open grey umbrella, 3D render",
+ "checks": {
+  "ids_exact": true,
+  "geom_in_R": true,
+  "hand_visible": true,
+  "object_visible": true,
+  "grip": true,
+  "R_nonempty": true,
+  "realistic_skins": true,
+  "map_colours_absent_from_target": true
+ },
+ "ok": true,
+ "R_frac": 0.0933,
+ "geom_in_R": 1.0,
+ "shadow_px": 693,
+ "hand_visible_px": 456,
+ "hand_amodal_px": 567,
+ "object_visible_px": 13357
+}
