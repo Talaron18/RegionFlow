@@ -311,11 +311,34 @@ def hdri_world(world, hdri_dir, rng):
 TOPS = ("shirt", "tshirt", "t-shirt", "sweater", "hoodie", "jacket", "top", "blouse", "tank")
 BOTTOMS = ("pants", "jeans", "trousers", "shorts", "skirt")
 FULL = ("dress", "suit", "jumpsuit", "overall")
+SHOES = ("shoes", "shoe", "boots", "sneaker")
+
+
+def choose_clothes(names, rng):
+    """Pure choice over clothes asset names -> [(slot, name)]. A full outfit (25% when a
+    top + bottom pair also exists, always when it does not), else top + bottom; shoes
+    are always added when any exist. SystemExit if neither option is available."""
+    def match(words):
+        return sorted(k for k in names if any(w in k.lower() for w in words))
+    tops, bottoms, fulls, shoes = match(TOPS), match(BOTTOMS), match(FULL), match(SHOES)
+    pair = bool(tops and bottoms)
+    roll_full = rng.random() < 0.25
+    if fulls and (roll_full or not pair):
+        chosen = [("outfit", rng.choice(fulls))]
+    elif pair:
+        chosen = [("top", rng.choice(tops)), ("bottom", rng.choice(bottoms))]
+    else:
+        raise SystemExit("makehuman_system_assets: no full outfit and no top + bottom pair "
+                         "matching the FULL / TOPS / BOTTOMS keywords — install the pack, "
+                         "or extend the keyword lists")
+    if shoes:
+        chosen.append(("shoes", rng.choice(shoes)))
+    return chosen
 
 
 def dress_from_pack(body, rig, inst, rng, mp):
     """v2: MPFB makehuman_system_assets — a random skin, eyes / brows / lashes, hair, and
-    clothes (one full-body item, or a top + a bottom), each fitted and rigged by MPFB.
+    clothes (one full-body item, or a top + a bottom, plus shoes), each fitted and rigged by MPFB.
     Clothes are chosen by keywords in their asset labels; no match -> SystemExit (a dataset
     must not silently mix asset versions)."""
     HS, AS = mp["HumanService"], mp["AssetService"]
@@ -336,16 +359,9 @@ def dress_from_pack(body, rig, inst, rng, mp):
     hair = pick("hair", "mhclo") if rng.random() < 0.85 else None
     if hair:
         HS.add_mhclo_asset(hair, body, asset_type="Hair")
-    chosen = []
-    full = pick("clothes", "mhclo", FULL) if rng.random() < 0.25 else None
-    if full:
-        chosen.append(("outfit", full))
-    else:
-        top, bottom = pick("clothes", "mhclo", TOPS), pick("clothes", "mhclo", BOTTOMS)
-        if not top or not bottom:
-            raise SystemExit("makehuman_system_assets: no clothes matching the top / bottom "
-                             "keywords — install the pack, or extend TOPS / BOTTOMS")
-        chosen += [("top", top), ("bottom", bottom)]
+    AS.update_asset_list(asset_subdir="clothes", asset_type="mhclo")
+    items = AS.get_asset_list(asset_subdir="clothes", asset_type="mhclo")
+    chosen = [(slot, items[k]["full_path"]) for slot, k in choose_clothes(sorted(items), rng)]
     before = {o.name for o in rig.children_recursive}
     for slot, path in chosen:
         HS.add_mhclo_asset(path, body, asset_type="Clothes")
@@ -361,7 +377,7 @@ def dress_from_pack(body, rig, inst, rng, mp):
             "shirt": "", "sleeve": "pack",
             "assets": {"skin": Path(skin).name if skin else None,
                        "hair": Path(hair).name if hair else None,
-                       "clothes": [Path(p).name for _, p in chosen]}}
+                       "clothes": {slot: Path(p).name for slot, p in chosen}}}
 
 
 def label(chars, prop_parts, obj_inst):
