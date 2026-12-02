@@ -100,8 +100,10 @@ source image ──► │ generate inside R only, from the prompt      │
 ```
 
 Consequences:
-- Wrong owner and neighbour changes become impossible by construction: the image model never
-  sees a choice of whom to edit, and it cannot write outside R.
+- Neighbour changes outside R become impossible by construction: the image model cannot write
+  outside R. **Wrong owner is not impossible** (corrected after E1, 2026-12-02): R puts the
+  edit on the right person, but the inpainter can still leave the object unheld (floating,
+  lying) — E1's recipe arm had 6/30 `wrong_owner`.
 - Identity of the referent outside the edited parts is kept the same way (R excludes the face
   unless the edit names it). This targets Qwen's main failure.
 - What is left for the image model is drawing a hand holding an umbrella in a region whose
@@ -318,7 +320,13 @@ Where we differ, and what E1-abl. must show: for an **add / attach** edit the ob
 exist yet, so prior work's region is a noun's mask or an LLM-guessed box. Ours is derived from
 the part graph (old ∪ new amodal part footprints ∪ joint discs ∪ shadows), and the source is
 kept exactly outside R. The claim stands only if that R beats a box- or instance-level region
-on attach cases (the bbox ∪ object arm stands for BrushEdit's add path). Not found:
+on attach cases (the bbox ∪ object arm stands for BrushEdit's add path).
+**E1 result (2026-12-02): on the pre-registered metric (failures inside R) the graph-derived
+region showed no difference from BrushEdit's VLM box (b = 9, c = 11).** As pre-registered, the
+method as tested is therefore BrushEdit-style region-then-inpaint with a different inpainter;
+what the part-level region did change is preservation (0 `identity` failures vs 5 for the VLM
+box; descriptive, not pre-registered). A pending implementation check (the inpainter's
+reference tokens show the unmasked source; E1g) could change this. Not found:
 editing through a part graph with attachment edges, or rendered multi-person hand–object edit
 pairs with per-part labels.
 

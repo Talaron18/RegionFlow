@@ -18,6 +18,11 @@ rules fixed there before any E1 image). Steps, in order:
     # 6. blind panels, then fill runs/e1/blind/ledger.json (verdict, limb), then score
     python bench/e1_inpaint.py --panels
     python bench/e1_inpaint.py --score
+    # E1g follow-up (only if its run condition in MODERN_BASE_EVAL.md holds): R greyed in
+    # the reference image; recipe arm only; judged together with the E1 recipe outputs
+    python bench/e1_inpaint.py --generate --grey-ref
+    python bench/e1_inpaint.py --panels --grey-ref     # runs/e1/blind_greyref, 60 panels
+    python bench/e1_inpaint.py --score --grey-ref
 
 Arms (one per region; inpainter, prompt core, seed and crop window shared):
   recipe  dilate(old | new | obj | extra, d)                 the §3.4 recipe
@@ -339,13 +344,27 @@ def load_pipe(repo, offload=False):
     return pipe
 
 
-def inpaint(pipe, src: np.ndarray, R: np.ndarray, win, prompt, steps, guidance, seed=SEED):
-    """Crop the shared window, inpaint R inside it, paste back; outside R == source."""
+def grey_inside(src: np.ndarray, R: np.ndarray) -> np.ndarray:
+    """Source with R filled mid-grey: what the inpainter gets as `image` in the E1g
+    follow-up, so its reference tokens no longer show the old arm / empty hand inside R."""
+    out = src.copy()
+    out[R] = 128
+    return out
+
+
+def inpaint(pipe, src: np.ndarray, R: np.ndarray, win, prompt, steps, guidance, seed=SEED,
+            grey_ref=False):
+    """Crop the shared window, inpaint R inside it, paste back; outside R == source.
+    The pipeline encodes `image` UNMASKED as reference tokens (diffusers 0.43.0,
+    Flux2KleinInpaintPipeline: ref_images = [image_latents_encoded]); grey_ref greys R
+    in that image. Outside R nothing changes: latents there are blended from the same
+    image, and composite_exact pastes the true source back."""
     import torch  # noqa: PLC0415
     from PIL import Image  # noqa: PLC0415
     from flux2_klein_model import model_size  # noqa: PLC0415
     x0, y0, x1, y1 = win
-    crop = Image.fromarray(src[y0:y1, x0:x1])
+    feed = grey_inside(src, R) if grey_ref else src
+    crop = Image.fromarray(feed[y0:y1, x0:x1])
     mcrop = Image.fromarray(R[y0:y1, x0:x1].astype(np.uint8) * 255)
     w, h = model_size(*crop.size, area=MODEL_AREA)
     g = torch.Generator("cpu").manual_seed(seed)
@@ -355,6 +374,7 @@ def inpaint(pipe, src: np.ndarray, R: np.ndarray, win, prompt, steps, guidance, 
                padding_mask_crop=None, generator=g).images[0]
     gen = src.copy()
     gen[y0:y1, x0:x1] = np.asarray(out.convert("RGB").resize(crop.size, Image.BICUBIC))
+    # composite against the TRUE source (feed differs from src only inside R)
     return composite_exact(src, gen, R)
 
 
@@ -401,16 +421,18 @@ def generate(args):
     if bad:
         raise SystemExit(f"not ready (regions / prompts / VLM): {bad}")
     pipe = load_pipe(s["repo"], args.offload)
-    out = OUT / "out"
+    g = bool(getattr(args, "grey_ref", False))
+    arms = ("recipe",) if g else ARMS
+    out = OUT / ("out_greyref" if g else "out")
     out.mkdir(parents=True, exist_ok=True)
-    log = (OUT / "generate.jsonl").open("a")
+    log = (OUT / ("generate_greyref.jsonl" if g else "generate.jsonl")).open("a")
     me = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
     for c in cases:
         src = np.asarray(Image.open(c["image"]).convert("RGB"))
         if not (out / f"{stem(c)}_source.png").exists():
             Image.fromarray(src).save(out / f"{stem(c)}_source.png")
         win = tuple(regions[c["id"]]["window"])
-        for a in ARMS:
+        for a in arms:
             p = out / f"{stem(c)}_{a}.png"
             if p.exists():
                 continue
@@ -419,9 +441,9 @@ def generate(args):
                 continue
             R = np.asarray(Image.open(OUT / "regions" / f"{stem(c)}_{a}.png")) >= 128
             img = inpaint(pipe, src, R, win, prompt_for(prompts, c["id"], a),
-                          s["steps"], s["guidance"])
+                          s["steps"], s["guidance"], grey_ref=g)
             Image.fromarray(img).save(p)
-            log.write(json.dumps({"id": c["id"], "arm": a, "settings": s, "window": win,
+            log.write(json.dumps({"id": c["id"], "arm": a, "grey_ref": g, "settings": s, "window": win,
                                   "script_sha": me}) + "\n")
             log.flush()
             print(f"  {stem(c)} {a}: done")
@@ -460,6 +482,82 @@ def panels(args):
     (d / "key.json").write_text(json.dumps(key, indent=1))
     print(f"{len(items)} panels -> {d}; fill verdict + limb in ledger.json; do not open key.json")
     print("verdicts, first that applies: " + " > ".join(VERDICTS))
+
+
+def panels_greyref(args):
+    """E1g sitting: the 30 E1 recipe outputs and the 30 grey-reference recipe outputs,
+    shuffled together and judged afresh (so both are judged in the same sitting)."""
+    from PIL import Image  # noqa: PLC0415
+    from attach_audit import panel  # noqa: PLC0415
+    cases = {c["id"]: c for c in load_cases()}
+    items = [(cid, cond, OUT / sub / f"{stem(c)}_recipe.png") for cid, c in cases.items()
+             for cond, sub in (("ref", "out"), ("greyref", "out_greyref"))]
+    miss = [str(p) for _, _, p in items if not p.exists()]
+    if miss:
+        raise SystemExit(f"missing outputs: {miss[:3]} ... ({len(miss)})")
+    random.Random(SHUFFLE_SEED + 1).shuffle(items)
+    d = OUT / "blind_greyref"
+    d.mkdir(parents=True, exist_ok=True)
+    if (d / "ledger.json").exists():
+        raise SystemExit(f"{d}/ledger.json exists; not overwriting a sitting")
+    ledger, key = [], []
+    for n, (cid, cond, p) in enumerate(items):
+        c = cases[cid]
+        pid = f"panel_{n:04d}"
+        panel(Image.open(c["image"]), Image.open(p), c["target"], c["instruction"]).save(d / f"{pid}.png")
+        ledger.append({"panel": pid, "verdict": None, "limb": None, "notes": "",
+                       "instruction": c["instruction"]})
+        key.append({"panel": pid, "id": cid, "cond": cond})
+    (d / "ledger.json").write_text(json.dumps(ledger, indent=1))
+    (d / "key.json").write_text(json.dumps(key, indent=1))
+    print(f"{len(items)} panels -> {d}; same rubric; do not open key.json")
+
+
+# E1g rule (MODERN_BASE_EVAL.md, "E1g", fixed before any grey-reference image):
+# owner is drawn into R by construction, so an object not held by the named hand
+# (wrong_owner, incl. floating) counts as a failure inside R here.
+G_WITHIN_R_VERDICTS = ("no_object", "wrong_owner", "anatomy", "residue")
+
+
+def g_outcome(v, limb):
+    return {"ok": v in EDIT_OK,
+            "within_r_fail": v in G_WITHIN_R_VERDICTS or limb in WITHIN_R_LIMBS}
+
+
+def g_reading(edit_right, within_r, b, c):
+    p = sign_p(b, c)
+    helps = b - c >= 4 and p <= 0.05
+    if edit_right >= PASS_EDIT_RIGHT and within_r <= PASS_WITHIN_R:
+        return "PASS: with the reference greyed, a right region is enough (non-inferiority, oracle R)"
+    if within_r >= E1B_WITHIN_R:
+        return ("copying from the reference was not the cause (or not the only one) -> E1b "
+                + ("(greying still helped)" if helps else "(greying did not help)"))
+    return "inconclusive -> E1b" + (" (greying helped)" if helps else "")
+
+
+def score_greyref(args):
+    d = OUT / "blind_greyref"
+    led = {e["panel"]: e for e in json.loads((d / "ledger.json").read_text())}
+    key = json.loads((d / "key.json").read_text())
+    if any(led[k["panel"]]["verdict"] not in VERDICTS or led[k["panel"]]["limb"] not in LIMBS
+           for k in key):
+        raise SystemExit("some panels lack a valid verdict / limb")
+    res = {"ref": {}, "greyref": {}}
+    for k in key:
+        e = led[k["panel"]]
+        res[k["cond"]][k["id"]] = dict(g_outcome(e["verdict"], e["limb"]), verdict=e["verdict"])
+    ids = [c["id"] for c in load_cases()]
+    for cond in res:
+        r = res[cond]
+        print(f"{cond:<8} edit-right {sum(r[i]['ok'] for i in ids)}/30, within-R fail "
+              f"{sum(r[i]['within_r_fail'] for i in ids)}/30, "
+              f"{dict(Counter(r[i]['verdict'] for i in ids))}")
+    gr, rf = res["greyref"], res["ref"]
+    b = sum(not gr[i]["within_r_fail"] and rf[i]["within_r_fail"] for i in ids)
+    c = sum(gr[i]["within_r_fail"] and not rf[i]["within_r_fail"] for i in ids)
+    print(f"paired on within-R: greyref right & ref wrong b={b}, reverse c={c}, p={sign_p(b, c):.3f}")
+    print("reading:", g_reading(sum(gr[i]["ok"] for i in ids),
+                                sum(gr[i]["within_r_fail"] for i in ids), b, c))
 
 
 def sign_p(b: int, c: int) -> float:
@@ -563,6 +661,11 @@ def self_test():
     assert outcome("residue", "moved")["within_r_fail"] and not outcome("identity", "moved")["within_r_fail"]
     assert prompt_for({"a": {"core": "C", "person": "P"}}, "a", "inst") == "C P"
     assert prompt_for({"a": {"core": "C", "person": "P"}}, "a", "vlm") == "C"
+    gi = grey_inside(src, R)
+    assert (gi[R] == 128).all() and (gi[~R] == src[~R]).all()
+    assert g_outcome("wrong_owner", "moved")["within_r_fail"] and not outcome("wrong_owner", "moved")["within_r_fail"]
+    assert g_reading(24, 7, 9, 0).startswith("PASS") and g_reading(10, 16, 0, 0).startswith("copying")
+    assert "helped" in g_reading(18, 10, 8, 1) and g_reading(18, 10, 2, 2) == "inconclusive -> E1b"
     print("SELF-TEST OK")
 
 
@@ -570,7 +673,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     for f in ("vlm", "regions", "smoke", "freeze-settings", "generate", "panels", "score",
-              "self-test"):
+              "self-test", "grey-ref"):
         ap.add_argument(f"--{f}", action="store_true")
     ap.add_argument("--vlm-repo", default="Qwen/Qwen2.5-VL-7B-Instruct")
     ap.add_argument("--repo", default="black-forest-labs/FLUX.2-klein-4B")
@@ -596,9 +699,9 @@ def main():
     elif a.generate:
         generate(a)
     elif a.panels:
-        panels(a)
+        panels_greyref(a) if a.grey_ref else panels(a)
     elif a.score:
-        score(a)
+        score_greyref(a) if a.grey_ref else score(a)
     else:
         ap.print_help()
 

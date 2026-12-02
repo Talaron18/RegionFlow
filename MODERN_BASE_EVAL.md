@@ -2194,3 +2194,35 @@ metric the part-level region adds nothing over BrushEdit's VLM box.
   objects, they are failures inside R, and within-R would be 19/30, past the E1b line. This is
   NOT how the rule was written (wrong_owner was outside within-R), so the reading above stands;
   the six panels are to be checked and reported.
+
+## E1g — grey reference (rule written before any E1g image, 2026-12-02)
+
+**Implementation finding (read in the diffusers 0.43.0 source, not run).**
+`Flux2KleinInpaintPipeline` encodes the `image` it is given, **unmasked**, as reference
+tokens (`ref_images = [image_latents_encoded]`, concatenated to the latents at every step);
+only the latent blend uses the mask. So inside R the model is shown the source content — the
+old arm, the empty hand, no object — and at 4 distilled steps it may repaint it. The two smokes
+would not catch this (a recolour gains from copying; the axe went where nothing was to copy).
+This could explain `no_object` dominating E1's recipe arm. It is a hypothesis, not a result.
+
+**Run condition (checked by Claude on the outputs, before any E1g image).** The 16 recipe
+failures are sorted against their sources into: (a) R repainted with source content (old arm
+or hand back, no object); (b) object drawn but floating / not in the named hand; (c) object
+cut at R's edge; (d) other. **E1g runs only if (a) ≥ 8 of 16.** Otherwise E1 goes to E1b (or
+stops) as planned, with no further settings tried.
+
+**E1g = E1's recipe arm, everything frozen, except R is filled mid-grey (128) in the image
+passed to the pipeline** (`--grey-ref`). Outside R is unchanged (blend source identical there;
+composite pastes the true source). Judged blind by the user in one sitting with the 30 E1
+recipe outputs re-judged (60 panels, shuffled), same rubric.
+Owner is fixed by R, so for E1g a **within-R failure** = no_object, wrong_owner (incl. floating),
+anatomy, residue, or limb added / shared.
+
+| result (grey-ref arm) | reading |
+|---|---|
+| edit-right ≥ 24/30 and within-R ≤ 7/30 | PASS: with the reference greyed, a right region is enough (non-inferiority, oracle R) |
+| within-R ≥ 15/30 | copying from the reference was not the cause (or not the only one) → E1b |
+| otherwise | inconclusive → E1b |
+Also: paired vs the re-judged E1 recipe on within-R (b = grey right & ref wrong, c = reverse);
+"greying helped" if b − c ≥ 4 and one-sided sign test p ≤ 0.05. E1 itself stays **inconclusive**
+whatever E1g shows; E1g is a new test of an implementation fix.
