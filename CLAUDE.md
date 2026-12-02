@@ -1,6 +1,6 @@
 # RegionFlow — working notes for Claude
 
-Read first: `NEXT_STAGE.md` (current plan: two-stage part-graph editing with a reversible
+Read first: `RESEARCH_CHECKLIST.md` (status of every test), then `NEXT_STAGE.md` (current plan: two-stage part-graph editing with a reversible
 detail flow), then `MODERN_BASE_EVAL.md` (the evaluation log the plan rests on; latest
 sections at the end) and `RELATED_WORK.md`. Older plans and reports (Stage 0/1, Gate A/B/C,
 DINO, UltraEdit, the first training design) are in `docs/archive/` — see its README.
