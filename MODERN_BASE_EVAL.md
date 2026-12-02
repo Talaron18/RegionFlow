@@ -2256,3 +2256,44 @@ read as x, y, w, h). BrushEdit's parser, used verbatim, read them as width / hei
   0.060 (failures, n = 19).
 - The recipe, inst and bbox verdicts stand; the recipe reading (inconclusive) stands.
 - Lesson (habit 1): the VLM answers were not looked at before generation.
+
+## E1b-zero — layout map as a reference image, no training (rule written before any map image, 2026-12-02)
+
+**Question.** The E1 recipe failures are mostly "the object is not drawn in the named hand"
+(missing 5, elsewhere 6, partial / malformed 8). If the inpainter is also *shown* where the arm,
+hand and object go, does it draw them there? This is the cheapest form of E1b (NEXT_STAGE §3.2
+option 2): no training, the map passed through `Flux2KleinInpaintPipeline`'s `image_reference`.
+
+**Everything as E1's recipe arm** (settings frozen 2026-12-01, same R, same crop window as E1 —
+kept identical for comparability, although it was widened by the defective `vlm` box — same
+seed), **plus**:
+- **map** (`layout_map`, written per case to `runs/e1/out_map/<n>_<id>_map.png`): the source
+  outside R; inside R mid-grey, the `obj` layer red (220, 30, 30), the `new` layer (arm and
+  hand) blue (40, 80, 230) drawn on top. Cropped to the window and resized like `image`.
+- **prompt** = the frozen core prompt + one fixed sentence: "The second image is a layout map:
+  the blue shape is where the person's arm and hand go, the red shape is where the object goes,
+  held in that hand. Follow the layout, but draw everything in the style of the first image; do
+  not copy the flat colours of the map."
+
+**Early stop.** The user looks at the first three map outputs (cases 01–03) before the rest
+run. If all three show the map's flat red / blue pasted into the picture, the run stops and is
+read as "map taken as appearance, not layout" → the `map not used` row below.
+
+**Judging.** One blind sitting: the 30 E1 recipe outputs (re-judged) and the 30 map outputs,
+shuffled (`--panels --followup map`, 60 panels), same rubric and limb labels. A panel where the
+map's flat colours show in the picture gets the words "map colour" in its notes (and the
+verdict it would otherwise get, usually `degraded`).
+Within-R failure here = no_object, wrong_owner (incl. floating / held by someone else), anatomy,
+residue, or limb added / shared — owner is fixed by R, so a wrongly held object is a failure
+inside R.
+
+| result (map arm; b / c paired with the re-judged E1 recipe on within-R failure) | reading |
+|---|---|
+| edit-right ≥ 24/30 and within-R ≤ 7/30 | **PASS**: a zero-shot layout map is enough (oracle R and map) → E3 |
+| else b − c ≥ 4 and one-sided sign test p ≤ 0.05 | **map helps but not enough** → E0 renders + map-conditioned LoRA (E1b trained) |
+| else b − c ≤ 2 | **map not used zero-shot** (or hurts) → E0 + LoRA once; if a *trained* map also does not help, the image-side route is closed (the LLM / graph side stands) |
+| otherwise | inconclusive → E0 + LoRA |
+
+"map colour" in ≥ 10/30 map panels is reported with the reading (the map was read as
+appearance). Not tested here: where the map comes from (hand-drawn layers, i.e. an oracle
+graph; E4 tests the LLM).

@@ -20,9 +20,10 @@ rules fixed there before any E1 image). Steps, in order:
     python bench/e1_inpaint.py --score
     # E1g follow-up (only if its run condition in MODERN_BASE_EVAL.md holds): R greyed in
     # the reference image; recipe arm only; judged together with the E1 recipe outputs
-    python bench/e1_inpaint.py --generate --grey-ref
-    python bench/e1_inpaint.py --panels --grey-ref     # runs/e1/blind_greyref, 60 panels
-    python bench/e1_inpaint.py --score --grey-ref
+    python bench/e1_inpaint.py --generate --followup greyref
+    python bench/e1_inpaint.py --panels --followup greyref   # runs/e1/blind_greyref, 60 panels
+    python bench/e1_inpaint.py --score --followup greyref
+    # E1b-zero (map as image_reference, no training): same three commands, --followup map
 
 Arms (one per region; inpainter, prompt core, seed and crop window shared):
   recipe  dilate(old | new | obj | extra, d)                 the §3.4 recipe
@@ -352,8 +353,26 @@ def grey_inside(src: np.ndarray, R: np.ndarray) -> np.ndarray:
     return out
 
 
+MAP_GREY, MAP_OBJ, MAP_ARM = (128, 128, 128), (220, 30, 30), (40, 80, 230)
+MAP_SUFFIX = (" The second image is a layout map: the blue shape is where the person's arm and "
+              "hand go, the red shape is where the object goes, held in that hand. Follow the "
+              "layout, but draw everything in the style of the first image; do not copy the "
+              "flat colours of the map.")
+
+
+def layout_map(src: np.ndarray, R: np.ndarray, layers: dict) -> np.ndarray:
+    """E1b-zero map: source outside R; inside R grey, the object footprint red, the new
+    arm / hand blue on top (the hand grips the object, so it is drawn last)."""
+    out = src.copy()
+    out[R] = MAP_GREY
+    z = np.zeros(R.shape, bool)
+    out[layers.get("obj", z) & R] = MAP_OBJ
+    out[layers.get("new", z) & R] = MAP_ARM
+    return out
+
+
 def inpaint(pipe, src: np.ndarray, R: np.ndarray, win, prompt, steps, guidance, seed=SEED,
-            grey_ref=False):
+            grey_ref=False, ref_map=None):
     """Crop the shared window, inpaint R inside it, paste back; outside R == source.
     The pipeline encodes `image` UNMASKED as reference tokens (diffusers 0.43.0,
     Flux2KleinInpaintPipeline: ref_images = [image_latents_encoded]); grey_ref greys R
@@ -368,7 +387,10 @@ def inpaint(pipe, src: np.ndarray, R: np.ndarray, win, prompt, steps, guidance, 
     mcrop = Image.fromarray(R[y0:y1, x0:x1].astype(np.uint8) * 255)
     w, h = model_size(*crop.size, area=MODEL_AREA)
     g = torch.Generator("cpu").manual_seed(seed)
-    out = pipe(prompt=prompt, image=crop.resize((w, h), Image.BICUBIC),
+    extra = {}
+    if ref_map is not None:
+        extra["image_reference"] = Image.fromarray(ref_map[y0:y1, x0:x1]).resize((w, h), Image.NEAREST)
+    out = pipe(prompt=prompt, image=crop.resize((w, h), Image.BICUBIC), **extra,
                mask_image=mcrop.resize((w, h), Image.NEAREST), height=h, width=w,
                strength=STRENGTH, num_inference_steps=steps, guidance_scale=guidance,
                padding_mask_crop=None, generator=g).images[0]
@@ -421,11 +443,12 @@ def generate(args):
     if bad:
         raise SystemExit(f"not ready (regions / prompts / VLM): {bad}")
     pipe = load_pipe(s["repo"], args.offload)
-    g = bool(getattr(args, "grey_ref", False))
-    arms = ("recipe",) if g else ARMS
-    out = OUT / ("out_greyref" if g else "out")
+    fu = getattr(args, "followup", None)
+    g = fu == "greyref"
+    arms = ("recipe",) if fu else ARMS
+    out = OUT / (f"out_{fu}" if fu else "out")
     out.mkdir(parents=True, exist_ok=True)
-    log = (OUT / ("generate_greyref.jsonl" if g else "generate.jsonl")).open("a")
+    log = (OUT / (f"generate_{fu}.jsonl" if fu else "generate.jsonl")).open("a")
     me = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
     for c in cases:
         src = np.asarray(Image.open(c["image"]).convert("RGB"))
@@ -440,10 +463,15 @@ def generate(args):
                 print(f"  {stem(c)} {a}: no region (counted as a fail)")
                 continue
             R = np.asarray(Image.open(OUT / "regions" / f"{stem(c)}_{a}.png")) >= 128
-            img = inpaint(pipe, src, R, win, prompt_for(prompts, c["id"], a),
-                          s["steps"], s["guidance"], grey_ref=g)
+            prompt, ref_map = prompt_for(prompts, c["id"], a), None
+            if fu == "map":
+                ref_map = layout_map(src, R, load_inputs(c)[1])
+                prompt += MAP_SUFFIX
+                Image.fromarray(ref_map).save(out / f"{stem(c)}_map.png")
+            img = inpaint(pipe, src, R, win, prompt, s["steps"], s["guidance"], grey_ref=g,
+                          ref_map=ref_map)
             Image.fromarray(img).save(p)
-            log.write(json.dumps({"id": c["id"], "arm": a, "grey_ref": g, "settings": s, "window": win,
+            log.write(json.dumps({"id": c["id"], "arm": a, "followup": fu, "settings": s, "window": win,
                                   "script_sha": me}) + "\n")
             log.flush()
             print(f"  {stem(c)} {a}: done")
@@ -484,19 +512,20 @@ def panels(args):
     print("verdicts, first that applies: " + " > ".join(VERDICTS))
 
 
-def panels_greyref(args):
-    """E1g sitting: the 30 E1 recipe outputs and the 30 grey-reference recipe outputs,
-    shuffled together and judged afresh (so both are judged in the same sitting)."""
+def panels_followup(args):
+    """Follow-up sitting (E1g greyref / E1b-zero map): the 30 E1 recipe outputs and the 30
+    follow-up recipe outputs, shuffled together and judged afresh in one sitting."""
+    fu = args.followup
     from PIL import Image  # noqa: PLC0415
     from attach_audit import panel  # noqa: PLC0415
     cases = {c["id"]: c for c in load_cases()}
     items = [(cid, cond, OUT / sub / f"{stem(c)}_recipe.png") for cid, c in cases.items()
-             for cond, sub in (("ref", "out"), ("greyref", "out_greyref"))]
+             for cond, sub in (("ref", "out"), (fu, f"out_{fu}"))]
     miss = [str(p) for _, _, p in items if not p.exists()]
     if miss:
         raise SystemExit(f"missing outputs: {miss[:3]} ... ({len(miss)})")
-    random.Random(SHUFFLE_SEED + 1).shuffle(items)
-    d = OUT / "blind_greyref"
+    random.Random(SHUFFLE_SEED + {"greyref": 1, "map": 2}[fu]).shuffle(items)
+    d = OUT / f"blind_{fu}"
     d.mkdir(parents=True, exist_ok=True)
     if (d / "ledger.json").exists():
         raise SystemExit(f"{d}/ledger.json exists; not overwriting a sitting")
@@ -535,29 +564,48 @@ def g_reading(edit_right, within_r, b, c):
     return "inconclusive -> E1b" + (" (greying helped)" if helps else "")
 
 
-def score_greyref(args):
-    d = OUT / "blind_greyref"
+def m_reading(edit_right, within_r, b, c, copied):
+    """E1b-zero rule (MODERN_BASE_EVAL.md, "E1b-zero", fixed before any map image)."""
+    p = sign_p(b, c)
+    tail = f" (map colours copied in {copied}/30)" if copied >= 10 else ""
+    if edit_right >= PASS_EDIT_RIGHT and within_r <= PASS_WITHIN_R:
+        return "PASS: a zero-shot layout map is enough (oracle R and map) -> E3" + tail
+    if b - c >= 4 and p <= 0.05:
+        return "map helps but is not enough -> E0 renders + map-conditioned LoRA (E1b trained)" + tail
+    if b - c <= 2:
+        return ("map not used (or hurts) zero-shot -> E0 + LoRA once; if a trained map also does "
+                "not help, the image-side route is closed" + tail)
+    return "inconclusive -> E0 + LoRA (E1b trained)" + tail
+
+
+def score_followup(args):
+    fu = args.followup
+    d = OUT / f"blind_{fu}"
     led = {e["panel"]: e for e in json.loads((d / "ledger.json").read_text())}
     key = json.loads((d / "key.json").read_text())
     if any(led[k["panel"]]["verdict"] not in VERDICTS or led[k["panel"]]["limb"] not in LIMBS
            for k in key):
         raise SystemExit("some panels lack a valid verdict / limb")
-    res = {"ref": {}, "greyref": {}}
+    res = {"ref": {}, fu: {}}
     for k in key:
         e = led[k["panel"]]
-        res[k["cond"]][k["id"]] = dict(g_outcome(e["verdict"], e["limb"]), verdict=e["verdict"])
+        res[k["cond"]][k["id"]] = dict(g_outcome(e["verdict"], e["limb"]), verdict=e["verdict"],
+                                       copied="map colour" in e.get("notes", "").lower())
     ids = [c["id"] for c in load_cases()]
     for cond in res:
         r = res[cond]
         print(f"{cond:<8} edit-right {sum(r[i]['ok'] for i in ids)}/30, within-R fail "
               f"{sum(r[i]['within_r_fail'] for i in ids)}/30, "
               f"{dict(Counter(r[i]['verdict'] for i in ids))}")
-    gr, rf = res["greyref"], res["ref"]
+    gr, rf = res[fu], res["ref"]
     b = sum(not gr[i]["within_r_fail"] and rf[i]["within_r_fail"] for i in ids)
     c = sum(gr[i]["within_r_fail"] and not rf[i]["within_r_fail"] for i in ids)
-    print(f"paired on within-R: greyref right & ref wrong b={b}, reverse c={c}, p={sign_p(b, c):.3f}")
-    print("reading:", g_reading(sum(gr[i]["ok"] for i in ids),
-                                sum(gr[i]["within_r_fail"] for i in ids), b, c))
+    print(f"paired on within-R: {fu} right & ref wrong b={b}, reverse c={c}, p={sign_p(b, c):.3f}")
+    er, wr = sum(gr[i]["ok"] for i in ids), sum(gr[i]["within_r_fail"] for i in ids)
+    if fu == "map":
+        print("reading:", m_reading(er, wr, b, c, sum(gr[i]["copied"] for i in ids)))
+    else:
+        print("reading:", g_reading(er, wr, b, c))
 
 
 def sign_p(b: int, c: int) -> float:
@@ -661,6 +709,14 @@ def self_test():
     assert outcome("residue", "moved")["within_r_fail"] and not outcome("identity", "moved")["within_r_fail"]
     assert prompt_for({"a": {"core": "C", "person": "P"}}, "a", "inst") == "C P"
     assert prompt_for({"a": {"core": "C", "person": "P"}}, "a", "vlm") == "C"
+    lm = layout_map(src, R, {"obj": box_mask((12, 8, 20, 20), (30, 40)),
+                             "new": box_mask((18, 10, 26, 14), (30, 40))})
+    assert (lm[~R] == src[~R]).all() and tuple(lm[6, 11]) == MAP_GREY
+    assert tuple(lm[9, 13]) == MAP_OBJ and tuple(lm[12, 19]) == MAP_ARM
+    assert m_reading(24, 7, 9, 0, 0).startswith("PASS")
+    assert m_reading(18, 10, 8, 1, 0).startswith("map helps")
+    assert m_reading(12, 13, 3, 2, 12).startswith("map not used") and "copied in 12/30" in m_reading(12, 13, 3, 2, 12)
+    assert m_reading(15, 12, 5, 2, 0).startswith("inconclusive")
     gi = grey_inside(src, R)
     assert (gi[R] == 128).all() and (gi[~R] == src[~R]).all()
     assert g_outcome("wrong_owner", "moved")["within_r_fail"] and not outcome("wrong_owner", "moved")["within_r_fail"]
@@ -673,7 +729,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     for f in ("vlm", "regions", "smoke", "freeze-settings", "generate", "panels", "score",
-              "self-test", "grey-ref"):
+              "self-test"):
         ap.add_argument(f"--{f}", action="store_true")
     ap.add_argument("--vlm-repo", default="Qwen/Qwen2.5-VL-7B-Instruct")
     ap.add_argument("--repo", default="black-forest-labs/FLUX.2-klein-4B")
@@ -683,6 +739,8 @@ def main():
     ap.add_argument("--mask")
     ap.add_argument("--prompt")
     ap.add_argument("--offload", action="store_true")
+    ap.add_argument("--followup", choices=("greyref", "map"),
+                    help="E1g (grey reference) or E1b-zero (layout map): recipe arm only")
     a = ap.parse_args()
     if a.self_test:
         self_test()
@@ -699,9 +757,9 @@ def main():
     elif a.generate:
         generate(a)
     elif a.panels:
-        panels_greyref(a) if a.grey_ref else panels(a)
+        panels_followup(a) if a.followup else panels(a)
     elif a.score:
-        score_greyref(a) if a.grey_ref else score(a)
+        score_followup(a) if a.followup else score(a)
     else:
         ap.print_help()
 
