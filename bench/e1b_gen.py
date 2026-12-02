@@ -312,6 +312,20 @@ TOPS = ("shirt", "tshirt", "t-shirt", "sweater", "hoodie", "jacket", "top", "blo
 BOTTOMS = ("pants", "jeans", "trousers", "shorts", "skirt")
 FULL = ("dress", "suit", "jumpsuit", "overall")
 SHOES = ("shoes", "shoe", "boots", "sneaker")
+NONREAL_SKINS = ("toon",)          # toon01.mhmat gave a white mask-like face (v2 gate, sample 40)
+
+
+def wrap_grip_ok(touches, tgt, side):
+    """A palm-held object touches the target's own hand and no other person's hand. Only
+    BODY hand parts count (`inst.hand_X`); clothing parts over the hand (`inst.outfit.hand_X`,
+    a sleeve cuff) are the same hand — counting them failed 4 good samples in the v2 gate."""
+    body_hands = sorted({k for k in touches if k.count(".") == 1})
+    return body_hands == [f"{tgt}.hand_{side}"]
+
+
+def realistic_skins(pack_assets):
+    return not any(any(x in (c.get("skin") or "").lower() for x in NONREAL_SKINS)
+                   for c in (pack_assets or {}).values())
 
 
 def choose_clothes(names, rng):
@@ -343,13 +357,14 @@ def dress_from_pack(body, rig, inst, rng, mp):
     must not silently mix asset versions)."""
     HS, AS = mp["HumanService"], mp["AssetService"]
 
-    def pick(subdir, kind, words=None):
+    def pick(subdir, kind, words=None, exclude=()):
         AS.update_asset_list(asset_subdir=subdir, asset_type=kind)
         items = AS.get_asset_list(asset_subdir=subdir, asset_type=kind)
-        names = sorted(k for k in items if words is None or any(w in k.lower() for w in words))
+        names = sorted(k for k in items if (words is None or any(w in k.lower() for w in words))
+                       and not any(x in k.lower() for x in exclude))
         return items[rng.choice(names)]["full_path"] if names else None
 
-    skin = pick("skins", "mhmat")
+    skin = pick("skins", "mhmat", exclude=NONREAL_SKINS)
     if skin:
         HS.set_character_skin(skin, body)
     for subdir, atype in (("eyes", "Eyes"), ("eyebrows", "Eyebrows"), ("eyelashes", "Eyelashes")):
@@ -543,10 +558,9 @@ def finish(out, rec, states, pal, tgt, side, obj_kind, obj_col, phrase, chars):
     if rec["grip"] == "pole":
         grip_ok = rec["grip_axis_m"] is not None and rec["grip_axis_m"] <= 0.015
     else:
-        hands = [k for k in a["masks"] if k.split(".")[-1] in ("hand_L", "hand_R")
-                 and ".shirt." not in k]
+        hands = [k for k in a["masks"] if k.split(".")[-1] in ("hand_L", "hand_R")]
         touch = sorted(k for k in hands if (disk_dilate(obj, 3) & a["masks"][k]).any())
-        grip_ok = touch == [f"{tgt}.hand_{side}"]
+        grip_ok = wrap_grip_ok(touch, tgt, side)
         rec["touches"] = touch
     checks = {"ids_exact": bool(unknown <= 0.001), "geom_in_R": bool(in_R >= 0.99),
               # the hand may be largely covered by what it holds (a ball, a bottle): require it
@@ -554,6 +568,7 @@ def finish(out, rec, states, pal, tgt, side, obj_kind, obj_col, phrase, chars):
               "hand_visible": bool(hand_amodal >= 1.5e-4 * H * W and hand_vis >= 10),
               "object_visible": bool(obj_vis >= 4e-4 * H * W),
               "grip": bool(grip_ok), "R_nonempty": bool(R.any()),
+              "realistic_skins": realistic_skins(rec.get("pack_assets")),
               "map_colours_absent_from_target": bool(not any(
                   (np.abs(a["rgb"].astype(int) - np.array(c)).max(-1) <= 2).mean() > 0.002
                   for c in (MAP_OBJ, MAP_ARM)))}
@@ -623,6 +638,43 @@ def asset_version(args):
             ("pack", False): "v2-nohdri", ("pack", True): "v2"}[(args.assets, bool(args.hdri_dir))]
 
 
+def recheck(d: Path):
+    """Re-apply the fixed `grip` (wrap) and the new `realistic_skins` checks to samples already
+    generated, from their stored `touches` / `pack_assets`; rewrites manifest.jsonl (old copy
+    kept as manifest.before_recheck.jsonl) and each meta.json. No re-rendering."""
+    man = d / "manifest.jsonl"
+    recs = [json.loads(l) for l in man.read_text().splitlines() if l.strip()]
+    (d / "manifest.before_recheck.jsonl").write_text(man.read_text())
+    changed = 0
+    for r in recs:
+        if not r.get("checks"):
+            continue
+        old = r["ok"]
+        if r.get("grip") == "wrap" and "touches" in r:
+            r["checks"]["grip"] = wrap_grip_ok(r["touches"], r["target"], r["arm"])
+        r["checks"]["realistic_skins"] = realistic_skins(r.get("pack_assets"))
+        r["ok"] = all(r["checks"].values())
+        changed += old != r["ok"]
+        mp = d / r["id"] / "meta.json"
+        if mp.exists():
+            m = json.loads(mp.read_text())
+            m.update(checks=r["checks"], ok=r["ok"])
+            mp.write_text(json.dumps(m, indent=1))
+    man.write_text("".join(json.dumps(r) + "\n" for r in recs))
+    print(f"rechecked {len(recs)} samples; ok changed for {changed}; "
+          f"{sum(r['ok'] for r in recs)}/{len(recs)} pass")
+
+
+def self_test():
+    assert wrap_grip_ok(["char_3.hand_R", "char_3.outfit.hand_R"], "char_3", "R")
+    assert not wrap_grip_ok(["char_2.hand_L", "char_3.hand_R", "char_3.outfit.hand_R"], "char_2", "L")
+    assert not wrap_grip_ok([], "char_1", "L")
+    assert not realistic_skins({"char_1": {"skin": "toon01.mhmat"}})
+    assert realistic_skins({"char_1": {"skin": "old_asian_female.mhmat"}, "char_2": {"skin": None}})
+    assert realistic_skins(None)
+    print("SELF-TEST OK")
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="runs/e1b_data")
@@ -633,11 +685,17 @@ def main(argv):
     ap.add_argument("--seed", type=int, default=20261202)
     ap.add_argument("--p-no-repose", type=float, default=0.3)
     ap.add_argument("--summary", metavar="DIR")
+    ap.add_argument("--recheck", metavar="DIR", help="re-apply fixed checks to generated samples")
+    ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--assets", choices=("synthetic", "pack"), default="synthetic",
                     help="pack = MPFB makehuman_system_assets (skins, hair, eyes, clothes)")
     ap.add_argument("--hdri-dir", default="", help="folder of .exr / .hdr environment maps")
     ap.add_argument("--only-object", choices=sorted(OBJECTS), default=None, help="testing only")
     a = ap.parse_args(argv)
+    if a.self_test:
+        return self_test()
+    if a.recheck:
+        return recheck(Path(a.recheck))
     if a.summary:
         return summary(Path(a.summary))
     a.out = str(Path(a.out).resolve())

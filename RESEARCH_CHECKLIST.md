@@ -40,7 +40,9 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - [x] **Assets decision**: **v2** = MPFB makehuman_system_assets + 13 Poly Haven HDRIs
       (`/data/scene`); generator supports it (`--assets pack --hdri-dir`); pack path untested
       here (site blocked) — the first 50 real samples are the test.
-- [ ] Generate 2,000 + 50 pairs; gate: pass rate ≥ 80% and 16 samples viewed.
+- [~] v2 gate (first 50, 2026-12-03): 41/50 after `--recheck` (grip bug on outfit cuffs
+      fixed; toon skins excluded) → **≥ 80%, passed**; user still views 16 samples.
+- [ ] Generate the rest: 2,000 `ok` training pairs + 50 validation pairs (`--start 100000`).
 - [ ] LoRA trainer script (`bench/e1b_train.py`) — not written yet.
 - [ ] Train, sanity-check 8 validation pairs, run the three arms, blind sitting, score.
 - [ ] **E2** copy check (only if E1b trains a LoRA): does it edit, or copy the source?

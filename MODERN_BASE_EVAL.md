@@ -2441,3 +2441,17 @@ is blocked from this container):
 Test: v1+hdri, 768 px, 8 render samples: **16/20 pass** (failures: 3 hands hidden, 1 object
 touching both hands) — meets the ≥ 80% gate on this test; the gate is re-checked on the real
 v2 run (first 50 samples) before generating the rest.
+
+**E1b v2 gate — first 50 samples (user, Blender 5.2.2 + MPFB system assets + 13 HDRIs,
+2026-12-03; pushed to `tmp/e1b_v2`).** Summary as generated: 42/50 pass. Claude viewed 6
+samples + the sheet: real outfits, hair, skins and HDRI backgrounds; R and maps in place.
+Found and fixed (user's local generator edit pushed first, commit dc3fa27: the pack has no
+top + bottom pair under the keywords, so every person gets a full outfit + shoes):
+- `grip` (palm-held objects) counted the outfit's cuff over the hand (`char_3.outfit.hand_R`)
+  as a second hand: 4 good samples failed. Now only body hand parts count.
+- one pack skin is a toon skin (`toon01.mhmat`, a white mask-like face in sample 40): toon
+  skins are excluded for new samples; new check `realistic_skins` drops existing ones.
+`--recheck` (from the stored `touches` / `pack_assets`, no re-render): **41/50 pass** (grip
++4; 5 dropped for a toon skin anywhere in the scene; remaining: 3 hands hidden, 1 object
+touching another person's hand). Gate ≥ 80%: **passed** (82%; new samples cannot draw toon
+skins, so ~46/50 is expected). Pending for the gate: the user views 16 samples.
