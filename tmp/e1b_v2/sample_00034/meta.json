@@ -1,0 +1,75 @@
+{
+ "n": 34,
+ "id": "sample_00034",
+ "asset_version": "v2",
+ "hdri": "abandoned_waterworks_2k.exr",
+ "pack_assets": {
+  "char_1": {
+   "skin": "old_caucasian_female.mhmat",
+   "hair": null,
+   "clothes": {
+    "outfit": "male_casualsuit05.mhclo",
+    "shoes": "shoes03.mhclo"
+   }
+  },
+  "char_2": {
+   "skin": "old_caucasian_female.mhmat",
+   "hair": "afro01.mhclo",
+   "clothes": {
+    "outfit": "male_elegantsuit01.mhclo",
+    "shoes": "shoes02.mhclo"
+   }
+  },
+  "char_3": {
+   "skin": "middleage_asian_female.mhmat",
+   "hair": "short01.mhclo",
+   "clothes": {
+    "outfit": "male_casualsuit05.mhclo",
+    "shoes": "shoes02.mhclo"
+   }
+  },
+  "char_4": {
+   "skin": "young_asian_male.mhmat",
+   "hair": "short01.mhclo",
+   "clothes": {
+    "outfit": "male_casualsuit01.mhclo",
+    "shoes": "shoes02.mhclo"
+   }
+  }
+ },
+ "target": "char_3",
+ "arm": "R",
+ "object": "ball",
+ "colour": "orange",
+ "grip": "wrap",
+ "pose_before": "raise",
+ "pose_after": "raise",
+ "repose": false,
+ "n_people": 4,
+ "res": [
+  576,
+  768
+ ],
+ "grip_axis_m": null,
+ "touches": [
+  "char_3.hand_R",
+  "char_3.outfit.hand_R"
+ ],
+ "prompt": "the person's right arm raised up to the side, the hand gripping a orange ball, 3D render",
+ "checks": {
+  "ids_exact": true,
+  "geom_in_R": true,
+  "hand_visible": true,
+  "object_visible": true,
+  "grip": false,
+  "R_nonempty": true,
+  "map_colours_absent_from_target": true
+ },
+ "ok": false,
+ "R_frac": 0.0274,
+ "geom_in_R": 1.0,
+ "shadow_px": 51,
+ "hand_visible_px": 244,
+ "hand_amodal_px": 319,
+ "object_visible_px": 1949
+}
