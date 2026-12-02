@@ -2318,5 +2318,20 @@ crop-box's 18/30 on the same cases (arm T), with the owner given by R and no ide
 it is not reported as "beats crop-box". The re-judged E1 recipe verdicts moved slightly from the
 first sitting (clean 8 → 6, degraded 3 → 5; edit-right 11 both times).
 
-What E0 + LoRA must fix: read the map as layout, not appearance (11/30 copied), and draw the
-gripping hand (anatomy + residue 9/30).
+**After viewing the outputs (Claude, with the user's notes; correction of the line above).**
+Most of what is left is the map being copied, not hands drawn badly. Of the 12 within-R
+failures, 7 are map copying:
+- the blue arm / hand drawn as a flat blue blob instead of a hand: nasdaq (mic on a blue disc),
+  davinci1 (candle on a blue blob), yama3 (cone on a blue blob), alps3 (cartoon hand on a
+  blue blob); these are 4 of the 5 `anatomy`;
+- the map's grey or red pasted as a flat cut-out: grad1 (clip-art diploma in a grey halo,
+  floating), apls1 (flat red umbrella in a grey halo), grad3 (flat blue blob left where the old
+  arm was).
+The other 5 are real drawing failures: army (mis-shaped flag), alps6 (incomplete guitar), kon2
+(branch not gripped), nemzeti (no flag), alps4 (added hand). Where the map was read as layout
+it worked well (byern trophy in both hands, kon1 teacup, spb3 football, hsm1 balloon: viewed).
+In one case the map made it worse (davinci1: E1 drew a good candle in a hand; with the map the
+hand became a blue blob).
+
+What E0 + LoRA must fix: **read the map as a layout, not as paint** (7 of 12 failures; 11/30
+panels show map colours). Hand drawing itself is a smaller problem (about 5/30).
