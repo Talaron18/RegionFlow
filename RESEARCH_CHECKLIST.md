@@ -42,8 +42,10 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       here (site blocked) — the first 50 real samples are the test.
 - [~] v2 gate (first 50, 2026-12-03): 41/50 after recheck, but the user's view found a book
       floating beside the hand (sample 31) → palm grips rebuilt (placed against the palm,
-      fingers closed to contact, 3D fingertip check), generator `2026-12-03b`. **Gate samples
-      void; redo the first 50 in a new folder** (≥ 80% + 16 viewed).
+      fingers closed to contact, 3D fingertip check), generator `2026-12-03b`; then fingers cut
+      into books → no-penetration curl, push-out, baked scales, one 3D grip check for all
+      objects: generator **`2026-12-03c`**. **Gate samples void; redo the first 50 in a new
+      folder** (≥ 80% + 16 viewed).
 - [ ] Generate the rest: 2,000 `ok` training pairs + 50 validation pairs (`--start 100000`).
 - [ ] LoRA trainer script (`bench/e1b_train.py`) — not written yet.
 - [ ] Train, sanity-check 8 validation pairs, run the three arms, blind sitting, score.

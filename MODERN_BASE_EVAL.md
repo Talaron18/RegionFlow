@@ -2472,3 +2472,23 @@ person's other hand), viewed — objects now in the hand; umbrella (pole grip) 3
 **The 50 gate samples used the old palm placement: they are void.** The dataset folder now
 records the generator version and refuses a second one, so the run restarts in a new folder;
 the ≥ 80% gate and the 16-sample view are re-done on its first 50.
+
+**User's view of the `2026-12-03b` test sheet: fingers cut into the books.** Causes and fixes
+(generator `2026-12-03c`):
+- the curl loop watched only the fingertip: middle joints passed through the book first. Now
+  each finger stops one step before any of its points (segment heads, mid-points, tip) is
+  inside the object;
+- the object's surface started inside the open hand (book, bottle): after placement it is
+  pushed out along the palm normal in 3 mm steps until no hand point is inside;
+- `closest_point_on_mesh` works in the object's local space; with a non-uniform object scale
+  (the book cube) distances and normals were wrong ("4 cm deep" in a 3 cm book): scales are now
+  baked into the meshes;
+- pole grips (flag, umbrella, candle, microphone, bottle, balloon string) also close to
+  contact instead of a fixed 70° curl;
+- one grip check for all objects: touches only the target's own hand (2D), ≥ 3 of 4
+  fingertips within 2 cm of the surface (3.5 cm for the 3 mm balloon string), no finger point
+  > 5 mm inside (3D).
+Test (bpy wheel, 768 px, 3 scenes per object): 19/27 pass; failures = the other hand also
+touching (scene 0 of several objects), 2-finger contact on a mug, balloon out of frame.
+Viewed close-ups of all 9 objects: no fingers inside objects; grips wrap the object.
+The gate is re-run on the first 50 samples of a new folder.

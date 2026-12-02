@@ -37,7 +37,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 # bumped whenever the generated pairs change; a dataset folder holds one version only
-GEN_VERSION = "2026-12-03b"   # b: palm grips placed against the palm, fingers closed to contact
+GEN_VERSION = "2026-12-03c"   # b: palm grips against the palm, fingers to contact; c: no fingers inside objects
 MAP_GREY, MAP_OBJ, MAP_ARM = (128, 128, 128), (220, 30, 30), (40, 80, 230)   # = e1_inpaint
 D_FRAC = 0.015                                                                 # = e1_inpaint
 COLOURS = {"red": (0.75, 0.08, 0.07), "blue": (0.08, 0.25, 0.75), "green": (0.15, 0.55, 0.25),
@@ -85,7 +85,10 @@ def make_prop(kind, colour, name):
         getattr(bpy.ops.mesh, op)(**kw)
         ob = bpy.context.active_object
         if scale is not None:            # set after creation (the operator's own scale
-            ob.scale = scale             # argument did not size the flag cloth)
+            ob.scale = scale             # argument did not size the flag cloth), then baked
+            bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+            # into the mesh: closest_point_on_mesh works in local space, and a non-uniform
+            # object scale gave wrong distances / normals (a 3 cm book "4 cm deep" in a finger)
         ob.name = f"{name}.{part}"
         ob.data.materials.append(mat)
         made.append((ob, part))
@@ -181,12 +184,14 @@ def place_prop(rig, root, s, grip, size, main=None, kind=""):
     from e0_render import bone_head, bone_tail, curl_fingers, roll_hand_upright  # noqa: PLC0415
     bpy.context.view_layer.update()
     if grip == "pole":
-        curl_fingers(rig, s, 70)
+        curl_fingers(rig, s, 70)                 # fist axis is defined on a closed hand
         roll_hand_upright(rig, s)
         c, d = fist_axis_safe(rig, s)
+        n = palm_normal(rig, s)
         root.rotation_mode = "QUATERNION"
         root.rotation_quaternion = mathutils.Vector((0, 0, 1)).rotation_difference(d)
         root.location = c
+        curl_fingers(rig, s, 0)                  # then re-close onto the pole (close_on)
     else:
         curl_fingers(rig, s, 60)             # the palm normal is read from the curl direction,
         n = palm_normal(rig, s)              # so the fingers must be bent when it is taken
@@ -213,10 +218,16 @@ def place_prop(rig, root, s, grip, size, main=None, kind=""):
     bpy.context.view_layer.update()
     root.matrix_world = m
     bpy.context.view_layer.update()
+    # push the object out along the palm normal until no point of the open hand is inside it
+    # (a book's or a bottle's surface otherwise started inside the fingers and the palm)
+    for _ in range(40):
+        if penetration(rig, s, main) <= 0.002:
+            break
+        root.matrix_world = mathutils.Matrix.Translation(n * 0.003) @ root.matrix_world
+        bpy.context.view_layer.update()
+    close_on(rig, s, main)
     if grip != "pole":
-        close_on(rig, s, main)
         return None
-    c, d = fist_axis_safe(rig, s)
     o = root.matrix_world.translation
     ax = (root.matrix_world.to_3x3() @ mathutils.Vector((0, 0, 1))).normalized()
     v = c - o
@@ -228,28 +239,68 @@ FINGERS = ("index", "middle", "ring", "pinky")
 
 def surface_distance(obj, p):
     """World distance from point p to the evaluated surface of obj."""
+    return signed_distance(obj, p)[0]
+
+
+def signed_distance(obj, p):
+    """(unsigned distance, inside?) from point p to obj's closed surface; inside when p lies
+    behind the surface normal at the closest point."""
     import bpy  # noqa: PLC0415
     ev = obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
     inv = ev.matrix_world.inverted()
-    ok, loc, _, _ = ev.closest_point_on_mesh(inv @ p)
-    return (ev.matrix_world @ loc - p).length if ok else float("inf")
+    ok, loc, nrm, _ = ev.closest_point_on_mesh(inv @ p)
+    if not ok:
+        return float("inf"), False
+    w = ev.matrix_world @ loc
+    n = (ev.matrix_world.to_3x3().inverted().transposed() @ nrm).normalized()
+    return (w - p).length, (p - w).dot(n) < 0
+
+
+def finger_points(rig, s, f):
+    """Points along one finger: each segment's head and the tip."""
+    from e0_render import bone_head, bone_tail  # noqa: PLC0415
+    segs = ("02", "03") if f == "thumb" else ("01", "02", "03")
+    pts = [bone_head(rig, f"{f}_{n}_{s}") for n in segs if f"{f}_{n}_{s}" in rig.pose.bones]
+    pts += [(bone_head(rig, f"{f}_{n}_{s}") + bone_tail(rig, f"{f}_{n}_{s}")) / 2
+            for n in segs if f"{f}_{n}_{s}" in rig.pose.bones]
+    return pts + [bone_tail(rig, f"{f}_03_{s}")]
+
+
+def penetration(rig, s, obj):
+    """Deepest finger point inside the object (m); 0 when none is inside."""
+    deep = 0.0
+    for f in FINGERS + ("thumb",):
+        for p in finger_points(rig, s, f):
+            d, inside = signed_distance(obj, p)
+            if inside:
+                deep = max(deep, d)
+    return deep
 
 
 def close_on(rig, s, obj, tol=0.012, max_deg=95, step=5):
     """Curl each finger (all three joints together) in steps until its tip is within `tol`
-    of the object's surface or the finger is fully closed; thumb likewise, half the angle."""
+    of the object's surface, stopping one step early if any point of the finger would go inside
+    the object (fingers cut into books when only the tip was watched); thumb likewise, half
+    the angle."""
     import bpy  # noqa: PLC0415
     import mathutils  # noqa: PLC0415
     from e0_render import bone_tail  # noqa: PLC0415
     for f in FINGERS + ("thumb",):
         segs = ("02", "03") if f == "thumb" else ("01", "02", "03")
-        for deg in range(0, max_deg + 1, step):
+        def set_deg(deg):
             for n in segs:
                 pb = rig.pose.bones.get(f"{f}_{n}_{s}")
                 if pb is not None:
                     pb.rotation_mode = "XYZ"
                     pb.rotation_euler = mathutils.Euler((math.radians(deg / (2 if f == "thumb" else 1)), 0, 0))
             bpy.context.view_layer.update()
+        last = 0
+        for deg in range(0, max_deg + 1, step):
+            set_deg(deg)
+            if any(signed_distance(obj, p)[1] for p in finger_points(rig, s, f)):
+                set_deg(last)
+                break
+            last = deg
             if surface_distance(obj, bone_tail(rig, f"{f}_03_{s}")) <= tol:
                 break
 
@@ -559,9 +610,11 @@ def one_sample(n, args, mp):
             rec["grip_axis_m"] = place_prop(rig, root, s, grip,
                                             {"ball": 0.115, "book": 0.02, "mug": 0.05}.get(obj_kind, 0),
                                             main=main, kind=obj_kind)
-            if grip == "wrap":
-                bpy.context.view_layer.update()
-                rec["fingertip_contacts"] = fingertip_contacts(rig, s, main)
+            bpy.context.view_layer.update()
+            # a balloon string (3 mm) is thinner than a closed fist's hole: tips stop ~2-3 cm away
+            rec["fingertip_contacts"] = fingertip_contacts(rig, s, main,
+                                                           tol=0.035 if obj_kind == "balloon" else 0.02)
+            rec["finger_penetration_m"] = round(penetration(rig, s, main), 4)
         bpy.context.view_layer.update()
         dg = bpy.context.evaluated_depsgraph_get()
         render_rgb(scene, out / f"{state}_rgb.png", args.samples)
@@ -629,13 +682,14 @@ def finish(out, rec, states, pal, tgt, side, obj_kind, obj_col, phrase, chars):
     unknown = max(((lb == -1).sum() / max(1, (lb != -2).sum())),
                   ((la == -1).sum() / max(1, (la != -2).sum())))
     in_R = (geom & R).sum() / max(1, geom.sum())
-    if rec["grip"] == "pole":
-        grip_ok = rec["grip_axis_m"] is not None and rec["grip_axis_m"] <= 0.015
-    else:
-        hands = [k for k in a["masks"] if k.split(".")[-1] in ("hand_L", "hand_R")]
-        touch = sorted(k for k in hands if (disk_dilate(obj, 3) & a["masks"][k]).any())
-        grip_ok = wrap_grip_ok(touch, tgt, side) and rec.get("fingertip_contacts", 0) >= 3
-        rec["touches"] = touch
+    # every grip, pole or palm: the object touches only the target's own hand (2D), >= 3 of 4
+    # fingertips lie on its surface and no finger is > 5 mm inside it (3D)
+    hands = [k for k in a["masks"] if k.split(".")[-1] in ("hand_L", "hand_R")]
+    touch = sorted(k for k in hands if (disk_dilate(obj, 3) & a["masks"][k]).any())
+    grip_ok = wrap_grip_ok(touch, tgt, side) and rec.get("fingertip_contacts", 0) >= 3
+    rec["touches"] = touch
+    # no finger more than 5 mm inside the held object (3D; pole grips included)
+    grip_ok = grip_ok and rec.get("finger_penetration_m", 0.0) <= 0.005
     checks = {"ids_exact": bool(unknown <= 0.001), "geom_in_R": bool(in_R >= 0.99),
               # the hand may be largely covered by what it holds (a ball, a bottle): require it
               # big enough in frame (amodal) and not hidden (>= 10 px seen); scaled with size
