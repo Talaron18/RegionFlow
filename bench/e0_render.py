@@ -598,7 +598,7 @@ def main(argv):
     a = ap.parse_args(argv)
     from PIL import Image  # noqa: PLC0415
     bpy, _ = bpy_mods()
-    out = Path(a.out)
+    out = Path(a.out).resolve()
     (out / "masks").mkdir(parents=True, exist_ok=True)
     scene, cam, chars, prop, floor, world = build(a)
     objs_slots, meta = label_scene(chars, prop)
