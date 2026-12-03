@@ -44,7 +44,8 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       tolerance), **v2d gate 42/50 = 84% — passed** (viewed: sheet + 12 hands). Balls mostly
       held from above; mugs ~4% of the data.
 - [ ] Generate the rest: 2,000 `ok` training pairs + 50 validation pairs (`--start 100000`).
-- [ ] LoRA trainer script (`bench/e1b_train.py`) — not written yet.
+- [x] LoRA trainer `bench/e1b_train.py` (cache / train / sample) + test arms B, C and the 90-panel
+      sitting in `bench/e1_inpaint.py`; CPU-checked on a tiny transformer, not run on the real model.
 - [ ] Train, sanity-check 8 validation pairs, run the three arms, blind sitting, score.
 - [ ] **E2** copy check (only if E1b trains a LoRA): does it edit, or copy the source?
 - [ ] **E3** real images with hand-made G': vs baselines given the same R; vs instruction-only

@@ -1,0 +1,427 @@
+"""E1b trained — map-conditioned LoRA on rendered pairs (MODERN_BASE_EVAL.md, "E1b trained";
+rules fixed there before any training data). Three steps, all on the GPU machine:
+
+    # 1. cache: crops, VAE latents, prompt embeddings (text encoder + VAE only)
+    python bench/e1b_train.py --cache F:/regionflow-data/datasets/e1b_v2d \
+        --cache-dir F:/regionflow-data/cache/e1b_v2d --repo black-forest-labs/FLUX.2-klein-base-4B
+    python bench/e1b_train.py --cache F:/regionflow-data/datasets/e1b_v2d_val \
+        --cache-dir F:/regionflow-data/cache/e1b_v2d_val --repo black-forest-labs/FLUX.2-klein-base-4B
+    # 2. train (transformer + LoRA only; frozen settings below)
+    python bench/e1b_train.py --train --cache-dir F:/regionflow-data/cache/e1b_v2d \
+        --repo black-forest-labs/FLUX.2-klein-base-4B --out F:/regionflow-data/lora/e1b
+    # 3. sanity check on 8 validation pairs (the rule: map colours in >= 4/8, or R left
+    #    unchanged in >= 4/8 -> training failed, a bug to fix, not an E1b result)
+    python bench/e1b_train.py --sample F:/regionflow-data/datasets/e1b_v2d_val \
+        --repo black-forest-labs/FLUX.2-klein-base-4B --lora F:/regionflow-data/lora/e1b \
+        --out F:/regionflow-data/lora/e1b/val_sheet.png
+
+What the model sees — the same as `Flux2KleinInpaintPipeline` at test time (diffusers 0.43.0
+source): noisy target latents (time-coordinate 0) followed by reference tokens [source, map]
+(time-coordinates 10, 20 from `_prepare_image_ids`); prompt embeddings from the Qwen3 encoder
+(layers 9, 18, 27, padded to 512). Loss and noise follow diffusers'
+`train_dreambooth_lora_flux2_klein_img2img.py`: x_t = (1 − σ)·x0 + σ·ε, target ε − x0,
+timestep = t / 1000, uniform timestep sampling over the scheduler's grid; here the squared
+error is weighted ×3 on tokens inside R. LoRA on the reference script's default modules
+(to_q / to_k / to_v / to_out.0 of the double-stream blocks; to_qkv_mlp_proj and attn.to_out of
+the single-stream blocks).
+
+Frozen (pre-registration): klein-base-4B, rank 16, alpha 16, 3,000 optimiser steps, effective
+batch 4 (batch 1 × 4 accumulation, crops differ in size), AdamW lr 1e-4, bf16 weights / fp32
+LoRA, gradient checkpointing, crops = bbox(R) + 25% margin resized to ~768², final checkpoint
+only. 24 GB fallback (also fixed): `--rank 8 --area 512`.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import random
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+STEPS, RANK, LR, ACCUM, AREA, R_WEIGHT, MARGIN = 3000, 16, 1e-4, 4, 768 * 768, 3.0, 0.25
+SEED = 20261203
+TEST_STEPS, TEST_GUIDANCE = 28, 4.0          # base-4B inference settings (pre-registered)
+
+
+# ------------------------------------------------------------------ pure helpers ---
+def crop_box(R: np.ndarray, margin=MARGIN):
+    """bbox(R) + margin of its size per side, clamped to the image."""
+    H, W = R.shape
+    ys, xs = np.nonzero(R)
+    x0, y0, x1, y1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+    mx, my = int(round(margin * (x1 - x0))), int(round(margin * (y1 - y0)))
+    return (max(0, x0 - mx), max(0, y0 - my), min(W, x1 + mx), min(H, y1 + my))
+
+
+def model_hw(w, h, area=AREA):
+    """Size the model runs at: same aspect, ~area pixels, multiples of 16 (2x2 patches of the
+    8x VAE); the same rule as flux2_klein_model.model_size."""
+    s = math.sqrt(area / (w * h))
+    snap = lambda v: max(16, int(round(v * s / 16)) * 16)   # noqa: E731
+    return snap(w), snap(h)
+
+
+def token_weights(R_crop: np.ndarray, hw, r_weight=R_WEIGHT):
+    """Per-token loss weight on the packed latent grid (H/16 x W/16): r_weight where any pixel
+    of the token's 16x16 patch lies in R, else 1."""
+    from PIL import Image  # noqa: PLC0415
+    w, h = hw
+    m = np.asarray(Image.fromarray(R_crop.astype(np.uint8) * 255).resize((w, h), Image.NEAREST)) > 0
+    g = m.reshape(h // 16, 16, w // 16, 16).any(axis=(1, 3))
+    return np.where(g, r_weight, 1.0).astype(np.float32)
+
+
+def prompt_key(p: str) -> str:
+    return hashlib.sha256(p.encode()).hexdigest()[:16]
+
+
+def flow_inputs(x0, noise, sigma):
+    """Rectified-flow noising and the velocity target (diffusers' Flux2 training scripts)."""
+    return (1.0 - sigma) * x0 + sigma * noise, noise - x0
+
+
+def weighted_mse(pred, target, w_tokens):
+    """pred/target (1, N, C) packed tokens; w_tokens (N,)."""
+    err = ((pred.float() - target.float()) ** 2).mean(-1)           # (1, N)
+    return (err * w_tokens[None]).sum() / w_tokens.sum()
+
+
+# ------------------------------------------------------------------ cache ---
+def to_tensor(img):
+    import torch  # noqa: PLC0415
+    a = np.asarray(img.convert("RGB"), np.float32) / 127.5 - 1.0
+    return torch.from_numpy(a).permute(2, 0, 1)[None]
+
+
+def load_pipe(repo, with_transformer, device="cuda", offload=False):
+    import torch  # noqa: PLC0415
+    from diffusers import Flux2KleinPipeline  # noqa: PLC0415
+    kw = {} if with_transformer else {"transformer": None}
+    pipe = Flux2KleinPipeline.from_pretrained(repo, torch_dtype=torch.bfloat16, **kw)
+    if offload:
+        pipe.enable_model_cpu_offload()
+    else:
+        pipe.to(device)
+    return pipe
+
+
+def cache(args):
+    """Crops (bbox(R) + 25%), VAE latents of target / source / map, token weights, and one
+    prompt embedding file per distinct prompt."""
+    import torch  # noqa: PLC0415
+    from PIL import Image  # noqa: PLC0415
+    d, out = Path(args.cache), Path(args.cache_dir)
+    (out / "samples").mkdir(parents=True, exist_ok=True)
+    (out / "prompts").mkdir(exist_ok=True)
+    recs = [json.loads(l) for l in (d / "manifest.jsonl").read_text().splitlines() if l.strip()]
+    recs = [r for r in recs if r.get("ok")]
+    pipe = load_pipe(args.repo, with_transformer=False, offload=args.offload)
+    index = []
+    for i, r in enumerate(recs):
+        s = d / r["id"]
+        dst = out / "samples" / f"{r['id']}.pt"
+        prompt = (s / "prompt.txt").read_text().strip()
+        pk = prompt_key(prompt)
+        index.append({"id": r["id"], "prompt_key": pk, "object": r["object"]})
+        if not (out / "prompts" / f"{pk}.pt").exists():
+            with torch.no_grad():
+                emb, _ = pipe.encode_prompt(prompt=prompt, device=pipe._execution_device)
+            torch.save({"prompt": prompt, "emb": emb[0].to(torch.bfloat16).cpu()},
+                       out / "prompts" / f"{pk}.pt")
+        if dst.exists():
+            continue
+        R = np.asarray(Image.open(s / "R.png").convert("L")) > 127
+        box = crop_box(R)
+        cw, ch = box[2] - box[0], box[3] - box[1]
+        w, h = model_hw(cw, ch, args.area)
+        ims = {k: Image.open(s / f"{k}.png").convert("RGB").crop(box) for k in ("source", "map", "target")}
+        lat = {}
+        with torch.no_grad():
+            for k, im in ims.items():
+                im = im.resize((w, h), Image.NEAREST if k == "map" else Image.BICUBIC)
+                x = to_tensor(im).to(pipe.vae.device, torch.bfloat16)
+                lat[k] = pipe._encode_vae_image(x, generator=None)[0].to(torch.bfloat16).cpu()
+        torch.save({"target": lat["target"], "source": lat["source"], "map": lat["map"],
+                    "w_tokens": torch.from_numpy(token_weights(R[box[1]:box[3], box[0]:box[2]], (w, h), R_WEIGHT)).flatten(),
+                    "prompt_key": pk, "box": list(map(int, box)), "hw": [w, h]}, dst)
+        if i % 50 == 0:
+            print(f"  cached {i + 1}/{len(recs)}  {r['id']}  {w}x{h}")
+    (out / "index.json").write_text(json.dumps({"source": str(d), "area": args.area,
+                                                "n": len(index), "samples": index}, indent=1))
+    print(f"{len(index)} samples -> {out}")
+
+
+# ------------------------------------------------------------------ train ---
+LORA_TARGETS_DOUBLE = ["to_k", "to_q", "to_v", "to_out.0"]
+
+
+def lora_targets(n_single):
+    return LORA_TARGETS_DOUBLE + ["to_qkv_mlp_proj"] + \
+        [f"single_transformer_blocks.{i}.attn.to_out" for i in range(n_single)]
+
+
+def build_inputs(sample, prompt_emb, sigma, noise):
+    """One training example -> transformer kwargs + target + token weights, using the
+    pipeline's own static helpers (the inference path)."""
+    import torch  # noqa: PLC0415
+    from diffusers import Flux2KleinInpaintPipeline as P  # noqa: PLC0415  (the test-time pipeline)
+    x0 = sample["target"][None]                     # (1, 128, h, w), patchified + normalised
+    src, mp = sample["source"][None], sample["map"][None]
+    xt, target = flow_inputs(x0, noise, sigma)
+    lat_ids = P._prepare_latent_ids(xt)
+    cond_ids = P._prepare_image_ids([src, mp], 1)
+    hidden = torch.cat([P._pack_latents(xt), P._pack_latents(src), P._pack_latents(mp)], dim=1)
+    ids = torch.cat([lat_ids, cond_ids], dim=1)
+    emb = prompt_emb[None]
+    txt_ids = P._prepare_text_ids(emb)
+    n_target = lat_ids.shape[1]
+    return ({"hidden_states": hidden, "encoder_hidden_states": emb, "img_ids": ids,
+             "txt_ids": txt_ids, "guidance": None},
+            P._pack_latents(target), n_target)
+
+
+def train(args):
+    import torch  # noqa: PLC0415
+    from diffusers import FlowMatchEulerDiscreteScheduler, Flux2KleinPipeline  # noqa: PLC0415
+    from diffusers import Flux2Transformer2DModel  # noqa: PLC0415
+    from peft import LoraConfig, get_peft_model_state_dict  # noqa: PLC0415
+    torch.manual_seed(SEED)
+    rng = random.Random(SEED)
+    cd, out = Path(args.cache_dir), Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    index = json.loads((cd / "index.json").read_text())["samples"]
+    dev = args.device
+    tr = args.transformer or Flux2Transformer2DModel.from_pretrained(
+        args.repo, subfolder="transformer", torch_dtype=torch.bfloat16)
+    tr.requires_grad_(False)
+    tr.to(dev)
+    if args.grad_ckpt:
+        tr.enable_gradient_checkpointing()
+    tr.add_adapter(LoraConfig(r=args.rank, lora_alpha=args.rank, init_lora_weights="gaussian",
+                              target_modules=lora_targets(tr.config.num_single_layers)))
+    params = [p for p in tr.parameters() if p.requires_grad]
+    for p in params:
+        p.data = p.data.float()                       # fp32 LoRA weights, bf16 base
+    opt = torch.optim.AdamW(params, lr=args.lr)
+    sched = args.scheduler or FlowMatchEulerDiscreteScheduler.from_pretrained(args.repo, subfolder="scheduler")
+    sig_grid, t_grid = sched.sigmas, sched.timesteps
+    n_train = sched.config.num_train_timesteps
+    prompts = {}
+    log = (out / "train_log.jsonl").open("a")
+    meta = {"repo": args.repo, "rank": args.rank, "lr": args.lr, "steps": args.steps,
+            "accum": args.accum, "r_weight": R_WEIGHT, "seed": SEED, "n_samples": len(index),
+            "lora_targets": "double: to_q/k/v/out.0; single: to_qkv_mlp_proj, attn.to_out"}
+    (out / "train_config.json").write_text(json.dumps(meta, indent=1))
+    t0 = time.time()
+    tr.train()
+    for step in range(args.steps):
+        opt.zero_grad(set_to_none=True)
+        tot = 0.0
+        for _ in range(args.accum):
+            item = rng.choice(index)
+            s = torch.load(cd / "samples" / f"{item['id']}.pt")
+            if item["prompt_key"] not in prompts:
+                prompts[item["prompt_key"]] = torch.load(cd / "prompts" / f"{item['prompt_key']}.pt")["emb"]
+            k = rng.randrange(n_train)                 # uniform over the scheduler grid
+            sigma = float(sig_grid[k])
+            timestep = torch.tensor([float(t_grid[k])], device=dev)
+            noise = torch.randn_like(s["target"][None].float()).to(torch.bfloat16)
+            kw, target, n_t = build_inputs(s, prompts[item["prompt_key"]], sigma, noise)
+            kw = {key: (v.to(dev, torch.bfloat16) if torch.is_tensor(v) and v.is_floating_point()
+                        else v.to(dev) if torch.is_tensor(v) else v) for key, v in kw.items()}
+            kw["img_ids"], kw["txt_ids"] = kw["img_ids"].long(), kw["txt_ids"].long()
+            with torch.autocast(device_type="cuda" if "cuda" in dev else "cpu", dtype=torch.bfloat16):
+                pred = tr(timestep=timestep / 1000, return_dict=False, **kw)[0][:, :n_t]
+            loss = weighted_mse(pred, target.to(dev), s["w_tokens"].to(dev)) / args.accum
+            loss.backward()
+            tot += float(loss.detach())
+        torch.nn.utils.clip_grad_norm_(params, 1.0)
+        opt.step()
+        if step % 10 == 0 or step == args.steps - 1:
+            log.write(json.dumps({"step": step, "loss": tot, "sec": round(time.time() - t0, 1)}) + "\n")
+            log.flush()
+            print(f"step {step}/{args.steps} loss {tot:.4f} ({time.time() - t0:.0f}s)")
+    Flux2KleinPipeline.save_lora_weights(out, transformer_lora_layers=get_peft_model_state_dict(tr))
+    print(f"LoRA -> {out} (final step only, as pre-registered)")
+    return tr
+
+
+# ------------------------------------------------------------------ sample (sanity) ---
+def sample(args):
+    """8 validation pairs through Flux2KleinInpaintPipeline (base-4B + LoRA, 28 steps,
+    guidance 4.0, strength 1.0), with the same crop and the map as image_reference; sheet rows:
+    source | map | output | target."""
+    import torch  # noqa: PLC0415
+    from diffusers import Flux2KleinInpaintPipeline  # noqa: PLC0415
+    from PIL import Image, ImageDraw  # noqa: PLC0415
+    d = Path(args.sample)
+    recs = [json.loads(l) for l in (d / "manifest.jsonl").read_text().splitlines() if l.strip()]
+    recs = random.Random(SEED).sample([r for r in recs if r.get("ok")], 8)
+    pipe = Flux2KleinInpaintPipeline.from_pretrained(args.repo, torch_dtype=torch.bfloat16)
+    if args.lora:
+        pipe.load_lora_weights(args.lora)
+    pipe.enable_model_cpu_offload() if args.offload else pipe.to(args.device)
+    rows = []
+    for r in recs:
+        s = d / r["id"]
+        R = np.asarray(Image.open(s / "R.png").convert("L")) > 127
+        box = crop_box(R)
+        cw, ch = box[2] - box[0], box[3] - box[1]
+        w, h = model_hw(cw, ch, args.area)
+        src = Image.open(s / "source.png").convert("RGB").crop(box)
+        mp = Image.open(s / "map.png").convert("RGB").crop(box)
+        tgt = Image.open(s / "target.png").convert("RGB").crop(box)
+        msk = Image.fromarray(R[box[1]:box[3], box[0]:box[2]].astype(np.uint8) * 255)
+        g = torch.Generator("cpu").manual_seed(0)
+        out = pipe(prompt=(s / "prompt.txt").read_text().strip(), image=src.resize((w, h), Image.BICUBIC),
+                   mask_image=msk.resize((w, h), Image.NEAREST),
+                   image_reference=mp.resize((w, h), Image.NEAREST), height=h, width=w,
+                   strength=1.0, num_inference_steps=TEST_STEPS, guidance_scale=TEST_GUIDANCE,
+                   generator=g).images[0].resize((cw, ch), Image.BICUBIC)
+        a = np.asarray(src).copy()
+        m = np.asarray(msk) > 0
+        a[m] = np.asarray(out)[m]
+        tiles = [src, mp, Image.fromarray(a), tgt]
+        hh = 256
+        tiles = [t.resize((max(1, int(t.width * hh / t.height)), hh)) for t in tiles]
+        row = Image.new("RGB", (sum(t.width for t in tiles) + 18, hh + 14), "white")
+        ImageDraw.Draw(row).text((2, 1), f"{r['id']} {r['object']}  source | map | output | target",
+                                 fill=(0, 0, 0))
+        x = 0
+        for t in tiles:
+            row.paste(t, (x, 14))
+            x += t.width + 6
+        rows.append(row)
+    W = max(r.width for r in rows)
+    sheet = Image.new("RGB", (W, sum(r.height for r in rows)), "white")
+    y = 0
+    for r in rows:
+        sheet.paste(r, (0, y))
+        y += r.height
+    sheet.save(args.out)
+    print(f"-> {args.out}. Rule: map colours visible in >= 4/8, or R left unchanged in >= 4/8 "
+          f"-> training failed (a bug to fix, not an E1b result).")
+
+
+# ------------------------------------------------------------------ self-test (CPU) ---
+def self_test():
+    """CPU: pure helpers, then a full training step + LoRA save / reload on a TINY random
+    Flux2 transformer, built with the real diffusers 0.43 classes and helpers (the path that
+    runs on the GPU, not a neighbouring one)."""
+    import tempfile  # noqa: PLC0415
+    import torch  # noqa: PLC0415
+    from diffusers import FlowMatchEulerDiscreteScheduler, Flux2KleinPipeline  # noqa: PLC0415
+    from diffusers import Flux2Transformer2DModel  # noqa: PLC0415
+    R = np.zeros((100, 200), bool)
+    R[40:60, 50:90] = True
+    assert crop_box(R) == (40, 35, 100, 65)
+    assert model_hw(300, 200, 768 * 768) == (944, 624) and model_hw(16, 16, 16 * 16) == (16, 16)
+    tw = token_weights(np.pad(np.ones((16, 16), bool), ((0, 16), (0, 16))), (32, 32))
+    assert tw.tolist() == [[3.0, 1.0], [1.0, 1.0]]
+    x0, n = torch.zeros(1, 2, 2, 2), torch.ones(1, 2, 2, 2)
+    xt, tgt = flow_inputs(x0, n, 0.25)
+    assert torch.allclose(xt, torch.full_like(xt, 0.25)) and torch.allclose(tgt, n)
+    p, t = torch.zeros(1, 2, 3), torch.ones(1, 2, 3)
+    assert abs(float(weighted_mse(p, t, torch.tensor([3.0, 1.0]))) - 1.0) < 1e-6
+    # tiny transformer: joint_attention_dim must equal the cached prompt embedding width
+    tiny = Flux2Transformer2DModel(in_channels=128, num_layers=1, num_single_layers=2,
+                                   attention_head_dim=32, num_attention_heads=2,
+                                   joint_attention_dim=48, timestep_guidance_channels=32,
+                                   axes_dims_rope=(8, 8, 8, 8), guidance_embeds=False)
+    with tempfile.TemporaryDirectory() as td:
+        cd = Path(td) / "cache"
+        (cd / "samples").mkdir(parents=True)
+        (cd / "prompts").mkdir()
+        g = torch.Generator().manual_seed(0)
+        h, w = 4, 6
+        torch.save({"target": torch.randn(128, h, w, generator=g).bfloat16(),
+                    "source": torch.randn(128, h, w, generator=g).bfloat16(),
+                    "map": torch.randn(128, h, w, generator=g).bfloat16(),
+                    "w_tokens": torch.ones(h * w), "prompt_key": "pk", "box": [0, 0, 1, 1],
+                    "hw": [w * 16, h * 16]}, cd / "samples" / "s0.pt")
+        torch.save({"prompt": "p", "emb": torch.randn(7, 48, generator=g).bfloat16()},
+                   cd / "prompts" / "pk.pt")
+        (cd / "index.json").write_text(json.dumps({"samples": [{"id": "s0", "prompt_key": "pk"}]}))
+        s = torch.load(cd / "samples" / "s0.pt")
+        kw, target, n_t = build_inputs(s, torch.load(cd / "prompts" / "pk.pt")["emb"], 0.5,
+                                       torch.randn(1, 128, h, w).bfloat16())
+        assert kw["hidden_states"].shape == (1, 3 * h * w, 128) and n_t == h * w
+        ids = kw["img_ids"][0]
+        assert ids[:n_t, 0].eq(0).all() and ids[n_t:2 * n_t, 0].eq(10).all() and ids[2 * n_t:, 0].eq(20).all()
+        assert target.shape == (1, h * w, 128)
+        args = argparse.Namespace(cache_dir=str(cd), out=str(Path(td) / "lora"), repo="(tiny)",
+                                  steps=2, rank=4, lr=1e-3, accum=2, device="cpu",
+                                  grad_ckpt=False, transformer=tiny,
+                                  scheduler=FlowMatchEulerDiscreteScheduler())
+        before = {k: v.clone() for k, v in tiny.state_dict().items()}
+        tr = train(args)
+        lora = [k for k in tr.state_dict() if "lora_" in k]
+        assert lora, "no LoRA parameters"
+        base_same = all(torch.equal(before[k], v) for k, v in tr.state_dict().items() if k in before)
+        assert base_same, "base weights changed"
+        sd = Flux2KleinPipeline.lora_state_dict(str(Path(td) / "lora"))
+        sd = sd[0] if isinstance(sd, tuple) else sd
+        assert any("lora" in k for k in sd), "saved file has no LoRA keys"
+        # reload through the test-time pipeline's loader into a fresh copy; output must change
+        from diffusers import Flux2KleinInpaintPipeline  # noqa: PLC0415
+        fresh = Flux2Transformer2DModel.from_config(tiny.config)
+        fresh.load_state_dict({k: v for k, v in before.items()})
+        kw2 = {k: (v.float() if torch.is_tensor(v) and v.is_floating_point() else v)
+               for k, v in kw.items()}
+        kw2["img_ids"], kw2["txt_ids"] = kw2["img_ids"].long(), kw2["txt_ids"].long()
+        fresh.eval()
+        with torch.no_grad():
+            y0 = fresh(timestep=torch.tensor([0.5]), return_dict=False, **kw2)[0]
+        Flux2KleinInpaintPipeline.load_lora_into_transformer(sd, transformer=fresh)
+        fresh.eval()
+        with torch.no_grad():
+            y1 = fresh(timestep=torch.tensor([0.5]), return_dict=False, **kw2)[0]
+        assert any("lora" in n for n, _ in fresh.named_parameters()), "LoRA not loaded"
+        assert not torch.allclose(y0, y1), "loaded LoRA does not change the output"
+        print(f"  tiny train: {len(lora)} LoRA tensors, base frozen, saved {len(sd)} keys")
+    print("SELF-TEST OK")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--cache", metavar="DATASET_DIR")
+    ap.add_argument("--cache-dir")
+    ap.add_argument("--train", action="store_true")
+    ap.add_argument("--sample", metavar="VAL_DATASET_DIR")
+    ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--repo", default="black-forest-labs/FLUX.2-klein-base-4B")
+    ap.add_argument("--out")
+    ap.add_argument("--lora")
+    ap.add_argument("--steps", type=int, default=STEPS)
+    ap.add_argument("--rank", type=int, default=RANK)
+    ap.add_argument("--lr", type=float, default=LR)
+    ap.add_argument("--accum", type=int, default=ACCUM)
+    ap.add_argument("--area", type=int, default=AREA)
+    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--offload", action="store_true")
+    ap.add_argument("--no-grad-ckpt", dest="grad_ckpt", action="store_false")
+    a = ap.parse_args()
+    a.transformer = a.scheduler = None
+    if a.self_test:
+        self_test()
+    elif a.cache:
+        cache(a)
+    elif a.train:
+        train(a)
+    elif a.sample:
+        sample(a)
+    else:
+        ap.print_help()
+
+
+if __name__ == "__main__":
+    main()

@@ -24,6 +24,12 @@ rules fixed there before any E1 image). Steps, in order:
     python bench/e1_inpaint.py --panels --followup greyref   # runs/e1/blind_greyref, 60 panels
     python bench/e1_inpaint.py --score --followup greyref
     # E1b-zero (map as image_reference, no training): same three commands, --followup map
+    # E1b trained (MODERN_BASE_EVAL.md "E1b trained"): arm B = base-4B with the map, no LoRA;
+    # arm C = base-4B + LoRA; then one 90-panel sitting with arm A = the E1b-zero outputs
+    python bench/e1_inpaint.py --generate --followup map_base
+    python bench/e1_inpaint.py --generate --followup map_lora --lora <lora dir>
+    python bench/e1_inpaint.py --panels --followup e1b          # runs/e1/blind_e1b, 90 panels
+    python bench/e1_inpaint.py --score --followup e1b
 
 Arms (one per region; inpainter, prompt core, seed and crop window shared):
   recipe  dilate(old | new | obj | extra, d)                 the §3.4 recipe
@@ -442,8 +448,16 @@ def generate(args):
     bad += [f"{c['id']} (no VLM answer)" for c in cases if c["id"] not in vlm_boxes()]
     if bad:
         raise SystemExit(f"not ready (regions / prompts / VLM): {bad}")
-    pipe = load_pipe(s["repo"], args.offload)
     fu = getattr(args, "followup", None)
+    if fu in ("map_base", "map_lora"):           # E1b trained arms B / C: base model settings
+        s = dict(s, repo=args.repo_base, steps=E1B_STEPS, guidance=E1B_GUIDANCE,
+                 lora=args.lora if fu == "map_lora" else None)
+        if fu == "map_lora" and not args.lora:
+            raise SystemExit("--followup map_lora needs --lora <dir>")
+    pipe = load_pipe(s["repo"], args.offload)
+    if s.get("lora"):
+        pipe.load_lora_weights(s["lora"])
+        print(f"LoRA loaded from {s['lora']}")
     g = fu == "greyref"
     arms = ("recipe",) if fu else ARMS
     out = OUT / (f"out_{fu}" if fu else "out")
@@ -464,7 +478,7 @@ def generate(args):
                 continue
             R = np.asarray(Image.open(OUT / "regions" / f"{stem(c)}_{a}.png")) >= 128
             prompt, ref_map = prompt_for(prompts, c["id"], a), None
-            if fu == "map":
+            if fu in ("map", "map_base", "map_lora"):
                 ref_map = layout_map(src, R, load_inputs(c)[1])
                 prompt += MAP_SUFFIX
                 Image.fromarray(ref_map).save(out / f"{stem(c)}_map.png")
@@ -510,6 +524,82 @@ def panels(args):
     (d / "key.json").write_text(json.dumps(key, indent=1))
     print(f"{len(items)} panels -> {d}; fill verdict + limb in ledger.json; do not open key.json")
     print("verdicts, first that applies: " + " > ".join(VERDICTS))
+
+
+E1B_STEPS, E1B_GUIDANCE = 28, 4.0            # base-4B settings, pre-registered for arms B / C
+E1B_ARMS = (("A", "out_map"), ("B", "out_map_base"), ("C", "out_map_lora"))
+
+
+def panels_e1b(args):
+    """E1b trained sitting: arms A (E1b-zero outputs, re-judged), B, C — 90 panels."""
+    from PIL import Image  # noqa: PLC0415
+    from attach_audit import panel  # noqa: PLC0415
+    cases = {c["id"]: c for c in load_cases()}
+    items = [(cid, arm, OUT / sub / f"{stem(c)}_recipe.png") for cid, c in cases.items()
+             for arm, sub in E1B_ARMS]
+    miss = [str(p) for _, _, p in items if not p.exists()]
+    if miss:
+        raise SystemExit(f"missing outputs: {miss[:3]} ... ({len(miss)})")
+    random.Random(SHUFFLE_SEED + 3).shuffle(items)
+    d = OUT / "blind_e1b"
+    d.mkdir(parents=True, exist_ok=True)
+    if (d / "ledger.json").exists():
+        raise SystemExit(f"{d}/ledger.json exists; not overwriting a sitting")
+    ledger, key = [], []
+    for n, (cid, arm, p) in enumerate(items):
+        c = cases[cid]
+        pid = f"panel_{n:04d}"
+        panel(Image.open(c["image"]), Image.open(p), c["target"], c["instruction"]).save(d / f"{pid}.png")
+        ledger.append({"panel": pid, "verdict": None, "limb": None, "notes": "",
+                       "instruction": c["instruction"]})
+        key.append({"panel": pid, "id": cid, "arm": arm})
+    (d / "ledger.json").write_text(json.dumps(ledger, indent=1))
+    (d / "key.json").write_text(json.dumps(key, indent=1))
+    print(f"{len(items)} panels -> {d}; same rubric, write 'map colour' in notes where the map's "
+          f"flat colours show; do not open key.json")
+
+
+def e1b_reading(edit_right_c, within_r_c, b_ca, c_ca, b_cb, c_cb):
+    """E1b trained rule (MODERN_BASE_EVAL.md, fixed before any training data)."""
+    beats = lambda b, c: b - c >= 4 and sign_p(b, c) <= 0.05      # noqa: E731
+    if edit_right_c >= PASS_EDIT_RIGHT and within_r_c <= PASS_WITHIN_R:
+        return "PASS -> the image side of the demo is done; E3"
+    if beats(b_ca, c_ca) and beats(b_cb, c_cb):
+        return "LoRA helps, not enough -> one scaled iteration, pre-registered before it runs"
+    if beats(b_ca, c_ca):
+        return "C beats A but not B: the gain is the base model, not the LoRA; the demo uses B"
+    return "KILL: the image-side route is closed; the demo is the zero-shot pipeline (E1b-zero)"
+
+
+def score_e1b(args):
+    d = OUT / "blind_e1b"
+    led = {e["panel"]: e for e in json.loads((d / "ledger.json").read_text())}
+    key = json.loads((d / "key.json").read_text())
+    if any(led[k["panel"]]["verdict"] not in VERDICTS or led[k["panel"]]["limb"] not in LIMBS
+           for k in key):
+        raise SystemExit("some panels lack a valid verdict / limb")
+    res = {a: {} for a, _ in E1B_ARMS}
+    for k in key:
+        e = led[k["panel"]]
+        res[k["arm"]][k["id"]] = dict(g_outcome(e["verdict"], e["limb"]), verdict=e["verdict"],
+                                      copied="map colour" in e.get("notes", "").lower())
+    ids = [c["id"] for c in load_cases()]
+    for a, _ in E1B_ARMS:
+        r = res[a]
+        print(f"arm {a}: edit-right {sum(r[i]['ok'] for i in ids)}/30, within-R fail "
+              f"{sum(r[i]['within_r_fail'] for i in ids)}/30, map colour "
+              f"{sum(r[i]['copied'] for i in ids)}/30, {dict(Counter(r[i]['verdict'] for i in ids))}")
+    C = res["C"]
+
+    def pair(other):
+        o = res[other]
+        b = sum(not C[i]["within_r_fail"] and o[i]["within_r_fail"] for i in ids)
+        c = sum(C[i]["within_r_fail"] and not o[i]["within_r_fail"] for i in ids)
+        print(f"  C vs {other}: b={b}, c={c}, one-sided sign p={sign_p(b, c):.3f}")
+        return b, c
+    (b_ca, c_ca), (b_cb, c_cb) = pair("A"), pair("B")
+    print("reading:", e1b_reading(sum(C[i]["ok"] for i in ids), sum(C[i]["within_r_fail"] for i in ids),
+                                  b_ca, c_ca, b_cb, c_cb))
 
 
 def panels_followup(args):
@@ -717,6 +807,10 @@ def self_test():
     assert m_reading(18, 10, 8, 1, 0).startswith("map helps")
     assert m_reading(12, 13, 3, 2, 12).startswith("map not used") and "copied in 12/30" in m_reading(12, 13, 3, 2, 12)
     assert m_reading(15, 12, 5, 2, 0).startswith("inconclusive")
+    assert e1b_reading(24, 7, 0, 0, 0, 0).startswith("PASS")
+    assert e1b_reading(20, 10, 8, 1, 7, 0).startswith("LoRA helps")
+    assert e1b_reading(20, 10, 8, 1, 2, 2).startswith("C beats A but not B")
+    assert e1b_reading(15, 12, 3, 2, 6, 0).startswith("KILL")
     gi = grey_inside(src, R)
     assert (gi[R] == 128).all() and (gi[~R] == src[~R]).all()
     assert g_outcome("wrong_owner", "moved")["within_r_fail"] and not outcome("wrong_owner", "moved")["within_r_fail"]
@@ -739,8 +833,10 @@ def main():
     ap.add_argument("--mask")
     ap.add_argument("--prompt")
     ap.add_argument("--offload", action="store_true")
-    ap.add_argument("--followup", choices=("greyref", "map"),
-                    help="E1g (grey reference) or E1b-zero (layout map): recipe arm only")
+    ap.add_argument("--repo-base", default="black-forest-labs/FLUX.2-klein-base-4B")
+    ap.add_argument("--lora", default=None, help="LoRA dir for --followup map_lora")
+    ap.add_argument("--followup", choices=("greyref", "map", "map_base", "map_lora", "e1b"),
+                    help="E1g greyref / E1b-zero map / E1b arms map_base (B), map_lora (C) / e1b sitting")
     a = ap.parse_args()
     if a.self_test:
         self_test()
@@ -757,9 +853,9 @@ def main():
     elif a.generate:
         generate(a)
     elif a.panels:
-        panels_followup(a) if a.followup else panels(a)
+        (panels_e1b(a) if a.followup == "e1b" else panels_followup(a)) if a.followup else panels(a)
     elif a.score:
-        score_followup(a) if a.followup else score(a)
+        (score_e1b(a) if a.followup == "e1b" else score_followup(a)) if a.followup else score(a)
     else:
         ap.print_help()
 

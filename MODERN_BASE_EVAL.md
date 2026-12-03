@@ -2524,3 +2524,22 @@ palm in raised poses); mugs pass 2/7, so they will be ~4% of the data (others ~1
 edit to the generator (use Blender's own Pillow over a broken extension copy) does not change
 the data. Next: generate the rest into the same folder (2,000 `ok` training pairs) and 60
 validation scenes into a separate folder (`--start 100000`).
+
+**E1b trained — trainer written (2026-12-03, before any training).** `bench/e1b_train.py`
+(`--cache`, `--train`, `--sample`) and the test arms in `bench/e1_inpaint.py`
+(`--followup map_base` = B, `map_lora --lora DIR` = C, `--panels / --score --followup e1b` = the
+90-panel sitting and the pre-registered reading). Built from diffusers 0.43.0's own code: the
+test-time `Flux2KleinInpaintPipeline` helpers for token layout (noisy target at time-coordinate
+0, references [source, map] at 10 and 20), VAE encoding and prompt embedding (identical to the
+klein pipeline's, checked); loss, noising and timestep handling from the official
+`train_dreambooth_lora_flux2_klein_img2img.py` (x_t = (1 − σ)·x0 + σ·ε, target ε − x0, t / 1000,
+uniform over the scheduler grid), with the pre-registered ×3 weight inside R.
+**Wording correction to the training spec:** "LoRA on the attention and MLP linear layers" is
+made concrete as the reference script's default target modules — to_q / to_k / to_v / to_out.0
+in the double-stream blocks; to_qkv_mlp_proj (fused attention + MLP input) and attn.to_out in
+the single-stream blocks. Everything else as pre-registered (rank 16, 3,000 steps, effective
+batch 4, lr 1e-4, final checkpoint only; fallback rank 8, ~512² crops).
+CPU check (torch 2.15 + diffusers 0.43 + peft 0.22, a tiny random Flux2 transformer): one full
+training step through the real classes; LoRA tensors created, base weights unchanged, saved
+file reloads through `Flux2KleinInpaintPipeline.load_lora_into_transformer` and changes the
+output. Not run on the real model or a GPU here.
