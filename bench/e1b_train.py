@@ -25,10 +25,15 @@ error is weighted ×3 on tokens inside R. LoRA on the reference script's default
 (to_q / to_k / to_v / to_out.0 of the double-stream blocks; to_qkv_mlp_proj and attn.to_out of
 the single-stream blocks).
 
-Frozen (pre-registration): klein-base-4B, rank 16, alpha 16, 3,000 optimiser steps, effective
-batch 4 (batch 1 × 4 accumulation, crops differ in size), AdamW lr 1e-4, bf16 weights / fp32
-LoRA, gradient checkpointing, crops = bbox(R) + 25% margin resized to ~768², final checkpoint
-only. 24 GB fallback (also fixed): `--rank 8 --area 512`.
+Frozen (pre-registration, amended 2026-12-03 before any caching): klein-base-4B, rank 16,
+alpha 16, 3,000 optimiser steps, effective batch 4 (batch 1 × 4 accumulation, crops differ in
+size), AdamW lr 1e-4, bf16 weights / fp32 LoRA, gradient checkpointing, final checkpoint only.
+Crops: R's share of the crop drawn log-uniformly in [3%, 25%] per sample (the 30 test windows
+have R at 3-14%, median 6%; bbox(R) + 25% gave ~20%), resized to the test's model area 1024².
+Prompts: the generator template + the E1b-zero map sentence (the test prompt's structure).
+24 GB fallback (fixed): `--area 589824` (768²), then `--rank 8 --area 262144` (512²).
+
+Smoke before the full run: `--cache ... --limit 5`, `--train ... --steps 5`, `--sample ... --n 2`.
 """
 
 from __future__ import annotations
@@ -46,7 +51,11 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-STEPS, RANK, LR, ACCUM, AREA, R_WEIGHT, MARGIN = 3000, 16, 1e-4, 4, 768 * 768, 3.0, 0.25
+STEPS, RANK, LR, ACCUM, AREA, R_WEIGHT, MARGIN = 3000, 16, 1e-4, 4, 1024 * 1024, 3.0, 0.25
+# R's share of the crop: drawn log-uniformly per sample so training covers the test windows.
+# Measured 2026-12-03: bbox(R) + 25% gives R ~20% of the crop (median, v2d gate); the 30 test
+# windows give R 6% (median; 10-90%: 3-14%). Same model area as the test (MODEL_AREA, 1024²).
+SHARE_LO, SHARE_HI, SHARE_TEST_MEDIAN = 0.03, 0.25, 0.06
 SEED = 20261203
 TEST_STEPS, TEST_GUIDANCE = 28, 4.0          # base-4B inference settings (pre-registered)
 
@@ -59,6 +68,30 @@ def crop_box(R: np.ndarray, margin=MARGIN):
     x0, y0, x1, y1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
     mx, my = int(round(margin * (x1 - x0))), int(round(margin * (y1 - y0)))
     return (max(0, x0 - mx), max(0, y0 - my), min(W, x1 + mx), min(H, y1 + my))
+
+
+def share_crop(R: np.ndarray, share: float, rng: random.Random):
+    """A crop in which R covers about `share` of the area: bbox(R) grown about its centre by
+    sqrt(area(R) / (share * area(bbox))) (never smaller than bbox(R) + a 2% margin), moved by up to
+    a quarter of the free room each way so R is not always centred, clamped to the image."""
+    H, W = R.shape
+    ys, xs = np.nonzero(R)
+    x0, y0, x1, y1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+    bw, bh = x1 - x0, y1 - y0
+    k = max(1.04, math.sqrt(R.sum() / (share * bw * bh)))
+    cw, ch = min(W, int(round(bw * k))), min(H, int(round(bh * k)))
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    jx = rng.uniform(-0.25, 0.25) * max(0, cw - bw)
+    jy = rng.uniform(-0.25, 0.25) * max(0, ch - bh)
+    left = int(round(min(max(cx + jx - cw / 2, 0), W - cw)))
+    top = int(round(min(max(cy + jy - ch / 2, 0), H - ch)))
+    left, top = min(left, x0), min(top, y0)                       # keep all of R inside
+    left, top = max(left, x1 - cw), max(top, y1 - ch)
+    return (left, top, left + cw, top + ch)
+
+
+def draw_share(rng: random.Random):
+    return math.exp(rng.uniform(math.log(SHARE_LO), math.log(SHARE_HI)))
 
 
 def model_hw(w, h, area=AREA):
@@ -122,13 +155,14 @@ def cache(args):
     (out / "samples").mkdir(parents=True, exist_ok=True)
     (out / "prompts").mkdir(exist_ok=True)
     recs = [json.loads(l) for l in (d / "manifest.jsonl").read_text().splitlines() if l.strip()]
-    recs = [r for r in recs if r.get("ok")]
+    recs = [r for r in recs if r.get("ok")][: args.limit or None]
+    from e1_inpaint import MAP_SUFFIX  # noqa: PLC0415  (the test-time prompt structure)
     pipe = load_pipe(args.repo, with_transformer=False, offload=args.offload)
     index = []
     for i, r in enumerate(recs):
         s = d / r["id"]
         dst = out / "samples" / f"{r['id']}.pt"
-        prompt = (s / "prompt.txt").read_text().strip()
+        prompt = (s / "prompt.txt").read_text().strip() + MAP_SUFFIX
         pk = prompt_key(prompt)
         index.append({"id": r["id"], "prompt_key": pk, "object": r["object"]})
         if not (out / "prompts" / f"{pk}.pt").exists():
@@ -139,7 +173,8 @@ def cache(args):
         if dst.exists():
             continue
         R = np.asarray(Image.open(s / "R.png").convert("L")) > 127
-        box = crop_box(R)
+        crng = random.Random(f"{SEED}-{r['id']}")       # per-sample, reproducible
+        box = share_crop(R, draw_share(crng), crng)
         cw, ch = box[2] - box[0], box[3] - box[1]
         w, h = model_hw(cw, ch, args.area)
         ims = {k: Image.open(s / f"{k}.png").convert("RGB").crop(box) for k in ("source", "map", "target")}
@@ -151,7 +186,8 @@ def cache(args):
                 lat[k] = pipe._encode_vae_image(x, generator=None)[0].to(torch.bfloat16).cpu()
         torch.save({"target": lat["target"], "source": lat["source"], "map": lat["map"],
                     "w_tokens": torch.from_numpy(token_weights(R[box[1]:box[3], box[0]:box[2]], (w, h), R_WEIGHT)).flatten(),
-                    "prompt_key": pk, "box": list(map(int, box)), "hw": [w, h]}, dst)
+                    "prompt_key": pk, "box": list(map(int, box)), "hw": [w, h],
+                    "R_share": float(R[box[1]:box[3], box[0]:box[2]].mean())}, dst)
         if i % 50 == 0:
             print(f"  cached {i + 1}/{len(recs)}  {r['id']}  {w}x{h}")
     (out / "index.json").write_text(json.dumps({"source": str(d), "area": args.area,
@@ -220,6 +256,10 @@ def train(args):
             "accum": args.accum, "r_weight": R_WEIGHT, "seed": SEED, "n_samples": len(index),
             "lora_targets": "double: to_q/k/v/out.0; single: to_qkv_mlp_proj, attn.to_out"}
     (out / "train_config.json").write_text(json.dumps(meta, indent=1))
+    first = torch.load(cd / "prompts" / f"{index[0]['prompt_key']}.pt")["emb"]
+    if first.shape[-1] != tr.config.joint_attention_dim:
+        raise SystemExit(f"prompt embedding width {first.shape[-1]} != transformer "
+                         f"joint_attention_dim {tr.config.joint_attention_dim}: wrong text encoder?")
     t0 = time.time()
     tr.train()
     for step in range(args.steps):
@@ -245,6 +285,9 @@ def train(args):
             tot += float(loss.detach())
         torch.nn.utils.clip_grad_norm_(params, 1.0)
         opt.step()
+        if step == 0:
+            mem = torch.cuda.max_memory_allocated() / 2**30 if torch.cuda.is_available() else 0
+            print(f"step 0: {kw['hidden_states'].shape[1]} image tokens, peak GPU {mem:.1f} GB")
         if step % 10 == 0 or step == args.steps - 1:
             log.write(json.dumps({"step": step, "loss": tot, "sec": round(time.time() - t0, 1)}) + "\n")
             log.flush()
@@ -264,7 +307,7 @@ def sample(args):
     from PIL import Image, ImageDraw  # noqa: PLC0415
     d = Path(args.sample)
     recs = [json.loads(l) for l in (d / "manifest.jsonl").read_text().splitlines() if l.strip()]
-    recs = random.Random(SEED).sample([r for r in recs if r.get("ok")], 8)
+    recs = random.Random(SEED).sample([r for r in recs if r.get("ok")], args.n)
     pipe = Flux2KleinInpaintPipeline.from_pretrained(args.repo, torch_dtype=torch.bfloat16)
     if args.lora:
         pipe.load_lora_weights(args.lora)
@@ -273,7 +316,7 @@ def sample(args):
     for r in recs:
         s = d / r["id"]
         R = np.asarray(Image.open(s / "R.png").convert("L")) > 127
-        box = crop_box(R)
+        box = share_crop(R, SHARE_TEST_MEDIAN, random.Random(0))   # the test's typical scale
         cw, ch = box[2] - box[0], box[3] - box[1]
         w, h = model_hw(cw, ch, args.area)
         src = Image.open(s / "source.png").convert("RGB").crop(box)
@@ -281,7 +324,9 @@ def sample(args):
         tgt = Image.open(s / "target.png").convert("RGB").crop(box)
         msk = Image.fromarray(R[box[1]:box[3], box[0]:box[2]].astype(np.uint8) * 255)
         g = torch.Generator("cpu").manual_seed(0)
-        out = pipe(prompt=(s / "prompt.txt").read_text().strip(), image=src.resize((w, h), Image.BICUBIC),
+        from e1_inpaint import MAP_SUFFIX  # noqa: PLC0415
+        out = pipe(prompt=(s / "prompt.txt").read_text().strip() + MAP_SUFFIX,
+                   image=src.resize((w, h), Image.BICUBIC),
                    mask_image=msk.resize((w, h), Image.NEAREST),
                    image_reference=mp.resize((w, h), Image.NEAREST), height=h, width=w,
                    strength=1.0, num_inference_steps=TEST_STEPS, guidance_scale=TEST_GUIDANCE,
@@ -323,6 +368,15 @@ def self_test():
     R = np.zeros((100, 200), bool)
     R[40:60, 50:90] = True
     assert crop_box(R) == (40, 35, 100, 65)
+    big = np.zeros((1000, 1000), bool)
+    big[400:500, 450:520] = True
+    for share in (0.03, 0.06, 0.25):
+        b = share_crop(big, share, random.Random(1))
+        got = big[b[1]:b[3], b[0]:b[2]].mean()
+        assert abs(got - share) / share < 0.15, (share, got)
+        assert big[b[1]:b[3], b[0]:b[2]].sum() == big.sum(), "R cut by the crop"
+    shares = [draw_share(random.Random(i)) for i in range(2000)]
+    assert SHARE_LO <= min(shares) and max(shares) <= SHARE_HI
     assert model_hw(300, 200, 768 * 768) == (944, 624) and model_hw(16, 16, 16 * 16) == (16, 16)
     tw = token_weights(np.pad(np.ones((16, 16), bool), ((0, 16), (0, 16))), (32, 32))
     assert tw.tolist() == [[3.0, 1.0], [1.0, 1.0]]
@@ -407,6 +461,8 @@ def main():
     ap.add_argument("--accum", type=int, default=ACCUM)
     ap.add_argument("--area", type=int, default=AREA)
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--limit", type=int, default=0, help="--cache: first N ok samples (smoke)")
+    ap.add_argument("--n", type=int, default=8, help="--sample: validation pairs")
     ap.add_argument("--offload", action="store_true")
     ap.add_argument("--no-grad-ckpt", dest="grad_ckpt", action="store_false")
     a = ap.parse_args()

@@ -2543,3 +2543,24 @@ CPU check (torch 2.15 + diffusers 0.43 + peft 0.22, a tiny random Flux2 transfor
 training step through the real classes; LoRA tensors created, base weights unchanged, saved
 file reloads through `Flux2KleinInpaintPipeline.load_lora_into_transformer` and changes the
 output. Not run on the real model or a GPU here.
+
+**E1b trained — amendments before any caching or training (2026-12-03, after an advisor review).**
+1. *Training crops vs test crops.* Measured: bbox(R) + 25% puts R at a median 20% of the crop
+   (v2d gate, 42 samples; 10–90%: 12–26%), while the 30 test windows have R at 6% (3–14%) —
+   training would show the map at ~3× the scale of the test. Now each sample's crop is chosen so
+   R covers a share drawn log-uniformly in [3%, 25%] (seeded per sample, window jittered so R is
+   not always centred), at the test's model area (1024², was ~768²). Achieved on the gate
+   samples: median 11% (10–90%: 5–21%) — overlapping the test range but not matching it, because
+   a crop cannot extend past the rendered image (R is large relative to the 768 px renders).
+   Recorded as a limit. `--sample` (the validation sanity check) now uses the test's median
+   share (6%), not the training crop. 24 GB fallbacks: 768², then rank 8 + 512².
+2. *Prompts.* Training prompts = the generator template + the E1b-zero map sentence
+   (`MAP_SUFFIX`), so the test prompt's structure (frozen core + map sentence) is not new.
+3. *Untested paths.* `--cache --limit N`, `--sample --n N`; the trainer stops if the prompt
+   embedding width differs from the transformer's `joint_attention_dim`, and prints image tokens
+   and peak GPU memory at step 0. A smoke run (5 cached samples, 5 steps, 2 validation pairs)
+   comes before the full cache and training.
+4. *Arms B / C settings.* "klein-base-4B, 28 steps, guidance 4.0" were the E1 fallback, never
+   run. Before generating B or C: the same two-image settings smoke as E1 (yamanosusume ice axe,
+   alps2 shirt) with base-4B and no LoRA, viewed by the user, then frozen. If they are poor, the
+   settings are changed before any B / C image, not after.
