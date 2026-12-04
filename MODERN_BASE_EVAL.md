@@ -2578,3 +2578,8 @@ images (outside the 30): ice axe drawn and gripped in a dark navy glove matching
 (the prompt now says navy), no seam; alps2 shirt recoloured green with straps, both hands,
 watch and print kept (slightly more saturated than the distilled model). These are the frozen
 settings for arms B and C (`E1B_STEPS`, `E1B_GUIDANCE` in `bench/e1_inpaint.py`).
+User's view of the same smoke (2026-12-04): both models work, but — distilled: the glove colour
+is wrong (Claude's prompt said "green mitten" in the E1 smoke); base: the gripping hand is
+twisted; both: the hands are too big for the girl (possibly drawn to fill the generous R Claude
+drew around hand + axe). The UCLA recolour is fine. Settings stay frozen (both work); hand
+anatomy and scale are what the blind sitting scores (`anatomy`) in arms B / C.
