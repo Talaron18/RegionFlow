@@ -47,8 +47,7 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       repose 1,424 / 618). Validation set (60 scenes, `--start 100000`): pending.
 - [x] LoRA trainer `bench/e1b_train.py` (cache / train / sample) + test arms B, C and the 90-panel
       sitting in `bench/e1_inpaint.py`; CPU-checked on a tiny transformer, not run on the real model.
-- [ ] Download FLUX.2-klein-base-4B; settings smoke for arms B / C (base-4B, 28 steps, g 4.0,
-      no LoRA; yamanosusume + alps2), viewed, frozen.
+- [x] klein-base-4B in cache; settings smoke for arms B / C passed (28 steps, g 4.0), frozen.
 - [ ] Trainer smoke: cache 5, train 5 steps, sample 2 (real model, GPU).
 - [ ] Full cache (2,000 + val), train 3,000 steps, sanity-check 8 validation pairs.
 - [ ] Arms B and C on the 30 cases, 90-panel blind sitting, score.
