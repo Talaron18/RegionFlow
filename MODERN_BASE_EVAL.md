@@ -2583,3 +2583,11 @@ is wrong (Claude's prompt said "green mitten" in the E1 smoke); base: the grippi
 twisted; both: the hands are too big for the girl (possibly drawn to fill the generous R Claude
 drew around hand + axe). The UCLA recolour is fine. Settings stay frozen (both work); hand
 anatomy and scale are what the blind sitting scores (`anatomy`) in arms B / C.
+
+**E1b trainer smoke (user, real model, 2026-12-04): runs end to end.** 5 cached samples →
+5 optimiser steps → LoRA saved → loaded into `Flux2KleinInpaintPipeline` for 2 validation
+pairs. Step 0: 12,402 image tokens (target + source + map at ~1024²), **peak GPU 12.7 GB** —
+the pre-registered 1024² fits in 24 GB, no fallback. ~30 s per optimiser step (4 samples) →
+3,000 steps ≈ 25 h. Inference ~3.9 s / step (≈ 2 min per image at 28 steps). Sheet (viewed):
+balloon drawn in a raised hand, bottle not drawn — as expected after 5 steps; only the path
+was being tested. Next: full cache, 3,000 steps, the 8-pair sanity check.

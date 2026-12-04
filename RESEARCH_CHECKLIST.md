@@ -48,7 +48,7 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - [x] LoRA trainer `bench/e1b_train.py` (cache / train / sample) + test arms B, C and the 90-panel
       sitting in `bench/e1_inpaint.py`; CPU-checked on a tiny transformer, not run on the real model.
 - [x] klein-base-4B in cache; settings smoke for arms B / C passed (28 steps, g 4.0), frozen.
-- [ ] Trainer smoke: cache 5, train 5 steps, sample 2 (real model, GPU).
+- [x] Trainer smoke (real model): end to end; peak 12.7 GB at 1024²; ~30 s/step → ~25 h for 3,000.
 - [ ] Full cache (2,000 + val), train 3,000 steps, sanity-check 8 validation pairs.
 - [ ] Arms B and C on the 30 cases, 90-panel blind sitting, score.
 - [ ] **E2** copy check (only if E1b trains a LoRA): does it edit, or copy the source?
