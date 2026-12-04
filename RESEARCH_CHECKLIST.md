@@ -43,7 +43,8 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - [x] v2 gate: after three generator fixes (`b` palm grips, `c` no penetration, `d` shared
       tolerance), **v2d gate 42/50 = 84% — passed** (viewed: sheet + 12 hands). Balls mostly
       held from above; mugs ~4% of the data.
-- [ ] Generate the rest: 2,000 `ok` training pairs + 50 validation pairs (`--start 100000`).
+- [x] Training set generated (2026-12-04): **2,042 / 2,400 pass** (mugs 108 ≈ 5%, others 220–271;
+      repose 1,424 / 618). Validation set (60 scenes, `--start 100000`): pending.
 - [x] LoRA trainer `bench/e1b_train.py` (cache / train / sample) + test arms B, C and the 90-panel
       sitting in `bench/e1_inpaint.py`; CPU-checked on a tiny transformer, not run on the real model.
 - [ ] Download FLUX.2-klein-base-4B; settings smoke for arms B / C (base-4B, 28 steps, g 4.0,
