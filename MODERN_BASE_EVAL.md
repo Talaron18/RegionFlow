@@ -2564,3 +2564,10 @@ output. Not run on the real model or a GPU here.
    run. Before generating B or C: the same two-image settings smoke as E1 (yamanosusume ice axe,
    alps2 shirt) with base-4B and no LoRA, viewed by the user, then frozen. If they are poor, the
    settings are changed before any B / C image, not after.
+
+**E1b training set generated (user, 2026-12-04, generator `2026-12-03d`, v2 assets): 2,042 /
+2,400 scenes pass all checks** (≥ 2,000 as pre-registered). Objects: flag 271, bottle 254,
+candle 250, umbrella 243, microphone 242, book 234, ball 220, balloon 220, mug 108 (≈ 5%; mug
+grips fail the 3-fingertip check more often). Poses: raise 666, high 615, chest 269, forward 260,
+side_low 232 (overhead objects only take raised poses, by design). Repose 1,424 / no-repose 618.
+Validation set: pending. Base-4B for arms B / C and training not yet in the offline cache.
