@@ -261,6 +261,7 @@ def train(args):
         raise SystemExit(f"prompt embedding width {first.shape[-1]} != transformer "
                          f"joint_attention_dim {tr.config.joint_attention_dim}: wrong text encoder?")
     t0 = time.time()
+    window = []                                    # step losses since the last log line
     tr.train()
     for step in range(args.steps):
         opt.zero_grad(set_to_none=True)
@@ -288,8 +289,14 @@ def train(args):
         if step == 0:
             mem = torch.cuda.max_memory_allocated() / 2**30 if torch.cuda.is_available() else 0
             print(f"step 0: {kw['hidden_states'].shape[1]} image tokens, peak GPU {mem:.1f} GB")
+        window.append(tot)
         if step % 10 == 0 or step == args.steps - 1:
-            log.write(json.dumps({"step": step, "loss": tot, "sec": round(time.time() - t0, 1)}) + "\n")
+            # "loss" = this step; "loss_mean" = mean over the steps since the last line (the
+            # per-step loss swings with the random noise level σ; the mean is what to plot)
+            log.write(json.dumps({"step": step, "loss": tot, "loss_mean": sum(window) / len(window),
+                                  "n": len(window), "steps_total": args.steps,
+                                  "sec": round(time.time() - t0, 1)}) + "\n")
+            window = []
             log.flush()
             print(f"step {step}/{args.steps} loss {tot:.4f} ({time.time() - t0:.0f}s)")
     Flux2KleinPipeline.save_lora_weights(out, transformer_lora_layers=get_peft_model_state_dict(tr))
