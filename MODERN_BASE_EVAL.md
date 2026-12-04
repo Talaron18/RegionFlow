@@ -2571,3 +2571,10 @@ candle 250, umbrella 243, microphone 242, book 234, ball 220, balloon 220, mug 1
 grips fail the 3-fingertip check more often). Poses: raise 666, high 615, chest 269, forward 260,
 side_low 232 (overhead objects only take raised poses, by design). Repose 1,424 / no-repose 618.
 Validation set: pending. Base-4B for arms B / C and training not yet in the offline cache.
+
+**E1b arms B / C — settings smoke (user ran, Claude viewed, 2026-12-04): PASS, frozen.**
+`FLUX.2-klein-base-4B`, 28 steps, guidance 4.0, strength 1.0, no LoRA, on the two E1 smoke
+images (outside the 30): ice axe drawn and gripped in a dark navy glove matching her other glove
+(the prompt now says navy), no seam; alps2 shirt recoloured green with straps, both hands,
+watch and print kept (slightly more saturated than the distilled model). These are the frozen
+settings for arms B and C (`E1B_STEPS`, `E1B_GUIDANCE` in `bench/e1_inpaint.py`).
