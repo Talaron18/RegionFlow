@@ -42,13 +42,16 @@ def ema(values, alpha):
     return out
 
 
+TOTAL = None   # set from --total for logs written before the trainer recorded steps_total
+
+
 def summary(rows):
     """steps done, total, s/step, eta seconds, last smoothed loss, warnings."""
     if not rows:
         return None
     steps = [r["step"] for r in rows]
     loss = [r.get("loss_mean", r["loss"]) for r in rows]
-    total = rows[-1].get("steps_total")
+    total = rows[-1].get("steps_total") or TOTAL
     sps = rows[-1]["sec"] / max(1, steps[-1]) if steps[-1] > 0 else None
     eta = (total - 1 - steps[-1]) * sps if (total and sps) else None
     sm = ema(loss, 0.05)
@@ -142,12 +145,16 @@ def main():
     ap.add_argument("dir", nargs="?", help="the trainer's --out folder (holds train_log.jsonl)")
     ap.add_argument("--every", type=int, default=30, help="seconds between redraws")
     ap.add_argument("--once", action="store_true")
+    ap.add_argument("--total", type=int, default=None,
+                    help="total steps, for logs from before the trainer wrote steps_total")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     if a.self_test:
         return self_test()
     if not a.dir:
         ap.error("give the trainer's --out folder")
+    global TOTAL
+    TOTAL = a.total
     d = Path(a.dir)
     d.mkdir(parents=True, exist_ok=True)
     print(f"watching {d / 'train_log.jsonl'}; open {d / 'live.html'} in a browser (Ctrl-C to stop)")
