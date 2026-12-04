@@ -2591,3 +2591,12 @@ the pre-registered 1024² fits in 24 GB, no fallback. ~30 s per optimiser step (
 3,000 steps ≈ 25 h. Inference ~3.9 s / step (≈ 2 min per image at 28 steps). Sheet (viewed):
 balloon drawn in a raised hand, bottle not drawn — as expected after 5 steps; only the path
 was being tested. Next: full cache, 3,000 steps, the 8-pair sanity check.
+
+**E1b trainer: intermediate checkpoints (added 2026-12-04, during the first run, for later runs
+only).** `--save-every N` writes `ckpt_<step>/` (LoRA + optimiser + RNG state) and `--resume`
+continues from the last one (CPU check: an interrupted-and-resumed tiny run reproduces the
+uninterrupted run exactly). Rule, fixed now: intermediate checkpoints are **diagnostic and for
+resuming only** — they may be viewed (`--sample --lora .../ckpt_N`), and a run may be stopped
+early only for a bug (NaN, the map's colours pasted in ≥ 4/8 validation pairs, R left unchanged
+in ≥ 4/8); the test always uses the final checkpoint, never one picked by its validation sheet.
+The current run (started before this change) saves only at the end and is left to finish.

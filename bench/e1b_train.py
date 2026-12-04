@@ -262,8 +262,26 @@ def train(args):
                          f"joint_attention_dim {tr.config.joint_attention_dim}: wrong text encoder?")
     t0 = time.time()
     window = []                                    # step losses since the last log line
+    start = 0
+    if getattr(args, "resume", False):
+        ck = sorted(out.glob("ckpt_*"), key=lambda p: int(p.name.split("_")[1]))
+        if not ck:
+            raise SystemExit(f"--resume: no ckpt_* in {out}")
+        state = torch.load(ck[-1] / "train_state.pt", weights_only=False)
+        sd = Flux2KleinPipeline.lora_state_dict(str(ck[-1]))
+        sd = sd[0] if isinstance(sd, tuple) else sd
+        sd = {k.removeprefix("transformer."): v for k, v in sd.items()}
+        from peft import set_peft_model_state_dict  # noqa: PLC0415
+        set_peft_model_state_dict(tr, sd)
+        for p in params:
+            p.data = p.data.float()
+        opt.load_state_dict(state["opt"])
+        rng.setstate(state["py_rng"])
+        torch.set_rng_state(state["torch_rng"])
+        start = state["step"] + 1
+        print(f"resumed from {ck[-1]} at step {start}")
     tr.train()
-    for step in range(args.steps):
+    for step in range(start, args.steps):
         opt.zero_grad(set_to_none=True)
         tot = 0.0
         for _ in range(args.accum):
@@ -299,6 +317,12 @@ def train(args):
             window = []
             log.flush()
             print(f"step {step}/{args.steps} loss {tot:.4f} ({time.time() - t0:.0f}s)")
+        if args.save_every and (step + 1) % args.save_every == 0 and step + 1 < args.steps:
+            ck = out / f"ckpt_{step + 1}"
+            Flux2KleinPipeline.save_lora_weights(ck, transformer_lora_layers=get_peft_model_state_dict(tr))
+            torch.save({"step": step, "opt": opt.state_dict(), "py_rng": rng.getstate(),
+                        "torch_rng": torch.get_rng_state()}, ck / "train_state.pt")
+            print(f"checkpoint -> {ck} (diagnostic / resume only; the test uses the final LoRA)")
     Flux2KleinPipeline.save_lora_weights(out, transformer_lora_layers=get_peft_model_state_dict(tr))
     print(f"LoRA -> {out} (final step only, as pre-registered)")
     return tr
@@ -420,7 +444,7 @@ def self_test():
         assert target.shape == (1, h * w, 128)
         args = argparse.Namespace(cache_dir=str(cd), out=str(Path(td) / "lora"), repo="(tiny)",
                                   steps=2, rank=4, lr=1e-3, accum=2, device="cpu",
-                                  grad_ckpt=False, transformer=tiny,
+                                  grad_ckpt=False, transformer=tiny, save_every=1, resume=False,
                                   scheduler=FlowMatchEulerDiscreteScheduler())
         before = {k: v.clone() for k, v in tiny.state_dict().items()}
         tr = train(args)
@@ -447,6 +471,21 @@ def self_test():
             y1 = fresh(timestep=torch.tensor([0.5]), return_dict=False, **kw2)[0]
         assert any("lora" in n for n, _ in fresh.named_parameters()), "LoRA not loaded"
         assert not torch.allclose(y0, y1), "loaded LoRA does not change the output"
+        # checkpoint + resume: ckpt_1 written; resuming to 2 steps from it reproduces the
+        # uninterrupted run's final LoRA (same data order, noise and optimiser state)
+        assert (Path(td) / "lora" / "ckpt_1" / "train_state.pt").exists()
+        final_a = Flux2KleinPipeline.lora_state_dict(str(Path(td) / "lora"))
+        final_a = final_a[0] if isinstance(final_a, tuple) else final_a
+        tiny_b = Flux2Transformer2DModel.from_config(tiny.config)
+        tiny_b.load_state_dict(before)
+        args_b = argparse.Namespace(**{**vars(args), "transformer": tiny_b, "resume": True,
+                                       "save_every": 0})
+        train(args_b)
+        final_b = Flux2KleinPipeline.lora_state_dict(str(Path(td) / "lora"))
+        final_b = final_b[0] if isinstance(final_b, tuple) else final_b
+        diff = max(float((final_a[k].float() - final_b[k].float()).abs().max()) for k in final_a)
+        assert diff < 1e-5, f"resume does not reproduce the run (max diff {diff})"
+        print(f"  checkpoint + resume reproduce the uninterrupted run (max diff {diff:.1e})")
         print(f"  tiny train: {len(lora)} LoRA tensors, base frozen, saved {len(sd)} keys")
     print("SELF-TEST OK")
 
@@ -469,6 +508,10 @@ def main():
     ap.add_argument("--area", type=int, default=AREA)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--limit", type=int, default=0, help="--cache: first N ok samples (smoke)")
+    ap.add_argument("--save-every", type=int, default=0,
+                    help="--train: also save LoRA + optimiser state every N steps (ckpt_<step>/); "
+                         "diagnostic / resume only, the test uses the final LoRA")
+    ap.add_argument("--resume", action="store_true", help="--train: continue from the last ckpt_*")
     ap.add_argument("--n", type=int, default=8, help="--sample: validation pairs")
     ap.add_argument("--offload", action="store_true")
     ap.add_argument("--no-grad-ckpt", dest="grad_ckpt", action="store_false")
