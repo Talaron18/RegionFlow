@@ -2600,3 +2600,14 @@ resuming only** — they may be viewed (`--sample --lora .../ckpt_N`), and a run
 early only for a bug (NaN, the map's colours pasted in ≥ 4/8 validation pairs, R left unchanged
 in ≥ 4/8); the test always uses the final checkpoint, never one picked by its validation sheet.
 The current run (started before this change) saves only at the end and is left to finish.
+
+**E1b trained — training done and sanity check (2026-12-05).** 3,000 steps in 25.3 h (91,155 s),
+final checkpoint only. Loss (per-step, noisy): median ~0.14 over the first 900 steps → ~0.10
+over the last 900; no NaN, no sustained climb. **Validation sanity check (8 held-out rendered
+pairs, test-scale crops, base-4B + LoRA, 28 steps, guidance 4.0), viewed by Claude: PASS by the
+rule fixed before training** — map colours pasted in **0/8** (fail at ≥ 4/8), R left unchanged
+**0/8** (fail at ≥ 4/8). In all 8 the arm takes the map's pose and the object appears in the hand,
+in the prompted colour (a green bottle, not the map's red): bottle raised overhead, mug at the
+chest, two candles held upright, a small bottle and a bottle held low, a book raised, a
+microphone held out. Outputs are close to the rendered targets. These are in-distribution
+renders; the E1b result is the 90-panel sitting on the 30 real cases (arms A / B / C).
