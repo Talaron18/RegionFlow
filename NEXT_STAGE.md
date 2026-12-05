@@ -1,0 +1,366 @@
+# Next stage: two-stage graph editing with a reversible detail flow
+
+Status: **plan, 2026-11-24. Nothing here is built or trained yet.** Evidence behind it is in
+`MODERN_BASE_EVAL.md` (measured) and `RELATED_WORK.md` (prior art). Older plans are in
+`docs/archive/`.
+
+**Objective.** A demo model that works on a small set, used to make the case to the tutor
+(and for compute). It must show that an explicit part graph fixes the failures current
+editors make on multi-person attachment edits. Light, style and scale are later work.
+
+---
+
+## 1. Why: what the evaluation established
+
+| finding | evidence |
+|---|---|
+| Picking the referred instance is solved by segment-then-paste | Sa2VA finds the target 137/151 (RefEdit-Bench), 64/70 (arm T); MIRAGE does the same in-sampler |
+| What remains is attachment: an object that must go to one person's body | arm T, same people: clothing controls pass, attachment fails — klein crop-box 7 vs 0 discordant pairs (registered test met). Qwen plain 6 vs 0, but the registered "pattern holds" test is **not met** on Qwen (owner + anatomy 35% of failures, needs ≥ 50%; reading mixed, post hoc): Qwen's attach failures are mostly preservation (`identity`), not attachment |
+| Failure mode depends on the editor | klein crop-box (user-judged): A 29/45 = 64%, mostly **wrong owner** / invented holder (5/5 invented holders failed). Qwen plain (Claude-judged, user-checked): A 22/45 = 49%, mostly **identity**: right person, redrawn (15/45) |
+| Region rules cannot fix it | paste, crop-box, attribution, erase-then-redraw only keep or cut what the editor drew |
+| Structure given zero-shot is ignored | stick-figure reference: 0/8 with, 0/8 without |
+| Not explained by hand visibility | occluded / low-contrast hand: 9/15 vs 9/15 |
+| VLM judges miss it | our judge missed sibling leakage; MPIE-Bench finds VLM checklists > 0.95 on anatomically broken images |
+
+The common cause, in the user's terms: editors have no notion of **parts** — that a sleeve
+moves with the forearm, a glove with the hand, a handle belongs to the umbrella, and that each
+hand ends one arm of one person. A pose solver gives joints; a segmenter gives instance masks;
+neither gives attachment and ownership. So the condition must combine them.
+
+## 2. The representation: a part graph
+
+The graph is the single source of truth. Nodes:
+
+| node | examples | attributes |
+|---|---|---|
+| instance | `girl_3`, `umbrella_1`, `chair_2` | class, name, appearance code (§3.3) |
+| part | `girl_3.forearm_L`, `girl_3.glove_L`, `girl_3.jacket.sleeve_L`, `umbrella_1.handle` | visible mask (every pixel has exactly one owner, outlines and thin strands included), amodal mask (full extent incl. hidden), cast-shadow mask |
+| joint | `girl_3.wrist_L` | 2D position, visible / hidden |
+
+Edges:
+
+| edge | meaning |
+|---|---|
+| `part_of` | glove_L → hand_L → forearm_L → girl_3; handle → umbrella_1 |
+| `attached_to` | sleeve_L skinned to forearm_L; glove_L to hand_L (moves with it) |
+| `holds` / `rests_on` | girl_3.hand_L holds umbrella_1.handle; cat_1 rests_on girl_3.shoulder_R |
+| `occludes` | girl_2.arm_R in front of girl_3.torso; a property of the **pose**, not the asset: re-derived (renders) or rewritten by the LLM (real images) after every re-pose |
+| side | every paired part carries L / R from the person's own view |
+
+**Rules** checked by a program on any edited graph, before rendering: each person has two arms
+and two hands; each hand ends one arm of one person; a held object touches exactly one hand;
+a part not named by the edit keeps its mask; **a hand that is re-posed while it `holds`
+something must resolve that edge** — the held object moves with the hand, is put down
+(`rests_on` something), is passed to the other hand, or is removed — and the LLM must say
+which (found while drawing E1 case 1, 2026-12-01: raising the pole hand leaves a pole
+standing on its own unless the edit removes it). These rules check G', **not pixels**: they cannot
+catch a third arm drawn inside R (the guitar case). A pixel-side check is needed too; a pose
+estimator run on the output (count arms/hands per person, hand on the object) is the candidate,
+untested — score it before trusting it (habit 1) on the 140 already-judged arm-T outputs (klein
+crop-box + Qwen plain; `anatomy` vs `clean` verdicts are the labels), per domain: pose estimators
+are weaker on illustrations and paintings; use it only where it agrees with the user's verdicts.
+
+**Three views of the same graph**
+
+| view | consumer | why |
+|---|---|---|
+| JSON | the coarse model (LLM/VLM) | reads it and writes edits as code |
+| **map image** | the detail model | part IDs colour-coded per instance + joints, given as extra reference tokens |
+| masks | the compositor | parts the edit does not touch are pasted back from the source |
+
+Map image, not text, for the detail model (research, 2026-11-24): map-as-tokens with a LoRA is
+verified on FLUX (OminiControl: canny, depth, colourization); segmentation maps are learnable
+from ~1k images (ControlNet); text-graph conditioning needed 540k pairs and a GNN for a modest
+gain and does not edit (LAION-SG). No existing label set has attachment edges (LIP/CIHP have
+L/R arms but sleeves inside "upper clothes"; PASCAL-Part has objects).
+
+## 3. The model
+
+**Division of labour (user, 2026-11-26).** Editing — deciding *which* parts change, where an
+object goes, whose hand holds it, how an arm moves — is reasoning and geometry. Language models
+are already good at it; image models are hard to train for it and fail at it (§1). So the
+**language model does all of the editing**, on the graph. The **image model only does what it
+was trained for**: follow a prompt and generate pixels, inside the region the graph says has
+changed. Image models are not taught to edit.
+
+```
+                 ┌──────────────── coarse stage (LLM/VLM) ──────┐
+source image ──► │ parse:  image → part graph G  (+ appearance) │
+instruction  ──► │ edit:   G, instruction → G'  (graph ops)     │
+                 │ check:  rules(G') else reject / retry        │
+                 │ plan:   changed region R = parts(G') Δ G,    │
+                 │         a prompt per region, map(G') in R    │
+                 └──────────────────┬───────────────────────────┘
+                                    │ R, prompts, map(G')
+                 ┌──────────────── detail stage (image model) ──┐
+source image ──► │ generate inside R only, from the prompt      │
+                 │   (+ map(G') as guidance, only if needed)    │ ──► edited image
+                 │ outside R: source pixels, untouched          │
+                 └──────────────────────────────────────────────┘
+```
+
+Consequences:
+- Neighbour changes outside R become impossible by construction: the image model cannot write
+  outside R. **Wrong owner is not impossible** (corrected after E1, 2026-12-02): R puts the
+  edit on the right person, but the inpainter can still leave the object unheld (floating,
+  lying) — E1's recipe arm had 6/30 `wrong_owner`.
+- Identity of the referent outside the edited parts is kept the same way (R excludes the face
+  unless the edit names it). This targets Qwen's main failure.
+- What is left for the image model is drawing a hand holding an umbrella in a region whose
+  shape already says where the arm and hand are. That is ordinary prompted inpainting — the
+  task image models are trained on — not instruction editing.
+- Training the image model becomes optional (§3.2), not the core of the method.
+
+### 3.1 Coarse stage
+- **Edit** (`G, instruction → G'`): an LLM/VLM writes graph operations as code:
+  `attach(umbrella_1.handle, girl_3.hand_L)`, `rotate(girl_3.shoulder_L, ...)`,
+  `recolor(girl_3.jacket, red)`, `place(cat_1, girl_3.shoulder_R)`. A deterministic step
+  redraws the map. Testable on text alone with the 70 arm-T instructions.
+- **Parse** (`image → G`): the hard step on real images. For the demo it is replaced by
+  hand-made graphs on a handful of real cases and by ground truth on renders.
+
+### 3.2 Detail stage
+Order of preference, cheapest first:
+1. **Zero-shot inpainting** with the LLM's region and prompt: `Flux2KleinInpaintPipeline`
+   (in diffusers 0.43) or Qwen's inpaint pipeline. No training.
+2. **Map as guidance, no training**: the map region drawn as an extra reference image, or a
+   pose control where one exists (FLUX.2-dev Fun ControlNet Union has pose; none found for
+   klein).
+3. **LoRA, only if 1–2 draw the wrong structure inside R** (e.g. a third arm inside the
+   region): klein-base-4B, map as an extra reference (OminiControl-style), trained on rendered
+   pairs (§4). Fallback: a ControlNet-style branch.
+
+**Preservation is explicit**: outside R the output is the source, pixel for pixel (every
+graph-based editor found keeps unedited content by masks or compositing, never by
+conditioning alone). A thin feathered border blends R into the source.
+
+### 3.3 Reversibility
+The user's idea: image → sketch → edit sketch → image, one model for parsing, editing and
+generation. What it requires:
+1. **An encoder, trained with the renderer.** Inverting a flow model gives noise, not
+   structure; the sketch must come from a parser trained so that render(parse(x)) ≈ x
+   (TRELLIS also has a separate encoder for its structured latent).
+2. **Appearance codes per node.** A graph says "girl in a yellow jacket", not her face. Each
+   instance/part carries a code from the source image; edits copy codes for untouched nodes.
+3. **Cycle check as a training signal**: parse(render(G)) ≈ G on renders, where G is known.
+
+**Out of the demo's scope (2026-12-01).** Reversibility asks for one model that parses as well
+as generates, which pulls against §3's division of labour, and the demo's objective (§ top)
+does not need it. It is kept as later work (E5), not cut. When it is taken up, it is shown
+first on renders (where G is ground truth); a general real-image parser is later still.
+
+### 3.4 Lessons from the puppet test: move geometry, never move pixels
+
+The user's Bunny Puppet (2026-11-26): one illustration cut into 13 rigid jointed parts. Small
+rotations look fine; past a safe range it breaks, in five ways, all caused by transplanting
+pixels:
+
+| artefact | cause | rule for this design |
+|---|---|---|
+| soft filled patches where a part left (cheek behind the peace sign) | **disocclusion**: those pixels were never drawn | R includes the uncovered area, and it is generated, never filled from neighbours |
+| ghost fragments left behind or dragged along | **ownership errors** at cut lines (outline strokes, hair strands, ribbon tips, shadows) | part masks give every pixel one owner; R is dilated so stray edge pixels are regenerated |
+| wedge gaps / double overlaps at the pivot | **rigid parts**: real shoulders, sleeves, knees bend and fold | R includes a disc around every joint that moved |
+| wrong layer in front | **fixed draw order**; depth order changes with pose | `occludes` is per pose and checked by a rule (§2) |
+| shadow stays, or shading rotates with the part | **lighting baked into pixels** | old and new cast shadows / contact shading are inside R |
+
+Consequences:
+1. This supports §3's division of labour. Moving geometry (the graph) is easy and exact;
+   moving pixels is what fails. The image model is never handed a cut-and-pasted composite to
+   "clean up"; it regenerates R from the source outside R plus prompt (and map). A composite
+   may serve at most as a weak hint.
+2. **Region recipe** (replaces "parts(G') Δ G" in the diagram):
+   `R = dilate( amodal(old parts) ∪ amodal(new parts) ∪ joint discs ∪ old/new shadows )`,
+   feathered at the border. Outside R the output equals the source — "no residue outside R"
+   is checked by program (pixel diff), not by eye.
+3. The failure is a cliff, and its size is measurable before generating anything: the
+   **disoccluded fraction** of R (pixels uncovered by the move and never visible in the
+   source). Report it per case; quality is read against it.
+4. Renders give amodal masks, exact ownership, per-pose depth and per-part shadows for free —
+   exactly what a cut-out lacks — so §4's pairs teach the cases puppets fail on.
+5. A puppet is a cheap generator of E1 inputs: pose a part, take the new footprint, compute R
+   and the disoccluded fraction, then ask the inpainter to fill it.
+
+### 3.5 Lessons from Live2D textures (learn, don't copy)
+
+A Live2D texture atlas (user's example, 2026-12-01) cuts one character into ~80 pieces: most
+of them face (eyes, lids, brows, several mouths, blush) and hair strands; few for the body;
+hands drawn **several times in different poses**; the staff a separate piece.
+
+What it does right, and what we take:
+1. **Pieces are painted in full, hidden parts included** (whole face under the fringe, neck
+   under the chin, sleeve and arm overlapping with margin). The artist solves disocclusion in
+   advance. That is the amodal mask of §2; on renders it is free, on real images the detail
+   model does it on demand by generating R.
+2. **Overlap margins hide seams**: the cuff overlaps the arm. Our dilation of R is the same trick.
+3. **Hands are swapped, not bent**: open, pointing and fist are separate drawings. Hand pose
+   is a discrete state, too hard to deform. For us the hand that holds is generated, never
+   warped.
+4. **Granularity follows what moves**: fine where the rig animates (face, hair), coarse
+   elsewhere.
+
+What we do not copy:
+1. **A fixed rig with parameter ranges.** Live2D moves only within what was drawn (the
+   puppet's safe range); new poses, new objects, and holding need new art. We regenerate
+   R, so a pose is not limited by the drawing.
+2. **Many fixed parts.** Each part is a boundary the detail model would have to respect, and
+   80 of them would burden it. The graph keeps one coarse level (instance → limbs, hands,
+   garments, held objects); finer parts are created only where an edit lands, and the
+   detail model sees the parts inside R, not the whole atlas.
+
+## 4. Training data from 3D assets
+
+Why renders: they give the full graph for free — per-part ID pass, depth, 2D bone projections
+including hidden joints, the scene hierarchy as ownership. The same asset placed several times
+gives same-kind siblings with distinct names; camera moves give overlaps; rigs re-pose easily.
+**Edit pairs are exact**: render, apply one graph op, render again from the same camera;
+everything not edited is identical.
+
+| op | how in Blender |
+|---|---|
+| attach | parent prop to `hand_L` bone (+ pose the arm) |
+| re-pose | rotate shoulder / elbow bones |
+| in-body | swap a clothing material |
+| place | parent an animal to a shoulder / lap |
+
+Pipeline (research, 2026-11-24): Blender **5.2.2 LTS** (user's version; the research looked at
+4.2 docs, and MPFB2 was stated for ≥ 4.2 — compatibility with 5.x to be checked in E0),
+**Cycles (OptiX) headless** —
+EEVEE needs an OpenGL display. Exact IDs from object / material index passes (Cryptomatte is
+anti-aliased; alpha-blended hair drops out). Joints: bone head → `world_to_camera_view`,
+visibility by `scene.ray_cast` against depth. No ready-made pipeline fits: BlenderProc and
+Kubric have no humans; BEDLAM / AGORA / SURREAL are SMPL-based and licence-gated.
+
+Assets (CC0 for anything released): **MPFB2** humans with clothes as separate skinned meshes
+(confirm clothing licence), Quaternius animals, Kenney and Poly Haven props. Avoid for
+release: SMPL-X / AMASS (non-commercial), Mixamo (reported to bar ML training), Ready Player
+Me (CC BY-NC-SA).
+
+Work needed: split clothing into per-part objects/materials, occlusion test for joints,
+`occludes` edges from IDs + depth, L/R naming, a diff mask for shadow changes in "unchanged"
+regions after re-posing.
+
+## 5. Experiments, in order of risk (kill rules fixed before each runs)
+
+**Order (revised 2026-12-01).** E1 comes first: it needs no renders and not even a full graph,
+only a hand-drawn region R and a prompt on the arm-T attach cases that already exist, and it is
+the cheapest step that can confirm or kill the thesis. Renders (E0) are needed only for E1b and
+E5, so E0 waits on E1's result.
+
+| step | question | pass | stop |
+|---|---|---|---|
+| **E1 region + zero-shot inpaint** | on real arm-T attach cases: hand-drawn R (§3.4 recipe) and a prompt; klein inpaint fills R | owner is right by construction, so owner is **not** scored. **Within-R score**: no added/shared limb, object held by the named hand, edit happens, no residue at old footprint / joints (§3.4); read against the disoccluded fraction of R | structure wrong inside R in most cases → E1b (then E0) |
+| E1-abl. where R comes from | same inpainter, same prompt, same cases; R = §3.4 recipe vs (target's instance mask ∪ object footprint) vs (target's bbox ∪ object footprint) — the object footprint is in all three, so the only difference is the part-level shape (hand/arm + joint discs vs whole person); and vs a **VLM-predicted box** (BrushEdit's add path, its own prompt) — the region prior work actually uses | the recipe beats both on the within-R score (below) | no difference → the part graph adds nothing over an MLLM-picked mask (BrushEdit-style, §7); say so |
+| E0 render smoke (only if E1 → E1b) | do IDs, joints (with visibility), graph JSON and one attach pair come out right? | all correct on 1 scene, viewed | IDs or joints wrong → fix before any scale-up |
+| E1b-zero (2026-12-02) | does a layout map given as `image_reference` (no training) make the inpainter draw the object in the named hand? | ≥ 24/30 edit-right, ≤ 7/30 within-R (incl. wrong owner) | rules in MODERN_BASE_EVAL.md "E1b-zero"; not helping → E0 + LoRA once |
+| E1b map guidance / LoRA | does the image model draw the right structure inside R when given map(G')? rendered pairs, held-out scenes | clearly better than E1 without the map | map ignored → ControlNet branch once; if still equal, the image-side route is closed (the LLM side still stands) |
+| E2 copy check (only if E1b trains a LoRA) | does it edit, or copy the source? | edits happen at the rate the pairs demand | copying → change pair design (OminiControl §4.3) |
+| E3 real images | 10–20 arm-T cases with hand-made G' | beats the baselines **given the same hand-drawn R** — klein crop-box cropped to R's bbox and pasted back inside R; Qwen plain (it takes no mask) pasted back inside R — on owner + anatomy + identity, blind-judged by the user; against instruction-only klein crop-box / Qwen plain it is reported as an **upper bound** (oracle structure), not a win | synthetic gains vanish on real → renders premise fails, part-graph idea does not |
+| E4 coarse editor | LLM writes graph ops for the 70 arm-T instructions | ops correct on most, rules catch the rest; **and** where it moves joints, the new joint positions land within a set distance of a hand-placed reference on a small subset (LLMs are weakest at 2D placement) | — |
+| E5 reversibility (later; outside the demo, §3.3) | parse(render(G)) ≈ G on renders; then the full loop | — | — |
+
+**E1 details fixed before the first E1 image is generated** — written 2026-12-01: `MODERN_BASE_EVAL.md`, "E1 — region + zero-shot inpaint" (30 hold cases, four region arms, pass ≥ 24/30 edit-right with ≤ 7/30 within-R failures; E1b if ≥ 15/30). Original spec (in a dated section of
+`MODERN_BASE_EVAL.md`): n (which aimed attach cases); the pass threshold on the within-R score,
+compared only with klein crop-box's rate of `anatomy` + added/shared-limb failures (its `wrong_owner`
+failures are excluded: E1 cannot make them, and counting them would inflate E1's lead); the identity rule (same as
+arm T); the judge — **the user, blind** (my eye missed small face and accessory changes in the
+Qwen sitting). Cases are split into **no re-pose** (the hand is already where the object goes;
+R = hand + object footprint) and **re-pose** (arm moves; larger R, disocclusion), reported
+separately, to locate the §3.4 cliff. In re-pose cases the prompt must say where the arm goes
+(R gives the inpainter an empty region with no layout inside it); an arm drawn in the wrong
+place, or an extra arm, there is the signal for E1b.
+
+**Pipeline facts** (read from the diffusers 0.43.0 source, 2026-12-01; not run):
+`Flux2KleinInpaintPipeline(prompt, image, image_reference, mask_image, strength=0.8,
+padding_mask_crop, guidance_scale=8.0, num_inference_steps=50, ...)`; the docstring examples
+use `FLUX.2-klein-base-9B`; an `is_distilled` config disables CFG. Fixed in E1's section before
+the run: the checkpoint (distilled 4B or base 4B) with its steps and guidance; **`strength=1.0`**
+(0.8 keeps 20% of the source structure in R, so the old arm ghosts through — the puppet
+residue); `padding_mask_crop` (zooms into R like crop-box; fix or test both). `image_reference`
+makes E1b option 2 (map as reference, no training) cheap to try; note its example uses the
+reference for appearance, so a map may be copied as colours rather than read as structure.
+
+Numbers for the other "pass" columns are set when each test set exists, before the run. With
+hand-made G', E1 and E3 do not test the LLM; only E4 does.
+
+## 6. Risks
+
+1. **The LoRA ignores the map** (OminiControl: FLUX "tends to ignore the condition"; our
+   stick-figure test). Mitigation: pairs where ignoring the map costs the loss; no-map
+   baseline; ControlNet-style fallback.
+2. **Sim-to-real.** No published number found for structure transferring from renders to
+   photos for diffusion; LightLab (relighting) found synthetic-only generalizes poorly, real +
+   synthetic best. Mitigation: edit a real source image; mix real reconstruction pairs.
+3. **Parsing real images** is the hardest part; the demo avoids it.
+4. **24 GB for klein-base LoRA with two references** is unverified.
+5. **Re-posing** changes shadows in "unchanged" regions of renders (diff mask).
+6. **Licences** of assets for any released data.
+
+## 7. Closest prior work (to position against)
+
+OminiControl (map as tokens + LoRA on FLUX), ControlNet, PartEdit (learned token per part,
+edits one part), SGEdit (scene graph + masks, per-image fine-tune), LAION-SG / SDXL-SG
+(text scene graphs), Spatial CoT (coordinate layouts in Qwen-Image-Edit), MIRAGE
+(VLM-planned regions), HOI-Edit / MPIE-Bench (interaction and anatomy evaluation).
+**MLLM-planned mask + caption → inpainting** — what a reviewer will say the method "just" is.
+Read 2026-12-01 (BrushEdit paper HTML + repo code, via a summarising fetch; others from
+abstracts/snippets only):
+- **BrushEdit** (arXiv 2412.10316): a VLM (Qwen2-VL default, GPT-4o recommended) picks one of
+  add / remove / local / background / global and a target noun. Mask: remove/local/background →
+  GroundingDINO + SAM on the noun; **add → a VLM-predicted rectangle** (no detector path; on a
+  parse failure it asks the user to draw). Inpainter: BrushNet on SD1.5. Composite: 21×21 blurred
+  mask remapped to 0.5·blur + 0.5, so pixels outside the mask are still 50 % generated (not exact
+  preservation). Benchmarks PIE-Bench / BrushBench / EditBench; no multi-person, referring,
+  body-part or anatomy cases, no failure analysis of the planner.
+- Same family: InstructEdit (ChatGPT + Grounded-SAM + DiffEdit-style), LMD (LLM box layout,
+  generation), RPG (MLLM regional prompts, generation), GenArtist (MLLM agent calling detectors
+  and LaMa / AnyDoor), SmartEdit (MLLM + diffusion trained jointly; SAM only for data),
+  Inst-Inpaint (mask-free removal). All are object- or box-level; none model parts, hidden extents
+  or attachment.
+
+Where we differ, and what E1-abl. must show: for an **add / attach** edit the object does not
+exist yet, so prior work's region is a noun's mask or an LLM-guessed box. Ours is derived from
+the part graph (old ∪ new amodal part footprints ∪ joint discs ∪ shadows), and the source is
+kept exactly outside R. The claim stands only if that R beats a box- or instance-level region
+on attach cases (the bbox ∪ object arm stands for BrushEdit's add path).
+**E1 result (2026-12-02):** the E1-abl. comparison with BrushEdit's VLM box is **void**:
+Qwen2.5-VL answered in `[x1, y1, x2, y2]`, BrushEdit's parser read `[x, y, w, h]`, so the box
+was oversized (MODERN_BASE_EVAL.md, "E1 — failure sort"). The question "does the graph-derived
+region beat a box-level region on attach cases" is still open. What the part-level region did
+show is preservation: 0 `identity` failures vs 9 (instance) and 15 (box) — descriptive, and
+partly by construction since those arms regenerate the whole person. Not found:
+editing through a part graph with attachment edges, or rendered multi-person hand–object edit
+pairs with per-part labels.
+
+## 8. Immediate next step
+
+**Updated 2026-12-05 after E1b trained: KILL.** The map-conditioned LoRA did not beat
+E1b-zero (within-R b = 7 vs c = 3, p = 0.172; MODERN_BASE_EVAL.md "E1b trained — result"):
+it stopped the map being pasted but drew objects in the render look. By the rule, the image
+side is closed and the demo's image model is the zero-shot pipeline (E1b-zero: recipe R +
+layout map, distilled klein-4B). Remaining tests are on the graph / LLM side. Proposed (awaiting the user): **E4** (the LLM
+writes the graph ops and plans R for the arm-T instructions), then E3 on real images with
+E1b-zero as the renderer.
+
+**Updated 2026-12-02 after E1 and E1b-zero** (MODERN_BASE_EVAL.md): a right region alone gets
+11/30; adding a zero-shot layout map gets 18/30 (b = 10 vs c = 3, p = 0.046), with missing and
+unheld objects mostly gone. What is left is mostly the map being copied as paint (7 of the 12
+failures inside R; colours visible in 11/30), and a few real drawing failures (about 5/30). That is what a map-conditioned LoRA trained on rendered pairs should
+fix, so **E0 (render smoke) is next**, then E1b trained on the same 30 cases with the same
+sitting design. Kill rule for the trained step (to be written into its pre-registration): if the
+trained map does not beat E1b-zero on within-R failures (b − c ≥ 4, p ≤ 0.05), the image-side
+route is closed and the demo is the zero-shot pipeline.
+
+(Superseded plan, kept for the record:)
+
+
+E1 (revised 2026-12-01; E0 moved behind it):
+1. Check `Flux2KleinInpaintPipeline` runs on one case in the venv to be used (exists in diffusers
+   0.43.0, source read; arguments above).
+2. Read BrushEdit (and similar MLLM-mask-then-inpaint work) for §7 and for the E1-abl. baseline.
+3. Write E1's dated section in `MODERN_BASE_EVAL.md`: case list (no re-pose / re-pose), how R
+   is drawn by the §3.4 recipe, the instance-mask and bbox ablation regions, prompts, pass and
+   stop numbers, the user as blind judge.
+4. Then run (the user), build blind panels, judge.
+
+E0 (Blender 5.2 + MPFB2, one scene, IDs / depth / joints / graph JSON, one attach pair) is
+built only if E1 sends us to E1b.

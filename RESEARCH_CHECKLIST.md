@@ -1,0 +1,83 @@
+# Research checklist
+
+One line per test: status, result, where the rule and the result are written. Rules are fixed
+before each run (MODERN_BASE_EVAL.md); this file only tracks them. Update it whenever a test
+is pre-registered, run, judged or voided.
+
+Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]` not run (by rule)
+
+## Established before the two-stage plan (MODERN_BASE_EVAL.md, earlier sections)
+- [x] Aiming: Sa2VA finds the referent 137/151 (RefEdit-Bench), 64/70 (arm T). Solved by segment-then-paste.
+- [x] Arm T, klein crop-box (user-judged): attach 29/45 edit-right; attach vs control 8 vs 0 → attachment is the residual.
+- [x] Arm T, Qwen-Image-Edit plain (Claude-judged, user-checked): 22/45; fails mostly on identity.
+- [x] Region rules (paste, crop-box, attribution, erase-then-redraw) cannot fix attachment.
+- [x] Stick-figure / pose reference zero-shot: 0/8 vs 0/8 (structure given zero-shot is ignored).
+- [x] Hand-visibility test: not supported (9/15 vs 9/15).
+- [-] Drag (DragDiffusion): skipped, would not run.
+
+## Two-stage part-graph plan (NEXT_STAGE.md)
+- [x] **E1** region + zero-shot inpaint, 30 hold cases (2026-12-02): **inconclusive** — recipe
+      11/30 edit-right, 13/30 within-R. Recipe region: 0 identity failures (vs 9 inst, 15 bbox).
+- [~] **E1-abl.** recipe vs inst / bbox: inconclusive. **vs VLM box: VOID** (Qwen2.5-VL
+      answered x1,y1,x2,y2; BrushEdit parser reads x,y,w,h → oversized boxes).
+- [-] **E1g** grey reference: not run — only 5 of 19 failures were repaints (rule: ≥ 8).
+- [x] **E1b-zero** layout map via `image_reference` (2026-12-02): **helps, not a pass** —
+      18/30 edit-right, 12/30 within-R, b = 10 vs c = 3 (p = 0.046). 7 of the 12 failures are
+      the map copied as paint. → E0 + LoRA.
+- [x] **E0** render smoke (2026-12-02): `bench/e0_render.py` + `bench/e0_check.py`. MPFB2 works
+      on Blender 5.2.2; user's run (`runs/e0`) passes all checks. Viewing found the pole beside
+      the fist, not in it (the `hold` check only tests contact) → fixed (hand rolled, pole along
+      the knuckle line) + new `grip` check; pair check split into geometry (100% in R) and
+      shading (cast shadows outside R, ~900 px → R must include shadows). Re-rendered by the
+      user with the fix: **all 13 checks pass, viewed — E0 PASSES.** No depth image;
+      synthetic clothes.
+- [x] **Dataset generator** `bench/e1b_gen.py` (2026-12-02): random scenes (2–4 people, 9
+      objects, 5 poses, 30% no-repose, random camera / light) → source, map, target, R, prompt,
+      checks. Tested with the bpy wheel: 7/8 pass (failure: target hand hidden).
+- [x] **E1b trained pre-registered** (MODERN_BASE_EVAL.md "E1b trained"): 2,000 pairs, base-4B
+      LoRA r16, 3,000 steps, final checkpoint; 3 arms (E1b-zero / base no LoRA / base + LoRA),
+      90 panels. Kill: C does not beat E1b-zero → image side closed.
+- [x] **Assets decision**: **v2** = MPFB makehuman_system_assets + 13 Poly Haven HDRIs
+      (`/data/scene`); generator supports it (`--assets pack --hdri-dir`); pack path untested
+      here (site blocked) — the first 50 real samples are the test.
+- [x] v2 gate: after three generator fixes (`b` palm grips, `c` no penetration, `d` shared
+      tolerance), **v2d gate 42/50 = 84% — passed** (viewed: sheet + 12 hands). Balls mostly
+      held from above; mugs ~4% of the data.
+- [x] Training set generated (2026-12-04): **2,042 / 2,400 pass** (mugs 108 ≈ 5%, others 220–271;
+      repose 1,424 / 618). Validation set (60 scenes, `--start 100000`): pending.
+- [x] LoRA trainer `bench/e1b_train.py` (cache / train / sample) + test arms B, C and the 90-panel
+      sitting in `bench/e1_inpaint.py`; CPU-checked on a tiny transformer, not run on the real model.
+- [x] klein-base-4B in cache; settings smoke for arms B / C passed (28 steps, g 4.0), frozen.
+- [x] Trainer smoke (real model): end to end; peak 12.7 GB at 1024²; ~30 s/step → ~25 h for 3,000.
+- [x] Trained 3,000 steps (25 h); validation sanity check **passed**: map colours 0/8, R unchanged 0/8.
+- [x] **E1b trained** blind sitting (2026-12-05; Claude tagged, user checked 8/90): **KILL** —
+      C (base + LoRA) 22/30 edit-right, 8/30 within-R vs A (E1b-zero) 18/30, 12/30; b = 7 vs c = 3,
+      p = 0.172. B (base, no LoRA) 6/30, 24/30. Map colour A 9, B 20, C 3. C's objects mostly
+      render-look (`degraded` 18/22; clean A 13 vs C 4): the error moved from map-pasting to render look.
+      Image side closed; demo = E1b-zero + the graph / LLM side.
+- [-] **E2** copy check: not run — the LoRA is not used (E1b trained killed).
+- [ ] **E3** real images with hand-made G': vs baselines given the same R; vs instruction-only
+      editors reported as an upper bound only.
+- [ ] **E4** coarse editor: LLM writes graph ops for the 70 arm-T instructions; joint placement
+      checked against hand-placed references. Only E4 tests the LLM.
+- [ ] **E5** reversibility (later, outside the demo).
+
+## Open checks and debts
+- [ ] Redo the VLM-box arm with the corner format parsed correctly (only if the BrushEdit
+      comparison is needed for the write-up; the "graph region vs box region" question is open).
+- [ ] Pixel-side pose checker (third-arm detector): score it on the judged arm-T outputs
+      (`anatomy` vs `clean`) per domain before trusting it.
+- [ ] Tag notes in `runs/e1/tags.json` are empty: which arm moves was read from the drawings.
+- [x] MPFB2 asset licence: CC0 (LICENSE.ASSETS.md in the MPFB2 repo; system-assets pack itself still to confirm).
+- [ ] 24 GB enough for klein-base-4B LoRA with two references — unverified.
+
+## Lessons recorded (habits that cost time)
+- Look at a model's raw answers before building on them (VLM box format, E1).
+- Every 2D "touches" check let a non-grip through (E0 pole, E1b sample 31): check grips in 3D.
+- A contact check is not a grip check: look at the hands (E0).
+- The inpainter's reference tokens see the unmasked source (diffusers 0.43.0).
+- A zero-shot map in the source's colour space gets pasted as paint.
+- Training on procedural renders fixes map-pasting but imports the render look into objects;
+  in-distribution validation (0/8) did not predict the real cases.
+- Claude's first-pass judging misses kept old arms (3/90 third arms): check every edited
+  person for a remaining old arm before `clean`.
