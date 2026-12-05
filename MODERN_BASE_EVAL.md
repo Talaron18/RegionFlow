@@ -2628,7 +2628,9 @@ Paired on within-R failure: **C vs A b = 7, c = 3, one-sided sign p = 0.172**; C
 c = 1, p < 0.001. C does not pass (needs ≥ 24/30 and ≤ 7/30) and does not beat A (b − c ≥ 4
 holds, p ≤ 0.05 does not) → **reading: the image-side route is closed; the demo is the
 zero-shot pipeline (E1b-zero) with the graph / LLM side.** No scaled iteration (that branch
-needed C to beat A). Arm A re-judged blind gives the same 18/30 and 12/30 as its first sitting.
+needed C to beat A). Arm A re-judged blind gives the same 18/30 and 12/30 as its first sitting; per case, edit-right
+and within-R agree on 28/30 each (verdict on 21/30; the two within-R flips: army flag
+residue → clean, Rembrandt lantern clean → anatomy), so rater noise is about ±2 cases.
 The user's corrections moved two A panels into within-R failure (0, 83) and one C panel within
 `degraded`; with Claude's first pass alone C vs A would have been weaker, so the KILL does not
 hinge on them.
@@ -2641,10 +2643,10 @@ Descriptive (not a test): the LoRA did what it was trained for — the map is re
 grip are usually right — but the **objects come out in the render look**: 18 of C's 22
 edit-right panels are `degraded` (flags as flat salmon cards on white tubes, umbrella canopies
 as plain plates, a toy guitar, an egg-shaped ball, a block for a camera). `clean` only: A 13,
-C 4; paired, A clean where C is not in 10 cases, the reverse in 1. This is NEXT_STAGE §6 risk 2
-as pre-registered: validation renders looked right (sanity check 0/8 map colours, 0/8 R
-unchanged) and the real cases did not improve significantly — **the rendered-pairs premise
-fails for this use** (procedural props, synthetic look). B's collapse (24/30 failures, map
+C 4; paired, A clean where C is not in 10 cases, the reverse in 1. This touches NEXT_STAGE §6 risk 2:
+validation renders looked right (sanity check 0/8 map colours, 0/8 R unchanged); the real
+cases moved the right way (within-R 8 vs 12, map colour 3 vs 9) but not significantly, and the
+remaining error moved from map-pasting to render-look objects (procedural props, synthetic look). B's collapse (24/30 failures, map
 colour 20/30) shows the undistilled base reads the map even worse zero-shot than the distilled
 model; most of C's gain over B is the LoRA undoing that, not a gain over A.
 

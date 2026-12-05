@@ -53,7 +53,7 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - [x] **E1b trained** blind sitting (2026-12-05; Claude tagged, user checked 8/90): **KILL** —
       C (base + LoRA) 22/30 edit-right, 8/30 within-R vs A (E1b-zero) 18/30, 12/30; b = 7 vs c = 3,
       p = 0.172. B (base, no LoRA) 6/30, 24/30. Map colour A 9, B 20, C 3. C's objects mostly
-      render-look (`degraded` 18/22; clean A 13 vs C 4) → rendered-pairs premise fails here.
+      render-look (`degraded` 18/22; clean A 13 vs C 4): the error moved from map-pasting to render look.
       Image side closed; demo = E1b-zero + the graph / LLM side.
 - [-] **E2** copy check: not run — the LoRA is not used (E1b trained killed).
 - [ ] **E3** real images with hand-made G': vs baselines given the same R; vs instruction-only

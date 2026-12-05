@@ -337,9 +337,9 @@ pairs with per-part labels.
 E1b-zero (within-R b = 7 vs c = 3, p = 0.172; MODERN_BASE_EVAL.md "E1b trained — result"):
 it stopped the map being pasted but drew objects in the render look. By the rule, the image
 side is closed and the demo's image model is the zero-shot pipeline (E1b-zero: recipe R +
-layout map, distilled klein-4B). Remaining tests are on the graph / LLM side: **E4** (the LLM
-writes the graph ops and plans R for the arm-T instructions) is next, then E3 on real images
-with E1b-zero as the renderer.
+layout map, distilled klein-4B). Remaining tests are on the graph / LLM side. Proposed (awaiting the user): **E4** (the LLM
+writes the graph ops and plans R for the arm-T instructions), then E3 on real images with
+E1b-zero as the renderer.
 
 **Updated 2026-12-02 after E1 and E1b-zero** (MODERN_BASE_EVAL.md): a right region alone gets
 11/30; adding a zero-shot layout map gets 18/30 (b = 10 vs c = 3, p = 0.046), with missing and
