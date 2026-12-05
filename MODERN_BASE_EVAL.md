@@ -2611,3 +2611,42 @@ in the prompted colour (a green bottle, not the map's red): bottle raised overhe
 chest, two candles held upright, a small bottle and a bottle held low, a book raised, a
 microphone held out. Outputs are close to the rendered targets. These are in-distribution
 renders; the E1b result is the 90-panel sitting on the 30 real cases (arms A / B / C).
+
+**E1b trained — result (2026-12-05): KILL by the rule fixed before training.** 90-panel blind
+sitting (arms shuffled, key opened only after judging): Claude tagged all 90, the user checked
+and changed 8 (all from `clean` to worse: 3 third arms Claude missed — panels 0, 63, 74 — plus
+a mis-shaped umbrella ×2, extra fingers, a smeared and an incomplete guitar). Scored with
+`python bench/e1_inpaint.py --score --followup e1b`:
+
+| arm | edit-right | within-R fail | map colour | verdicts |
+|---|---|---|---|---|
+| A E1b-zero (klein-4B, 4 steps) | 18/30 | 12/30 | 9/30 | clean 13, degraded 5, anatomy 5, residue 4, no_object 3 |
+| B base-4B, no LoRA | 6/30 | 24/30 | 20/30 | clean 4, degraded 2, anatomy 10, residue 6, no_object 8 |
+| C base-4B + LoRA | 22/30 | 8/30 | 3/30 | clean 4, degraded 18, anatomy 4, no_object 4 |
+
+Paired on within-R failure: **C vs A b = 7, c = 3, one-sided sign p = 0.172**; C vs B b = 17,
+c = 1, p < 0.001. C does not pass (needs ≥ 24/30 and ≤ 7/30) and does not beat A (b − c ≥ 4
+holds, p ≤ 0.05 does not) → **reading: the image-side route is closed; the demo is the
+zero-shot pipeline (E1b-zero) with the graph / LLM side.** No scaled iteration (that branch
+needed C to beat A). Arm A re-judged blind gives the same 18/30 and 12/30 as its first sitting.
+The user's corrections moved two A panels into within-R failure (0, 83) and one C panel within
+`degraded`; with Claude's first pass alone C vs A would have been weaker, so the KILL does not
+hinge on them.
+
+Per domain (edit-right / within-R fail): photo A 10/7, B 3/14, C 13/4 (of 17); painting A 4/3,
+B 1/6, C 5/2 (of 7); illustration A 4/2, B 2/4, C 4/2 (of 6).
+
+Descriptive (not a test): the LoRA did what it was trained for — the map is read as layout
+(map colour 3/30 vs 9/30 for A and 20/30 for the same base model without it) and the arm and
+grip are usually right — but the **objects come out in the render look**: 18 of C's 22
+edit-right panels are `degraded` (flags as flat salmon cards on white tubes, umbrella canopies
+as plain plates, a toy guitar, an egg-shaped ball, a block for a camera). `clean` only: A 13,
+C 4; paired, A clean where C is not in 10 cases, the reverse in 1. This is NEXT_STAGE §6 risk 2
+as pre-registered: validation renders looked right (sanity check 0/8 map colours, 0/8 R
+unchanged) and the real cases did not improve significantly — **the rendered-pairs premise
+fails for this use** (procedural props, synthetic look). B's collapse (24/30 failures, map
+colour 20/30) shows the undistilled base reads the map even worse zero-shot than the distilled
+model; most of C's gain over B is the LoRA undoing that, not a gain over A.
+
+Rater note: Claude's first pass was lenient on extra limbs (missed 3 third arms) and on object
+shape; for later sittings, check every edited person for a kept old arm before calling `clean`.

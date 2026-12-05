@@ -50,8 +50,12 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - [x] klein-base-4B in cache; settings smoke for arms B / C passed (28 steps, g 4.0), frozen.
 - [x] Trainer smoke (real model): end to end; peak 12.7 GB at 1024²; ~30 s/step → ~25 h for 3,000.
 - [x] Trained 3,000 steps (25 h); validation sanity check **passed**: map colours 0/8, R unchanged 0/8.
-- [ ] Arms B and C on the 30 cases, 90-panel blind sitting, score.
-- [ ] **E2** copy check (only if E1b trains a LoRA): does it edit, or copy the source?
+- [x] **E1b trained** blind sitting (2026-12-05; Claude tagged, user checked 8/90): **KILL** —
+      C (base + LoRA) 22/30 edit-right, 8/30 within-R vs A (E1b-zero) 18/30, 12/30; b = 7 vs c = 3,
+      p = 0.172. B (base, no LoRA) 6/30, 24/30. Map colour A 9, B 20, C 3. C's objects mostly
+      render-look (`degraded` 18/22; clean A 13 vs C 4) → rendered-pairs premise fails here.
+      Image side closed; demo = E1b-zero + the graph / LLM side.
+- [-] **E2** copy check: not run — the LoRA is not used (E1b trained killed).
 - [ ] **E3** real images with hand-made G': vs baselines given the same R; vs instruction-only
       editors reported as an upper bound only.
 - [ ] **E4** coarse editor: LLM writes graph ops for the 70 arm-T instructions; joint placement
@@ -73,3 +77,7 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - A contact check is not a grip check: look at the hands (E0).
 - The inpainter's reference tokens see the unmasked source (diffusers 0.43.0).
 - A zero-shot map in the source's colour space gets pasted as paint.
+- Training on procedural renders fixes map-pasting but imports the render look into objects;
+  in-distribution validation (0/8) did not predict the real cases.
+- Claude's first-pass judging misses kept old arms (3/90 third arms): check every edited
+  person for a remaining old arm before `clean`.
