@@ -2652,3 +2652,21 @@ model; most of C's gain over B is the LoRA undoing that, not a gain over A.
 
 Rater note: Claude's first pass was lenient on extra limbs (missed 3 third arms) and on object
 shape; for later sittings, check every edited person for a kept old arm before calling `clean`.
+
+**E1b trained — post-hoc check of map left in the outputs (2026-12-06, after the user saw the
+base model leave the map in place; not a pre-registered test).** Pixel count on the 90 panels:
+for each map layer (grey R, red object, blue arm), the share of that layer's pixels where the
+output is still within 40 (max channel) of the flat map colour, skipping pixels where the
+source already had that colour and 2 px at layer edges. Checked first on known answers: the map
+itself scores 1.00 on every layer in all 30 cases, the source 0.00. Panels where some layer
+is ≥ 10% left: **A 15, B 22, C 6**; ≥ 50% left (most of a layer): **A 8, B 14, C 2**.
+Of B's 22, 18 were already noted "map colour" by eye; the other 4 are a red object drawn in
+the prompted red (army flag, balloon, yama4 flag — viewed: real US flag, real balloon) or the
+grey sky of the Monet (same hit in all three arms). So the base model does leave the map in
+place, wholly or partly, in most of its outputs (it is B's main failure), but the sitting
+already scored it: B is 24/30 within-R failures, and only one B panel counted edit-right
+carries map paint (byern1-ball, `degraded`). Where the scoring was lenient: four map-painted
+panels counted as `degraded` (edit-right) — A 47 and 76, B 65, C 07. Counting map paint as a
+within-R failure (post hoc): A 14, B 25, C 9; edit-right A 16, B 5, C 21; C vs A b = 8, c = 3,
+p = 0.113 — **the reading is unchanged (KILL)**. For any later sitting, fixed now: a panel
+with the map's flat colours visible inside R is `residue`, never `degraded`.
