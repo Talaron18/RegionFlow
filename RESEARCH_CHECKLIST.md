@@ -58,7 +58,8 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - [x] **Arm-fit tagging** of arm A (2026-12-07; Claude, user checked 7/30): fit problems **8 of 24**
       judgeable (join 4, size 4, pose 3), 6 na → ≥ 6 → E1w pre-registered.
 - [ ] **E1w** generate wide (person + R, same map), keep narrow (R): vs A on arm fit and
-      within-R (MODERN_BASE_EVAL.md "E1w"). Code not written yet.
+      within-R (MODERN_BASE_EVAL.md "E1w"). Code: `--followup wide` in `bench/e1_inpaint.py`
+      (CPU-checked with a stub pipeline; not run on the model).
 - [-] **E2** copy check: not run — the LoRA is not used (E1b trained killed).
 - [ ] **E3** real images with hand-made G': vs baselines given the same R; vs instruction-only
       editors reported as an upper bound only.

@@ -30,6 +30,11 @@ rules fixed there before any E1 image). Steps, in order:
     python bench/e1_inpaint.py --generate --followup map_lora --lora <lora dir>
     python bench/e1_inpaint.py --panels --followup e1b          # runs/e1/blind_e1b, 90 panels
     python bench/e1_inpaint.py --score --followup e1b
+    # E1w (MODERN_BASE_EVAL.md "E1w"): generate wide (target's inst region | recipe R, same
+    # map as E1b-zero), keep narrow (recipe R); then a 60-panel sitting with arm A re-judged
+    python bench/e1_inpaint.py --generate --followup wide
+    python bench/e1_inpaint.py --panels --followup wide         # runs/e1/blind_wide, 60 panels
+    python bench/e1_inpaint.py --score --followup wide
 
 Arms (one per region; inpainter, prompt core, seed and crop window shared):
   recipe  dilate(old | new | obj | extra, d)                 the §3.4 recipe
@@ -378,12 +383,14 @@ def layout_map(src: np.ndarray, R: np.ndarray, layers: dict) -> np.ndarray:
 
 
 def inpaint(pipe, src: np.ndarray, R: np.ndarray, win, prompt, steps, guidance, seed=SEED,
-            grey_ref=False, ref_map=None):
+            grey_ref=False, ref_map=None, keep=None):
     """Crop the shared window, inpaint R inside it, paste back; outside R == source.
     The pipeline encodes `image` UNMASKED as reference tokens (diffusers 0.43.0,
     Flux2KleinInpaintPipeline: ref_images = [image_latents_encoded]); grey_ref greys R
     in that image. Outside R nothing changes: latents there are blended from the same
-    image, and composite_exact pastes the true source back."""
+    image, and composite_exact pastes the true source back.
+    keep (E1w): the model inpaints R, but only `keep` (a subset of R) is pasted back;
+    the output equals the source outside `keep`."""
     import torch  # noqa: PLC0415
     from PIL import Image  # noqa: PLC0415
     from flux2_klein_model import model_size  # noqa: PLC0415
@@ -403,6 +410,10 @@ def inpaint(pipe, src: np.ndarray, R: np.ndarray, win, prompt, steps, guidance, 
     gen = src.copy()
     gen[y0:y1, x0:x1] = np.asarray(out.convert("RGB").resize(crop.size, Image.BICUBIC))
     # composite against the TRUE source (feed differs from src only inside R)
+    if keep is not None:
+        if (keep & ~R).any():
+            raise ValueError("keep mask must lie inside the generate mask")
+        return composite_exact(src, gen, keep)
     return composite_exact(src, gen, R)
 
 
@@ -449,6 +460,8 @@ def generate(args):
     if bad:
         raise SystemExit(f"not ready (regions / prompts / VLM): {bad}")
     fu = getattr(args, "followup", None)
+    if fu == "wide":
+        return generate_wide(args, s, regions, prompts, cases)
     if fu in ("map_base", "map_lora"):           # E1b trained arms B / C: base model settings
         s = dict(s, repo=args.repo_base, steps=E1B_STEPS, guidance=E1B_GUIDANCE,
                  lora=args.lora if fu == "map_lora" else None)
@@ -489,6 +502,54 @@ def generate(args):
                                   "script_sha": me}) + "\n")
             log.flush()
             print(f"  {stem(c)} {a}: done")
+
+
+def wide_masks(R_recipe: np.ndarray, R_inst: np.ndarray):
+    """E1w: generate on the target's instance region | recipe R; keep recipe R."""
+    return R_recipe | R_inst, R_recipe
+
+
+def generate_wide(args, s, regions, prompts, cases):
+    """E1w arm W: E1b-zero frozen (settings, prompt + map sentence, the saved map image,
+    window, seed); only the generate mask (person | R) and the keep mask (R) change."""
+    from PIL import Image  # noqa: PLC0415
+    rd, mdir, out = OUT / "regions", OUT / "out_map", OUT / "out_wide"
+    need = [p for c in cases for p in (rd / f"{stem(c)}_recipe.png", rd / f"{stem(c)}_inst.png",
+                                       mdir / f"{stem(c)}_map.png") if not p.exists()]
+    if need:
+        raise SystemExit(f"missing inputs (regions from --regions, maps from E1b-zero): {need[:3]} "
+                         f"... ({len(need)})")
+    pipe = load_pipe(s["repo"], args.offload)
+    out.mkdir(parents=True, exist_ok=True)
+    log = (OUT / "generate_wide.jsonl").open("a")
+    me = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
+    for c in cases:
+        p = out / f"{stem(c)}_recipe.png"
+        if p.exists():
+            continue
+        src = np.asarray(Image.open(c["image"]).convert("RGB"))
+        if not (out / f"{stem(c)}_source.png").exists():
+            Image.fromarray(src).save(out / f"{stem(c)}_source.png")
+        R = np.asarray(Image.open(rd / f"{stem(c)}_recipe.png")) >= 128
+        I = np.asarray(Image.open(rd / f"{stem(c)}_inst.png")) >= 128
+        gen_m, keep_m = wide_masks(R, I)
+        ref_map = np.asarray(Image.open(mdir / f"{stem(c)}_map.png").convert("RGB"))
+        if not (ref_map == layout_map(src, R, load_inputs(c)[1])).all():
+            raise SystemExit(f"{stem(c)}: saved E1b-zero map differs from the recomputed one")
+        win = tuple(regions[c["id"]]["window"])
+        x0, y0, x1, y1 = win
+        if gen_m.sum() != gen_m[y0:y1, x0:x1].sum():
+            raise SystemExit(f"{stem(c)}: generate mask leaves the crop window")
+        prompt = prompt_for(prompts, c["id"], "recipe") + MAP_SUFFIX
+        img = inpaint(pipe, src, gen_m, win, prompt, s["steps"], s["guidance"], ref_map=ref_map,
+                      keep=keep_m)
+        Image.fromarray(img).save(p)
+        Image.fromarray(gen_m.astype(np.uint8) * 255).save(out / f"{stem(c)}_genmask.png")
+        log.write(json.dumps({"id": c["id"], "followup": "wide", "settings": s, "window": win,
+                              "gen_frac": float(gen_m.mean()), "keep_frac": float(keep_m.mean()),
+                              "script_sha": me}) + "\n")
+        log.flush()
+        print(f"  {stem(c)} wide: done (generate {gen_m.sum()} px, keep {keep_m.sum()} px)")
 
 
 # ------------------------------------------------------------ judging ------
@@ -600,6 +661,84 @@ def score_e1b(args):
     (b_ca, c_ca), (b_cb, c_cb) = pair("A"), pair("B")
     print("reading:", e1b_reading(sum(C[i]["ok"] for i in ids), sum(C[i]["within_r_fail"] for i in ids),
                                   b_ca, c_ca, b_cb, c_cb))
+
+
+FIT_LABELS = ("ok", "size", "style", "pose", "join", "na")
+E1W_ARMS = (("A", "out_map"), ("W", "out_wide"))
+
+
+def panels_wide(args):
+    """E1w sitting: arm A (E1b-zero outputs, re-judged) + arm W, 60 panels."""
+    from PIL import Image  # noqa: PLC0415
+    from attach_audit import panel  # noqa: PLC0415
+    cases = {c["id"]: c for c in load_cases()}
+    items = [(cid, arm, OUT / sub / f"{stem(c)}_recipe.png") for cid, c in cases.items()
+             for arm, sub in E1W_ARMS]
+    miss = [str(p) for _, _, p in items if not p.exists()]
+    if miss:
+        raise SystemExit(f"missing outputs: {miss[:3]} ... ({len(miss)})")
+    random.Random(SHUFFLE_SEED + 4).shuffle(items)
+    d = OUT / "blind_wide"
+    d.mkdir(parents=True, exist_ok=True)
+    if (d / "ledger.json").exists():
+        raise SystemExit(f"{d}/ledger.json exists; not overwriting a sitting")
+    ledger, key = [], []
+    for n, (cid, arm, p) in enumerate(items):
+        c = cases[cid]
+        pid = f"panel_{n:04d}"
+        panel(Image.open(c["image"]), Image.open(p), c["target"], c["instruction"]).save(d / f"{pid}.png")
+        ledger.append({"panel": pid, "verdict": None, "limb": None, "fit": None, "notes": "",
+                       "instruction": c["instruction"]})
+        key.append({"panel": pid, "id": cid, "arm": arm})
+    (d / "ledger.json").write_text(json.dumps(ledger, indent=1))
+    (d / "key.json").write_text(json.dumps(key, indent=1))
+    print(f"{len(items)} panels -> {d}; verdict + limb as before, fit = list of {FIT_LABELS}; "
+          f"map paint or a seam at R's border is `residue`; do not open key.json")
+
+
+def fit_ok(fit) -> bool:
+    return list(fit) == ["ok"]
+
+
+def w_reading(b, c, within_w, within_a):
+    """E1w rule (MODERN_BASE_EVAL.md "E1w", fixed before any E1w image)."""
+    gain = b - c >= 4 and sign_p(b, c) <= 0.05
+    if gain and within_w <= within_a + 2:
+        return "generating wide helps: the demo uses W"
+    if gain:
+        return "trade-off, no win (fit better, more failures inside R): keep A"
+    return "drop the whole-instance idea; next work goes to the map encoding"
+
+
+def score_wide(args):
+    d = OUT / "blind_wide"
+    led = {e["panel"]: e for e in json.loads((d / "ledger.json").read_text())}
+    key = json.loads((d / "key.json").read_text())
+    bad = [k["panel"] for k in key if led[k["panel"]]["verdict"] not in VERDICTS
+           or led[k["panel"]]["limb"] not in LIMBS or not led[k["panel"]].get("fit")
+           or any(f not in FIT_LABELS for f in led[k["panel"]]["fit"])]
+    if bad:
+        raise SystemExit(f"panels lacking a valid verdict / limb / fit: {bad[:5]} ({len(bad)})")
+    res = {a: {} for a, _ in E1W_ARMS}
+    for k in key:
+        e = led[k["panel"]]
+        res[k["arm"]][k["id"]] = dict(g_outcome(e["verdict"], e["limb"]), verdict=e["verdict"],
+                                      fit=fit_ok(e["fit"]), labels=e["fit"],
+                                      seam="seam" in e.get("notes", "").lower())
+    ids = [c["id"] for c in load_cases()]
+    for a, _ in E1W_ARMS:
+        r = res[a]
+        print(f"arm {a}: fits {sum(r[i]['fit'] for i in ids)}/30, edit-right "
+              f"{sum(r[i]['ok'] for i in ids)}/30, within-R fail {sum(r[i]['within_r_fail'] for i in ids)}/30, "
+              f"seams {sum(r[i]['seam'] for i in ids)}, labels "
+              f"{dict(Counter(l for i in ids for l in r[i]['labels']))}")
+    W, A = res["W"], res["A"]
+    b = sum(W[i]["fit"] and not A[i]["fit"] for i in ids)
+    c = sum(A[i]["fit"] and not W[i]["fit"] for i in ids)
+    ww, wa = sum(W[i]["within_r_fail"] for i in ids), sum(A[i]["within_r_fail"] for i in ids)
+    print(f"paired on arm fit: W fits & A not b={b}, reverse c={c}, one-sided sign p={sign_p(b, c):.3f}")
+    print(f"within-R failures W {ww} vs A {wa} (W may be at most A + 2)")
+    print("reading:", w_reading(b, c, ww, wa))
 
 
 def panels_followup(args):
@@ -816,6 +955,16 @@ def self_test():
     assert g_outcome("wrong_owner", "moved")["within_r_fail"] and not outcome("wrong_owner", "moved")["within_r_fail"]
     assert g_reading(24, 7, 9, 0).startswith("PASS") and g_reading(10, 16, 0, 0).startswith("copying")
     assert "helped" in g_reading(18, 10, 8, 1) and g_reading(18, 10, 2, 2) == "inconclusive -> E1b"
+    gm, km = wide_masks(R, box_mask((0, 0, 12, 12), (30, 40)))
+    assert (km == R).all() and (gm == (R | box_mask((0, 0, 12, 12), (30, 40)))).all()
+    wide_gen = rng.integers(0, 255, (30, 40, 3), dtype=np.uint8)
+    o = composite_exact(src, wide_gen, km)
+    assert (o[~km] == src[~km]).all() and (o[gm & ~km] == src[gm & ~km]).all()
+    assert fit_ok(["ok"]) and not fit_ok(["ok", "size"]) and not fit_ok(["na"])
+    assert w_reading(6, 0, 12, 12).startswith("generating wide helps")
+    assert w_reading(6, 0, 15, 12).startswith("trade-off")
+    assert w_reading(5, 2, 10, 12).startswith("drop") and w_reading(5, 1, 10, 12).startswith("drop")  # p=0.109
+    assert w_reading(6, 0, 14, 12).startswith("generating")                                        # A + 2 allowed
     print("SELF-TEST OK")
 
 
@@ -835,7 +984,7 @@ def main():
     ap.add_argument("--offload", action="store_true")
     ap.add_argument("--repo-base", default="black-forest-labs/FLUX.2-klein-base-4B")
     ap.add_argument("--lora", default=None, help="LoRA dir for --followup map_lora")
-    ap.add_argument("--followup", choices=("greyref", "map", "map_base", "map_lora", "e1b"),
+    ap.add_argument("--followup", choices=("greyref", "map", "map_base", "map_lora", "e1b", "wide"),
                     help="E1g greyref / E1b-zero map / E1b arms map_base (B), map_lora (C) / e1b sitting")
     a = ap.parse_args()
     if a.self_test:
@@ -853,9 +1002,9 @@ def main():
     elif a.generate:
         generate(a)
     elif a.panels:
-        (panels_e1b(a) if a.followup == "e1b" else panels_followup(a)) if a.followup else panels(a)
+        {"e1b": panels_e1b, "wide": panels_wide}.get(a.followup, panels_followup)(a) if a.followup else panels(a)
     elif a.score:
-        (score_e1b(a) if a.followup == "e1b" else score_followup(a)) if a.followup else score(a)
+        {"e1b": score_e1b, "wide": score_wide}.get(a.followup, score_followup)(a) if a.followup else score(a)
     else:
         ap.print_help()
 
