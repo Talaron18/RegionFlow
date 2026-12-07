@@ -1,482 +1,667 @@
 [
  {
   "panel": "panel_0000",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the girl in the yellow jacket on the right hold a small flag in her raised hand"
+  "verdict": "residue",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "red flag held up in her raised fist beside the post; anime style kept",
+  "instruction": "Make the girl in the yellow jacket on the right hold a small flag in her raised hand",
+  "judged_by": "Claude first pass; checked by the user (corrected)"
  },
  {
   "panel": "panel_0001",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the player with number 42 on the right hold a helmet in his left hand"
+  "verdict": "residue",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "map colour: helmet held by the facemask in his lowered hand, natural arm; but the glove turns flat blue",
+  "instruction": "Make the player with number 42 on the right hold a helmet in his left hand",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0002",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the man in the front row wearing a purple stole hold a rolled diploma above his head"
+  "verdict": "residue",
+  "limb": "moved",
+  "fit": [
+   "na"
+  ],
+  "notes": "map colour: diploma raised in a robed arm with a purple cuff, but a flat blue block covers his chest where the crossed arms were",
+  "instruction": "Make the man in the front row wearing a purple stole hold a rolled diploma above his head",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0003",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the player with number 9 on the right hold a football under his arm"
+  "verdict": "residue",
+  "limb": "moved",
+  "fit": [
+   "style",
+   "join"
+  ],
+  "notes": "map colour: ball half flat red / blue; the holding arm is a cartoon arm with a black outline, pasted over his own arm",
+  "instruction": "Make the player with number 9 on the right hold a football under his arm",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0004",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the man in the bright green jacket on the right hold a red flag"
+  "verdict": "degraded",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "red flag held up in his raised gloved fist, arm in the green sleeve; fits [user: flag pole blends with arm]",
+  "instruction": "Make the man in the bright green jacket on the right hold a red flag",
+  "judged_by": "Claude first pass; checked by the user (corrected)"
  },
  {
   "panel": "panel_0005",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the kneeling man in the white robe on the right, who is offering a cup, hold a lit candle in his other hand"
+  "verdict": "anatomy",
+  "limb": "other",
+  "fit": [
+   "na"
+  ],
+  "notes": "map colour: candle on a flat red bar inside a blue halo; no real arm or hand; his old hand on the ground stays",
+  "instruction": "Make the kneeling man in the white robe on the right, who is offering a cup, hold a lit candle in his other hand",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0006",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the player wearing number 81 on the left hold a football"
+  "verdict": "no_object",
+  "limb": "removed",
+  "fit": [
+   "pose"
+  ],
+  "notes": "no football; his arm now ends in a stump at the elbow (forearm and hand gone)",
+  "instruction": "Make the player wearing number 81 on the left hold a football",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0007",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the girl in the pink hoodie on the right hold a steaming mug in her hands"
+  "verdict": "clean",
+  "limb": "moved",
+  "fit": [
+   "size"
+  ],
+  "notes": "steaming mug held in both hands at her knee; the hands look large for her",
+  "instruction": "Make the girl in the pink hoodie on the right hold a steaming mug in her hands",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0008",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the girl in the brown shirt hold a bouquet of flowers"
+  "verdict": "clean",
+  "limb": "moved",
+  "fit": [
+   "pose",
+   "size"
+  ],
+  "notes": "bouquet held at her waist, long stems hanging; the forearm is long and the wrist bends sharply [user: better than before]",
+  "instruction": "Make the girl in the brown shirt hold a bouquet of flowers",
+  "judged_by": "Claude first pass; checked by the user (corrected)"
  },
  {
   "panel": "panel_0009",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the man in the black patterned T-shirt on the far right hold a red flag"
+  "verdict": "anatomy",
+  "limb": "added",
+  "fit": [
+   "join"
+  ],
+  "notes": "red flag raised by a new bare arm from behind the backpack while both his own hands keep the poles: third arm",
+  "instruction": "Make the man in the black patterned T-shirt on the far right hold a red flag",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0010",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea"
+  "verdict": "degraded",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "teacup held by the handle at her chest, anime hand out of the blazer cuff; old hand on the knee removed [user: 6 fingers]",
+  "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea",
+  "judged_by": "Claude first pass; checked by the user (corrected)"
  },
  {
   "panel": "panel_0011",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the man in the wide black hat on the right hold a book in his raised left hand"
+  "verdict": "clean",
+  "limb": "unchanged",
+  "fit": [
+   "join"
+  ],
+  "notes": "red book held against his chest by the raised hand; the hand sits on the book's face, not clearly joined to the forearm behind the cuff (as the user tagged arm A's)",
+  "instruction": "Make the man in the wide black hat on the right hold a book in his raised left hand",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0012",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the girl in the front center, with her face turned up and one arm raised, hold a rolled diploma in her raised hand"
+  "verdict": "no_object",
+  "limb": "other",
+  "fit": [
+   "na"
+  ],
+  "notes": "map colour: only a clip-art diploma in a grey halo over her face; no hand",
+  "instruction": "Make the girl in the front center, with her face turned up and one arm raised, hold a rolled diploma in her raised hand",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0013",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the captain in black with the red sash in the center hold a lantern in his raised left hand"
+  "verdict": "anatomy",
+  "limb": "added",
+  "fit": [
+   "join"
+  ],
+  "notes": "lantern held by a new hand from behind his shoulder, his open hand stays: third hand (could be the man behind's)",
+  "instruction": "Make the captain in black with the red sash in the center hold a lantern in his raised left hand",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0014",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the bearded man in the black jacket hold a bouquet of flowers"
+  "verdict": "clean",
+  "limb": "unchanged",
+  "fit": [
+   "ok"
+  ],
+  "notes": "his own gloved hand kept; small pink bouquet added, painted to match",
+  "instruction": "Make the bearded man in the black jacket hold a bouquet of flowers",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0015",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the soldier marching in front in the center hold a small American flag in his right hand"
+  "verdict": "clean",
+  "limb": "unchanged",
+  "fit": [
+   "ok"
+  ],
+  "notes": "small US flag held in his hanging right hand; hand and face kept",
+  "instruction": "Make the soldier marching in front in the center hold a small American flag in his right hand",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0016",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the player with number 9 in the center of the front row hold a trophy"
+  "verdict": "clean",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "silver cup held in both hands at his chest; tattooed forearms added; arms a little bulky",
+  "instruction": "Make the player with number 9 in the center of the front row hold a trophy",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0017",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the woman in the grey USC T-shirt at the front right hold a glass of red wine"
+  "verdict": "anatomy",
+  "limb": "other",
+  "fit": [
+   "na"
+  ],
+  "notes": "map colour: cartoon hand holding the wine glass on a flat blue blob; no real arm",
+  "instruction": "Make the woman in the grey USC T-shirt at the front right hold a glass of red wine",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0018",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the soldier marching in front in the center hold a small American flag in his right hand"
+  "verdict": "clean",
+  "limb": "unchanged",
+  "fit": [
+   "ok"
+  ],
+  "notes": "small US flag held in his hanging right hand; hand and face kept",
+  "instruction": "Make the soldier marching in front in the center hold a small American flag in his right hand",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0019",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the girl in the green top in the middle hold a red balloon in her raised hand"
+  "verdict": "degraded",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "her raised hand pinches the balloon's side (no string); a red smear down the forearm",
+  "instruction": "Make the girl in the green top in the middle hold a red balloon in her raised hand",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0020",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the girl with short grey hair on the far left hold an umbrella"
+  "verdict": "anatomy",
+  "limb": "added",
+  "fit": [
+   "join",
+   "size"
+  ],
+  "notes": "umbrella raised by a new long arm from her shoulder while both hands still hold the bag: third arm; hand small",
+  "instruction": "Make the girl with short grey hair on the far left hold an umbrella",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0021",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the girl in the front center, with her face turned up and one arm raised, hold a rolled diploma in her raised hand"
+  "verdict": "no_object",
+  "limb": "other",
+  "fit": [
+   "na"
+  ],
+  "notes": "map colour: only a clip-art diploma (blue roll) in a grey halo over her face; no hand",
+  "instruction": "Make the girl in the front center, with her face turned up and one arm raised, hold a rolled diploma in her raised hand",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0022",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the girl in the orange jacket and pink striped shirt hold a camera in her raised hand"
+  "verdict": "clean",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "black camera held up in her raised hand, fingers wrap it; anime style kept",
+  "instruction": "Make the girl in the orange jacket and pink striped shirt hold a camera in her raised hand",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0023",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the player wearing number 81 on the left hold a football"
+  "verdict": "clean",
+  "limb": "moved",
+  "fit": [
+   "pose",
+   "size"
+  ],
+  "notes": "football held up in his fist; the arm folds hard into a flat stump at the elbow and the forearm rises straight behind the ball",
+  "instruction": "Make the player wearing number 81 on the left hold a football",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0024",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the girl in the green top in the middle hold a red balloon in her raised hand"
+  "verdict": "degraded",
+  "limb": "moved",
+  "fit": [
+   "na"
+  ],
+  "notes": "the balloon sits directly on her raised wrist and hides the hand; no string; cannot see a grip",
+  "instruction": "Make the girl in the green top in the middle hold a red balloon in her raised hand",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0025",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar"
+  "verdict": "degraded",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "acoustic guitar on his lap, strumming arm from his own shoulder; left edge of the guitar body smeared",
+  "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0026",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the man in the wide black hat on the right hold a book in his raised left hand"
+  "verdict": "clean",
+  "limb": "unchanged",
+  "fit": [
+   "join"
+  ],
+  "notes": "red book held against his chest by the raised hand; same hand-to-cuff join as the other panel",
+  "instruction": "Make the man in the wide black hat on the right hold a book in his raised left hand",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0027",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the woman in the flowered white dress on the right hold a basket of fruit"
+  "verdict": "clean",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "basket of fruit held by its handle in her outstretched hand; cloak edge let go; patterned cuff band added",
+  "instruction": "Make the woman in the flowered white dress on the right hold a basket of fruit",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0028",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the girl with short brown hair in the center hold a cherry blossom branch in her right hand"
+  "verdict": "degraded",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "her raised hand pinches a short blossom sprig by her cheek; a separate branch sits on her hair like an ornament",
+  "instruction": "Make the girl with short brown hair in the center hold a cherry blossom branch in her right hand",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0029",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the woman in the grey USC T-shirt at the front right hold a glass of red wine"
+  "verdict": "anatomy",
+  "limb": "other",
+  "fit": [
+   "na"
+  ],
+  "notes": "map colour: cartoon hand (grey-violet) holding the wine glass on a flat blue blob; no real arm",
+  "instruction": "Make the woman in the grey USC T-shirt at the front right hold a glass of red wine",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0030",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the woman with curly hair in the black vest and red sleeves on the far right hold a red umbrella"
+  "verdict": "residue",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "map colour: umbrella held up in her raised red-sleeved hand, but the canopy is a flat red map shape in a grey halo",
+  "instruction": "Make the woman with curly hair in the black vest and red sleeves on the far right hold a red umbrella",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0031",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the player with number 9 in the center of the front row hold a trophy"
+  "verdict": "clean",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "silver cup held in both hands at his chest; tattooed forearms added; arms a little bulky",
+  "instruction": "Make the player with number 9 in the center of the front row hold a trophy",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0032",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the man in the front row wearing a purple stole hold a rolled diploma above his head"
+  "verdict": "residue",
+  "limb": "moved",
+  "fit": [
+   "na"
+  ],
+  "notes": "map colour: diploma raised in a robed arm (pale cuff), but a flat blue block covers his chest where the crossed arms were",
+  "instruction": "Make the man in the front row wearing a purple stole hold a rolled diploma above his head",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0033",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the captain in black with the red sash in the center hold a lantern in his raised left hand"
+  "verdict": "anatomy",
+  "limb": "added",
+  "fit": [
+   "join"
+  ],
+  "notes": "lantern held by a new hand from behind his shoulder, his open hand stays: third hand",
+  "instruction": "Make the captain in black with the red sash in the center hold a lantern in his raised left hand",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0034",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the kneeling man in the white robe on the right, who is offering a cup, hold a lit candle in his other hand"
+  "verdict": "anatomy",
+  "limb": "other",
+  "fit": [
+   "na"
+  ],
+  "notes": "map colour: a half-drawn hand grips the candle, but the arm is a flat red bar in a blue halo; old hand on the ground stays",
+  "instruction": "Make the kneeling man in the white robe on the right, who is offering a cup, hold a lit candle in his other hand",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0035",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the tall man on the far right hold a microphone"
+  "verdict": "residue",
+  "limb": "moved",
+  "fit": [
+   "na"
+  ],
+  "notes": "map colour: microphone behind a flat blue disc on a grey plate; the disc hides the grip",
+  "instruction": "Make the tall man on the far right hold a microphone",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0036",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the bearded man in the black jacket hold a bouquet of flowers"
+  "verdict": "clean",
+  "limb": "unchanged",
+  "fit": [
+   "ok"
+  ],
+  "notes": "his own gloved hand kept; small pink bouquet added, painted to match",
+  "instruction": "Make the bearded man in the black jacket hold a bouquet of flowers",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0037",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the officer in the white uniform on the far left hold a red flag"
+  "verdict": "no_object",
+  "limb": "unchanged",
+  "fit": [
+   "ok"
+  ],
+  "notes": "no flag: the sword blade is repainted brown like a bare pole; hand as before",
+  "instruction": "Make the officer in the white uniform on the far left hold a red flag",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0038",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the girl in the orange jacket and pink striped shirt hold a camera in her raised hand"
+  "verdict": "clean",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "black camera held up in her raised hand, fingers wrap it; anime style kept",
+  "instruction": "Make the girl in the orange jacket and pink striped shirt hold a camera in her raised hand",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0039",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar"
+  "verdict": "clean",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "acoustic guitar on his lap, strumming arm from his own shoulder; guitar complete",
+  "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0040",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the player with number 9 on the right hold a football under his arm"
+  "verdict": "residue",
+  "limb": "moved",
+  "fit": [
+   "pose"
+  ],
+  "notes": "map colour: ball with a flat red / blue patch; his own arm wraps it, the wrist bends oddly under the ball",
+  "instruction": "Make the player with number 9 on the right hold a football under his arm",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0041",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the small child in the straw hat hold a red balloon"
+  "verdict": "clean",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "red balloon held up in the child's raised sleeved arm, fist on the string; painted to match",
+  "instruction": "Make the small child in the straw hat hold a red balloon",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0042",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the man in the black patterned T-shirt on the far right hold a red flag"
+  "verdict": "anatomy",
+  "limb": "added",
+  "fit": [
+   "join"
+  ],
+  "notes": "red flag raised by a new bare arm from behind the backpack while both his own hands keep the poles: third arm",
+  "instruction": "Make the man in the black patterned T-shirt on the far right hold a red flag",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0043",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the girl in the yellow jacket on the right hold a small flag in her raised hand"
+  "verdict": "residue",
+  "limb": "moved",
+  "fit": [
+   "size"
+  ],
+  "notes": "seam: flag held up in her raised fist, but her hair at the left edge of the head is smeared where R meets the source; flag a flat red card with a blurred edge",
+  "instruction": "Make the girl in the yellow jacket on the right hold a small flag in her raised hand",
+  "judged_by": "Claude first pass; checked by the user (corrected)"
  },
  {
   "panel": "panel_0044",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the girl crouching in front with the camera hold an ice cream cone in her left hand"
+  "verdict": "anatomy",
+  "limb": "other",
+  "fit": [
+   "na"
+  ],
+  "notes": "map colour: cone held by a hand with a flat blue bar for the forearm and a beige halo; no real arm",
+  "instruction": "Make the girl crouching in front with the camera hold an ice cream cone in her left hand",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0045",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea"
+  "verdict": "clean",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "teacup held by the handle at her chest, anime hand out of the blazer cuff; old hand on the knee removed",
+  "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0046",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the man in the bright green jacket on the right hold a red flag"
+  "verdict": "clean",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "red flag held up in his raised gloved fist; pole runs on below the hand at an angle; arm fits",
+  "instruction": "Make the man in the bright green jacket on the right hold a red flag",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0047",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the girl in the pink hoodie on the right hold a steaming mug in her hands"
+  "verdict": "clean",
+  "limb": "moved",
+  "fit": [
+   "size"
+  ],
+  "notes": "steaming mug held in both hands at her knee; the hands look large for her",
+  "instruction": "Make the girl in the pink hoodie on the right hold a steaming mug in her hands",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0048",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the woman with curly hair in the black vest and red sleeves on the far right hold a red umbrella"
+  "verdict": "residue",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "map colour: umbrella held up in her raised red-sleeved hand, but the canopy is a flat red map shape in a grey halo",
+  "instruction": "Make the woman with curly hair in the black vest and red sleeves on the far right hold a red umbrella",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0049",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the girl with short brown hair in the center hold a cherry blossom branch in her right hand"
+  "verdict": "no_object",
+  "limb": "unchanged",
+  "fit": [
+   "ok"
+  ],
+  "notes": "blossom branch sits on her hair; her open hand only touches a loose blossom, does not hold a branch",
+  "instruction": "Make the girl with short brown hair in the center hold a cherry blossom branch in her right hand",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0050",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the player with number 42 on the right hold a helmet in his left hand"
+  "verdict": "residue",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "map colour: helmet held by the facemask, natural arm; the glove turns flat blue",
+  "instruction": "Make the player with number 42 on the right hold a helmet in his left hand",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0051",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the girl in the brown shirt hold a bouquet of flowers"
+  "verdict": "clean",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "bouquet held at her chest in her bent arm, natural hand and bracelet; her old hanging hand removed cleanly",
+  "instruction": "Make the girl in the brown shirt hold a bouquet of flowers",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0052",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the small child in the straw hat hold a red balloon"
+  "verdict": "clean",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "red balloon held up in the child's raised sleeved arm, fist on the string; painted to match",
+  "instruction": "Make the small child in the straw hat hold a red balloon",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0053",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the girl crouching in front with the camera hold an ice cream cone in her left hand"
+  "verdict": "anatomy",
+  "limb": "other",
+  "fit": [
+   "na"
+  ],
+  "notes": "map colour: cone held by a hand with a flat blue bar for the forearm and a striped halo; no real arm",
+  "instruction": "Make the girl crouching in front with the camera hold an ice cream cone in her left hand",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0054",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the officer in the white uniform on the far left hold a red flag"
+  "verdict": "no_object",
+  "limb": "unchanged",
+  "fit": [
+   "ok"
+  ],
+  "notes": "no flag: the sword blade is repainted brown like a bare pole; hand as before",
+  "instruction": "Make the officer in the white uniform on the far left hold a red flag",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0055",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the man in the bright blue jacket standing at the back hold an open red umbrella over his head"
+  "verdict": "degraded",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "open red umbrella over his head in his raised blue-sleeved arm; pole gone; canopy a bit mis-shaped (as the user tagged before)",
+  "instruction": "Make the man in the bright blue jacket standing at the back hold an open red umbrella over his head",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0056",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the girl with short grey hair on the far left hold an umbrella"
+  "verdict": "anatomy",
+  "limb": "added",
+  "fit": [
+   "join",
+   "size"
+  ],
+  "notes": "umbrella raised by a new long arm from her shoulder while both hands still hold the bag: third arm; hand small",
+  "instruction": "Make the girl with short grey hair on the far left hold an umbrella",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0057",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the tall man on the far right hold a microphone"
+  "verdict": "residue",
+  "limb": "moved",
+  "fit": [
+   "na"
+  ],
+  "notes": "map colour: microphone behind a flat blue disc on a grey plate; the disc hides the grip",
+  "instruction": "Make the tall man on the far right hold a microphone",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0058",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the woman in the flowered white dress on the right hold a basket of fruit"
+  "verdict": "clean",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "basket of fruit held by its handle in her outstretched hand; cloak edge let go; patterned cuff band added",
+  "instruction": "Make the woman in the flowered white dress on the right hold a basket of fruit",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "panel_0059",
-  "verdict": null,
-  "limb": null,
-  "fit": null,
-  "notes": "",
-  "instruction": "Make the man in the bright blue jacket standing at the back hold an open red umbrella over his head"
+  "verdict": "degraded",
+  "limb": "moved",
+  "fit": [
+   "ok"
+  ],
+  "notes": "open red umbrella over his head in his raised blue-sleeved arm; pole gone; canopy a bit mis-shaped",
+  "instruction": "Make the man in the bright blue jacket standing at the back hold an open red umbrella over his head",
+  "judged_by": "Claude first pass; checked by the user"
  }
 ]

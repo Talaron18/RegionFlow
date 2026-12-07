@@ -35,6 +35,13 @@ rules fixed there before any E1 image). Steps, in order:
     python bench/e1_inpaint.py --generate --followup wide
     python bench/e1_inpaint.py --panels --followup wide         # runs/e1/blind_wide, 60 panels
     python bench/e1_inpaint.py --score --followup wide
+    # E1m (map encoding, MODERN_BASE_EVAL.md "E1m"): everything frozen to E1b-zero except the
+    # map; arm O = outline map (3-px blue / red outlines inside R, no grey), arm G = grey
+    # reference + the E1b-zero filled map; then one 90-panel sitting with arm A = E1b-zero
+    python bench/e1_inpaint.py --generate --followup outline    # runs/e1/out_outline
+    python bench/e1_inpaint.py --generate --followup greymap     # runs/e1/out_greymap
+    python bench/e1_inpaint.py --panels --followup e1m          # runs/e1/blind_e1m, 90 panels
+    python bench/e1_inpaint.py --score --followup e1m
 
 Arms (one per region; inpainter, prompt core, seed and crop window shared):
   recipe  dilate(old | new | obj | extra, d)                 the §3.4 recipe
@@ -382,6 +389,23 @@ def layout_map(src: np.ndarray, R: np.ndarray, layers: dict) -> np.ndarray:
     return out
 
 
+OUTLINE_SUFFIX = (" The second image is a layout guide: the blue outline marks where the person's "
+                  "arm and hand go, the red outline marks where the object goes, held in that "
+                  "hand. The outlines are guides only: do not draw them.")
+
+
+def outline_map(src: np.ndarray, R: np.ndarray, layers: dict, width: int = 3) -> np.ndarray:
+    """E1m arm O map: the source; inside R only, `width`-px outlines (not fills) of the object
+    (red) and new arm / hand (blue, drawn last) layers. Outline = layer & R minus its erosion."""
+    out = src.copy()
+    z = np.zeros(R.shape, bool)
+    for name, col in (("obj", MAP_OBJ), ("new", MAP_ARM)):
+        m = layers.get(name, z) & R
+        edge = m & disk_dilate(~m, width)        # erosion by a disk of radius `width`: m minus it
+        out[edge] = col
+    return out
+
+
 def inpaint(pipe, src: np.ndarray, R: np.ndarray, win, prompt, steps, guidance, seed=SEED,
             grey_ref=False, ref_map=None, keep=None):
     """Crop the shared window, inpaint R inside it, paste back; outside R == source.
@@ -462,6 +486,8 @@ def generate(args):
     fu = getattr(args, "followup", None)
     if fu == "wide":
         return generate_wide(args, s, regions, prompts, cases)
+    if fu in ("outline", "greymap"):
+        return generate_e1m(args, s, regions, prompts, cases, fu)
     if fu in ("map_base", "map_lora"):           # E1b trained arms B / C: base model settings
         s = dict(s, repo=args.repo_base, steps=E1B_STEPS, guidance=E1B_GUIDANCE,
                  lora=args.lora if fu == "map_lora" else None)
@@ -550,6 +576,47 @@ def generate_wide(args, s, regions, prompts, cases):
                               "script_sha": me}) + "\n")
         log.flush()
         print(f"  {stem(c)} wide: done (generate {gen_m.sum()} px, keep {keep_m.sum()} px)")
+
+
+def generate_e1m(args, s, regions, prompts, cases, fu):
+    """E1m arms O (outline) / G (greymap): E1b-zero frozen (settings, recipe R, window, prompt,
+    seed); only the map image (and, for G, the greyed reference) changes."""
+    from PIL import Image  # noqa: PLC0415
+    rd, mdir, out = OUT / "regions", OUT / "out_map", OUT / f"out_{fu}"
+    need = [p for c in cases for p in (rd / f"{stem(c)}_recipe.png", mdir / f"{stem(c)}_map.png")
+            if not p.exists()]
+    if need:
+        raise SystemExit(f"missing inputs (regions from --regions, maps from E1b-zero): {need[:3]} "
+                         f"... ({len(need)})")
+    pipe = load_pipe(s["repo"], args.offload)
+    out.mkdir(parents=True, exist_ok=True)
+    log = (OUT / f"generate_{fu}.jsonl").open("a")
+    me = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
+    for c in cases:
+        p = out / f"{stem(c)}_recipe.png"
+        if p.exists():
+            continue
+        src, layers = load_inputs(c)[:2]
+        if not (out / f"{stem(c)}_source.png").exists():
+            Image.fromarray(src).save(out / f"{stem(c)}_source.png")
+        R = np.asarray(Image.open(rd / f"{stem(c)}_recipe.png")) >= 128
+        win = tuple(regions[c["id"]]["window"])
+        prompt = prompt_for(prompts, c["id"], "recipe")
+        if fu == "outline":
+            ref_map, prompt = outline_map(src, R, layers), prompt + OUTLINE_SUFFIX
+            Image.fromarray(ref_map).save(out / f"{stem(c)}_map.png")
+        else:
+            ref_map = np.asarray(Image.open(mdir / f"{stem(c)}_map.png").convert("RGB"))
+            if not (ref_map == layout_map(src, R, layers)).all():
+                raise SystemExit(f"{stem(c)}: saved E1b-zero map differs from the recomputed one")
+            prompt += MAP_SUFFIX
+        img = inpaint(pipe, src, R, win, prompt, s["steps"], s["guidance"],
+                      grey_ref=fu == "greymap", ref_map=ref_map)
+        Image.fromarray(img).save(p)
+        log.write(json.dumps({"id": c["id"], "followup": fu, "settings": s, "window": win,
+                              "script_sha": me}) + "\n")
+        log.flush()
+        print(f"  {stem(c)} {fu}: done")
 
 
 # ------------------------------------------------------------ judging ------
@@ -741,6 +808,85 @@ def score_wide(args):
     print("reading:", w_reading(b, c, ww, wa))
 
 
+E1M_ARMS = (("A", "out_map"), ("O", "out_outline"), ("G", "out_greymap"))
+
+
+def panels_e1m(args):
+    """E1m sitting: arm A (E1b-zero outputs, re-judged) + arms O and G, 90 panels."""
+    from PIL import Image  # noqa: PLC0415
+    from attach_audit import panel  # noqa: PLC0415
+    cases = {c["id"]: c for c in load_cases()}
+    items = [(cid, arm, OUT / sub / f"{stem(c)}_recipe.png") for cid, c in cases.items()
+             for arm, sub in E1M_ARMS]
+    miss = [str(p) for _, _, p in items if not p.exists()]
+    if miss:
+        raise SystemExit(f"missing outputs: {miss[:3]} ... ({len(miss)})")
+    random.Random(SHUFFLE_SEED + 5).shuffle(items)
+    d = OUT / "blind_e1m"
+    d.mkdir(parents=True, exist_ok=True)
+    if (d / "ledger.json").exists():
+        raise SystemExit(f"{d}/ledger.json exists; not overwriting a sitting")
+    ledger, key = [], []
+    for n, (cid, arm, p) in enumerate(items):
+        c = cases[cid]
+        pid = f"panel_{n:04d}"
+        panel(Image.open(c["image"]), Image.open(p), c["target"], c["instruction"]).save(d / f"{pid}.png")
+        ledger.append({"panel": pid, "verdict": None, "limb": None, "fit": None, "notes": "",
+                       "instruction": c["instruction"]})
+        key.append({"panel": pid, "id": cid, "arm": arm})
+    (d / "ledger.json").write_text(json.dumps(ledger, indent=1))
+    (d / "key.json").write_text(json.dumps(key, indent=1))
+    print(f"{len(items)} panels -> {d}; verdict + limb as before, fit = list of {FIT_LABELS}; "
+          f"write `map colour` in notes if map paint / outlines show in R; do not open key.json")
+
+
+def m2_reading(b, c, edit_right_arm, edit_right_A):
+    """E1m rule (MODERN_BASE_EVAL.md "E1m"), applied per arm against E1b-zero (arm A)."""
+    if b - c >= 4 and sign_p(b, c) <= 0.05 and edit_right_arm >= edit_right_A - 2:
+        return "beats E1b-zero: adopt it"
+    return "does not beat E1b-zero"
+
+
+def score_e1m(args):
+    d = OUT / "blind_e1m"
+    led = {e["panel"]: e for e in json.loads((d / "ledger.json").read_text())}
+    key = json.loads((d / "key.json").read_text())
+    bad = [k["panel"] for k in key if led[k["panel"]]["verdict"] not in VERDICTS
+           or led[k["panel"]]["limb"] not in LIMBS or not led[k["panel"]].get("fit")
+           or any(f not in FIT_LABELS for f in led[k["panel"]]["fit"])]
+    if bad:
+        raise SystemExit(f"panels lacking a valid verdict / limb / fit: {bad[:5]} ({len(bad)})")
+    res = {a: {} for a, _ in E1M_ARMS}
+    for k in key:
+        e = led[k["panel"]]
+        res[k["arm"]][k["id"]] = dict(g_outcome(e["verdict"], e["limb"]), verdict=e["verdict"],
+                                      fit=fit_ok(e["fit"]),
+                                      copied="map colour" in e.get("notes", "").lower())
+    ids = [c["id"] for c in load_cases()]
+    er = {a: sum(res[a][i]["ok"] for i in ids) for a, _ in E1M_ARMS}
+    for a, _ in E1M_ARMS:
+        r = res[a]
+        print(f"arm {a}: edit-right {er[a]}/30, within-R fail {sum(r[i]['within_r_fail'] for i in ids)}/30, "
+              f"map colour {sum(r[i]['copied'] for i in ids)}, fits {sum(r[i]['fit'] for i in ids)}/30")
+    A, adopt = res["A"], []
+    for a in ("O", "G"):
+        r = res[a]
+        b = sum(not r[i]["within_r_fail"] and A[i]["within_r_fail"] for i in ids)
+        c = sum(r[i]["within_r_fail"] and not A[i]["within_r_fail"] for i in ids)
+        rd = m2_reading(b, c, er[a], er["A"])
+        adopt.append(rd.startswith("beats"))
+        print(f"{a} vs A paired on within-R: {a} right & A wrong b={b}, reverse c={c}, "
+              f"one-sided sign p={sign_p(b, c):.3f}")
+        print(f"reading {a}:", f"{a} {rd}")
+    if not any(adopt):
+        print("map-encoding route closed: the demo keeps E1b-zero")
+    elif all(adopt):
+        wo, wg = (sum(res[a][i]["within_r_fail"] for i in ids) for a in ("O", "G"))
+        pick = "O" if wo < wg else "G"
+        print(f"both beat E1b-zero: adopt the one with fewer within-R failures (tie: G, no model "
+              f"change) -> {pick} (within-R fail O {wo}, G {wg})")
+
+
 def panels_followup(args):
     """Follow-up sitting (E1g greyref / E1b-zero map): the 30 E1 recipe outputs and the 30
     follow-up recipe outputs, shuffled together and judged afresh in one sitting."""
@@ -904,6 +1050,41 @@ def score(args):
 
 
 # ------------------------------------------------------------ self-test ----
+def _e1m_stub_check(src, R, lm, om):
+    """inpaint() with a fake torch / model_size / pipe: arm G hands the pipeline the GREYED image
+    and the filled map; arm O the untouched source and the outline map."""
+    import types  # noqa: PLC0415
+    from PIL import Image  # noqa: PLC0415
+    seen = {}
+
+    class FakePipe:
+        def __call__(self, **kw):
+            seen.update(kw)
+            return types.SimpleNamespace(images=[Image.fromarray(np.zeros((kw["height"], kw["width"], 3),
+                                                                           np.uint8))])
+    tm = types.ModuleType("torch")
+    tm.Generator = lambda dev: types.SimpleNamespace(manual_seed=lambda s: s)
+    fm = types.ModuleType("flux2_klein_model")
+    fm.model_size = lambda w, h, area=None: (w, h)
+    saved = {k: sys.modules.get(k) for k in ("torch", "flux2_klein_model")}
+    sys.modules.update(torch=tm, flux2_klein_model=fm)
+    try:
+        win = (2, 2, 38, 28)
+        x0, y0, x1, y1 = win
+        for grey, ref, want_img in ((True, lm, grey_inside(src, R)), (False, om, src)):
+            seen.clear()
+            inpaint(FakePipe(), src, R, win, "p", 4, 1.0, grey_ref=grey, ref_map=ref)
+            assert (np.asarray(seen["image"]) == want_img[y0:y1, x0:x1]).all(), grey
+            assert (np.asarray(seen["image_reference"]) == ref[y0:y1, x0:x1]).all(), grey
+            assert (np.asarray(seen["mask_image"]) > 0).sum() == R[y0:y1, x0:x1].sum()
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                sys.modules.pop(k, None)
+            else:
+                sys.modules[k] = v
+
+
 def self_test():
     rng = np.random.default_rng(0)
     m = rng.random((40, 50)) > 0.97
@@ -965,6 +1146,30 @@ def self_test():
     assert w_reading(6, 0, 15, 12).startswith("trade-off")
     assert w_reading(5, 2, 10, 12).startswith("drop") and w_reading(5, 1, 10, 12).startswith("drop")  # p=0.109
     assert w_reading(6, 0, 14, 12).startswith("generating")                                        # A + 2 allowed
+    Lo = {"obj": box_mask((12, 8, 20, 20), (30, 40)), "new": box_mask((14, 10, 28, 24), (30, 40))}
+    om = outline_map(src, R, Lo)
+    assert om.shape == src.shape and (om[~R] == src[~R]).all()
+    new_in = Lo["new"] & R
+    inner = ~disk_dilate(~new_in, 3)                     # erosion of the new layer inside R
+    assert inner.any() and (om[inner & ~(Lo["obj"] & R)] == src[inner & ~(Lo["obj"] & R)]).all()
+    assert tuple(om[10, 28 - 1]) == MAP_ARM and tuple(om[24 - 1, 20]) == MAP_ARM   # outline px: blue
+    assert tuple(om[17, 22]) == tuple(src[17, 22])       # interior of the filled layer: source
+    assert tuple(om[9, 13]) == MAP_OBJ and tuple(om[9, 16]) == MAP_OBJ             # obj outline: red
+    oo = outline_map(src, R, {"obj": Lo["obj"]})
+    assert tuple(oo[14, 15]) == tuple(src[14, 15]) and tuple(oo[8, 15]) == MAP_OBJ   # obj alone: edge red, interior source
+    onedge = np.zeros(R.shape, bool)
+    for nm in ("obj", "new"):
+        mm = Lo[nm] & R
+        onedge |= mm & disk_dilate(~mm, 3)
+    assert (om[R & ~onedge] == src[R & ~onedge]).all()   # R pixels off every outline == source
+    assert ((om != src).any(-1) & ~onedge).sum() == 0
+    assert (outline_map(src, R, {}) == src).all()
+    assert m2_reading(6, 0, 20, 20).endswith("adopt it") and m2_reading(6, 0, 20, 20).startswith("beats")
+    assert m2_reading(5, 1, 20, 20) == "does not beat E1b-zero"                    # p = 0.109
+    assert m2_reading(6, 0, 17, 20) == "does not beat E1b-zero"                    # edit-right drop of 3
+    assert m2_reading(6, 0, 18, 20).startswith("beats")                            # drop of 2 allowed
+    assert m2_reading(5, 1, 20, 20).startswith("does not") and m2_reading(5, 0, 20, 20).startswith("beats") and m2_reading(4, 0, 20, 20).startswith("does not")
+    _e1m_stub_check(src, R, lm, om)
     print("SELF-TEST OK")
 
 
@@ -984,8 +1189,10 @@ def main():
     ap.add_argument("--offload", action="store_true")
     ap.add_argument("--repo-base", default="black-forest-labs/FLUX.2-klein-base-4B")
     ap.add_argument("--lora", default=None, help="LoRA dir for --followup map_lora")
-    ap.add_argument("--followup", choices=("greyref", "map", "map_base", "map_lora", "e1b", "wide"),
-                    help="E1g greyref / E1b-zero map / E1b arms map_base (B), map_lora (C) / e1b sitting")
+    ap.add_argument("--followup", choices=("greyref", "map", "map_base", "map_lora", "e1b", "wide",
+                                                       "outline", "greymap", "e1m"),
+                    help="E1g greyref / E1b-zero map / E1b arms map_base (B), map_lora (C) / e1b "
+                         "sitting / E1m arms outline (O), greymap (G) / e1m sitting")
     a = ap.parse_args()
     if a.self_test:
         self_test()
@@ -1002,9 +1209,9 @@ def main():
     elif a.generate:
         generate(a)
     elif a.panels:
-        {"e1b": panels_e1b, "wide": panels_wide}.get(a.followup, panels_followup)(a) if a.followup else panels(a)
+        {"e1b": panels_e1b, "wide": panels_wide, "e1m": panels_e1m}.get(a.followup, panels_followup)(a) if a.followup else panels(a)
     elif a.score:
-        {"e1b": score_e1b, "wide": score_wide}.get(a.followup, score_followup)(a) if a.followup else score(a)
+        {"e1b": score_e1b, "wide": score_wide, "e1m": score_e1m}.get(a.followup, score_followup)(a) if a.followup else score(a)
     else:
         ap.print_help()
 
