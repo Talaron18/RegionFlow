@@ -2775,3 +2775,48 @@ after.
 | both adopt | adopt the one with fewer within-R failures (tie: G, no model change) |
 
 Reported, not tested: map colour per arm, fits, kept-old-arm count (limb `added`) per arm.
+
+## E4 — coarse editor, text side (rule written before any E4 answer, 2026-12-08)
+
+**Question.** Can an LLM, given a part graph and the instruction, write the graph operations
+for the edit (NEXT_STAGE §3.1)? This is the first test of the LLM half of the plan; E1–E1w
+only tested the image half with hand-drawn regions.
+
+**Harness** `bench/e4_editor.py` (CPU self-test: parser, rule checker, thresholds, graph
+building on all 70 cases; no model run here).
+- Cases: the 70 arm-T cases (32 hold, 13 wear, 6 on-body, 19 recolour). Graph per case, built
+  by program: every person (target + siblings) with parts head, torso, upper_arm / forearm /
+  hand L / R, `holds` (always empty: the data has no holding information), person bboxes;
+  person ids shuffled deterministically. Text only.
+- **Target given** (decided 2026-12-08): aiming is solved upstream (Sa2VA 64/70 on arm T),
+  and a text graph has no appearance to resolve "the man in the blue jacket", so the prompt
+  names the target id. `--pick-target` exists but is not part of this test.
+- Ops (fixed): add, attach, place, release, pose (raise / lower / forward / across / bend),
+  recolor. One fenced JSON block required; anything else is a parse failure. A deterministic
+  rule checker flags impossible sequences.
+- Model: `Qwen/Qwen2.5-7B-Instruct`, greedy, max 400 new tokens (`--run`). One run, no prompt
+  tuning on these cases.
+
+**Judging** (`--sheet` → `runs/e4/sheet.json`): Claude first, the user checks. `ops_ok` = the
+ops would produce the instructed edit: the right object added, attached / placed on the
+target, on the hand or part the instruction names (either hand if it names none), an arm pose
+consistent with the instruction ("raised", "above his head", "over his head" → raise; held at
+the chest / lap → forward or bend; no pose op needed when the hand need not move), a recolour on
+the named garment with the named colour, and nothing else changed. `release` cannot be scored
+(no holds in the graph). A case counts only if parsed with no rule violations and `ops_ok`.
+
+| ops_ok (of 70) | reading |
+|---|---|
+| ≥ 56 | **coarse editor passes** → E3 (real images, the full two-stage pipeline) |
+| 42–55 | partial: one revision of the prompt / op set, pre-registered before it runs |
+| < 42 | **the LLM side fails as specified** |
+
+Reported, not tested: the hold subset (32) separately, parse failures, rule violations.
+
+**Placement subset** (`--placement`, `--ref-sheet`, `--score-placement`): the first 20 E1 hold
+cases; `Qwen/Qwen2.5-VL-7B-Instruct` with the image gives the target's holding wrist after the
+edit as {"wrist": [x, y]} in the stated (resized) image size, parsed strictly (format errors =
+failures; raw answers logged). Reference: the user clicks the wrist in original pixels
+(`runs/e4/wrist_ref.json`), **before** seeing any VLM answer. Pass: error ≤ 0.15 × target box
+height in ≥ 15/20; otherwise joint placement needs another source (e.g. the layout from E1's
+hand-drawn `new` layer stays manual for the demo).

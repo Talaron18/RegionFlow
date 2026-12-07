@@ -65,8 +65,9 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - [-] **E2** copy check: not run — the LoRA is not used (E1b trained killed).
 - [ ] **E3** real images with hand-made G': vs baselines given the same R; vs instruction-only
       editors reported as an upper bound only.
-- [ ] **E4** coarse editor: LLM writes graph ops for the 70 arm-T instructions; joint placement
-      checked against hand-placed references. Only E4 tests the LLM.
+- [ ] **E4** coarse editor: LLM writes graph ops for the 70 arm-T instructions (target given);
+      ops_ok ≥ 56 pass, < 42 fail; placement subset 20 (wrist ≤ 0.15 × box height in ≥ 15).
+      Pre-registered 2026-12-08 (MODERN_BASE_EVAL.md "E4"); `bench/e4_editor.py` CPU-checked; to run.
 - [ ] **E5** reversibility (later, outside the demo).
 
 ## Open checks and debts
