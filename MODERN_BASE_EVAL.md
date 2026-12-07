@@ -2846,3 +2846,8 @@ Everything else unchanged.
 `Qwen3.8-27B-UD-Q4_K_M.gguf` on llama-server (`--jinja --reasoning off`, ctx 32768, KV cache
 q8_0), alias `qwen38-27b-official`; temperature 0. Reasoning is off, so the 8192-token budget
 is not needed; the answer is parsed as for the other models.
+
+**E4 — a fourth answerer, added after the first three were judged (2026-12-08, the user):**
+DeepSeek through its API (`--tag deepseek`), same prompts and settings. Added post hoc, so it
+is **descriptive only**: it does not change the E4 reading (already set by the pre-registered
+three) and is judged the same way, blind to model.
