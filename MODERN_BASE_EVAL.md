@@ -2820,3 +2820,18 @@ failures; raw answers logged). Reference: the user clicks the wrist in original 
 (`runs/e4/wrist_ref.json`), **before** seeing any VLM answer. Pass: error ≤ 0.15 × target box
 height in ≥ 15/20; otherwise joint placement needs another source (e.g. the layout from E1's
 hand-drawn `new` layer stays manual for the demo).
+
+**E4 — amendment before any answer (2026-12-08, the user): three answerers.** A 7B model may be
+too weak to judge the idea, so E4 is run with three models at different levels, same prompts
+(target given), same op set, same judging, one run each, no prompt tuning:
+- `qwen25_7b`: Qwen2.5-7B-Instruct, transformers, greedy, 400 new tokens;
+- `qwen_27b`: the user's unsloth Qwen 27B GGUF via llama-server (OpenAI-style API, temperature
+  0, 8192 new tokens so a thinking model can finish; `<think>` blocks are stripped before parsing);
+- `sonnet`: Claude Sonnet run as a subagent at medium effort, answering the 70 dumped prompts
+  (`--dump-prompts`) one by one with only the prompt text in view (no image, no repository
+  files, no other answers), imported with `--import-answers`.
+Each answer set gets its own sheet and its own reading by the table above. **The coarse editor
+passes if at least one answerer passes**; the demo then uses the smallest passing model.
+Reported: the three ops_ok counts side by side, and the hold subset per model. If only Sonnet
+passes, the reading says so ("passes with a frontier model only"), since the demo would then
+depend on an API model.
