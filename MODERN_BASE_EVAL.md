@@ -2831,7 +2831,8 @@ too weak to judge the idea, so E4 is run with three models at different levels, 
   (`--dump-prompts`) one by one with only the prompt text in view (no image, no repository
   files, no other answers), imported with `--import-answers`.
 Each answer set gets its own sheet and its own reading by the table above. **The coarse editor
-passes if at least one answerer passes**; the demo then uses the smallest passing model.
-Reported: the three ops_ok counts side by side, and the hold subset per model. If only Sonnet
-passes, the reading says so ("passes with a frontier model only"), since the demo would then
-depend on an API model.
+passes if at least one answerer passes**; the demo uses the best-scoring passing model, API
+models included (the user, 2026-12-08: high-level LLMs / VLMs are easy to reach through APIs,
+so depending on one is acceptable). Reported: the three ops_ok counts side by side, and the
+hold subset per model. (This sentence was revised while the Sonnet answers were being written
+and before any answer was read or scored; the procedure and thresholds did not change.)
