@@ -2744,3 +2744,34 @@ consistency: arm A's fit labels in this blind sitting match the separate fit tag
 Note: A's within-R count here (15) is higher than in the E1b sitting (12): the rule of
 2026-12-06 (map paint = `residue`, not `degraded`) now applies, and the user's checks this time
 added panel 0 (yama4 hair smear) as residue.
+
+## E1m — map encoding (rule written before any E1m image, 2026-12-08)
+
+**Question.** E1b-zero's remaining failures inside R are mostly the map pasted as paint and old
+arms kept beside new ones (E1w: generating wider does not change them). Does changing only how
+the layout is given fix either, without training?
+
+**Arms** (everything else frozen to E1b-zero = arm A: distilled klein-4B with `settings.json`,
+recipe R, crop window, recipe prompt, seed 0; code `--followup outline / greymap / e1m` in
+`bench/e1_inpaint.py`, CPU-checked with a stub pipeline, not run on the model):
+- **O outline map:** reference = the source with 3-px outlines (no fills) of the new arm / hand
+  (blue) and the object (red) inside R; no grey; prompt suffix `OUTLINE_SUFFIX` (outlines are
+  guides, do not draw them). Targets map paint.
+- **G grey reference + map:** the E1b-zero filled map unchanged, MAP_SUFFIX, and R greyed in the
+  image passed as `image` (E1g's change). Targets kept old arms (the old arm is no longer in
+  the reference).
+
+**Sitting.** 90 panels (A re-judged, O, G; shuffled, seed SHUFFLE_SEED + 5), verdict + limb +
+fit labels; map paint and seams = `residue`; Claude tags first, the user checks, key opened
+after.
+
+**Readings** (per arm, paired with A on within-R failure):
+
+| result | reading |
+|---|---|
+| b − c ≥ 4, one-sided sign p ≤ 0.05, and edit-right ≥ A's − 2 | the arm beats E1b-zero: adopt it |
+| otherwise | the arm does not beat E1b-zero |
+| neither adopts | **map-encoding route closed**: the demo keeps E1b-zero as is |
+| both adopt | adopt the one with fewer within-R failures (tie: G, no model change) |
+
+Reported, not tested: map colour per arm, fits, kept-old-arm count (limb `added`) per arm.

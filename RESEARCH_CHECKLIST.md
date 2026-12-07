@@ -60,6 +60,8 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - [x] **E1w** generate wide (person ∪ R, same map), keep narrow (R) (2026-12-08; Claude tagged,
       user checked 5/60): **drop** — arm fits W 15 vs A 16 (b = 1, c = 2, p = 0.875), within-R
       15 vs 15; 21/30 pairs near-identical. Next: map encoding.
+- [ ] **E1m** map encoding: O outline map / G grey reference + filled map vs A (MODERN_BASE_EVAL.md
+      "E1m"). Code ready (`--followup outline`, `greymap`, `e1m`), CPU-checked; to run.
 - [-] **E2** copy check: not run — the LoRA is not used (E1b trained killed).
 - [ ] **E3** real images with hand-made G': vs baselines given the same R; vs instruction-only
       editors reported as an upper bound only.
