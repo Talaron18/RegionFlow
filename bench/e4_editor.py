@@ -365,7 +365,7 @@ def gen_transformers(model_id):
 
 def gen_openai(base_url, model_id):
     key = os.environ.get("E4_API_KEY")   # optional for a local llama.cpp / vLLM server
-    if not key and not re.match(r"https?://(localhost|127\.0\.0\.1)", base_url):
+    if not key and not re.match(r"https?://(localhost|127\.0\.0\.1|host\.docker\.internal)", base_url):
         raise SystemExit("set E4_API_KEY in the environment (the key is never read from args or logged)")
     url = base_url.rstrip("/") + "/chat/completions"
 
