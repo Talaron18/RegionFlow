@@ -55,6 +55,10 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       p = 0.172. B (base, no LoRA) 6/30, 24/30. Map colour A 9, B 20, C 3. C's objects mostly
       render-look (`degraded` 18/22; clean A 13 vs C 4): the error moved from map-pasting to render look.
       Image side closed; demo = E1b-zero + the graph / LLM side.
+- [x] **Arm-fit tagging** of arm A (2026-12-07; Claude, user checked 7/30): fit problems **8 of 24**
+      judgeable (join 4, size 4, pose 3), 6 na → ≥ 6 → E1w pre-registered.
+- [ ] **E1w** generate wide (person + R, same map), keep narrow (R): vs A on arm fit and
+      within-R (MODERN_BASE_EVAL.md "E1w"). Code not written yet.
 - [-] **E2** copy check: not run — the LoRA is not used (E1b trained killed).
 - [ ] **E3** real images with hand-made G': vs baselines given the same R; vs instruction-only
       editors reported as an upper bound only.

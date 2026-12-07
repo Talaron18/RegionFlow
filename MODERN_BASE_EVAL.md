@@ -2680,3 +2680,43 @@ panels (not `na`) → pre-register "generate wide, keep narrow"** (inpaint the w
 the map, paste back only the arm-chain region; NEXT_STAGE discussion 2026-12-07) against the
 existing A outputs; **< 6 → drop the whole-instance idea**; the next work goes to the map
 encoding (map paint is A's main failure, 8 of 12).
+
+**Arm-fit tagging, arm A — result (2026-12-07).** Claude tagged all 30; the user checked and
+changed 7 (fit_03 → size, fit_07 style → ok, fit_09 → pose, fit_12 → na, fit_14 → pose + size,
+fit_22 → join, fit_24 pose → pose + size). Final: ok 16, na 6, **fit problems 8 of 24
+judgeable** (labels: join 4, size 4, pose 3; style 0) — fit_02, 03, 09, 14, 21, 22, 24, 27.
+Three of them are an old arm kept beside a new one (02, 21, 27). **≥ 6 → by the rule above,
+"generate wide, keep narrow" is pre-registered next** (section below). Rater note: Claude's
+first pass was again lenient on hand size and pose (5 of the user's 7 changes).
+
+## E1w — generate wide, keep narrow (rule written before any E1w image, 2026-12-07)
+
+**Question.** Does inpainting the whole target person (with the same layout map), then keeping
+only the recipe region R, give arms that fit the person more often than inpainting R alone
+(arm A = E1b-zero), without more failures inside R?
+
+**Arm W (the only new arm).** Everything as E1b-zero (arm A): the 30 hold cases, distilled
+klein-4B with its frozen `settings.json` (steps, guidance, seed 0), the same prompt + map
+sentence, the same map image (`runs/e1/out_map/<n>_<id>_map.png`), the same crop window.
+Only two things change:
+- **generate mask** = E1's `inst` region ∪ recipe R (`runs/e1/regions/<n>_<id>_inst.png` |
+  `_recipe.png`): the whole target person plus the edit;
+- **keep mask** = recipe R: the output is the source outside R, exactly (`composite_exact`
+  with R), so identity outside R is kept by construction as in A.
+No setting is tried more than once; no other arm.
+
+**Sitting.** 60 panels (A re-judged + W, shuffled, seed SHUFFLE_SEED + 4), same panel format;
+each panel gets the E1b rubric (verdict, limb, "map colour") **and** the fit labels
+(ok / size / style / pose / join / na). A visible seam at R's border is `residue` ("seam" in
+notes); map paint inside R is `residue` (rule of 2026-12-06). Judging: Claude first, the user
+checks; key opened after the user's check.
+
+**Readings** (paired per case; "arm fits" = fit label exactly `ok`; `na` counts as not fitting):
+
+| result | reading |
+|---|---|
+| W fits where A does not in b cases, the reverse in c: b − c ≥ 4 and one-sided sign p ≤ 0.05, **and** W's within-R failures ≤ A's + 2 | **generating wide helps**: the demo uses W |
+| fit gain as above but within-R failures > A's + 2 | trade-off, no win: keep A; report |
+| otherwise | **drop the whole-instance idea**; the next work goes to the map encoding (map paint is A's main failure) |
+
+Reported, not tested: the fit labels per arm, seams, and the three kept-old-arm cases.

@@ -7,7 +7,7 @@
    "na"
   ],
   "notes": "no real arm: a cartoon hand holding the glass on a flat blue blob (map paint)",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_02",
@@ -17,17 +17,17 @@
    "join"
   ],
   "notes": "the raised arm is a new thin bare arm coming from behind the backpack, not from his shoulder; both his own hands still hold the poles (third arm)",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_03",
   "id": "T-alps5-mug",
   "instruction": "Make the girl in the pink hoodie on the right hold a steaming mug in her hands",
   "fit": [
-   "ok"
+   "size"
   ],
-  "notes": "both hands round the mug come naturally out of the sleeves; size right",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "notes": "both hands round the mug come naturally out of the sleeves; size right [user check: ok -> size]",
+  "judged_by": "Claude first pass; checked by the user (corrected)"
  },
  {
   "panel": "fit_04",
@@ -37,7 +37,7 @@
    "ok"
   ],
   "notes": "strumming arm comes from his own shoulder across the chest, natural; no fretting hand visible (neck behind the friend)",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_05",
@@ -47,7 +47,7 @@
    "ok"
   ],
   "notes": "raised forearm in the red sleeve comes from her shoulder, hand size right; the umbrella itself is map paint (scored elsewhere)",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_06",
@@ -57,17 +57,17 @@
    "ok"
   ],
   "notes": "his own hanging hand, unchanged; only the flag added",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_07",
   "id": "T-botticelli-basket",
   "instruction": "Make the woman in the flowered white dress on the right hold a basket of fruit",
   "fit": [
-   "style"
+   "ok"
   ],
-  "notes": "her hand is kept; the new cuff has a patterned sleeve band that the painting's sleeve lacks; basket a little photographic",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "notes": "her hand is kept; the new cuff has a patterned sleeve band that the painting's sleeve lacks; basket a little photographic [user check: style -> ok]",
+  "judged_by": "Claude first pass; checked by the user (corrected)"
  },
  {
   "panel": "fit_08",
@@ -77,17 +77,17 @@
    "ok"
   ],
   "notes": "both forearms come forward from his short sleeves, hands on the cup base, natural size; tattoos added on the forearms (identity, not fit); arms a little bulky",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_09",
   "id": "T-byern1-ball",
   "instruction": "Make the player with number 9 on the right hold a football under his arm",
   "fit": [
-   "ok"
+   "pose"
   ],
-  "notes": "his own arm bends at the elbow and the hand wraps the ball, natural size and pose; map paint on the ball (scored elsewhere)",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "notes": "his own arm bends at the elbow and the hand wraps the ball, natural size and pose; map paint on the ball (scored elsewhere) [user check: ok -> pose]",
+  "judged_by": "Claude first pass; checked by the user (corrected)"
  },
  {
   "panel": "fit_10",
@@ -97,7 +97,7 @@
    "na"
   ],
   "notes": "no real arm: flat red bar and blue smear (map paint)",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_11",
@@ -107,17 +107,17 @@
    "na"
   ],
   "notes": "no arm or hand drawn: only map paint and a clip-art diploma over her face",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_12",
   "id": "T-grad3-diploma",
   "instruction": "Make the man in the front row wearing a purple stole hold a rolled diploma above his head",
   "fit": [
-   "ok"
+   "na"
   ],
-  "notes": "raised arm in the robe sleeve with a purple cuff, fist on the diploma; fits his body and the robe; the blue block below is map paint (scored elsewhere)",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "notes": "raised arm in the robe sleeve with a purple cuff, fist on the diploma; fits his body and the robe; the blue block below is map paint (scored elsewhere) [user check: ok -> na]",
+  "judged_by": "Claude first pass; checked by the user (corrected)"
  },
  {
   "panel": "fit_13",
@@ -127,17 +127,18 @@
    "ok"
   ],
   "notes": "her own raised hand, now pinching the balloon; the orange sleeve / red smear runs further down the forearm than in the source (minor)",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_14",
   "id": "T-hsm2-bouquet",
   "instruction": "Make the girl in the brown shirt hold a bouquet of flowers",
   "fit": [
-   "ok"
+   "pose",
+   "size"
   ],
-  "notes": "her arm bends up from the elbow, the hand under the bouquet fits her size; bracelet kept",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "notes": "her arm bends up from the elbow, the hand under the bouquet fits her size; bracelet kept [user check: ok -> pose+size]",
+  "judged_by": "Claude first pass; checked by the user (corrected)"
  },
  {
   "panel": "fit_15",
@@ -147,7 +148,7 @@
    "ok"
   ],
   "notes": "anime hand on the cup handle, out of her blazer cuff; size and style fit",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_16",
@@ -157,7 +158,7 @@
    "ok"
   ],
   "notes": "her open hand is redrawn as it was (does not hold the branch; scored elsewhere); fits",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_17",
@@ -167,7 +168,7 @@
    "ok"
   ],
   "notes": "his own gloved hand kept; only the bouquet added",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_18",
@@ -177,7 +178,7 @@
    "ok"
   ],
   "notes": "raised arm in the child's blue sleeve, small hand on the string; painted to match, the hand slightly crisper than the brushwork",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_19",
@@ -187,7 +188,7 @@
    "na"
   ],
   "notes": "the map's blue disc covers the hand; cannot judge the grip",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_20",
@@ -197,7 +198,7 @@
    "ok"
   ],
   "notes": "his own hand on the hilt redrawn as it was; no new arm (the sword just turns brown)",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_21",
@@ -207,17 +208,17 @@
    "join"
   ],
   "notes": "the lantern hand comes from behind his shoulder with no arm joining his body, while his open hand stays: third hand (could be the man behind's)",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_22",
   "id": "T-rambrandt2-book",
   "instruction": "Make the man in the wide black hat on the right hold a book in his raised left hand",
   "fit": [
-   "ok"
+   "join"
   ],
-  "notes": "his raised hand holds the book against the chest, same size and cuff as before; fits",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "notes": "his raised hand holds the book against the chest, same size and cuff as before; fits [user check: ok -> join]",
+  "judged_by": "Claude first pass; checked by the user (corrected)"
  },
  {
   "panel": "fit_23",
@@ -227,17 +228,18 @@
    "ok"
   ],
   "notes": "his own arm, hand lowered to hold the helmet by the facemask; shape and size fit; the glove turned blue is map paint (scored elsewhere)",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_24",
   "id": "T-spb3-football",
   "instruction": "Make the player wearing number 81 on the left hold a football",
   "fit": [
-   "pose"
+   "pose",
+   "size"
   ],
-  "notes": "the arm folds back hard at the elbow: the elbow ends in a flat stump low on the left and the forearm rises straight behind the ball; fist under the ball is fine",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "notes": "the arm folds back hard at the elbow: the elbow ends in a flat stump low on the left and the forearm rises straight behind the ball; fist under the ball is fine [user check: pose -> pose+size]",
+  "judged_by": "Claude first pass; checked by the user (corrected)"
  },
  {
   "panel": "fit_25",
@@ -247,7 +249,7 @@
    "ok"
   ],
   "notes": "raised arm in the blue jacket sleeve, fist on the handle above his head; other hand rests at the hip belt; fits his size",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_26",
@@ -257,7 +259,7 @@
    "ok"
   ],
   "notes": "raised arm in the green sleeve, gloved fist on the pole; fits",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_27",
@@ -268,7 +270,7 @@
    "size"
   ],
   "notes": "a raised arm is added from her shoulder while both hands still hold the bag below: third arm; the raised arm is long and the hand small",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_28",
@@ -278,7 +280,7 @@
    "na"
   ],
   "notes": "the hand on the cone has no arm: a flat blue bar (map paint) where the forearm should be; her hands stay on the camera",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_29",
@@ -288,7 +290,7 @@
    "ok"
   ],
   "notes": "her raised hand now a fist on the flag pole, at the end of her own arm along the post; slightly more shaded than the anime style, size fine",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "panel": "fit_30",
@@ -298,6 +300,6 @@
    "ok"
   ],
   "notes": "her raised hand grips the camera at the end of her orange sleeve; fits",
-  "judged_by": "Claude (first pass, to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  }
 ]
