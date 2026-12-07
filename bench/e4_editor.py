@@ -39,6 +39,7 @@ import os
 import random
 import re
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -377,8 +378,11 @@ def gen_openai(base_url, model_id):
         if key:
             hd["Authorization"] = f"Bearer {key}"
         req = urllib.request.Request(url, data=body, headers=hd)
-        with urllib.request.urlopen(req, timeout=300) as r:
-            return json.loads(r.read())["choices"][0]["message"]["content"]
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                return json.loads(r.read())["choices"][0]["message"]["content"]
+        except urllib.error.HTTPError as e:      # show the server's reason (never the key)
+            raise SystemExit(f"HTTP {e.code} from {url}: {e.read()[:500].decode(errors='replace')}")
     return gen
 
 

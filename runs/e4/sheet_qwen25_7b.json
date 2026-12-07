@@ -27,9 +27,10 @@
    "op6 release: p8.hand_L holds nothing",
    "op7 release: p8.hand_R holds nothing"
   ],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-tsurugi-jacket",
@@ -48,9 +49,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-airforce-flag",
@@ -71,9 +73,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-airforce-shirt",
@@ -92,9 +95,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-alps2-cap",
@@ -115,9 +119,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-alps2-shirt",
@@ -136,9 +141,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-alps3-wine",
@@ -160,9 +166,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-alps3-dog",
@@ -183,9 +190,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-alps4-flag",
@@ -207,9 +215,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-alps4-shirt",
@@ -228,9 +237,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-alps5-mug",
@@ -254,9 +264,10 @@
   "violations": [
    "op4 attach: 'mug_1' is already held by another hand"
   ],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-alps5-hoodie",
@@ -275,9 +286,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-alps6-guitar",
@@ -303,9 +315,10 @@
   "violations": [
    "op6 attach: 'guitar_1' is already held by another hand"
   ],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-alps6-jacket",
@@ -324,9 +337,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-apls1-umbrella",
@@ -349,9 +363,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-apls1-vest",
@@ -370,9 +385,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-army-flag",
@@ -392,9 +408,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-army-sunglasses",
@@ -414,9 +431,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-byern-trophy",
@@ -436,9 +454,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": false,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-byern-shirt",
@@ -457,9 +476,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-byern1-ball",
@@ -480,9 +500,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-byern1-medal",
@@ -504,9 +525,10 @@
   "violations": [
    "op2 place: 'neck' is not a part of p3"
   ],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-grad1-diploma",
@@ -527,9 +549,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-grad3-lei",
@@ -552,9 +575,10 @@
   "violations": [
    "op2: unknown op 'relocate'"
   ],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-grad3-diploma",
@@ -577,9 +601,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-hsm1-balloon",
@@ -601,9 +626,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-hsm1-top",
@@ -622,9 +648,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-hsm2-bouquet",
@@ -645,9 +672,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-hsm2-hat",
@@ -667,9 +695,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-nasdaq-mic",
@@ -689,9 +718,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-nasdaq-suit",
@@ -710,9 +740,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-nba-headband",
@@ -739,9 +770,10 @@
    "op3 release: p2.hand_L holds nothing",
    "op4 release: p2.hand_R holds nothing"
   ],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-spb1-helmet",
@@ -764,9 +796,10 @@
   "violations": [
    "op2 release: p2.hand_L holds nothing"
   ],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-spb1-bird",
@@ -790,9 +823,10 @@
    "op2 attach: 'p2.upper_arm_L' is not a hand (hand_L / hand_R)",
    "op3 pose: 'p2.upper_arm_L' is not an arm (arm_L / arm_R)"
   ],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-spb3-football",
@@ -812,9 +846,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-spb3-jersey",
@@ -833,9 +868,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-tsurugidake-flag",
@@ -858,9 +894,10 @@
   "violations": [
    "op2 recolor: 'flag_1' is not person.part"
   ],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-tsurugidake-puppy",
@@ -883,9 +920,10 @@
   "violations": [
    "op2: unknown op 'relocate'"
   ],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-kon1-tea",
@@ -906,9 +944,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-kon1-blazer",
@@ -927,9 +966,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-kon2-branch",
@@ -952,9 +992,10 @@
   "violations": [
    "op2 release: p1.hand_R holds nothing"
   ],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-kon2-bird",
@@ -974,9 +1015,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-optimus-cape",
@@ -1000,9 +1042,10 @@
    "op2 recolor: 'cape_1' is not person.part",
    "op3 attach: 'p4.torso' is not a hand (hand_L / hand_R)"
   ],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-yama1-umbrella",
@@ -1022,9 +1065,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-yama1-uniform",
@@ -1044,9 +1088,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-yama2-cat",
@@ -1068,9 +1113,10 @@
   "violations": [
    "op2: unknown op 'relocate'"
   ],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-yama2-jacket",
@@ -1089,9 +1135,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-yama3-icecream",
@@ -1112,9 +1159,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-yama3-sunhat",
@@ -1136,9 +1184,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-yama4-flag",
@@ -1160,9 +1209,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-yama4-jacket",
@@ -1181,9 +1231,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-yama5-camera",
@@ -1209,9 +1260,10 @@
   "violations": [
    "op5 release: p1.hand_L holds nothing"
   ],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-yama5-bird",
@@ -1232,9 +1284,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-botticelli-basket",
@@ -1256,9 +1309,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-botticelli-dress",
@@ -1277,9 +1331,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-davinci1-candle",
@@ -1304,9 +1359,10 @@
   "violations": [
    "op2 release: p2.hand_L holds nothing"
   ],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-davinci1-hat",
@@ -1330,9 +1386,10 @@
    "op2 recolor: 'hat_1' is not person.part",
    "op3 attach: 'p1.head' is not a hand (hand_L / hand_R)"
   ],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-goph1-scarf",
@@ -1354,9 +1411,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-goph1-broom",
@@ -1377,9 +1435,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-monet1-bouquet",
@@ -1401,9 +1460,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-monet1-jacket",
@@ -1422,9 +1482,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-monet2-balloon",
@@ -1446,9 +1507,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-nemzeti-helmet",
@@ -1469,9 +1531,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-nemzeti-flag",
@@ -1495,9 +1558,10 @@
   "violations": [
    "op2 recolor: 'flag_1' is not person.part"
   ],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-pop1-sunglasses",
@@ -1523,9 +1587,10 @@
    "op4 release: p4.hand_L holds nothing",
    "op5 release: p4.hand_R holds nothing"
   ],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-pop1-hair",
@@ -1544,9 +1609,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-rambrandt1-lantern",
@@ -1567,9 +1633,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-rambrandt1-clothes",
@@ -1588,9 +1655,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-rambrandt2-book",
@@ -1611,9 +1679,10 @@
   ],
   "parse_error": "",
   "violations": [],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
   "id": "T-rambrandt2-cap",
@@ -1637,8 +1706,9 @@
    "op2 recolor: 'cap_1' is not person.part",
    "op3 attach: 'p4.head' is not a hand (hand_L / hand_R)"
   ],
-  "target_ok": null,
-  "ops_ok": null,
-  "notes": ""
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "",
+  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  }
 ]
