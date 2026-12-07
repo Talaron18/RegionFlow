@@ -2841,3 +2841,8 @@ and before any answer was read or scored; the procedure and thresholds did not c
 `Qwen2.5-VL-7B-Instruct`, not `Qwen2.5-7B-Instruct`; the `qwen25_7b` answerer is
 Qwen2.5-VL-7B-Instruct used **text-only** (same prompt, no image), greedy, 400 new tokens.
 Everything else unchanged.
+
+**E4 — qwen_27b settings as run (2026-12-08, before any answer):** unsloth
+`Qwen3.8-27B-UD-Q4_K_M.gguf` on llama-server (`--jinja --reasoning off`, ctx 32768, KV cache
+q8_0), alias `qwen38-27b-official`; temperature 0. Reasoning is off, so the 8192-token budget
+is not needed; the answer is parsed as for the other models.
