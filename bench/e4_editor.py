@@ -6,10 +6,14 @@ Does an LLM, given a minimal part graph G and an instruction (no image), write c
 < 42 "LLM side fails as specified". ops_ok = parsed AND no rule violation AND user marks ops_ok true.
 
     python bench/e4_editor.py --self-test                        # CPU, no torch
-    python bench/e4_editor.py --run [--model Qwen/Qwen2.5-7B-Instruct]   # -> runs/e4/answers.jsonl
-    python bench/e4_editor.py --run --backend openai --base-url URL --model NAME   # key: env E4_API_KEY
-    python bench/e4_editor.py --sheet                            # -> runs/e4/sheet.json (user fills judgments)
-    python bench/e4_editor.py --score
+    # three answerers (MODERN_BASE_EVAL.md "E4"), each with its own --tag:
+    python bench/e4_editor.py --run --tag qwen25_7b                     # Qwen2.5-7B-Instruct, transformers
+    python bench/e4_editor.py --run --tag qwen_27b --backend openai --base-url http://localhost:8080/v1 \
+        --model <gguf name> --max-new 8192                              # llama-server; key: env E4_API_KEY if remote
+    python bench/e4_editor.py --dump-prompts DIR                        # for an outside answerer (Sonnet)
+    python bench/e4_editor.py --import-answers FILE --tag sonnet --model sonnet   # jsonl {"id", "raw"}
+    python bench/e4_editor.py --sheet --tag T                           # -> runs/e4/sheet_T.json
+    python bench/e4_editor.py --score --tag T
     # placement subset (20 E1 hold cases; VLM sees the image):
     python bench/e4_editor.py --placement [--vlm Qwen/Qwen2.5-VL-7B-Instruct]   # -> runs/e4/placement.jsonl
     python bench/e4_editor.py --ref-sheet                        # images with target box -> runs/e4/ref/
@@ -47,6 +51,7 @@ DEFAULT_VLM = "Qwen/Qwen2.5-VL-7B-Instruct"
 N_CASES = 70
 N_PLACE = 20
 MAX_NEW = 400
+MAX_NEW_RUN = [MAX_NEW]          # set from --max-new (thinking models need more)
 
 PERSON_PARTS = ["head", "torso", "upper_arm_L", "upper_arm_R", "forearm_L", "forearm_R",
                 "hand_L", "hand_R"]
@@ -348,26 +353,41 @@ def gen_transformers(model_id):
         ids = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt",
                                       return_dict=True).to(model.device)
         with torch.no_grad():
-            out = model.generate(**ids, max_new_tokens=MAX_NEW, do_sample=False)
+            out = model.generate(**ids, max_new_tokens=MAX_NEW_RUN[0], do_sample=False)
         return tok.decode(out[0][ids["input_ids"].shape[1]:], skip_special_tokens=True)
     return gen
 
 
 def gen_openai(base_url, model_id):
-    key = os.environ.get("E4_API_KEY")
-    if not key:
+    key = os.environ.get("E4_API_KEY")   # optional for a local llama.cpp / vLLM server
+    if not key and not re.match(r"https?://(localhost|127\.0\.0\.1)", base_url):
         raise SystemExit("set E4_API_KEY in the environment (the key is never read from args or logged)")
     url = base_url.rstrip("/") + "/chat/completions"
 
     def gen(prompt):
-        body = json.dumps({"model": model_id, "temperature": 0, "max_tokens": MAX_NEW,
+        body = json.dumps({"model": model_id, "temperature": 0, "max_tokens": MAX_NEW_RUN[0],
                            "messages": [{"role": "system", "content": SYSTEM},
                                         {"role": "user", "content": prompt}]}).encode()
-        req = urllib.request.Request(url, data=body, headers={
-            "Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+        hd = {"Content-Type": "application/json"}
+        if key:
+            hd["Authorization"] = f"Bearer {key}"
+        req = urllib.request.Request(url, data=body, headers=hd)
         with urllib.request.urlopen(req, timeout=300) as r:
             return json.loads(r.read())["choices"][0]["message"]["content"]
     return gen
+
+
+def answers_path(tag):
+    return OUT / f"answers_{tag}.jsonl"
+
+
+def sheet_path(tag):
+    return OUT / f"sheet_{tag}.json"
+
+
+def strip_think(text):
+    """Thinking models (Qwen3 etc.) put reasoning in <think>...</think>; judge only the answer."""
+    return re.sub(r"<think>.*?</think>", "", text or "", flags=re.DOTALL)
 
 
 def read_jsonl(path):
@@ -383,7 +403,7 @@ def cmd_run(args):
     if args.limit:
         cs = cs[:args.limit]
     OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / "answers.jsonl"
+    path = answers_path(args.tag)
     done = {(r["id"], r["prompt_sha"]) for r in read_jsonl(path)}
     gen = None
     for c in cs:
@@ -396,7 +416,7 @@ def cmd_run(args):
             gen = gen_openai(args.base_url, args.model) if args.backend == "openai" \
                 else gen_transformers(args.model)
         raw = gen(prompt)
-        parsed, err = parse_answer(raw)
+        parsed, err = parse_answer(strip_think(raw))
         viol = check_rules(graph, parsed) if parsed else []
         rec = {"id": c["id"], "model": args.model, "prompt_sha": ps, "gt_target_person": tid,
                "raw": raw, "parsed": parsed, "parse_error": err, "violations": viol}
@@ -415,10 +435,43 @@ def latest_answers(path):
     return d
 
 
+def cmd_dump_prompts(args):
+    """Write the exact prompts (system + user) for an answerer outside this script."""
+    d = Path(args.dump_prompts)
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "SYSTEM.txt").write_text(SYSTEM)
+    cs = load_cases()
+    for c in cs:
+        graph, tid = build_graph(c, boxes=not args.no_boxes)
+        (d / f"{c['id']}.txt").write_text(make_prompt(c, graph, None if args.pick_target else tid))
+    print(f"{len(cs)} prompts -> {d}")
+
+
+def cmd_import(args):
+    """--import-answers FILE: jsonl of {"id", "raw"} from an outside answerer -> answers_<tag>.jsonl,
+    parsed and rule-checked exactly as --run does."""
+    path = answers_path(args.tag)
+    OUT.mkdir(parents=True, exist_ok=True)
+    cs = {c["id"]: c for c in load_cases()}
+    n = 0
+    for r in read_jsonl(Path(args.import_answers)):
+        c = cs[r["id"]]
+        graph, tid = build_graph(c, boxes=not args.no_boxes)
+        ps = sha(make_prompt(c, graph, None if args.pick_target else tid))
+        parsed, err = parse_answer(strip_think(r["raw"]))
+        viol = check_rules(graph, parsed) if parsed else []
+        with path.open("a") as f:
+            f.write(json.dumps({"id": c["id"], "model": args.model, "prompt_sha": ps,
+                                "gt_target_person": tid, "raw": r["raw"], "parsed": parsed,
+                                "parse_error": err, "violations": viol}) + "\n")
+        n += 1
+    print(f"{n} answers -> {path}")
+
+
 def cmd_sheet(args):
     cs = load_cases()
-    ans = latest_answers(OUT / "answers.jsonl")
-    sp = OUT / "sheet.json"
+    ans = latest_answers(answers_path(args.tag))
+    sp = sheet_path(args.tag)
     old = {e["id"]: e for e in json.loads(sp.read_text())} if sp.exists() else {}
     out = []
     for c in cs:
@@ -437,8 +490,8 @@ def cmd_sheet(args):
 
 def cmd_score(args):
     cs = load_cases()
-    ans = latest_answers(OUT / "answers.jsonl")
-    sp = OUT / "sheet.json"
+    ans = latest_answers(answers_path(args.tag))
+    sp = sheet_path(args.tag)
     sheet = {e["id"]: e for e in json.loads(sp.read_text())} if sp.exists() else {}
     n = len(cs)
     missing = [c["id"] for c in cs if c["id"] not in ans]
@@ -620,7 +673,7 @@ def cmd_dry(args):
         raw = ("Here you go.\n```json\n" + json.dumps({"target": tid, "ops": [
             "add(thing_1, thing)", f"attach(thing_1, {tid}.hand_R)", f"pose({tid}.arm_R, raise)",
             f"attach(thing_1, {tid}.hand_L)"]}) + "\n```\nDone.")
-        parsed, err = parse_answer(raw)
+        parsed, err = parse_answer(raw)  # dry render
         viol = check_rules(graph, parsed) if parsed else []
         (d / f"{c['id']}.prompt.txt").write_text(prompt)
         rec = {"id": c["id"], "parsed": parsed, "parse_error": err, "violations": viol}
@@ -745,10 +798,15 @@ def main():
     ap.add_argument("--backend", choices=["transformers", "openai"], default="transformers")
     ap.add_argument("--base-url", default=None)
     ap.add_argument("--no-boxes", action="store_true", help="omit person bboxes from the graph")
+    ap.add_argument("--tag", default="qwen25_7b", help="answer set name: answers_<tag>.jsonl, sheet_<tag>.json")
+    ap.add_argument("--max-new", type=int, default=MAX_NEW, help="max new tokens (thinking models: 4096+)")
+    ap.add_argument("--dump-prompts", metavar="DIR")
+    ap.add_argument("--import-answers", metavar="FILE", help='jsonl {"id", "raw"} -> answers_<tag>.jsonl')
     ap.add_argument("--pick-target", action="store_true",
                     help="the LLM picks the target from the text (default: given, as Sa2VA finds it)")
     ap.add_argument("--limit", type=int, default=0, help="--run only the first N cases (debug)")
     a = ap.parse_args()
+    MAX_NEW_RUN[0] = a.max_new
     if a.self_test:
         self_test()
     elif a.run:
@@ -765,6 +823,10 @@ def main():
         cmd_ref_sheet(a)
     elif a.score_placement:
         cmd_score_placement(a)
+    elif a.dump_prompts:
+        cmd_dump_prompts(a)
+    elif a.import_answers:
+        cmd_import(a)
     elif a.dry_render:
         cmd_dry(a)
     else:
