@@ -2670,3 +2670,13 @@ panels counted as `degraded` (edit-right) — A 47 and 76, B 65, C 07. Counting 
 within-R failure (post hoc): A 14, B 25, C 9; edit-right A 16, B 5, C 21; C vs A b = 8, c = 3,
 p = 0.113 — **the reading is unchanged (KILL)**. For any later sitting, fixed now: a panel
 with the map's flat colours visible inside R is `residue`, never `degraded`.
+
+**Arm-fit tagging, arm A (rule written before tagging, 2026-12-07).** Question: how often does
+the arm / hand the current pipeline (E1b-zero) draws look wrong *on that person* (scale, style,
+pose, join), which the E1b rubric does not record? Sheet: `runs/e1/fit_a/` (30 panels, source
+with R outlined | output; labels ok / size / style / pose / join / na; README there). Judge:
+the user. Decision: **fit problems (any of size / style / pose / join) on ≥ 6 of the judgeable
+panels (not `na`) → pre-register "generate wide, keep narrow"** (inpaint the whole person with
+the map, paste back only the arm-chain region; NEXT_STAGE discussion 2026-12-07) against the
+existing A outputs; **< 6 → drop the whole-instance idea**; the next work goes to the map
+encoding (map paint is A's main failure, 8 of 12).
