@@ -2720,3 +2720,27 @@ checks; key opened after the user's check.
 | otherwise | **drop the whole-instance idea**; the next work goes to the map encoding (map paint is A's main failure) |
 
 Reported, not tested: the fit labels per arm, seams, and the three kept-old-arm cases.
+
+**E1w — result (2026-12-08): drop the whole-instance idea (rule fixed before any E1w image).**
+60-panel sitting (A re-judged + W, shuffled; key opened after the user's check). Claude tagged
+all 60; the user changed 5 (panel 0 clean → residue, 4 clean → degraded "flag pole blends with
+arm", 10 clean → degraded "6 fingers", 43 fit ok → size; a note on 8). Scored with
+`python bench/e1_inpaint.py --score --followup wide`:
+
+| arm | arm fits | edit-right | within-R fail | fit labels |
+|---|---|---|---|---|
+| A E1b-zero (generate R) | 16/30 | 15/30 | 15/30 | ok 16, na 6, join 4, size 4, pose 3 |
+| W generate person ∪ R, keep R | 15/30 | 15/30 | 15/30 | ok 15, na 7, join 5, size 3, pose 1, style 1; 1 seam |
+
+Paired on arm fit: W fits where A does not b = 1, the reverse c = 2, p = 0.875; within-R
+failures 15 vs 15. **Reading: drop the whole-instance idea; the next work goes to the map
+encoding.** In 21 of 30 cases the two outputs were near-identical (same object, arm, map paint,
+and the same three kept-old-arm cases); W differed in 9, both ways (better: hsm2 bouquet arm,
+guitar edge, kon1 tea hand, tsurugidake flag; worse: spb3 football no ball and a stump, byern1
+cartoon arm, yama4 seam / hand size, hsm1 hand hidden). Generating the whole person does not
+change what the model draws inside R: the map and the reference image decide it. Rater
+consistency: arm A's fit labels in this blind sitting match the separate fit tagging on 30/30.
+
+Note: A's within-R count here (15) is higher than in the E1b sitting (12): the rule of
+2026-12-06 (map paint = `residue`, not `degraded`) now applies, and the user's checks this time
+added panel 0 (yama4 hair smear) as residue.

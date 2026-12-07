@@ -57,9 +57,9 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       Image side closed; demo = E1b-zero + the graph / LLM side.
 - [x] **Arm-fit tagging** of arm A (2026-12-07; Claude, user checked 7/30): fit problems **8 of 24**
       judgeable (join 4, size 4, pose 3), 6 na → ≥ 6 → E1w pre-registered.
-- [ ] **E1w** generate wide (person + R, same map), keep narrow (R): vs A on arm fit and
-      within-R (MODERN_BASE_EVAL.md "E1w"). Code: `--followup wide` in `bench/e1_inpaint.py`
-      (CPU-checked with a stub pipeline; not run on the model).
+- [x] **E1w** generate wide (person ∪ R, same map), keep narrow (R) (2026-12-08; Claude tagged,
+      user checked 5/60): **drop** — arm fits W 15 vs A 16 (b = 1, c = 2, p = 0.875), within-R
+      15 vs 15; 21/30 pairs near-identical. Next: map encoding.
 - [-] **E2** copy check: not run — the LoRA is not used (E1b trained killed).
 - [ ] **E3** real images with hand-made G': vs baselines given the same R; vs instruction-only
       editors reported as an upper bound only.
@@ -84,5 +84,7 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - A zero-shot map in the source's colour space gets pasted as paint.
 - Training on procedural renders fixes map-pasting but imports the render look into objects;
   in-distribution validation (0/8) did not predict the real cases.
+- Widening the generated region does not change what is drawn inside R when the map and
+  reference are the same (E1w: 21/30 near-identical).
 - Claude's first-pass judging misses kept old arms (3/90 third arms): check every edited
   person for a remaining old arm before `clean`.
