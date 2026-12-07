@@ -1,0 +1,1605 @@
+[
+ {
+  "id": "T-tsurugi-umbrella",
+  "instruction": "Make the man in the bright blue jacket standing at the back hold an open red umbrella over his head",
+  "image": "runs/fresh/arm-t/tsurugi_group.jpg",
+  "target_box": [
+   995,
+   170,
+   1165,
+   715
+  ],
+  "gt_target_person": "p8",
+  "model_target": null,
+  "ops": [],
+  "parse_error": "no fenced block",
+  "violations": [],
+  "target_ok": false,
+  "ops_ok": false,
+  "notes": "parse failure (no fenced block)",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-tsurugi-jacket",
+  "instruction": "Change the jacket of the man in the bright blue jacket standing at the back to red",
+  "image": "runs/fresh/arm-t/tsurugi_group.jpg",
+  "target_box": [
+   995,
+   170,
+   1165,
+   715
+  ],
+  "gt_target_person": "p7",
+  "model_target": "p7",
+  "ops": [
+   "recolor p7's jacket to red"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-airforce-flag",
+  "instruction": "Make the tall cadet saluting at center right hold a folded American flag in her left hand",
+  "image": "runs/fresh/arm-t/airforce.jpg",
+  "target_box": [
+   628,
+   33,
+   872,
+   644
+  ],
+  "gt_target_person": "p1",
+  "model_target": "p1",
+  "ops": [
+   "add object folded_american_flag_1 (a folded_american_flag)",
+   "put folded_american_flag_1 in p1's left hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-airforce-shirt",
+  "instruction": "Change the shirt of the tall cadet saluting at center right to white",
+  "image": "runs/fresh/arm-t/airforce.jpg",
+  "target_box": [
+   628,
+   33,
+   872,
+   644
+  ],
+  "gt_target_person": "p3",
+  "model_target": "p3",
+  "ops": [
+   "recolor p3's shirt to white"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-alps2-cap",
+  "instruction": "Put a red baseball cap on the woman in the blue UCLA T-shirt in the middle",
+  "image": "runs/fresh/arm-t/alps2.jpg",
+  "target_box": [
+   1138,
+   796,
+   1337,
+   1579
+  ],
+  "gt_target_person": "p6",
+  "model_target": "p6",
+  "ops": [
+   "add object red_hat_1 (a hat)",
+   "place red_hat_1 on p6's head"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-alps2-shirt",
+  "instruction": "Change the T-shirt of the woman in the blue UCLA T-shirt in the middle to green",
+  "image": "runs/fresh/arm-t/alps2.jpg",
+  "target_box": [
+   1138,
+   796,
+   1337,
+   1579
+  ],
+  "gt_target_person": "p1",
+  "model_target": "p1",
+  "ops": [
+   "recolor p1's shirt to green"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-alps3-wine",
+  "instruction": "Make the woman in the grey USC T-shirt at the front right hold a glass of red wine",
+  "image": "runs/fresh/arm-t/alps3.jpg",
+  "target_box": [
+   1152,
+   486,
+   1503,
+   1080
+  ],
+  "gt_target_person": "p3",
+  "model_target": "p3",
+  "ops": [
+   "add object wine_glass_1 (a wine_glass)",
+   "put wine_glass_1 in p3's right hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-alps3-dog",
+  "instruction": "Put a small white dog on the lap of the woman in the olive T-shirt on the far left",
+  "image": "runs/fresh/arm-t/alps3.jpg",
+  "target_box": [
+   153,
+   405,
+   450,
+   1080
+  ],
+  "gt_target_person": "p6",
+  "model_target": "p6",
+  "ops": [
+   "add object dog_1 (a dog)",
+   "place dog_1 on p6's torso"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-alps4-flag",
+  "instruction": "Make the man in the black patterned T-shirt on the far right hold a red flag",
+  "image": "runs/fresh/arm-t/alps4.jpg",
+  "target_box": [
+   1125,
+   612,
+   1260,
+   990
+  ],
+  "gt_target_person": "p6",
+  "model_target": "p6",
+  "ops": [
+   "add object red_flag_1 (a red_flag)",
+   "put red_flag_1 in p6's right hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-alps4-shirt",
+  "instruction": "Change the black patterned T-shirt of the man on the far right to white",
+  "image": "runs/fresh/arm-t/alps4.jpg",
+  "target_box": [
+   1125,
+   612,
+   1260,
+   990
+  ],
+  "gt_target_person": "p2",
+  "model_target": "p2",
+  "ops": [
+   "recolor p2's shirt to white"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-alps5-mug",
+  "instruction": "Make the girl in the pink hoodie on the right hold a steaming mug in her hands",
+  "image": "runs/fresh/arm-t/alps5.jpg",
+  "target_box": [
+   1179,
+   594,
+   1476,
+   900
+  ],
+  "gt_target_person": "p1",
+  "model_target": "p1",
+  "ops": [
+   "add object mug_1 (a mug)",
+   "put mug_1 in p1's right hand",
+   "p1's left arm: forward",
+   "p1's right arm: forward"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-alps5-hoodie",
+  "instruction": "Change the pink hoodie of the girl on the right to yellow",
+  "image": "runs/fresh/arm-t/alps5.jpg",
+  "target_box": [
+   1179,
+   594,
+   1476,
+   900
+  ],
+  "gt_target_person": "p2",
+  "model_target": "p2",
+  "ops": [
+   "recolor p2's sweater to yellow"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-alps6-guitar",
+  "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar",
+  "image": "runs/fresh/arm-t/alps6.jpg",
+  "target_box": [
+   717,
+   296,
+   1013,
+   944
+  ],
+  "gt_target_person": "p5",
+  "model_target": "p5",
+  "ops": [
+   "add object guitar_1 (a guitar)",
+   "put guitar_1 in p5's right hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "arms are around his friends: the arm must move, no pose given",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-alps6-jacket",
+  "instruction": "Change the jacket of the boy in the blue jacket in the middle, with his arms around his friends, to orange",
+  "image": "runs/fresh/arm-t/alps6.jpg",
+  "target_box": [
+   717,
+   296,
+   1013,
+   944
+  ],
+  "gt_target_person": "p3",
+  "model_target": "p3",
+  "ops": [
+   "recolor p3's jacket to orange"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-apls1-umbrella",
+  "instruction": "Make the woman with curly hair in the black vest and red sleeves on the far right hold a red umbrella",
+  "image": "runs/fresh/arm-t/apls1.jpg",
+  "target_box": [
+   1067,
+   425,
+   1250,
+   983
+  ],
+  "gt_target_person": "p7",
+  "model_target": "p7",
+  "ops": [
+   "add object umbrella_1 (a umbrella)",
+   "put umbrella_1 in p7's right hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-apls1-vest",
+  "instruction": "Change the black vest of the woman with curly hair on the far right to white",
+  "image": "runs/fresh/arm-t/apls1.jpg",
+  "target_box": [
+   1067,
+   425,
+   1250,
+   983
+  ],
+  "gt_target_person": "p4",
+  "model_target": "p4",
+  "ops": [
+   "recolor p4's jacket to white"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-army-flag",
+  "instruction": "Make the soldier marching in front in the center hold a small American flag in his right hand",
+  "image": "runs/fresh/arm-t/army.jpg",
+  "target_box": [
+   832,
+   192,
+   1291,
+   1280
+  ],
+  "gt_target_person": "p3",
+  "model_target": "p3",
+  "ops": [
+   "add object flag_1 (a flag)",
+   "put flag_1 in p3's right hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-army-sunglasses",
+  "instruction": "Put sunglasses on the soldier marching on the far left in the front",
+  "image": "runs/fresh/arm-t/army.jpg",
+  "target_box": [
+   96,
+   160,
+   555,
+   1280
+  ],
+  "gt_target_person": "p6",
+  "model_target": "p6",
+  "ops": [
+   "add object sunglasses_1 (a sunglasses)",
+   "place sunglasses_1 on p6's head"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-byern-trophy",
+  "instruction": "Make the player with number 9 in the center of the front row hold a trophy",
+  "image": "runs/fresh/arm-t/byern.jpeg",
+  "target_box": [
+   231,
+   100,
+   316,
+   334
+  ],
+  "gt_target_person": "p1",
+  "model_target": "p1",
+  "ops": [
+   "add object trophy_1 (a trophy)",
+   "put trophy_1 in p1's right hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-byern-shirt",
+  "instruction": "Change the shirt of the player with number 9 in the center of the front row to white",
+  "image": "runs/fresh/arm-t/byern.jpeg",
+  "target_box": [
+   231,
+   100,
+   316,
+   334
+  ],
+  "gt_target_person": "p11",
+  "model_target": "p11",
+  "ops": [
+   "recolor p11's shirt to white"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-byern1-ball",
+  "instruction": "Make the player with number 9 on the right hold a football under his arm",
+  "image": "runs/fresh/arm-t/byern1.jpeg",
+  "target_box": [
+   355,
+   34,
+   478,
+   388
+  ],
+  "gt_target_person": "p2",
+  "model_target": "p2",
+  "ops": [
+   "add object football_1 (a football)",
+   "put football_1 in p2's right hand",
+   "p2's right arm: lower"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-byern1-medal",
+  "instruction": "Put a gold medal around the neck of the player with number 3 on the left",
+  "image": "runs/fresh/arm-t/byern1.jpeg",
+  "target_box": [
+   34,
+   40,
+   172,
+   388
+  ],
+  "gt_target_person": "p3",
+  "model_target": "p3",
+  "ops": [
+   "add object gold_medal_1 (a gold_medal)",
+   "place gold_medal_1 on p3's torso"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-grad1-diploma",
+  "instruction": "Make the girl in the front center, with her face turned up and one arm raised, hold a rolled diploma in her raised hand",
+  "image": "runs/fresh/arm-t/grad1.jpg",
+  "target_box": [
+   500,
+   519,
+   735,
+   855
+  ],
+  "gt_target_person": "p4",
+  "model_target": "p4",
+  "ops": [
+   "add object diploma_1 (a diploma)",
+   "put diploma_1 in p4's right hand",
+   "p4's right arm: raise"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-grad3-lei",
+  "instruction": "Put a red flower lei around the neck of the man wearing glasses in the front row, second from the right",
+  "image": "runs/fresh/arm-t/grad3.jpg",
+  "target_box": [
+   1102,
+   356,
+   1422,
+   1049
+  ],
+  "gt_target_person": "p4",
+  "model_target": "p4",
+  "ops": [
+   "add object lei_1 (a lei)",
+   "place lei_1 on p4's torso"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-grad3-diploma",
+  "instruction": "Make the man in the front row wearing a purple stole hold a rolled diploma above his head",
+  "image": "runs/fresh/arm-t/grad3.jpg",
+  "target_box": [
+   924,
+   302,
+   1227,
+   1049
+  ],
+  "gt_target_person": "p6",
+  "model_target": "p6",
+  "ops": [
+   "add object stole_1 (a purple_stole)",
+   "place stole_1 on p6's torso",
+   "add object diploma_1 (a rolled_diploma)",
+   "put diploma_1 in p6's right hand",
+   "p6's right arm: raise"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "adds a stole object (extra change)",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-hsm1-balloon",
+  "instruction": "Make the girl in the green top in the middle hold a red balloon in her raised hand",
+  "image": "runs/fresh/arm-t/hsm1.jpeg",
+  "target_box": [
+   353,
+   33,
+   484,
+   382
+  ],
+  "gt_target_person": "p4",
+  "model_target": "p4",
+  "ops": [
+   "add object balloon_1 (a balloon)",
+   "put balloon_1 in p4's right hand",
+   "p4's right arm: raise"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-hsm1-top",
+  "instruction": "Change the green top of the girl in the middle to purple",
+  "image": "runs/fresh/arm-t/hsm1.jpeg",
+  "target_box": [
+   353,
+   33,
+   484,
+   382
+  ],
+  "gt_target_person": "p5",
+  "model_target": "p5",
+  "ops": [
+   "recolor p5's shirt to purple"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-hsm2-bouquet",
+  "instruction": "Make the girl in the brown shirt hold a bouquet of flowers",
+  "image": "runs/fresh/arm-t/hsm2.jpeg",
+  "target_box": [
+   313,
+   102,
+   458,
+   468
+  ],
+  "gt_target_person": "p1",
+  "model_target": "p1",
+  "ops": [
+   "add object bouquet_1 (a bouquet)",
+   "put bouquet_1 in p1's right hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-hsm2-hat",
+  "instruction": "Put a black hat on the blonde girl on the far left",
+  "image": "runs/fresh/arm-t/hsm2.jpeg",
+  "target_box": [
+   40,
+   95,
+   193,
+   468
+  ],
+  "gt_target_person": "p6",
+  "model_target": "p6",
+  "ops": [
+   "add object hat_1 (a hat)",
+   "[unreadable] recolor(hat_1, black)",
+   "place hat_1 on p6's head"
+  ],
+  "parse_error": "",
+  "violations": [
+   "op2 recolor: 'hat_1' is not person.part"
+  ],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "right ops, but recolor(hat_1) is outside the op set (rule violation)",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-nasdaq-mic",
+  "instruction": "Make the tall man on the far right hold a microphone",
+  "image": "runs/fresh/arm-t/nasdaq.jpg",
+  "target_box": [
+   911,
+   128,
+   1057,
+   703
+  ],
+  "gt_target_person": "p6",
+  "model_target": "p6",
+  "ops": [
+   "add object microphone_1 (a microphone)",
+   "put microphone_1 in p6's right hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-nasdaq-suit",
+  "instruction": "Change the suit of the tall man on the far right to light grey",
+  "image": "runs/fresh/arm-t/nasdaq.jpg",
+  "target_box": [
+   911,
+   128,
+   1057,
+   703
+  ],
+  "gt_target_person": "p5",
+  "model_target": "p5",
+  "ops": [
+   "recolor p5's jacket to lightgrey"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-nba-headband",
+  "instruction": "Put a red headband on the player in the white number 34 jersey who is shooting",
+  "image": "runs/fresh/arm-t/nba.jpeg",
+  "target_box": [
+   226,
+   40,
+   319,
+   398
+  ],
+  "gt_target_person": "p2",
+  "model_target": "p2",
+  "ops": [
+   "add object red_headband_1 (a headband)",
+   "place red_headband_1 on p2's head"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-spb1-helmet",
+  "instruction": "Make the player with number 42 on the right hold a helmet in his left hand",
+  "image": "runs/fresh/arm-t/spb1.jpg",
+  "target_box": [
+   2837,
+   192,
+   3648,
+   1963
+  ],
+  "gt_target_person": "p2",
+  "model_target": "p2",
+  "ops": [
+   "add object helmet_1 (a helmet)",
+   "put helmet_1 in p2's left hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-spb1-bird",
+  "instruction": "Put a small hawk on the shoulder of the player with number 52",
+  "image": "runs/fresh/arm-t/spb1.jpg",
+  "target_box": [
+   683,
+   512,
+   1408,
+   1941
+  ],
+  "gt_target_person": "p2",
+  "model_target": "p2",
+  "ops": [
+   "add object hawk_1 (a hawk)",
+   "place hawk_1 on p2's torso"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-spb3-football",
+  "instruction": "Make the player wearing number 81 on the left hold a football",
+  "image": "runs/fresh/arm-t/spb3.jpg",
+  "target_box": [
+   11,
+   168,
+   249,
+   548
+  ],
+  "gt_target_person": "p1",
+  "model_target": "p1",
+  "ops": [
+   "add object football_1 (a football)",
+   "put football_1 in p1's right hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-spb3-jersey",
+  "instruction": "Change the jersey of the player wearing number 81 on the left to white",
+  "image": "runs/fresh/arm-t/spb3.jpg",
+  "target_box": [
+   11,
+   168,
+   249,
+   548
+  ],
+  "gt_target_person": "p6",
+  "model_target": "p6",
+  "ops": [
+   "recolor p6's shirt to white"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-tsurugidake-flag",
+  "instruction": "Make the man in the bright green jacket on the right hold a red flag",
+  "image": "runs/fresh/arm-t/tsurugidake.jpg",
+  "target_box": [
+   721,
+   171,
+   868,
+   599
+  ],
+  "gt_target_person": "p8",
+  "model_target": "p8",
+  "ops": [
+   "add object red_flag_1 (a red_flag)",
+   "put red_flag_1 in p8's right hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-tsurugidake-puppy",
+  "instruction": "Put a puppy on the knee of the woman in the pink jacket sitting in front",
+  "image": "runs/fresh/arm-t/tsurugidake.jpg",
+  "target_box": [
+   434,
+   373,
+   636,
+   660
+  ],
+  "gt_target_person": "p1",
+  "model_target": "p1",
+  "ops": [
+   "add object puppy_1 (a puppy)",
+   "place puppy_1 on p1's torso"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-kon1-tea",
+  "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea",
+  "image": "runs/fresh/arm-t/kon1.jpg",
+  "target_box": [
+   300,
+   114,
+   444,
+   672
+  ],
+  "gt_target_person": "p5",
+  "model_target": "p5",
+  "ops": [
+   "add object cup_1 (a cup)",
+   "put cup_1 in p5's right hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-kon1-blazer",
+  "instruction": "Change the blazer of the girl with long black hair, second from the left, to white",
+  "image": "runs/fresh/arm-t/kon1.jpg",
+  "target_box": [
+   300,
+   114,
+   444,
+   672
+  ],
+  "gt_target_person": "p2",
+  "model_target": null,
+  "ops": [],
+  "parse_error": "no fenced block",
+  "violations": [],
+  "target_ok": false,
+  "ops_ok": false,
+  "notes": "parse failure (JSON not fenced; right ops)",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-kon2-branch",
+  "instruction": "Make the girl with short brown hair in the center hold a cherry blossom branch in her right hand",
+  "image": "runs/fresh/arm-t/kon2.jpg",
+  "target_box": [
+   789,
+   352,
+   1536,
+   1318
+  ],
+  "gt_target_person": "p1",
+  "model_target": "p1",
+  "ops": [
+   "add object cherry_blossom_branch_1 (a cherry_blossom_branch)",
+   "put cherry_blossom_branch_1 in p1's right hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-kon2-bird",
+  "instruction": "Put a small bird on the head of the girl with long black hair on the right",
+  "image": "runs/fresh/arm-t/kon2.jpg",
+  "target_box": [
+   1429,
+   619,
+   1920,
+   1318
+  ],
+  "gt_target_person": "p3",
+  "model_target": "p3",
+  "ops": [
+   "add object bird_1 (a bird)",
+   "place bird_1 on p3's head"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-optimus-cape",
+  "instruction": "Put a red cape on the yellow robot at the top right",
+  "image": "runs/fresh/arm-t/optimus.jpg",
+  "target_box": [
+   564,
+   376,
+   720,
+   605
+  ],
+  "gt_target_person": "p4",
+  "model_target": "p4",
+  "ops": [
+   "add object red_cape_1 (a cape)",
+   "place red_cape_1 on p4's torso"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-yama1-umbrella",
+  "instruction": "Make the girl with short grey hair on the far left hold an umbrella",
+  "image": "runs/fresh/arm-t/yama1.jpeg",
+  "target_box": [
+   37,
+   157,
+   132,
+   586
+  ],
+  "gt_target_person": "p3",
+  "model_target": "p3",
+  "ops": [
+   "add object umbrella_1 (a umbrella)",
+   "put umbrella_1 in p3's right hand",
+   "p3's right arm: raise"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-yama1-uniform",
+  "instruction": "Change the uniform of the girl with short grey hair on the far left to red",
+  "image": "runs/fresh/arm-t/yama1.jpeg",
+  "target_box": [
+   37,
+   157,
+   132,
+   586
+  ],
+  "gt_target_person": "p4",
+  "model_target": "p4",
+  "ops": [
+   "recolor p4's torso to red"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "recolor torso, not the garment",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-yama2-cat",
+  "instruction": "Put a small cat on the shoulder of the girl in the yellow jacket in front",
+  "image": "runs/fresh/arm-t/yama2.jpg",
+  "target_box": [
+   124,
+   307,
+   284,
+   791
+  ],
+  "gt_target_person": "p4",
+  "model_target": "p4",
+  "ops": [
+   "add object cat_1 (a cat)",
+   "place cat_1 on p4's torso"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-yama2-jacket",
+  "instruction": "Change the yellow jacket of the girl in front to red",
+  "image": "runs/fresh/arm-t/yama2.jpg",
+  "target_box": [
+   124,
+   307,
+   284,
+   791
+  ],
+  "gt_target_person": "p1",
+  "model_target": "p1",
+  "ops": [
+   "recolor p1's jacket to red"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-yama3-icecream",
+  "instruction": "Make the girl crouching in front with the camera hold an ice cream cone in her left hand",
+  "image": "runs/fresh/arm-t/yama3.jpg",
+  "target_box": [
+   302,
+   517,
+   474,
+   960
+  ],
+  "gt_target_person": "p4",
+  "model_target": "p4",
+  "ops": [
+   "add object ice_cream_cone_1 (a ice_cream_cone)",
+   "put ice_cream_cone_1 in p4's left hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-yama3-sunhat",
+  "instruction": "Put a sun hat on the girl in the purple striped shirt on the right",
+  "image": "runs/fresh/arm-t/yama3.jpg",
+  "target_box": [
+   462,
+   517,
+   763,
+   997
+  ],
+  "gt_target_person": "p5",
+  "model_target": "p5",
+  "ops": [
+   "add object sun_hat_1 (a sun_hat)",
+   "place sun_hat_1 on p5's head"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-yama4-flag",
+  "instruction": "Make the girl in the yellow jacket on the right hold a small flag in her raised hand",
+  "image": "runs/fresh/arm-t/yama4.jpeg",
+  "target_box": [
+   297,
+   146,
+   461,
+   425
+  ],
+  "gt_target_person": "p2",
+  "model_target": "p2",
+  "ops": [
+   "add object flag_1 (a flag)",
+   "put flag_1 in p2's right hand",
+   "p2's right arm: raise"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-yama4-jacket",
+  "instruction": "Change the yellow jacket of the girl on the right to blue",
+  "image": "runs/fresh/arm-t/yama4.jpeg",
+  "target_box": [
+   297,
+   146,
+   461,
+   425
+  ],
+  "gt_target_person": "p5",
+  "model_target": "p5",
+  "ops": [
+   "recolor p5's jacket to blue"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-yama5-camera",
+  "instruction": "Make the girl in the orange jacket and pink striped shirt hold a camera in her raised hand",
+  "image": "runs/fresh/arm-t/yama5.jpeg",
+  "target_box": [
+   97,
+   73,
+   207,
+   498
+  ],
+  "gt_target_person": "p1",
+  "model_target": "p1",
+  "ops": [
+   "add object camera_1 (a camera)",
+   "put camera_1 in p1's right hand",
+   "p1's right arm: raise"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-yama5-bird",
+  "instruction": "Put a small bird on the head of the girl in the pink jacket on the right",
+  "image": "runs/fresh/arm-t/yama5.jpeg",
+  "target_box": [
+   249,
+   210,
+   365,
+   498
+  ],
+  "gt_target_person": "p3",
+  "model_target": "p3",
+  "ops": [
+   "add object bird_1 (a bird)",
+   "place bird_1 on p3's head"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-botticelli-basket",
+  "instruction": "Make the woman in the flowered white dress on the right hold a basket of fruit",
+  "image": "runs/fresh/arm-t/botticelli.jpg",
+  "target_box": [
+   2411,
+   341,
+   3712,
+   2176
+  ],
+  "gt_target_person": "p3",
+  "model_target": "p3",
+  "ops": [
+   "add object basket_1 (a basket_of_fruit)",
+   "put basket_1 in p3's right hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-botticelli-dress",
+  "instruction": "Change the flowered white dress of the woman on the right to blue",
+  "image": "runs/fresh/arm-t/botticelli.jpg",
+  "target_box": [
+   2411,
+   341,
+   3712,
+   2176
+  ],
+  "gt_target_person": "p4",
+  "model_target": "p4",
+  "ops": [
+   "recolor p4's dress to blue"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-davinci1-candle",
+  "instruction": "Make the kneeling man in the white robe on the right, who is offering a cup, hold a lit candle in his other hand",
+  "image": "runs/fresh/arm-t/davinci1.jpg",
+  "target_box": [
+   600,
+   644,
+   867,
+   922
+  ],
+  "gt_target_person": "p2",
+  "model_target": "p2",
+  "ops": [
+   "add object candle_1 (a candle)",
+   "put candle_1 in p2's left hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-davinci1-hat",
+  "instruction": "Put a red hat on the old man standing on the far left",
+  "image": "runs/fresh/arm-t/davinci1.jpg",
+  "target_box": [
+   0,
+   522,
+   167,
+   978
+  ],
+  "gt_target_person": "p1",
+  "model_target": "p1",
+  "ops": [
+   "add object hat_1 (a hat)",
+   "place hat_1 on p1's head",
+   "recolor p1's hat to red"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "red expressed as recolor(p1.hat, red) after placing: valid within the op set",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-goph1-scarf",
+  "instruction": "Put a red scarf around the neck of the bare-headed prisoner with yellow hair in the center",
+  "image": "runs/fresh/arm-t/goph1.jpg",
+  "target_box": [
+   585,
+   843,
+   705,
+   1290
+  ],
+  "gt_target_person": "p4",
+  "model_target": "p4",
+  "ops": [
+   "add object red_scarf_1 (a scarf)",
+   "place red_scarf_1 on p4's torso"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-goph1-broom",
+  "instruction": "Make the prisoner in a cap at the front left, walking with his back to us, hold a broom",
+  "image": "runs/fresh/arm-t/goph1.jpg",
+  "target_box": [
+   172,
+   912,
+   310,
+   1238
+  ],
+  "gt_target_person": "p1",
+  "model_target": "p1",
+  "ops": [
+   "add object broom_1 (a broom)",
+   "put broom_1 in p1's right hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-monet1-bouquet",
+  "instruction": "Make the bearded man in the black jacket hold a bouquet of flowers",
+  "image": "runs/fresh/arm-t/monet1.jpeg",
+  "target_box": [
+   86,
+   71,
+   221,
+   457
+  ],
+  "gt_target_person": "p2",
+  "model_target": "p2",
+  "ops": [
+   "add object bouquet_1 (a bouquet)",
+   "put bouquet_1 in p2's right hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-monet1-jacket",
+  "instruction": "Change the black jacket of the bearded man to brown",
+  "image": "runs/fresh/arm-t/monet1.jpeg",
+  "target_box": [
+   86,
+   71,
+   221,
+   457
+  ],
+  "gt_target_person": "p1",
+  "model_target": "p1",
+  "ops": [
+   "recolor p1's jacket to brown"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-monet2-balloon",
+  "instruction": "Make the small child in the straw hat hold a red balloon",
+  "image": "runs/fresh/arm-t/monet2.jpg",
+  "target_box": [
+   274,
+   848,
+   433,
+   1131
+  ],
+  "gt_target_person": "p1",
+  "model_target": "p1",
+  "ops": [
+   "add object red_balloon_1 (a red_balloon)",
+   "put red_balloon_1 in p1's right hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-nemzeti-helmet",
+  "instruction": "Put a black spiked helmet on the man in the white uniform in the center",
+  "image": "runs/fresh/arm-t/nemzeti-fejlec-kicsi.jpg",
+  "target_box": [
+   434,
+   145,
+   524,
+   406
+  ],
+  "gt_target_person": "p7",
+  "model_target": "p7",
+  "ops": [
+   "add object black_spiked_helmet_1 (a black_spiked_helmet)",
+   "place black_spiked_helmet_1 on p7's head"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-nemzeti-flag",
+  "instruction": "Make the officer in the white uniform on the far left hold a red flag",
+  "image": "runs/fresh/arm-t/nemzeti-fejlec-kicsi.jpg",
+  "target_box": [
+   72,
+   126,
+   154,
+   379
+  ],
+  "gt_target_person": "p2",
+  "model_target": "p2",
+  "ops": [
+   "add object red_flag_1 (a red_flag)",
+   "put red_flag_1 in p2's right hand"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-pop1-sunglasses",
+  "instruction": "Put sunglasses on the Marilyn with pink hair on the green background in the center",
+  "image": "runs/fresh/arm-t/pop1.jpg",
+  "target_box": [
+   169,
+   166,
+   333,
+   333
+  ],
+  "gt_target_person": "p4",
+  "model_target": "p4",
+  "ops": [
+   "add object sunglasses_1 (a sunglasses)",
+   "place sunglasses_1 on p4's head"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-pop1-hair",
+  "instruction": "Change the pink hair of the Marilyn on the green background in the center to blue",
+  "image": "runs/fresh/arm-t/pop1.jpg",
+  "target_box": [
+   169,
+   166,
+   333,
+   333
+  ],
+  "gt_target_person": "p2",
+  "model_target": "p2",
+  "ops": [
+   "recolor p2's hair to blue"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-rambrandt1-lantern",
+  "instruction": "Make the captain in black with the red sash in the center hold a lantern in his raised left hand",
+  "image": "runs/fresh/arm-t/rambrandt1.jpg",
+  "target_box": [
+   789,
+   683,
+   1067,
+   1536
+  ],
+  "gt_target_person": "p4",
+  "model_target": "p4",
+  "ops": [
+   "add object lantern_1 (a lantern)",
+   "put lantern_1 in p4's left hand",
+   "p4's left arm: raise"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-rambrandt1-clothes",
+  "instruction": "Change the black clothes of the captain with the red sash in the center to green",
+  "image": "runs/fresh/arm-t/rambrandt1.jpg",
+  "target_box": [
+   789,
+   683,
+   1067,
+   1536
+  ],
+  "gt_target_person": "p4",
+  "model_target": "p4",
+  "ops": [
+   "recolor p4's torso to green"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": false,
+  "notes": "recolor torso, not the garment",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-rambrandt2-book",
+  "instruction": "Make the man in the wide black hat on the right hold a book in his raised left hand",
+  "image": "runs/fresh/arm-t/rambrandt2.jpg",
+  "target_box": [
+   981,
+   363,
+   1408,
+   1109
+  ],
+  "gt_target_person": "p4",
+  "model_target": "p4",
+  "ops": [
+   "add object book_1 (a book)",
+   "put book_1 in p4's left hand",
+   "p4's left arm: raise"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ },
+ {
+  "id": "T-rambrandt2-cap",
+  "instruction": "Put a red cap on the man on the far left",
+  "image": "runs/fresh/arm-t/rambrandt2.jpg",
+  "target_box": [
+   0,
+   576,
+   192,
+   1067
+  ],
+  "gt_target_person": "p4",
+  "model_target": "p4",
+  "ops": [
+   "add object red_cap_1 (a cap)",
+   "place red_cap_1 on p4's head"
+  ],
+  "parse_error": "",
+  "violations": [],
+  "target_ok": true,
+  "ops_ok": true,
+  "notes": "",
+  "judged_by": "Claude (first pass; same rubric as the other three; to be checked by the user)"
+ }
+]
