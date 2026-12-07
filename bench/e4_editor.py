@@ -346,7 +346,12 @@ def gen_transformers(model_id):
     import torch  # noqa: PLC0415
     from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: PLC0415
     tok = AutoTokenizer.from_pretrained(model_id)
-    model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.bfloat16, device_map="auto")
+    if "VL" in model_id:            # Qwen2.5-VL used text-only (no image in the messages)
+        from transformers import Qwen2_5_VLForConditionalGeneration  # noqa: PLC0415
+        model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
+            model_id, torch_dtype=torch.bfloat16, device_map="auto")
+    else:
+        model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.bfloat16, device_map="auto")
 
     def gen(prompt):
         msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]

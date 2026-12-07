@@ -2836,3 +2836,8 @@ models included (the user, 2026-12-08: high-level LLMs / VLMs are easy to reach 
 so depending on one is acceptable). Reported: the three ops_ok counts side by side, and the
 hold subset per model. (This sentence was revised while the Sonnet answers were being written
 and before any answer was read or scored; the procedure and thresholds did not change.)
+
+**E4 — amendment before any Qwen answer (2026-12-08):** the user's cache has
+`Qwen2.5-VL-7B-Instruct`, not `Qwen2.5-7B-Instruct`; the `qwen25_7b` answerer is
+Qwen2.5-VL-7B-Instruct used **text-only** (same prompt, no image), greedy, 400 new tokens.
+Everything else unchanged.
