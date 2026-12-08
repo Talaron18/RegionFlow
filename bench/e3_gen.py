@@ -216,10 +216,14 @@ def main(argv):
     if vf.exists() and vf.read_text().strip() != tag:
         raise SystemExit(f"{a.out} holds '{vf.read_text().strip()}', this run is '{tag}': use a new --out")
     vf.write_text(tag + "\n")
-    done = {json.loads(ln)["n"] for ln in man.read_text().splitlines() if ln.strip()} if man.exists() else set()
-    for n in range(a.start, a.start + a.n):
-        if n in done:
-            continue
+    prev = [json.loads(ln) for ln in man.read_text().splitlines() if ln.strip()] if man.exists() else []
+    last = {r["n"]: r for r in prev}                     # the last record per scene counts
+    done = {k for k, r in last.items() if "error" not in r}   # a crashed scene is tried again
+    todo = [n for n in range(a.start, a.start + a.n) if n not in done]
+    print(f"e3_gen {GEN_VERSION}: out {a.out}; {len(done)} scenes already done "
+          f"({sum(r.get('ok', False) for r in last.values())} ok), "
+          f"{sum('error' in r for r in last.values())} crashed earlier (retried); {len(todo)} to generate", flush=True)
+    for n in todo:
         try:
             rec = one_scene(n, a)
         except Exception as e:  # noqa: BLE001
@@ -229,7 +233,9 @@ def main(argv):
         with man.open("a") as fh:
             fh.write(json.dumps(rec) + "\n")
         print(f"{rec['id']}: ok={rec['ok']} {rec.get('instruction', '')} "
-              f"{ {k: v for k, v in rec.get('checks', {}).items() if not v} }")
+              f"{ {k: v for k, v in rec.get('checks', {}).items() if not v} }", flush=True)
+    last = {r["n"]: r for r in (json.loads(ln) for ln in man.read_text().splitlines() if ln.strip())}
+    print(f"e3_gen done: {sum(r.get('ok', False) for r in last.values())} ok of {len(last)} in {man}", flush=True)
 
 
 if __name__ == "__main__":

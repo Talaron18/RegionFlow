@@ -181,7 +181,8 @@ def plan_score(scene, p):
 # ---------------------------------------------------------------- commands (CPU)
 def cmd_freeze(a):
     root = Path(a.scenes or SCENES)
-    man = sorted(read_jsonl(root / "manifest.jsonl"), key=lambda r: r["n"])
+    man = sorted({r["n"]: r for r in read_jsonl(root / "manifest.jsonl")}.values(),   # last record per scene
+                 key=lambda r: r["n"])
     ok = [r["id"] for r in man if r.get("ok")]
     if len(ok) < N_CASES:
         raise SystemExit(f"only {len(ok)} ok scenes of {len(man)}; generate more first")
