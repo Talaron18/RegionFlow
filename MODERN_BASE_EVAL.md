@@ -2878,3 +2878,22 @@ colouring a new object outside the op set (`add` has no colour), and a vest. Not
 finding the target from the image (Sa2VA, solved upstream), joint placement (the placement
 subset, still to run), holds already in the scene (the graph had none).
 Note: Claude's first pass was lenient on two-handed objects and strict on `torso`.
+
+**E1m — result (2026-12-08): map-encoding route closed** (pre-registered rule). 90-panel blind
+sitting; Claude tagged all 90 (the user had already judged the outputs "a total failure" by eye;
+their panel-level check can still change single verdicts, not the reading: both margins are
+10 cases).
+
+| arm | edit-right | within-R fail | map colour | fits |
+|---|---|---|---|---|
+| A E1b-zero (re-judged) | 17/30 | 13/30 | 9 | 17/30 |
+| O outline map | 7/30 | 23/30 | 17 | 20/30 |
+| G grey reference + filled map | 8/30 | 22/30 | 20 | 12/30 |
+
+O vs A: b = 1, c = 11; G vs A: b = 1, c = 10. **Neither beats E1b-zero; the demo keeps
+E1b-zero as is.** What went wrong (seen): the outline map is copied as thin blue / red lines
+drawn round hands, arms and objects (the model traces it instead of reading it); greying R in
+the reference removes the old arm the model was copying but leaves it nothing to anchor on, so it
+pastes the filled map (flat blue arms, grey blocks) even more often than A. Kept old arms (third
+arms) appear in all three arms in the same cases (alps4 flag, yama1 umbrella, Rembrandt lantern),
+plus new ones in O / G: the third arm is not caused by the old arm in the reference.

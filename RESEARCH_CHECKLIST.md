@@ -60,8 +60,9 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - [x] **E1w** generate wide (person ∪ R, same map), keep narrow (R) (2026-12-08; Claude tagged,
       user checked 5/60): **drop** — arm fits W 15 vs A 16 (b = 1, c = 2, p = 0.875), within-R
       15 vs 15; 21/30 pairs near-identical. Next: map encoding.
-- [ ] **E1m** map encoding: O outline map / G grey reference + filled map vs A (MODERN_BASE_EVAL.md
-      "E1m"). Code ready (`--followup outline`, `greymap`, `e1m`), CPU-checked; to run.
+- [x] **E1m** map encoding (2026-12-08): **closed** — outline map 7/30 edit-right, 23/30 within-R;
+      grey ref + map 8/30, 22/30; vs E1b-zero 17/30, 13/30 (b = 1 vs c = 11 / 10). Outlines get
+      traced as lines; greying the reference makes map paste worse. Demo keeps E1b-zero.
 - [-] **E2** copy check: not run — the LoRA is not used (E1b trained killed).
 - [ ] **E3** real images with hand-made G': vs baselines given the same R; vs instruction-only
       editors reported as an upper bound only.
@@ -87,6 +88,8 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - A zero-shot map in the source's colour space gets pasted as paint.
 - Training on procedural renders fixes map-pasting but imports the render look into objects;
   in-distribution validation (0/8) did not predict the real cases.
+- Zero-shot, the inpainter copies whatever the map shows (fills as paint, outlines as lines);
+  how the map is drawn cannot fix that without training (E1m).
 - Widening the generated region does not change what is drawn inside R when the map and
   reference are the same (E1w: 21/30 near-identical).
 - Claude's first-pass judging misses kept old arms (3/90 third arms): check every edited
