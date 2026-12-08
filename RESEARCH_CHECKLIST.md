@@ -64,8 +64,10 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       grey ref + map 8/30, 22/30; vs E1b-zero 17/30, 13/30 (b = 1 vs c = 11 / 10). Outlines get
       traced as lines; greying the reference makes map paste worse. Demo keeps E1b-zero.
 - [-] **E2** copy check: not run — the LoRA is not used (E1b trained killed).
-- [ ] **E3** real images with hand-made G': vs baselines given the same R; vs instruction-only
-      editors reported as an upper bound only.
+- [ ] **E3r** (replaces E3 on real images, the user 2026-12-08): full pipeline on renders. Sonnet plan →
+      builder R + map → E1b-zero, vs oracle plan, klein plain, Qwen plain; 130-panel blind sitting.
+      Built and cloud-smoked (builder IoU 1.0 on all 3 smoke scenes); rule in MODERN_BASE_EVAL "E3r".
+      Waiting on: scenes (user's machine), builder check, Sonnet answers, GPU runs.
 - [x] **E4** coarse editor, text side, target given (2026-12-08; Claude judged, user checked half
       and set the rules): **passes** — Sonnet 67/70, Qwen3.8-27B 56/70 (at the line), Qwen2.5-VL-7B
       31/70 (fails); DeepSeek 63/70 (post hoc). Click-based placement subset dropped → E4j.

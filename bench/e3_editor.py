@@ -1,0 +1,495 @@
+"""E3r — the full pipeline on renders (MODERN_BASE_EVAL.md "E3r"; NEXT_STAGE.md §8). CPU harness
+plus the GPU generation step. Order:
+
+    # 0. scenes (user's machine, pack + HDRI): bench/e3_gen.py --out runs/e3/scenes --n 40 ...
+    python bench/e3_editor.py --freeze                 # the first 30 ok scenes -> runs/e3/cases.json
+    python bench/e3_map.py --truth                     # oracle arm O + builder check (IoU >= 0.98)
+    # 1. the plan (LLM; Sonnet passed E4 and E4j): prompts out, answers in
+    python bench/e3_editor.py --dump-prompts runs/e3/prompts
+    python bench/e3_editor.py --import-answers FILE --tag sonnet --model sonnet
+    python bench/e3_editor.py --plan-report --tag sonnet        # person / arm / object / joints vs truth
+    python bench/e3_map.py --answers runs/e3/answers_sonnet.jsonl --tag sonnet   # pipeline arm P maps
+    # 2. images (GPU). Early stop: O on the first 3 cases, viewed, before the rest
+    python bench/e3_editor.py --generate --arm O --limit 3
+    python bench/e3_editor.py --generate --arm O
+    python bench/e3_editor.py --generate --arm P --tag sonnet
+    python bench/e3_editor.py --generate --arm klein
+    python bench/e3_editor.py --generate --arm qwen --qwen-nf4-dir <dir>
+    # 3. one blind sitting (130 panels), then the reading
+    python bench/e3_editor.py --panels --tag sonnet
+    python bench/e3_editor.py --score
+    python bench/e3_editor.py --self-test
+
+Arms: P = LLM plan -> builder R + map -> E1b-zero inpaint; O = the rendered after arm through the
+same builder and inpaint (oracle plan); klein / qwen = instruction-only editors on the whole
+image (the arm-T "plain" call); truth = the rendered after image, on 10 cases (judge calibration).
+P and O get the same inpaint prompt (scene["e1b_prompt"] + MAP_SUFFIX): the map is the only
+difference. The person is never given: the instruction names them by position in the image.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import random
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import e4j_editor as J  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "runs" / "e3"
+SCENES = OUT / "scenes"
+N_CASES = 30
+N_TRUTH = 10
+SHUFFLE_SEED = 20261209
+OBJECT_KINDS = ("ball", "balloon", "book", "bottle", "candle", "flag", "microphone", "mug", "umbrella")
+ARMS = ("P", "O", "klein", "qwen")
+# rubric: E1's, plus `wrong_pose` (the instructed hand / arm pose not followed) after wrong_owner
+VERDICTS = ("no_object", "wrong_owner", "wrong_pose", "anatomy", "residue", "identity", "off_target",
+            "degraded", "clean")
+LIMBS = ("unchanged", "moved", "added", "shared", "removed", "other")
+EDIT_OK = ("clean", "off_target", "degraded")
+BEAT_BC, BEAT_P, O_FLOOR, TRUTH_FLOOR, NONINF = 4, 0.05, 15, 8, 3
+JOINTS_SHOWN = ("shoulder_L", "elbow_L", "wrist_L", "hand_end_L", "shoulder_R", "elbow_R", "wrist_R",
+                "hand_end_R", "hip_L", "hip_R", "pelvis", "neck", "head", "head_top")
+
+SYSTEM = ("You plan edits to a 3D scene of people given as joint positions. You never change anything "
+          "except what the instruction asks. Answer with one fenced JSON block and nothing important "
+          "outside it.")
+USER_TMPL = """Scene (JSON) of a rendered image. Persons are p1..pN (ids are arbitrary, not in image order). \
+`image_x` is where the person's head is in the image, from 0 (left edge) to 1 (right edge). \
+Each person's joints are in metres in THAT person's own body frame: origin on the floor under them, \
+x = their own left, y = their forward, z = up. L / R in joint names are from the person's own point of view. \
+`bone_lengths` are their arm bones; they do not change.
+
+{scene}
+
+Objects that can be added: {objects}.
+
+Instruction: {instruction}
+
+Plan the edit: which person, which of their arms, which object goes in that hand, and where that arm's \
+elbow and wrist go (in that person's body frame) so the hand holds the object as instructed. Only the \
+elbow and wrist of that arm move; the shoulder stays where it is, and a fixed step afterwards restores \
+the bone lengths along the directions you give. Reply with one block exactly like this (example format \
+only, not the answer):
+```json
+{{"person": "p1", "arm": "p1.arm_L", "object": "ball", "elbow": [0.25, 0.05, 1.20], "wrist": [0.30, 0.10, 0.95]}}
+```"""
+
+
+# ---------------------------------------------------------------- scenes
+def read_jsonl(p):
+    p = Path(p)
+    return [json.loads(ln) for ln in p.read_text().splitlines() if ln.strip()] if p.exists() else []
+
+
+def load_cases(scenes=None):
+    """The frozen 30 (runs/e3/cases.json), each with its scene.json and folder."""
+    root = Path(scenes or SCENES)
+    ids = json.loads((OUT / "cases.json").read_text())["ids"]
+    out = []
+    for i in ids:
+        s = json.loads((root / i / "scene.json").read_text())
+        s["_dir"] = str(root / i)
+        out.append(s)
+    return out
+
+
+def body(scene, pid, key="joints_before"):
+    P = scene["persons"][pid]
+    return {k: J.world_to_body(v, P["origin"], P["yaw"]) for k, v in P[key].items()}
+
+
+def scene_json(scene):
+    persons = []
+    for pid in sorted(scene["persons"], key=lambda q: int(q[1:])):
+        P, b = scene["persons"][pid], body(scene, pid)
+        persons.append({"id": pid, "image_x": P["image_x"],
+                        "joints": {k: [round(float(x), 2) for x in b[k]] for k in JOINTS_SHOWN if k in b},
+                        "bone_lengths": {k: round(v, 3) for k, v in P["bone_lengths_before"].items()}})
+    return json.dumps({"persons": persons}, separators=(",", ":"))
+
+
+def make_prompt(scene):
+    return USER_TMPL.format(scene=scene_json(scene), objects=", ".join(OBJECT_KINDS),
+                            instruction=scene["instruction"])
+
+
+def sha(t):
+    return hashlib.sha256(t.encode()).hexdigest()[:16]
+
+
+def parse_answer(text, scene):
+    """Strict: one fenced JSON object, keys exactly person / arm / object / elbow / wrist."""
+    m = J.FENCE.findall(J.strip_think(text))
+    if len(m) != 1:
+        return None, f"{len(m)} fenced JSON blocks"
+    try:
+        d = json.loads(m[0])
+    except json.JSONDecodeError as e:
+        return None, f"json: {e}"
+    if not isinstance(d, dict) or set(d) != {"person", "arm", "object", "elbow", "wrist"}:
+        return None, f"keys {sorted(d) if isinstance(d, dict) else type(d).__name__}"
+    pid = str(d["person"]).strip()
+    if pid not in scene["persons"]:
+        return None, f"person {pid!r}"
+    am = re.fullmatch(r"(p\d+)\.arm_([LR])", str(d["arm"]).strip())
+    if not am or am.group(1) != pid:
+        return None, f"arm {d['arm']!r}"
+    if d["object"] not in OBJECT_KINDS:
+        return None, f"object {d['object']!r}"
+    pts = {}
+    for k in ("elbow", "wrist"):
+        v = d[k]
+        if not (isinstance(v, list) and len(v) == 3 and all(isinstance(x, (int, float)) and not isinstance(x, bool)
+                                                              and math.isfinite(x) for x in v)):
+            return None, f"{k} {v!r}"
+        pts[k] = [float(x) for x in v]
+    return {"person": pid, "side": am.group(2), "object": d["object"], **pts}, None
+
+
+def answers_path(tag):
+    return OUT / f"answers_{tag}.jsonl"
+
+
+# ---------------------------------------------------------------- plan report (descriptive)
+def plan_score(scene, p):
+    """Person / arm / object right; joint errors vs the rendered after arm (only when person
+    and arm are right; lengths restored as the builder does)."""
+    t, side = scene["target"], scene["arm"]
+    r = {"person_ok": p["person"] == t, "side_ok": p["side"] == side, "object_ok": p["object"] == scene["object"]}
+    if r["person_ok"] and r["side_ok"]:
+        b, a = body(scene, t), body(scene, t, "joints_after")
+        S = b[f"shoulder_{side}"]
+        L1 = float(np.linalg.norm(b[f"elbow_{side}"] - S))
+        L2 = float(np.linalg.norm(b[f"wrist_{side}"] - b[f"elbow_{side}"]))
+        E, W = J.fix_lengths(S, p["elbow"], p["wrist"], L1, L2)
+        r["wrist_err"] = round(float(np.linalg.norm(W - a[f"wrist_{side}"]) / (L1 + L2)), 3)
+        r["elbow_err"] = round(float(np.linalg.norm(E - a[f"elbow_{side}"]) / (L1 + L2)), 3)
+    return r
+
+
+# ---------------------------------------------------------------- commands (CPU)
+def cmd_freeze(a):
+    root = Path(a.scenes or SCENES)
+    man = sorted(read_jsonl(root / "manifest.jsonl"), key=lambda r: r["n"])
+    ok = [r["id"] for r in man if r.get("ok")]
+    if len(ok) < N_CASES:
+        raise SystemExit(f"only {len(ok)} ok scenes of {len(man)}; generate more first")
+    if (OUT / "cases.json").exists():
+        raise SystemExit("runs/e3/cases.json exists; the case list is frozen")
+    OUT.mkdir(parents=True, exist_ok=True)
+    ids = ok[:N_CASES]
+    truth = sorted(random.Random(SHUFFLE_SEED).sample(ids, N_TRUTH))
+    (OUT / "cases.json").write_text(json.dumps({"ids": ids, "truth_ids": truth, "of": len(man),
+                                                "not_ok": [(r["id"], {k: v for k, v in r.get("checks", {}).items() if not v}
+                                                            or r.get("error")) for r in man if not r.get("ok")]}, indent=1))
+    print(f"frozen {len(ids)} of {len(man)} generated ({len(ok)} ok); truth panels for {truth}")
+
+
+def cmd_dump(a):
+    d = Path(a.dump_prompts)
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "SYSTEM.txt").write_text(SYSTEM)
+    cs = load_cases(a.scenes)
+    for s in cs:
+        (d / f"{s['id']}.txt").write_text(make_prompt(s))
+    print(f"{len(cs)} prompts -> {d}")
+
+
+def record(scene, raw, model, tag):
+    p, err = parse_answer(raw, scene)
+    return {"id": scene["id"], "model": model, "tag": tag, "prompt_sha": sha(make_prompt(scene)), "raw": raw,
+            "parsed": p, "parse_error": err}
+
+
+def cmd_import(a):
+    by = {s["id"]: s for s in load_cases(a.scenes)}
+    path = answers_path(a.tag)
+    if path.exists():
+        raise SystemExit(f"{path} exists; not appending")
+    recs = [record(by[r["id"]], r["raw"], a.model, a.tag) for r in read_jsonl(a.import_answers)]
+    if sorted(r["id"] for r in recs) != sorted(by):
+        raise SystemExit("answers must cover the 30 cases exactly once")
+    path.write_text("".join(json.dumps(r) + "\n" for r in recs))
+    print(f"{len(recs)} answers -> {path}; unparsed: {[r['id'] for r in recs if not r['parsed']]}")
+
+
+def cmd_plan_report(a):
+    by = {s["id"]: s for s in load_cases(a.scenes)}
+    rows = []
+    for r in read_jsonl(answers_path(a.tag)):
+        rows.append((r["id"], plan_score(by[r["id"]], r["parsed"]) if r["parsed"] else {"unparsed": r["parse_error"]}))
+    c = Counter()
+    for _, x in rows:
+        for k in ("person_ok", "side_ok", "object_ok"):
+            c[k] += bool(x.get(k))
+    we = [x["wrist_err"] for _, x in rows if "wrist_err" in x]
+    print(f"{a.tag}: person {c['person_ok']}/{len(rows)}, arm {c['side_ok']}, object {c['object_ok']}, "
+          f"unparsed {sum('unparsed' in x for _, x in rows)}; median wrist err vs the rendered arm "
+          f"{np.median(we) if we else float('nan'):.3f} L (descriptive: the rendered pose is one of many right ones)")
+    for i, x in rows:
+        print(f"  {i} {x}")
+
+
+# ---------------------------------------------------------------- generation (GPU)
+def out_path(cid, arm):
+    return OUT / "out" / f"{cid}_{arm}.png"
+
+
+def cmd_generate(a):
+    from PIL import Image  # noqa: PLC0415
+    import e1_inpaint as E1  # noqa: PLC0415
+    cs = load_cases(a.scenes)[:a.limit or None]
+    (OUT / "out").mkdir(parents=True, exist_ok=True)
+    log = (OUT / "generate.jsonl").open("a")
+    me = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
+    if a.arm in ("P", "O"):
+        if a.arm == "P" and not a.tag:
+            raise SystemExit("--arm P needs --tag (the answers' tag)")
+        s = json.loads((ROOT / "runs" / "e1" / "settings.json").read_text())     # E1b-zero, frozen 2026-12-01
+        pipe = E1.load_pipe(s["repo"], a.offload)
+        mtag = "O" if a.arm == "O" else a.tag
+        for c in cs:
+            p = out_path(c["id"], a.arm)
+            if p.exists():
+                continue
+            d = Path(c["_dir"])
+            src = np.asarray(Image.open(d / "source.png").convert("RGB"))
+            if not (d / f"R_{mtag}.png").exists():          # unparsed plan: no edit (judged as such)
+                if a.arm == "P":
+                    Image.fromarray(src).save(p)
+                    log.write(json.dumps({"id": c["id"], "arm": a.arm, "no_plan": True, "script_sha": me}) + "\n")
+                    continue
+                raise SystemExit(f"missing {d}/R_O.png: run bench/e3_map.py --truth")
+            R = np.asarray(Image.open(d / f"R_{mtag}.png")) >= 128
+            ref = np.asarray(Image.open(d / f"map_{mtag}.png").convert("RGB"))
+            win = E1.crop_window([R], R.shape)
+            prompt = c["e1b_prompt"] + E1.MAP_SUFFIX
+            img = E1.inpaint(pipe, src, R, win, prompt, s["steps"], s["guidance"], ref_map=ref)
+            Image.fromarray(img).save(p)
+            log.write(json.dumps({"id": c["id"], "arm": a.arm, "map": mtag, "settings": s, "window": win,
+                                  "prompt": prompt, "script_sha": me}) + "\n")
+            log.flush()
+            print(f"  {c['id']} {a.arm}: done")
+        return
+    # instruction-only editors, the arm-T "plain" call (fresh_cases.make_editor / edit)
+    from flux2_klein_model import model_size  # noqa: PLC0415
+    from fresh_cases import make_editor  # noqa: PLC0415
+    from run_gate_c import case_seed  # noqa: PLC0415
+    a.editor = "klein" if a.arm == "klein" else "qwen"
+    ed = make_editor(a)
+    for c in cs:
+        p = out_path(c["id"], a.arm)
+        if p.exists():
+            continue
+        img = Image.open(Path(c["_dir"]) / "source.png").convert("RGB")
+        w, h = model_size(*img.size, area=1024 * 1024)
+        e = ed(img.resize((w, h), Image.BICUBIC), c["instruction"], case_seed(c["id"], 0))
+        e.convert("RGB").resize(img.size, Image.BICUBIC).save(p)
+        log.write(json.dumps({"id": c["id"], "arm": a.arm, "instruction": c["instruction"],
+                              "editor": a.editor, "script_sha": me}) + "\n")
+        log.flush()
+        print(f"  {c['id']} {a.arm}: done")
+
+
+# ---------------------------------------------------------------- blind sitting
+def cmd_panels(a):
+    from PIL import Image  # noqa: PLC0415
+    from attach_audit import panel  # noqa: PLC0415
+    cs = {c["id"]: c for c in load_cases(a.scenes)}
+    truth_ids = json.loads((OUT / "cases.json").read_text())["truth_ids"]
+    items = [(cid, arm, out_path(cid, arm)) for cid in cs for arm in ARMS]
+    items += [(cid, "truth", Path(cs[cid]["_dir"]) / "target.png") for cid in truth_ids]
+    miss = [str(p) for _, _, p in items if not p.exists()]
+    if miss:
+        raise SystemExit(f"missing outputs: {miss[:3]} ... ({len(miss)})")
+    random.Random(SHUFFLE_SEED).shuffle(items)
+    d = OUT / "blind"
+    d.mkdir(parents=True, exist_ok=True)
+    if (d / "ledger.json").exists():
+        raise SystemExit(f"{d}/ledger.json exists; not overwriting a sitting")
+    ledger, key = [], []
+    for n, (cid, arm, p) in enumerate(items):
+        c = cs[cid]
+        pid = f"panel_{n:04d}"
+        panel(Image.open(Path(c["_dir"]) / "source.png"), Image.open(p), None, c["instruction"]).save(d / f"{pid}.png")
+        ledger.append({"panel": pid, "verdict": None, "limb": None, "notes": "", "instruction": c["instruction"]})
+        key.append({"panel": pid, "id": cid, "arm": arm})
+    (d / "ledger.json").write_text(json.dumps(ledger, indent=1))
+    (d / "key.json").write_text(json.dumps(key, indent=1))
+    print(f"{len(items)} panels -> {d}; verdicts, first that applies: {' > '.join(VERDICTS)}; "
+          f"limb: {', '.join(LIMBS)}; do not open key.json")
+
+
+def edit_right(v):
+    return v in EDIT_OK
+
+
+def reading(er, b_pk, c_pk, b_pq, c_pq, b_ok, c_ok, b_oq, c_oq, truth_er):
+    """E3r rule (MODERN_BASE_EVAL.md "E3r"), fixed before any E3r image."""
+    beats = lambda b, c: b - c >= BEAT_BC and J.mcnemar_p(b, c) <= BEAT_P      # noqa: E731
+    notes = []
+    if truth_er is not None and truth_er < TRUTH_FLOOR:
+        notes.append(f"judging strict: the rendered truth is edit-right on only {truth_er}/{N_TRUTH}")
+    if er["O"] < O_FLOOR:
+        return ("image side is the bottleneck on renders (oracle plan edit-right < "
+                f"{O_FLOOR}/30): the pipeline is not judged", notes)
+    p_wins = beats(b_pk, c_pk) and beats(b_pq, c_pq)
+    o_wins = beats(b_ok, c_ok) and beats(b_oq, c_oq)
+    if p_wins:
+        r = "PASS: the full pipeline beats both instruction-only editors on renders"
+        notes.append("LLM stage costs little (P >= O - 3)" if er["P"] >= er["O"] - NONINF
+                     else f"LLM stage costs {er['O'] - er['P']} cases against the oracle plan")
+        return r, notes
+    if o_wins:
+        return "LLM planning is the bottleneck: the oracle plan beats both editors, the LLM plan does not", notes
+    return "FAIL: structure (even an oracle plan) does not beat instruction-only editors on these renders", notes
+
+
+def cmd_score(a):
+    d = OUT / "blind"
+    led = {x["panel"]: x for x in json.loads((d / "ledger.json").read_text())}
+    key = json.loads((d / "key.json").read_text())
+    bad = [k["panel"] for k in key if led[k["panel"]]["verdict"] not in VERDICTS
+           or led[k["panel"]]["limb"] not in LIMBS]
+    if bad:
+        raise SystemExit(f"{len(bad)} panels without a valid verdict / limb, e.g. {bad[:5]}")
+    res = {}
+    for k in key:
+        x = led[k["panel"]]
+        ok = edit_right(x["verdict"]) and x["limb"] not in ("added", "shared")
+        res[(k["id"], k["arm"])] = (ok, x["verdict"])
+    ids = sorted({i for i, _ in res})
+    er = {arm: sum(res[(i, arm)][0] for i in ids) for arm in ARMS}
+    t_ids = [i for i in ids if (i, "truth") in res]
+    truth_er = sum(res[(i, "truth")][0] for i in t_ids) if t_ids else None
+
+    def bc(x, y):
+        return (sum(res[(i, x)][0] and not res[(i, y)][0] for i in ids),
+                sum(res[(i, y)][0] and not res[(i, x)][0] for i in ids))
+    (b_pk, c_pk), (b_pq, c_pq), (b_ok, c_ok), (b_oq, c_oq), (b_po, c_po) = (
+        bc("P", "klein"), bc("P", "qwen"), bc("O", "klein"), bc("O", "qwen"), bc("P", "O"))
+    r, notes = reading(er, b_pk, c_pk, b_pq, c_pq, b_ok, c_ok, b_oq, c_oq, truth_er)
+    for arm in ARMS:
+        print(f"{arm:6s} edit-right {er[arm]:2d}/{len(ids)}  {dict(Counter(res[(i, arm)][1] for i in ids))}")
+    if t_ids:
+        print(f"truth  edit-right {truth_er}/{len(t_ids)}")
+    for nm, (b, c) in (("P vs klein", (b_pk, c_pk)), ("P vs qwen", (b_pq, c_pq)), ("O vs klein", (b_ok, c_ok)),
+                       ("O vs qwen", (b_oq, c_oq)), ("P vs O", (b_po, c_po))):
+        print(f"{nm:11s} b={b} c={c} p={J.mcnemar_p(b, c):.4f}")
+    print("READING:", r)
+    for n in notes:
+        print("  note:", n)
+
+
+# ---------------------------------------------------------------- self-test
+def fake_case(cid="e3_900", target="p2", side="L", rng=None):
+    rng = rng or np.random.default_rng(0)
+    persons = {}
+    for k, pid in enumerate(("p1", "p2", "p3")):
+        jb = {"shoulder_L": [0.18, 0, 1.45], "elbow_L": [0.2, 0, 1.15], "wrist_L": [0.21, 0.02, 0.9],
+              "hand_end_L": [0.21, 0.03, 0.8], "shoulder_R": [-0.18, 0, 1.45], "elbow_R": [-0.2, 0, 1.15],
+              "wrist_R": [-0.21, 0.02, 0.9], "hand_end_R": [-0.21, 0.03, 0.8], "hip_L": [0.1, 0, 0.95],
+              "hip_R": [-0.1, 0, 0.95], "pelvis": [0, 0, 0.97], "neck": [0, 0, 1.55], "head": [0, 0.02, 1.65],
+              "head_top": [0, 0.02, 1.8]}
+        org, yaw = [k * 0.7 - 0.7, rng.uniform(-0.3, 0.3), 0.0], float(rng.uniform(-0.5, 0.5))
+        w = {kk: list(J.body_to_world(v, org, yaw)) for kk, v in jb.items()}
+        ja = dict(w)
+        if pid == target:
+            ja[f"elbow_{side}"] = list(J.body_to_world([0.45, -0.05, 1.55], org, yaw))
+            ja[f"wrist_{side}"] = list(J.body_to_world([0.55, -0.1, 1.8], org, yaw))
+        L = {f"upper_arm_{s}": 0.3 for s in "LR"} | {f"forearm_{s}": 0.25 for s in "LR"}
+        persons[pid] = {"origin": org, "yaw": yaw, "image_x": 0.2 + 0.3 * k, "joints_before": w,
+                        "joints_after": ja, "bone_lengths_before": L}
+    return {"id": cid, "target": target, "arm": side, "object": "umbrella", "persons": persons,
+            "instruction": "The person in the middle holds an open red umbrella in their left hand, "
+                           "with the arm raised straight up.", "e1b_prompt": "x"}
+
+
+def self_test():
+    sc = fake_case()
+    pr = make_prompt(sc)
+    assert "The person in the middle" in pr and '"image_x":0.5' in pr and "umbrella" in pr
+    assert '"target"' not in pr and "p2's body frame" not in pr       # the person is not given
+    ok = '```json\n{"person": "p2", "arm": "p2.arm_L", "object": "umbrella", "elbow": [0.4, 0, 1.5], "wrist": [0.5, 0, 1.8]}\n```'
+    p, e = parse_answer(ok, sc)
+    assert p == {"person": "p2", "side": "L", "object": "umbrella", "elbow": [0.4, 0.0, 1.5], "wrist": [0.5, 0.0, 1.8]}, e
+    for bad in (ok.replace('"p2.arm_L"', '"p1.arm_L"'), ok.replace('"umbrella"', '"sword"'),
+                ok.replace('"person": "p2"', '"person": "p9"'), ok.replace("[0.5, 0, 1.8]", "[0.5, 0]"),
+                ok + "\n" + ok, ok.replace('"object"', '"thing"')):
+        assert parse_answer(bad, sc)[0] is None, bad
+    # the truth arm scores zero error; another person / arm is flagged
+    b = body(sc, "p2", "joints_after")
+    tp = {"person": "p2", "side": "L", "object": "umbrella", "elbow": list(b["elbow_L"]), "wrist": list(b["wrist_L"])}
+    r = plan_score(sc, tp)
+    assert r["person_ok"] and r["side_ok"] and r["object_ok"]
+    # fake after joints have other lengths than before: error = the length restoration only, small
+    assert r["wrist_err"] < 0.2, r
+    assert not plan_score(sc, tp | {"person": "p1"})["person_ok"]
+    # reading table
+    er = {"P": 20, "O": 22, "klein": 10, "qwen": 12}
+    assert reading(er, 12, 2, 10, 2, 13, 1, 11, 1, 10)[0].startswith("PASS")
+    assert reading(er | {"O": 14}, 12, 2, 10, 2, 13, 1, 11, 1, 10)[0].startswith("image side")
+    assert reading(er, 5, 2, 10, 2, 13, 1, 11, 1, 10)[0].startswith("LLM planning")
+    assert reading(er, 5, 2, 4, 2, 5, 3, 11, 1, 10)[0].startswith("FAIL")
+    assert "strict" in reading(er, 12, 2, 10, 2, 13, 1, 11, 1, 7)[1][0]
+    assert "costs 6" in reading(er | {"P": 16}, 12, 2, 10, 2, 13, 1, 11, 1, 10)[1][0]
+    print("SELF-TEST OK")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--scenes", default=None)
+    ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--freeze", action="store_true")
+    ap.add_argument("--dump-prompts", metavar="DIR")
+    ap.add_argument("--import-answers", metavar="FILE")
+    ap.add_argument("--plan-report", action="store_true")
+    ap.add_argument("--generate", action="store_true")
+    ap.add_argument("--panels", action="store_true")
+    ap.add_argument("--score", action="store_true")
+    ap.add_argument("--arm", choices=ARMS)
+    ap.add_argument("--tag")
+    ap.add_argument("--model", default="sonnet")
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--offload", action="store_true")
+    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--qwen-repo", default="Qwen/Qwen-Image-Edit-2511")
+    ap.add_argument("--qwen-mode", choices=("nf4", "sequential", "full"), default="nf4")
+    ap.add_argument("--qwen-nf4-dir", default="")
+    a = ap.parse_args(argv)
+    if a.self_test:
+        return self_test()
+    if a.freeze:
+        return cmd_freeze(a)
+    if a.dump_prompts:
+        return cmd_dump(a)
+    if a.import_answers:
+        if not a.tag:
+            raise SystemExit("--tag is required")
+        return cmd_import(a)
+    if a.plan_report:
+        return cmd_plan_report(a)
+    if a.generate:
+        if not a.arm:
+            raise SystemExit("--arm is required")
+        return cmd_generate(a)
+    if a.panels:
+        return cmd_panels(a)
+    if a.score:
+        return cmd_score(a)
+    ap.print_help()
+
+
+if __name__ == "__main__":
+    main()

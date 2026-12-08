@@ -346,6 +346,14 @@ reasoning-on answers hit the 8192-token cap). By the rule the demo uses an API m
 step. Post-hoc caveat: "p3's shoulder" is ambiguous and the 27B chose the far one 4/5; crediting reach gives exactly 18/30.
 E4j itself is closed: passed on Sonnet.
 
+**E3 moves to renders, the full pipeline (2026-12-08, the user; rule in MODERN_BASE_EVAL.md "E3r").**
+Held-out E1b hold scenes (pack + HDRI, rendered by the user). Sonnet plans the edit from the graph and a
+natural instruction that names the person by position only. `bench/e3_map.py` turns the plan into R and the
+layout map in the scene's 3D. E1b-zero draws the edit. The comparison is the oracle plan and the
+instruction-only klein and Qwen, in one blind sitting of 130 panels.
+Code: `bench/e3_gen.py`, `bench/e3_map.py`, `bench/e3_editor.py`. Next: the user generates the scenes and
+runs the builder check.
+
 **Next (2026-12-08, the user's plan, to be built in a new session): E4j — can an LLM / VLM move
 joints and bones?** Test it on renders, not real images: the skeleton comes from the renderer
 (standing in for the reversed detail flow + attribution graph), so no pose estimator is used.

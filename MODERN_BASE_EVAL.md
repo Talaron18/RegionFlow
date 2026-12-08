@@ -3223,3 +3223,87 @@ the demo uses an API model (Sonnet passed, 27/30) for this step.** There is no r
   partly owed to instruction wording plus a near-constant elbow word, not to scene reading. A
   future E4j-style set should name the near shoulder. Sonnet chose the near shoulder 5/5 with
   the same wording.
+
+## E3r — the full pipeline on renders (rule written before any E3r scene or answer, 2026-12-08)
+
+**Change of plan (the user, 2026-12-08).** E3 moves from real images with a hand-made G' to
+**renders, with the full pipeline**. On renders, the source skeleton comes from the renderer
+(standing in for the reversed detail flow), so no pose estimator enters. The rendered "after"
+image exists as a truth for each scene. E3 on real images is not run now.
+
+**Question.** On held-out renders, does the whole two-stage pipeline beat instruction-only
+editors at hold edits?
+1. An LLM reads the scene graph and a natural instruction. It finds the person, the arm and the
+   object, and places the arm's joints.
+2. The plan is turned into R and a layout map in the scene's own 3D.
+3. The demo's image model (E1b-zero) draws the edit.
+
+**Scenes** (`bench/e3_gen.py`, run by the user with the E1b training set's assets: pack +
+HDRI):
+- E1b hold scenes (`e1b_gen.build_scene`: 2–4 people, one target, one of 9 objects in one
+  hand, the arm re-posed in about 70% of scenes).
+- Seed 20261209, held out from E1b training (20261202) and from E4j (20261208).
+- 40 generated; **the first 30 with every E1b check ok plus `order_clear`** are frozen by
+  `--freeze` before any answer.
+- 10 of the 30 are drawn (seeded) for truth panels.
+
+**Instruction.** The person is named by position in the image ("the second person from the
+left"; `order_clear` = heads at least 3% of the width apart), plus the object, the person's own
+hand and the arm pose. For example: "The person in the middle holds a small green flag in their
+left hand, with the arm raised straight up." **The person is not given** to any arm.
+
+**Arms** (one output per scene, seed fixed):
+- **P (pipeline):** Sonnet (passed E4 and E4j; a subagent given the prompt text only, as in E4j)
+  gets the graph and returns one JSON block: person, arm, object, elbow, wrist.
+  - Graph per person: `image_x` of the head, and joints in that person's own body frame.
+  - Format errors leave the source unedited, which counts as a fail.
+  - `bench/e3_map.py` loads the saved before-scene, aims the named arm along the given
+    directions (lengths kept), and places the named object with E1b's grip.
+  - From amodal masks: R = dilate(old arm ∪ new arm ∪ object, 1.5% of the image diagonal), and
+    the E1b-zero layout map.
+  - Then the E1b-zero inpaint (`runs/e1/settings.json`, frozen 2026-12-01: klein-4B, 4 steps,
+    guidance 1.0, strength 1.0), crop window = R's bbox + 10%.
+  - Prompt: `e1b_prompt` (from the instruction: "the person's left arm raised straight up, the
+    hand gripping the pole of a small green flag, 3D render") + E1b-zero's map sentence.
+- **O (oracle plan):** the rendered after arm and the true object, through the same builder,
+  inpaint and prompt. P and O differ only in the plan.
+- **klein / qwen:** instruction-only editors on the whole image, given the instruction text. This
+  is arm T's plain call (`fresh_cases.make_editor`; klein-4B; Qwen-Image-Edit-2511 nf4, the
+  model card's settings), seed `case_seed(id, 0)`.
+- **truth** (10 panels only): the rendered after image, to calibrate the judging.
+- R does not cover cast-shadow changes (E1b's renderer-side R did): this is the same for P and
+  O, and the old arm's shadow can stay.
+
+**Gate before any answer: the builder check** (`e3_map.py --truth`, on the user's machine,
+pack scenes). The builder, fed the rendered after joints and object, must reproduce the
+rendered amodal arm and object masks: IoU ≥ 0.98 on all 30. Otherwise the builder is fixed
+first. Cloud smoke (synthetic assets, 3 scenes, 2 ok): IoU 1.000 for arm and object on all 3. A
+truth-shaped answer through import → builder gives a map identical to O pixel for pixel.
+
+**Early stop.** The user views O on the first 3 cases before the rest run. If all 3 show the
+map's flat colours pasted, the run stops and is read as "the map is taken as paint on renders"
+(image side; the pipeline is not judged).
+
+**Judging.** One blind sitting, judged by the user: 4 arms × 30 + truth × 10 = **130 panels**.
+- Each panel shows source | output and the instruction, with no person marked. Arms and scenes
+  are shuffled (seed 20261209).
+- Verdicts, first that applies: no_object > wrong_owner > **wrong_pose** > anatomy > residue >
+  identity > off_target > degraded > clean. `wrong_pose` (new) = not the person's named hand,
+  or an arm pose clearly unlike the instruction's. A different but fitting pose is not
+  wrong_pose: the rendered pose is one of many right ones.
+- Limb labels as in arm T.
+- **Edit-right** = clean / off_target / degraded **and** limb not added / shared.
+
+**Reading** (`e3_editor.py --score`; b / c = paired edit-right, exact McNemar):
+
+| result | reading |
+|---|---|
+| O edit-right < 15/30 | **image side is the bottleneck on renders**; the pipeline is not judged (P vs editors reported only) |
+| P beats **both** klein and qwen (each b − c ≥ 4, p ≤ 0.05) | **PASS: the full pipeline beats instruction-only editors on renders**. Reported with it: P ≥ O − 3 → "the LLM stage costs little", else the number of cases it costs |
+| else, O beats both | **LLM planning is the bottleneck** |
+| otherwise | **FAIL**: structure, even an oracle plan, does not beat instruction-only editors on these renders |
+
+- Truth edit-right < 8/10 is reported as "judging strict" with the reading.
+- Reported only: Sonnet's plan against the truth (person, arm, object, joint error;
+  `--plan-report`), verdict counts per arm, and repose vs no-repose.
+- One run per arm; no prompt changes after the first answer.
