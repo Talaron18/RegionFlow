@@ -3051,3 +3051,19 @@ including goals no pose table reaches (another person's shoulder, a prop on the 
 caveats from the amendment stand: the baseline binds only as b ≥ 6, so the 18/30 floor is the
 real bar; text side only; renders, not real images. Not yet known: whether a local model
 (Qwen3.8-27B) is enough, which decides whether the demo needs an API model for this step.
+
+**E4j — Qwen2.5-VL-7B (text only) result (2026-12-08): fails** (pre-registered rule; run by the
+user, transformers, greedy, 600 new tokens; `runs/e4j/answers_qwen25_7b.jsonl`). 0/30 scene-goal,
+0/10 canonical; all 40 parsed, none on the wrong arm; median wrist error 1.33 L, worse than not
+moving (1.26). The raw answers were read before recording. All 40 were answers to the committed
+prompts (prompt hashes match), so the harness is not the cause. 33/40 copy the format example
+from the prompt (`[0.25, 0.05, 1.20]` / `[0.30, 0.10, 0.95]`) verbatim. The other 7 copy joints
+already in the scene (the arm's own "before" elbow / wrist, or the other arm's, sometimes
+mirrored). Reading: **a 7B model does not attempt the geometry at all**, the same split as E4
+(7B 31/70 there). With E4j already passed by Sonnet, the open question is unchanged: whether the
+local Qwen3.8-27B is enough.
+
+| answerer | scene-goal (of 30) | b | c | p | canonical* | unparsed | wrong arm | median wrist err | reading |
+|---|---|---|---|---|---|---|---|---|---|
+| Sonnet | 27/30 | 27 | 0 | < 0.0001 | 1/10 | 0 | 0 | 0.096 | passes |
+| Qwen2.5-VL-7B (text) | 0/30 | 0 | 0 | 1.0 | 0/10 | 0 | 0 | 1.333 | fails (copies the example) |

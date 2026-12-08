@@ -73,7 +73,8 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       40 scenes (`bench/e4j_gen.py`, `runs/e4j/scenes`), 10 canonical + 30 scene-goal; body
       frame; harness `bench/e4j_editor.py`; rule in MODERN_BASE_EVAL "E4j", written before any
       answer. **Sonnet passes: 27/30 scene-goal** (baseline 0/30; canonical 1/10, descriptive).
-      E4j passes by the rule. Still to run: Qwen3.8-27B, DeepSeek, Qwen2.5-VL-7B.
+      E4j passes by the rule. Qwen2.5-VL-7B fails (0/30; copies the format example in 33/40).
+      Still to run: Qwen3.8-27B, DeepSeek.
 - [ ] **E5** reversibility (later, outside the demo).
 
 ## Open checks and debts
