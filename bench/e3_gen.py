@@ -2,7 +2,7 @@
 NEXT_STAGE.md §8). Blender 5.2 + MPFB2 or the `bpy` wheel:
 
     # on the user's machine (pack assets + HDRIs, as the E1b training set):
-    python bench/e3_gen.py --out runs/e3/scenes --n 60 --assets pack --hdri-dir /data/scene/hdri
+    python bench/e3_gen.py --out runs/e3/scenes --n 60 --assets pack --hdri-dir /data/scene
     # cloud smoke (synthetic assets):
     python bench/e3_gen.py --out <tmp> --n 3 --samples 8
 
