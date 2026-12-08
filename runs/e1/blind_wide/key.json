@@ -1,0 +1,302 @@
+[
+ {
+  "panel": "panel_0000",
+  "id": "T-yama4-flag",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0001",
+  "id": "T-spb1-helmet",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0002",
+  "id": "T-grad3-diploma",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0003",
+  "id": "T-byern1-ball",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0004",
+  "id": "T-tsurugidake-flag",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0005",
+  "id": "T-davinci1-candle",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0006",
+  "id": "T-spb3-football",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0007",
+  "id": "T-alps5-mug",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0008",
+  "id": "T-hsm2-bouquet",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0009",
+  "id": "T-alps4-flag",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0010",
+  "id": "T-kon1-tea",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0011",
+  "id": "T-rambrandt2-book",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0012",
+  "id": "T-grad1-diploma",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0013",
+  "id": "T-rambrandt1-lantern",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0014",
+  "id": "T-monet1-bouquet",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0015",
+  "id": "T-army-flag",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0016",
+  "id": "T-byern-trophy",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0017",
+  "id": "T-alps3-wine",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0018",
+  "id": "T-army-flag",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0019",
+  "id": "T-hsm1-balloon",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0020",
+  "id": "T-yama1-umbrella",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0021",
+  "id": "T-grad1-diploma",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0022",
+  "id": "T-yama5-camera",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0023",
+  "id": "T-spb3-football",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0024",
+  "id": "T-hsm1-balloon",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0025",
+  "id": "T-alps6-guitar",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0026",
+  "id": "T-rambrandt2-book",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0027",
+  "id": "T-botticelli-basket",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0028",
+  "id": "T-kon2-branch",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0029",
+  "id": "T-alps3-wine",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0030",
+  "id": "T-apls1-umbrella",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0031",
+  "id": "T-byern-trophy",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0032",
+  "id": "T-grad3-diploma",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0033",
+  "id": "T-rambrandt1-lantern",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0034",
+  "id": "T-davinci1-candle",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0035",
+  "id": "T-nasdaq-mic",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0036",
+  "id": "T-monet1-bouquet",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0037",
+  "id": "T-nemzeti-flag",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0038",
+  "id": "T-yama5-camera",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0039",
+  "id": "T-alps6-guitar",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0040",
+  "id": "T-byern1-ball",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0041",
+  "id": "T-monet2-balloon",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0042",
+  "id": "T-alps4-flag",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0043",
+  "id": "T-yama4-flag",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0044",
+  "id": "T-yama3-icecream",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0045",
+  "id": "T-kon1-tea",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0046",
+  "id": "T-tsurugidake-flag",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0047",
+  "id": "T-alps5-mug",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0048",
+  "id": "T-apls1-umbrella",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0049",
+  "id": "T-kon2-branch",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0050",
+  "id": "T-spb1-helmet",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0051",
+  "id": "T-hsm2-bouquet",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0052",
+  "id": "T-monet2-balloon",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0053",
+  "id": "T-yama3-icecream",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0054",
+  "id": "T-nemzeti-flag",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0055",
+  "id": "T-tsurugi-umbrella",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0056",
+  "id": "T-yama1-umbrella",
+  "arm": "W"
+ },
+ {
+  "panel": "panel_0057",
+  "id": "T-nasdaq-mic",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0058",
+  "id": "T-botticelli-basket",
+  "arm": "A"
+ },
+ {
+  "panel": "panel_0059",
+  "id": "T-tsurugi-umbrella",
+  "arm": "A"
+ }
+]

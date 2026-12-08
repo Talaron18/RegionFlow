@@ -1,0 +1,122 @@
+{
+ "T-tsurugi-umbrella": {
+  "repose": true,
+  "note": ""
+ },
+ "T-alps3-wine": {
+  "repose": true,
+  "note": ""
+ },
+ "T-alps4-flag": {
+  "repose": true,
+  "note": ""
+ },
+ "T-alps5-mug": {
+  "repose": true,
+  "note": ""
+ },
+ "T-alps6-guitar": {
+  "repose": true,
+  "note": ""
+ },
+ "T-apls1-umbrella": {
+  "repose": true,
+  "note": ""
+ },
+ "T-army-flag": {
+  "repose": false,
+  "note": ""
+ },
+ "T-byern-trophy": {
+  "repose": true,
+  "note": ""
+ },
+ "T-byern1-ball": {
+  "repose": true,
+  "note": ""
+ },
+ "T-grad1-diploma": {
+  "repose": true,
+  "note": ""
+ },
+ "T-grad3-diploma": {
+  "repose": true,
+  "note": ""
+ },
+ "T-hsm1-balloon": {
+  "repose": false,
+  "note": ""
+ },
+ "T-hsm2-bouquet": {
+  "repose": true,
+  "note": ""
+ },
+ "T-nasdaq-mic": {
+  "repose": false,
+  "note": ""
+ },
+ "T-spb1-helmet": {
+  "repose": false,
+  "note": ""
+ },
+ "T-spb3-football": {
+  "repose": true,
+  "note": ""
+ },
+ "T-tsurugidake-flag": {
+  "repose": true,
+  "note": ""
+ },
+ "T-kon1-tea": {
+  "repose": true,
+  "note": ""
+ },
+ "T-kon2-branch": {
+  "repose": true,
+  "note": ""
+ },
+ "T-yama1-umbrella": {
+  "repose": true,
+  "note": ""
+ },
+ "T-yama3-icecream": {
+  "repose": true,
+  "note": ""
+ },
+ "T-yama4-flag": {
+  "repose": true,
+  "note": ""
+ },
+ "T-yama5-camera": {
+  "repose": true,
+  "note": ""
+ },
+ "T-botticelli-basket": {
+  "repose": true,
+  "note": ""
+ },
+ "T-davinci1-candle": {
+  "repose": true,
+  "note": ""
+ },
+ "T-monet1-bouquet": {
+  "repose": true,
+  "note": ""
+ },
+ "T-monet2-balloon": {
+  "repose": true,
+  "note": ""
+ },
+ "T-nemzeti-flag": {
+  "repose": true,
+  "note": ""
+ },
+ "T-rambrandt1-lantern": {
+  "repose": true,
+  "note": ""
+ },
+ "T-rambrandt2-book": {
+  "repose": true,
+  "note": ""
+ }
+}

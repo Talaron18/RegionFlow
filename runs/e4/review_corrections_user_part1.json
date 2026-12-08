@@ -1,0 +1,566 @@
+{
+ "sonnet": {
+  "T-tsurugi-umbrella": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-airforce-flag": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-airforce-shirt": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps2-cap": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps2-shirt": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps3-wine": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps3-dog": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps4-flag": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps4-shirt": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps5-mug": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps5-hoodie": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps6-guitar": {
+   "verdict": "wrong",
+   "note": ""
+  },
+  "T-alps6-jacket": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-apls1-umbrella": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-apls1-vest": {
+   "verdict": "wrong",
+   "note": ""
+  },
+  "T-army-flag": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-army-sunglasses": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-byern-trophy": {
+   "verdict": "wrong",
+   "note": "trophy should be held with both hands"
+  },
+  "T-byern-shirt": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-byern1-ball": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-byern1-medal": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-grad1-diploma": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-grad3-lei": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-grad3-diploma": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-hsm1-balloon": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-hsm1-top": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-hsm2-bouquet": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-hsm2-hat": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-nasdaq-mic": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-nasdaq-suit": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-nba-headband": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-spb1-helmet": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-spb1-bird": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-spb3-football": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-spb3-jersey": {
+   "verdict": "agree",
+   "note": ""
+  }
+ },
+ "deepseek": {
+  "T-tsurugi-umbrella": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-airforce-flag": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-airforce-shirt": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps2-cap": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps2-shirt": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps3-wine": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps3-dog": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps4-flag": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps4-shirt": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps5-mug": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps5-hoodie": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps6-guitar": {
+   "verdict": "wrong",
+   "note": ""
+  },
+  "T-alps6-jacket": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-apls1-umbrella": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-apls1-vest": {
+   "verdict": "wrong",
+   "note": ""
+  },
+  "T-army-flag": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-army-sunglasses": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-byern-trophy": {
+   "verdict": "wrong",
+   "note": ""
+  },
+  "T-byern-shirt": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-byern1-ball": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-byern1-medal": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-grad1-diploma": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-grad3-lei": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-grad3-diploma": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-hsm1-balloon": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-hsm1-top": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-hsm2-bouquet": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-hsm2-hat": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-nasdaq-mic": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-nasdaq-suit": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-nba-headband": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-spb1-helmet": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-spb1-bird": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-spb3-football": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-spb3-jersey": {
+   "verdict": "agree",
+   "note": ""
+  }
+ },
+ "qwen_27b": {
+  "T-tsurugi-umbrella": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-airforce-flag": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-airforce-shirt": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps2-cap": {
+   "verdict": "right",
+   "note": "if 1,2,3 goes in order, I think it looks right to me"
+  },
+  "T-alps2-shirt": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps3-dog": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps4-flag": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps4-shirt": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps5-mug": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps5-hoodie": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps6-guitar": {
+   "verdict": "wrong",
+   "note": ""
+  },
+  "T-alps6-jacket": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-apls1-umbrella": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-apls1-vest": {
+   "verdict": "wrong",
+   "note": ""
+  },
+  "T-army-flag": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-army-sunglasses": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-byern-trophy": {
+   "verdict": "wrong",
+   "note": ""
+  },
+  "T-byern-shirt": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-byern1-ball": {
+   "verdict": "wrong",
+   "note": ""
+  },
+  "T-byern1-medal": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-grad1-diploma": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-grad3-lei": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-grad3-diploma": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-hsm1-balloon": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-hsm1-top": {
+   "verdict": "right",
+   "note": ""
+  },
+  "T-hsm2-bouquet": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-hsm2-hat": {
+   "verdict": "right",
+   "note": "if 1,2,3 goes in order, I give it a pass"
+  },
+  "T-nasdaq-mic": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-nasdaq-suit": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-nba-headband": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-spb1-helmet": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-spb1-bird": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-spb3-football": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-spb3-jersey": {
+   "verdict": "right",
+   "note": ""
+  }
+ },
+ "qwen25_7b": {
+  "T-tsurugi-umbrella": {
+   "verdict": "right",
+   "note": "not sure what it means by arm across the body. if it just means holding forward, I give it a pass"
+  },
+  "T-airforce-flag": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-airforce-shirt": {
+   "verdict": "right",
+   "note": ""
+  },
+  "T-alps2-cap": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps2-shirt": {
+   "verdict": "right",
+   "note": ""
+  },
+  "T-alps3-wine": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps3-dog": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps4-flag": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps4-shirt": {
+   "verdict": "right",
+   "note": ""
+  },
+  "T-alps5-mug": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps5-hoodie": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-alps6-guitar": {
+   "verdict": "right",
+   "note": ""
+  },
+  "T-alps6-jacket": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-apls1-umbrella": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-apls1-vest": {
+   "verdict": "wrong",
+   "note": ""
+  },
+  "T-army-flag": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-army-sunglasses": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-byern-trophy": {
+   "verdict": "wrong",
+   "note": ""
+  },
+  "T-byern-shirt": {
+   "verdict": "right",
+   "note": ""
+  },
+  "T-byern1-ball": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-byern1-medal": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-grad1-diploma": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-grad3-lei": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-grad3-diploma": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-hsm1-balloon": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-hsm1-top": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-hsm2-bouquet": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-hsm2-hat": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-nasdaq-mic": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-nasdaq-suit": {
+   "verdict": "right",
+   "note": ""
+  },
+  "T-nba-headband": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-spb1-helmet": {
+   "verdict": "right",
+   "note": ""
+  },
+  "T-spb1-bird": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-spb3-football": {
+   "verdict": "agree",
+   "note": ""
+  },
+  "T-spb3-jersey": {
+   "verdict": "right",
+   "note": ""
+  }
+ }
+}
