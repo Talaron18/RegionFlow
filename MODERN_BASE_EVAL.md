@@ -3067,3 +3067,42 @@ local Qwen3.8-27B is enough.
 |---|---|---|---|---|---|---|---|---|---|
 | Sonnet | 27/30 | 27 | 0 | < 0.0001 | 1/10 | 0 | 0 | 0.096 | passes |
 | Qwen2.5-VL-7B (text) | 0/30 | 0 | 0 | 1.0 | 0/10 | 0 | 0 | 1.333 | fails (copies the example) |
+
+**E4j — Qwen3.8-27B and DeepSeek results (2026-12-08): both partial** (pre-registered rule; run
+by the user; answers and scores in `runs/e4j/`; raw answers read and arms drawn on the renders
+before recording: `runs/e4j/overlay_{qwen_27b,deepseek}.png`). All 80 answers were to the
+committed prompts (hashes match); neither copies the format example.
+
+| answerer | scene-goal (of 30) | b | c | p | canonical* | unparsed | wrong arm | median wrist err | reading |
+|---|---|---|---|---|---|---|---|---|---|
+| Sonnet (subagent) | 27/30 | 27 | 0 | < 0.0001 | 1/10 | 0 | 0 | 0.096 | **passes** |
+| DeepSeek (API; logged model `deepseek-flash`) | 17/30 | 17 | 0 | < 0.0001 | 1/10 | 7 | 0 | 0.108 | partial (1 short of 18) |
+| Qwen3.8-27B (Q4, local, reasoning off) | 11/30 | 11 | 0 | 0.001 | 3/10 | 1 | 0 | 0.285 | partial |
+| Qwen2.5-VL-7B (text only) | 0/30 | 0 | 0 | 1.0 | 0/10 | 0 | 0 | 1.333 | fails |
+
+Per type (hip · head · across · reach · point_person · point_object · side_out):
+Sonnet 2/4 · 4/4 · 4/4 · 5/5 · 4/5 · 4/4 · 4/4; DeepSeek 0/4 · 1/4 · 3/4 · 4/5 · 1/5 · 4/4 · 4/4;
+Qwen3.8-27B 0/4 · 4/4 · 3/4 · 0/5 · 0/5 · 0/4 · 4/4.
+
+- **DeepSeek's 7 unparsed answers are empty strings** (`raw == ""`; 3 head, 3 point_person,
+  1 across): the API returned no content. The model logged is `deepseek-flash`, not the
+  `deepseek-chat` the rule names. A reasoning model that uses up the 600-token budget before
+  writing any content gives exactly this, but the harness did not log `finish_reason`, so the
+  cause is not confirmed. By the rule they count as failures. On the 23 it answered, DeepSeek
+  passes 17 (74%).
+- **Qwen3.8-27B** misses are systematic:
+  - `hip`: the wrist at the hip joint itself, the inside-the-pelvis case the probe flagged
+    (0/4, wrist error 0.29–0.39 L).
+  - `reach`: the hand stops about 20–35 cm from the shoulder (0/5).
+  - Pointing: aimed at the target with a bent arm, or to the wrong side of the body
+    (point_person 0/5, point_object 0/4; e.g. e4j_024 / e4j_028 point across the body away from
+    the person).
+  - Where the goal is a fixed body-relative place (head, other shoulder, out to the side) it
+    does as well as Sonnet.
+  - 1 unparsed answer: its working ran past 600 tokens before the JSON block.
+
+Reading (rule): **E4j passes on Sonnet**. DeepSeek and Qwen3.8-27B are **partial** (they beat
+the baseline, under 18/30). By the rule, a partial allows **one revision of the prompt / output
+format, pre-registered before it runs**. Whether to spend it (for example, on the local 27B, so
+the demo need not depend on an API) is the user's decision. A local 27B, as prompted here, is
+not enough for scene-relative goals: pointing and reaching to other people or objects.
