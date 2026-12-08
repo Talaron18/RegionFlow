@@ -28,7 +28,8 @@ joints.
     python bench/e4j_editor.py --run --format ik --tag qwen_27b_ik --backend openai \
         --base-url http://localhost:8080/v1 --model qwen38-27b-official             # server: --reasoning off
     python bench/e4j_editor.py --run --format ik --tag qwen_27b_ik_think --backend openai \
-        --base-url http://localhost:8080/v1 --model qwen38-27b-official --max-new 8192   # server: reasoning on
+        --base-url http://localhost:8080/v1 --model qwen38-27b-official \
+        --max-new 8192 --sampling qwen-thinking                                       # server: reasoning on
 
 Body frame of the target person: origin = the point on the floor under the person (rig
 origin), x = the person's own left, y = the person's forward, z = up; metres.
@@ -575,7 +576,7 @@ def gen_openai(base_url, model_id, image):
             b64 = base64.b64encode(Path(img_path).read_bytes()).decode()
             content = [{"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}},
                        {"type": "text", "text": prompt}]
-        body = json.dumps({"model": model_id, "temperature": 0, "max_tokens": MAX_NEW_RUN[0],
+        body = json.dumps({"model": model_id, **SAMPLING[SAMPLING_RUN[0]], "max_tokens": MAX_NEW_RUN[0],
                            "messages": [{"role": "system", "content": SYSTEM},
                                         {"role": "user", "content": content}]}).encode()
         hd = {"Content-Type": "application/json"}
@@ -587,7 +588,8 @@ def gen_openai(base_url, model_id, image):
                 ch = json.loads(r.read())["choices"][0]
                 msg = ch["message"]
                 LAST_META.clear()
-                LAST_META.update(finish_reason=ch.get("finish_reason"),
+                LAST_META.update(finish_reason=ch.get("finish_reason"), sampling=SAMPLING_RUN[0],
+                                 max_tokens=MAX_NEW_RUN[0],
                                  reasoning_chars=len(msg.get("reasoning_content") or ""))
                 return msg.get("content") or ""
         except urllib.error.HTTPError as e:
@@ -596,6 +598,11 @@ def gen_openai(base_url, model_id, image):
 
 
 LAST_META = {}
+# "greedy" is the pre-registered E4j decoding. "qwen-thinking" (revision r1, reasoning-on run only) is the
+# Qwen3-family card's thinking-mode setting; their cards warn that greedy decoding loops in thinking mode.
+SAMPLING = {"greedy": {"temperature": 0},
+            "qwen-thinking": {"temperature": 0.6, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "seed": 0}}
+SAMPLING_RUN = ["greedy"]
 
 
 def record(scene, raw, model, tag, image):
@@ -1019,9 +1026,11 @@ def main(argv=None):
                     help="ik = revision r1: wrist target + elbow bend word, arm placed by IK")
     ap.add_argument("--image", action="store_true", help="VLM variant: the labelled before render too")
     ap.add_argument("--max-new", type=int, default=MAX_NEW)
+    ap.add_argument("--sampling", choices=tuple(SAMPLING), default="greedy", help="openai backend only")
     ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args(argv)
     MAX_NEW_RUN[0] = a.max_new
+    SAMPLING_RUN[0] = a.sampling
     FORMAT[0] = a.format
     if a.self_test:
         return self_test()

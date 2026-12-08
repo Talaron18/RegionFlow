@@ -3132,7 +3132,7 @@ allows a partial, spent on **Qwen3.8-27B** (user's decision, so the demo can sta
   - the truth wrist as target with the best elbow word passes 30/30 scene-goal; with "down"
     every time, 22/30 (head and hip need "out" / "up"). The format does not cap the score.
   - Sensible literal answers:
-    - head_top, any elbow word: 4/4;
+    - head_top with "out" or "up": 4/4 (with "down", 0/4);
     - the other shoulder: 4/4;
     - the neighbour's shoulder, "down": 5/5;
     - the person's head or the object as target (pointing): 4/5 and 4/4;
@@ -3161,3 +3161,18 @@ allows a partial, spent on **Qwen3.8-27B** (user's decision, so the demo can sta
   empty answers are consistent with a reasoning model running out of the 600-token budget
   before writing content. The user judges it would pass with a larger limit. That is recorded as
   a judgment, not a result.
+
+**E4j r1 amendment (2026-12-08, before any r1 answer):**
+- The head line above was corrected: the probe tried only "out" and "up"; with "down", 0/4.
+- **Decoding for the reasoning-on run** (`qwen_27b_ik_think`):
+  - Qwen3-family model cards warn that greedy decoding loops in thinking mode. A loop would hit
+    the token cap and come back as an empty answer, which counts as a failure.
+  - So this run uses the cards' thinking-mode setting: `--sampling qwen-thinking`, i.e.
+    temperature 0.6, top-p 0.95, top-k 20, min-p 0, seed 0, 8192 tokens.
+  - It is a single sample per scene, not deterministic, with no re-draws.
+  - The reasoning-off run stays greedy (temperature 0, 600 tokens), as in the first run.
+- Each answer's `api_meta` records `finish_reason`, the reasoning length, the sampling and
+  `max_tokens`.
+- The r1 path (`--run --format ik` on the openai backend) was checked offline with faked server
+  replies. A JSON block in `content` with separate reasoning parses. An inline `<think>` block is
+  stripped. An empty `content` with `finish_reason=length` is unparsed and logged.
