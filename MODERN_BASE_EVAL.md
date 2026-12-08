@@ -2851,3 +2851,30 @@ is not needed; the answer is parsed as for the other models.
 DeepSeek through its API (`--tag deepseek`), same prompts and settings. Added post hoc, so it
 is **descriptive only**: it does not change the E4 reading (already set by the pre-registered
 three) and is judged the same way, blind to model.
+
+**E4 — result (2026-12-08): the coarse editor passes** (pre-registered rule; text side, target
+given). Claude judged all answers first (the three pre-registered sets blind to model); the user
+checked the first 35 cases on a visual review page (`runs/e4/review.html`, images with labelled
+people, ops in plain words) and changed 25 verdicts (`runs/e4/review_corrections_user_part1.json`);
+Claude applied the user's rules to the other 35 (3 changes). User rules, now part of the rubric:
+- `torso` = body + shoulders: a recolour of the torso is right for a shirt / T-shirt / jersey /
+  top / suit / uniform / clothes; a **vest** has no right answer in this op set (jacket and torso
+  both wrong: the sleeves are a different colour);
+- two-handed objects (**trophy, guitar**) need both hands; one hand is wrong;
+- an empty `release` and colouring the new object after placing it are harmless in substance
+  (they still count as rule violations, so they are not counted by the pre-registered score).
+
+| answerer | ops_ok (counted: parsed, no violation) | substance only | hold / wear / on-body / recolour (counted) | reading |
+|---|---|---|---|---|
+| Sonnet | **67/70** | 67 | 30/32 · 13/13 · 6/6 · 18/19 | passes |
+| Qwen3.8-27B (Q4, local) | **56/70** | 62 | 25/32 · 7/13 · 6/6 · 18/19 | passes (exactly at the line) |
+| Qwen2.5-VL-7B (text only) | **31/70** | 37 | 12/32 · 1/13 · 1/6 · 17/19 | fails |
+| DeepSeek-chat (post hoc, descriptive) | 63/70 | 64 | 28/32 · 12/13 · 6/6 · 17/19 | (would pass) |
+
+Reading: **the coarse editor passes** — an LLM can write the graph ops for these edits when
+the target is given; a local 27B model is just enough, a 7B model is not. Main errors left:
+two-handed holds written as one hand, restating the person's description as a recolour,
+colouring a new object outside the op set (`add` has no colour), and a vest. Not tested here:
+finding the target from the image (Sa2VA, solved upstream), joint placement (the placement
+subset, still to run), holds already in the scene (the graph had none).
+Note: Claude's first pass was lenient on two-handed objects and strict on `torso`.

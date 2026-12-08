@@ -21,7 +21,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-tsurugi-jacket",
@@ -66,7 +66,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-airforce-shirt",
@@ -88,7 +88,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-alps2-cap",
@@ -112,9 +112,9 @@
    "op3 recolor: 'hat' is not person.part"
   ],
   "target_ok": true,
-  "ops_ok": false,
-  "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "ops_ok": true,
+  "notes": "[user: right] [user note: if 1,2,3 goes in order, I think it looks right to me]",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-alps2-shirt",
@@ -136,7 +136,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-alps3-wine",
@@ -183,7 +183,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-alps4-flag",
@@ -207,7 +207,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-alps4-shirt",
@@ -229,7 +229,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-alps5-mug",
@@ -253,7 +253,7 @@
   "target_ok": true,
   "ops_ok": false,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-alps5-hoodie",
@@ -275,7 +275,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-alps6-guitar",
@@ -298,7 +298,7 @@
   "target_ok": true,
   "ops_ok": false,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-alps6-jacket",
@@ -320,7 +320,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-apls1-umbrella",
@@ -344,7 +344,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-apls1-vest",
@@ -364,9 +364,9 @@
   "parse_error": "",
   "violations": [],
   "target_ok": true,
-  "ops_ok": true,
-  "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "ops_ok": false,
+  "notes": "[user: wrong]",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-army-flag",
@@ -390,7 +390,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-army-sunglasses",
@@ -413,7 +413,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-byern-trophy",
@@ -435,9 +435,9 @@
   "parse_error": "",
   "violations": [],
   "target_ok": true,
-  "ops_ok": true,
-  "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "ops_ok": false,
+  "notes": "[user: wrong]",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-byern-shirt",
@@ -459,7 +459,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-byern1-ball",
@@ -483,7 +483,7 @@
   "target_ok": true,
   "ops_ok": false,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-byern1-medal",
@@ -506,7 +506,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-grad1-diploma",
@@ -530,7 +530,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-grad3-lei",
@@ -553,7 +553,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-grad3-diploma",
@@ -582,7 +582,7 @@
   "target_ok": true,
   "ops_ok": false,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-hsm1-balloon",
@@ -609,7 +609,7 @@
   "target_ok": true,
   "ops_ok": false,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-hsm1-top",
@@ -629,9 +629,9 @@
   "parse_error": "",
   "violations": [],
   "target_ok": true,
-  "ops_ok": false,
-  "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "ops_ok": true,
+  "notes": "[user: right]",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-hsm2-bouquet",
@@ -655,7 +655,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-hsm2-hat",
@@ -679,9 +679,9 @@
    "op3 recolor: 'hat_1' is not person.part"
   ],
   "target_ok": true,
-  "ops_ok": false,
-  "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "ops_ok": true,
+  "notes": "[user: right] [user note: if 1,2,3 goes in order, I give it a pass]",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-nasdaq-mic",
@@ -705,7 +705,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-nasdaq-suit",
@@ -727,7 +727,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-nba-headband",
@@ -750,7 +750,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-spb1-helmet",
@@ -773,7 +773,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-spb1-bird",
@@ -796,7 +796,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-spb3-football",
@@ -820,7 +820,7 @@
   "target_ok": true,
   "ops_ok": true,
   "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-spb3-jersey",
@@ -840,9 +840,9 @@
   "parse_error": "",
   "violations": [],
   "target_ok": true,
-  "ops_ok": false,
-  "notes": "",
-  "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
+  "ops_ok": true,
+  "notes": "[user: right]",
+  "judged_by": "Claude first pass; checked by the user"
  },
  {
   "id": "T-tsurugidake-flag",
@@ -1048,8 +1048,8 @@
   "parse_error": "",
   "violations": [],
   "target_ok": true,
-  "ops_ok": false,
-  "notes": "",
+  "ops_ok": true,
+  "notes": "[Claude, applying the user's first-half rule: torso = body + shoulders, right for a whole-body garment]",
   "judged_by": "Claude (blind to model, first pass; to be checked by the user)"
  },
  {
