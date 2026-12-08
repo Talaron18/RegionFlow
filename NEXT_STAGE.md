@@ -341,10 +341,10 @@ from the scene (hip, head, other shoulder, a neighbour's shoulder, point at a pe
 arm out to the side). All joints are in the target's body frame. The baseline gets 0/30 on the
 non-canonical scenes. **Sonnet passes (27/30), so E4j passes**; DeepSeek (17/30; 7 empty API replies) and Qwen3.8-27B
 (11/30; fails pointing and reaching) are partial; Qwen2.5-VL-7B fails (0/30, copies the format
-example). **Revision r1 pre-registered for the 27B** (MODERN_BASE_EVAL "E4j revision r1"): the model gives a wrist
-target and an elbow word, and an IK step places the arm. It runs twice, reasoning off and on, and passes if either
-passes; if both miss, the demo uses an API model for this step. DeepSeek is not re-run and stays partial. Waiting on the
-user's two runs (commands in the `bench/e4j_editor.py` docstring).
+example). **Revision r1 (IK format) for the 27B: not enough** (13/30 reasoning off, 11/30 reasoning on; 15
+reasoning-on answers hit the 8192-token cap). By the rule the demo uses an API model (Sonnet) for the joint-editing
+step. Post-hoc caveat: "p3's shoulder" is ambiguous and the 27B chose the far one 4/5; crediting reach gives exactly 18/30.
+E4j itself is closed: passed on Sonnet.
 
 **Next (2026-12-08, the user's plan, to be built in a new session): E4j — can an LLM / VLM move
 joints and bones?** Test it on renders, not real images: the skeleton comes from the renderer

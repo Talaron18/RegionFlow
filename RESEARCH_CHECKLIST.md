@@ -69,14 +69,14 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - [x] **E4** coarse editor, text side, target given (2026-12-08; Claude judged, user checked half
       and set the rules): **passes** — Sonnet 67/70, Qwen3.8-27B 56/70 (at the line), Qwen2.5-VL-7B
       31/70 (fails); DeepSeek 63/70 (post hoc). Click-based placement subset dropped → E4j.
-- [ ] **E4j** LLM / VLM moves joints on renders. Built 2026-12-08: joint dump in `e1b_gen.py`;
+- [x] **E4j** LLM / VLM moves joints on renders. Built 2026-12-08: joint dump in `e1b_gen.py`;
       40 scenes (`bench/e4j_gen.py`, `runs/e4j/scenes`), 10 canonical + 30 scene-goal; body
       frame; harness `bench/e4j_editor.py`; rule in MODERN_BASE_EVAL "E4j", written before any
       answer. **Sonnet passes: 27/30 scene-goal** (baseline 0/30; canonical 1/10, descriptive).
       E4j passes by the rule. DeepSeek 17/30 and Qwen3.8-27B 11/30: partial (7 DeepSeek answers
       came back empty from the API). Qwen2.5-VL-7B fails (0/30; copies the format example).
-      Revision r1 (IK format: wrist target + elbow word) pre-registered for the 27B; reasoning
-      off / on, best of two. Waiting on the user's runs. DeepSeek not re-run (stays partial).
+      Revision r1 (IK format) for the 27B: 13/30 off, 11/30 on (15 hit the token cap) → local
+      27B not enough; demo uses an API model for this step. DeepSeek not re-run (stays partial).
 - [ ] **E5** reversibility (later, outside the demo).
 
 ## Open checks and debts

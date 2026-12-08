@@ -3176,3 +3176,50 @@ allows a partial, spent on **Qwen3.8-27B** (user's decision, so the demo can sta
 - The r1 path (`--run --format ik` on the openai backend) was checked offline with faked server
   replies. A JSON block in `content` with separate reasoning parses. An inline `<think>` block is
   stripped. An empty `content` with `finish_reason=length` is unparsed and logged.
+
+**E4j revision r1 — Qwen3.8-27B result (2026-12-08): not enough for E4j** (pre-registered rule;
+both runs by the user; `runs/e4j/answers_qwen_27b_ik{,_think}.jsonl`). The raw answers were
+read, and the arms drawn on the renders, before recording:
+`runs/e4j/overlay_qwen_27b_ik{,_think}.png` (green = rendered truth, red = IK arm, magenta =
+the model's target). All 80 prompts match the committed r1 prompt (hashes).
+
+| run | scene-goal (of 30) | b | c | p | canonical* | unparsed | wrong arm | median wrist err | reading |
+|---|---|---|---|---|---|---|---|---|---|
+| r1 reasoning off (greedy, 600) | 13/30 | 13 | 0 | 0.0002 | 2/10 | 0 | 0 | 0.217 | partial, under 18 |
+| r1 reasoning on (sampled, 8192) | 11/30 | 11 | 0 | 0.001 | 1/10 | 22 | 0 | 0.106 | partial, under 18 |
+| first run (joints, for reference) | 11/30 | 11 | 0 | 0.001 | 3/10 | 1 | 0 | 0.285 | partial |
+
+Per type (hip · head · across · reach · point_person · point_object · side_out):
+- r1 off: 0/4 · 4/4 · 0/4 · 0/5 · 4/5 · 4/4 · 1/4;
+- r1 on: 0/4 · 3/4 · 1/4 · 1/5 · 1/5 · 1/4 · 4/4.
+
+Both configurations are under 18/30, so **by the rule the local 27B is not enough for E4j and
+the demo uses an API model (Sonnet passed, 27/30) for this step.** There is no r2.
+
+- **The IK format did what it was meant to:**
+  - pointing went from 0/9 to 8/9 (reasoning off), because the model aims the target at the
+    person or object and the IK step straightens the arm;
+  - head stays 4/4.
+- **New failures, reasoning off.** The elbow word is close to a constant: "out" 38/40.
+  - `across`: the wrist target is exactly on the other shoulder, but "out" flares the elbow
+    (elbow error 0.37–0.64; "down" passes 4/4 in the probe). This was 3/4 in the joints format.
+  - `side_out`: the target is about one arm length from the shoulder, not far out, so the arm
+    bends (1/4).
+  - `hip`: the wrist is again at the hip joint inside the pelvis (0/4).
+  - `reach`: 4 of 5 targets are exactly the neighbour's **far** shoulder. It is out of reach, so
+    the arm is held straight toward it. See the caveat below.
+- **Reasoning on:**
+  - 22 answers are empty: 15 hit the 8192-token cap after 20–32 k characters of reasoning, and 7
+    are the protocol slip below. Answered: 18, passing 11 of the 15 scene-goal among them.
+  - When it answers it is accurate (side_out 4/4, reach 1/1). It runs out of budget on most
+    scene-relative goals.
+  - **Protocol slip:** e4j_000–006 were generated greedy at 600 tokens (`api_meta`), not with the
+    registered settings, apparently a first start without the flags that resume then skipped.
+    They count as failures here. Only 3 of the 7 are scene-goal, so even with all 7 passing the
+    run would be ≤ 14/30; the reading does not depend on it.
+- **Caveat (post hoc, does not change the reading):** the `reach` instruction ("rests their
+  hand on p3's shoulder") does not say which shoulder; the scenes use the near one. Crediting
+  all 5 reach scenes would put the reasoning-off run at exactly 18/30. So the fail is close and
+  partly owed to instruction wording plus a near-constant elbow word, not to scene reading. A
+  future E4j-style set should name the near shoulder. Sonnet chose the near shoulder 5/5 with
+  the same wording.
