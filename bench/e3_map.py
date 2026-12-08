@@ -113,7 +113,7 @@ def build_one(sdir: Path, pid, side, obj_kind, E_w, W_w, tag):
     Image.fromarray(R.astype(np.uint8) * 255).save(sdir / f"R_{tag}.png")
     Image.fromarray(mp).save(sdir / f"map_{tag}.png")
     rec = {"id": sdir.name, "tag": tag, "person": pid, "side": side, "object": obj_kind,
-           "R_frac": round(float(R.mean()), 4),
+           "R_frac": round(float(R.mean()), 4), "R_empty": bool(not R.any()),
            "object_px": int(obj.sum()), "arm_px": int(new.sum()),
            "fingertip_contacts": G.fingertip_contacts(rig, s, parts[0][0],
                                                       tol=0.035 if obj_kind == "balloon" else 0.02)}

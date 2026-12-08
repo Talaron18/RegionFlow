@@ -2,7 +2,7 @@
 NEXT_STAGE.md §8). Blender 5.2 + MPFB2 or the `bpy` wheel:
 
     # on the user's machine (pack assets + HDRIs, as the E1b training set):
-    python bench/e3_gen.py --out runs/e3/scenes --n 40 --assets pack --hdri-dir /data/scene/hdri
+    python bench/e3_gen.py --out runs/e3/scenes --n 60 --assets pack --hdri-dir /data/scene/hdri
     # cloud smoke (synthetic assets):
     python bench/e3_gen.py --out <tmp> --n 3 --samples 8
 
@@ -35,7 +35,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import e1b_gen as G  # noqa: E402
 
-GEN_VERSION = "e3r-2026-12-08a"
+GEN_VERSION = "e3r-2026-12-08b"   # b: heads_in_frame (every person visible to the editors and the judge)
 SEED = 20261209                       # ≠ E1b train 20261202 (val = --start 100000), ≠ E4j 20261208
 # instruction wording per object (E1b's prompt phrases name grip parts: "the pole of a flag")
 OBJ_WORDS = {"flag": "a small {c} flag", "umbrella": "an open {c} umbrella",
@@ -47,6 +47,7 @@ ARM_WORDS = {"raise": "with the arm raised up to the side", "high": "with the ar
              "side_low": "with the arm lowered at the side, slightly forward",
              "forward": "with the arm held out forward"}
 ORDER_GAP = 0.03                     # heads closer than 3 % of the width in x: order not clear
+FRAME_MARGIN = 0.02                  # every head / head top inside the image by 2 % of the width
 
 
 def position_words(n):
@@ -176,6 +177,11 @@ def one_scene(n, a):
                                  "bone_lengths_after": af["bone_lengths"]}
     checks = dict(e1b["checks"])
     checks["order_clear"] = bool(len(gaps) == 0 or gaps.min() >= ORDER_GAP)
+    # the position phrase must be resolvable from the image: everyone's head is in the picture
+    mg = FRAME_MARGIN * W
+    checks["heads_in_frame"] = all(
+        p["in_front_of_camera"][k] and mg <= p["joints_2d"][k][0] <= W - mg and 0 <= p["joints_2d"][k][1] <= H
+        for p in dumps["before"]["persons"].values() for k in ("head", "head_top"))
     rec.update(who=who, instruction=instruction(who, obj_kind, obj_col, side, pose_after),
                e1b_prompt=e1b["prompt"], persons=persons, order_left_to_right=order,
                camera=dumps["before"]["camera"], checks=checks, ok=all(checks.values()),
@@ -193,7 +199,7 @@ def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="runs/e3/scenes")
     ap.add_argument("--start", type=int, default=0)
-    ap.add_argument("--n", type=int, default=40)
+    ap.add_argument("--n", type=int, default=60)
     ap.add_argument("--res", type=int, default=768)
     ap.add_argument("--samples", type=int, default=64)
     ap.add_argument("--seed", type=int, default=SEED)

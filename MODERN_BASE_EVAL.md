@@ -3307,3 +3307,17 @@ map's flat colours pasted, the run stops and is read as "the map is taken as pai
 - Reported only: Sonnet's plan against the truth (person, arm, object, joint error;
   `--plan-report`), verdict counts per arm, and repose vs no-repose.
 - One run per arm; no prompt changes after the first answer.
+
+**E3r amendment (2026-12-08, before any scene or answer).**
+- **`heads_in_frame`** is added to `ok` (generator `e3r-2026-12-08b`): every person's head and
+  head top must be in front of the camera and inside the image, 2% of the width from the side
+  edges. The position phrase must be resolvable by the editors and the judge from the image,
+  not only by the LLM from the graph. Cloud smoke, 15 synthetic scenes: 9 ok. `heads_in_frame`
+  rejected 3 (one viewed: a third person cut off at the left edge, so "the person on the right"
+  was ambiguous); grip and object visibility rejected 3. So **60 scenes are generated**, still
+  the first 30 ok, frozen.
+- **An empty R** (the planned arm and object outside the image) leaves the source unedited,
+  like an unparsed plan; it is a P failure, logged, and does not stop the run.
+- **The answering subagents never see the truth.** `scene.json` holds the target and the
+  after joints. Each Sonnet subagent gets the prompt text inline, not a path, and its tool-use
+  count is checked; any file read voids that answer, which is re-asked in a fresh subagent.

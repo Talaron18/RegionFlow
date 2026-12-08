@@ -1,7 +1,7 @@
 """E3r — the full pipeline on renders (MODERN_BASE_EVAL.md "E3r"; NEXT_STAGE.md §8). CPU harness
 plus the GPU generation step. Order:
 
-    # 0. scenes (user's machine, pack + HDRI): bench/e3_gen.py --out runs/e3/scenes --n 40 ...
+    # 0. scenes (user's machine, pack + HDRI): bench/e3_gen.py --out runs/e3/scenes --n 60 ...
     python bench/e3_editor.py --freeze                 # the first 30 ok scenes -> runs/e3/cases.json
     python bench/e3_map.py --truth                     # oracle arm O + builder check (IoU >= 0.98)
     # 1. the plan (LLM; Sonnet passed E4 and E4j): prompts out, answers in
@@ -246,6 +246,18 @@ def out_path(cid, arm):
     return OUT / "out" / f"{cid}_{arm}.png"
 
 
+def no_edit_reason(d: Path, mtag):
+    """Why a map arm leaves the source unedited: no R written (unparsed plan) or R empty (the
+    planned arm and object are outside the image). Both count as the plan's failure."""
+    from PIL import Image  # noqa: PLC0415
+    f = d / f"R_{mtag}.png"
+    if not f.exists():
+        return "no plan"
+    if not (np.asarray(Image.open(f)) >= 128).any():
+        return "R empty"
+    return None
+
+
 def cmd_generate(a):
     from PIL import Image  # noqa: PLC0415
     import e1_inpaint as E1  # noqa: PLC0415
@@ -265,12 +277,13 @@ def cmd_generate(a):
                 continue
             d = Path(c["_dir"])
             src = np.asarray(Image.open(d / "source.png").convert("RGB"))
-            if not (d / f"R_{mtag}.png").exists():          # unparsed plan: no edit (judged as such)
-                if a.arm == "P":
-                    Image.fromarray(src).save(p)
-                    log.write(json.dumps({"id": c["id"], "arm": a.arm, "no_plan": True, "script_sha": me}) + "\n")
-                    continue
-                raise SystemExit(f"missing {d}/R_O.png: run bench/e3_map.py --truth")
+            why = no_edit_reason(d, mtag)
+            if why:                                          # no plan / plan off-frame: no edit
+                if a.arm == "O":
+                    raise SystemExit(f"{d.name}: oracle {why}: run bench/e3_map.py --truth")
+                Image.fromarray(src).save(p)
+                log.write(json.dumps({"id": c["id"], "arm": a.arm, "no_edit": why, "script_sha": me}) + "\n")
+                continue
             R = np.asarray(Image.open(d / f"R_{mtag}.png")) >= 128
             ref = np.asarray(Image.open(d / f"map_{mtag}.png").convert("RGB"))
             win = E1.crop_window([R], R.shape)
@@ -436,6 +449,16 @@ def self_test():
     # fake after joints have other lengths than before: error = the length restoration only, small
     assert r["wrist_err"] < 0.2, r
     assert not plan_score(sc, tp | {"person": "p1"})["person_ok"]
+    # an unparsed or off-frame plan leaves the source unedited instead of stopping the GPU run
+    import tempfile  # noqa: PLC0415
+    from PIL import Image  # noqa: PLC0415
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        assert no_edit_reason(td, "x") == "no plan"
+        Image.fromarray(np.zeros((8, 8), np.uint8)).save(td / "R_x.png")
+        assert no_edit_reason(td, "x") == "R empty"
+        Image.fromarray(np.full((8, 8), 255, np.uint8)).save(td / "R_x.png")
+        assert no_edit_reason(td, "x") is None
     # reading table
     er = {"P": 20, "O": 22, "klein": 10, "qwen": 12}
     assert reading(er, 12, 2, 10, 2, 13, 1, 11, 1, 10)[0].startswith("PASS")
