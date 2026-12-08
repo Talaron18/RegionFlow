@@ -333,6 +333,15 @@ pairs with per-part labels.
 
 ## 8. Immediate next step
 
+**E4j built (2026-12-08):** scenes, harness and the rule are in (MODERN_BASE_EVAL.md "E4j").
+The rule changed before any data. The first plan's "after" poses were the generator's 5 canonical
+poses, and a keyword table lands within 0.05 arm lengths of those (CPU check), so no model could
+beat it. The 40 scenes are mixed instead: 10 canonical as a parity check, plus 30 whose goal comes
+from the scene (hip, head, other shoulder, a neighbour's shoulder, point at a person or prop,
+arm out to the side). All joints are in the target's body frame. The baseline gets 0/30 on the
+non-canonical scenes. Waiting on the user: the four answerers (`bench/e4j_editor.py` docstring
+has the commands).
+
 **Next (2026-12-08, the user's plan, to be built in a new session): E4j — can an LLM / VLM move
 joints and bones?** Test it on renders, not real images: the skeleton comes from the renderer
 (standing in for the reversed detail flow + attribution graph), so no pose estimator is used.

@@ -326,6 +326,77 @@ def pose_arm(rig, s, pose, rng, jitter=0.12):
     aim_bone(rig, f"lowerarm_{s}", j(fo))
 
 
+def pose_arm_body(rig, s, up, fo):
+    """E4j: aim the upper arm / forearm along directions given in the person's BODY frame
+    (x = their left, y = their forward, z = up). `pose_arm` above uses world directions and
+    ignores the rig's yaw; E1b data keeps that behaviour."""
+    from e0_render import aim_bone  # noqa: PLC0415
+    aim_bone(rig, f"upperarm_{s}", body_to_world_dir(rig, up))
+    aim_bone(rig, f"lowerarm_{s}", body_to_world_dir(rig, fo))
+
+
+def rig_yaw(rig):
+    return float(rig.rotation_euler[2])
+
+
+def body_to_world_dir(rig, d):
+    """Body frame -> world direction. MPFB humans face -y at yaw 0 with their left at +x."""
+    c, s_ = math.cos(rig_yaw(rig)), math.sin(rig_yaw(rig))
+    lx, ly, lz = d[0], -d[1], d[2]                       # body (left, fwd, up) -> rig local
+    return (c * lx - s_ * ly, s_ * lx + c * ly, lz)
+
+
+# joint name -> (bone, head|tail); L/R from the person's own side
+DUMP_JOINTS = {"shoulder": ("upperarm_{s}", "head"), "elbow": ("lowerarm_{s}", "head"),
+               "wrist": ("hand_{s}", "head"), "hand_end": ("hand_{s}", "tail"),
+               "hip": ("thigh_{s}", "head"), "knee": ("calf_{s}", "head"),
+               "ankle": ("foot_{s}", "head")}
+DUMP_CENTRE = {"pelvis": ("pelvis", "head"), "neck": ("neck_01", "head"),
+               "head": ("head", "head"), "head_top": ("head", "tail")}
+
+
+def joint_dump(chars, cam, scene):
+    """E4j joint dump (NEXT_STAGE §8): per person, world 3D joints (shoulder / elbow / wrist /
+    hand end, hips, knees, ankles, pelvis, neck, head), their 2D projections in the render,
+    bone lengths of both arms, and the rig's origin and yaw (to build the body frame); plus the
+    camera. Read from the posed rig, so call it after posing and before rendering."""
+    import bpy  # noqa: PLC0415
+    from e0_render import bone_head, bone_tail, project  # noqa: PLC0415
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    out = {}
+    for inst, c in chars.items():
+        rig = c["rig"]
+        j = {}
+        for name, (bone, end) in DUMP_JOINTS.items():
+            for s in "lr":
+                b = bone.format(s=s)
+                if b in rig.pose.bones:
+                    p = bone_head(rig, b) if end == "head" else bone_tail(rig, b)
+                    j[f"{name}_{s.upper()}"] = [float(v) for v in p]
+        for name, (b, end) in DUMP_CENTRE.items():
+            if b in rig.pose.bones:
+                p = bone_head(rig, b) if end == "head" else bone_tail(rig, b)
+                j[name] = [float(v) for v in p]
+        names = sorted(j)
+        px, z = project(cam, scene, dg, np.array([j[k] for k in names]))
+        L = lambda a, b: float(np.linalg.norm(np.subtract(j[a], j[b])))  # noqa: E731
+        out[inst] = {"origin": [float(v) for v in rig.location], "yaw": rig_yaw(rig),
+                     "joints": j,
+                     "joints_2d": {k: [round(float(px[i, 0]), 1), round(float(px[i, 1]), 1)]
+                                   for i, k in enumerate(names)},
+                     "in_front_of_camera": {k: bool(z[i] > 0) for i, k in enumerate(names)},
+                     "bone_lengths": {f"upper_arm_{S}": L(f"shoulder_{S}", f"elbow_{S}")
+                                      for S in "LR"} |
+                                     {f"forearm_{S}": L(f"elbow_{S}", f"wrist_{S}") for S in "LR"}}
+    W, H = scene.render.resolution_x, scene.render.resolution_y
+    cam_rec = {"location": [float(v) for v in cam.matrix_world.translation],
+               "matrix_world": [[float(v) for v in row] for row in cam.matrix_world],
+               "lens_mm": float(cam.data.lens), "sensor_mm": float(cam.data.sensor_width),
+               "res": [W, H]}
+    return {"persons": out, "camera": cam_rec}
+
+
 def build_scene(rng, args, mp):
     import bpy  # noqa: PLC0415
     from e0_render import cloth_from_body, look  # noqa: PLC0415

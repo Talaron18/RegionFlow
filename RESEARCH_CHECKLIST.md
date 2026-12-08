@@ -69,8 +69,10 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - [x] **E4** coarse editor, text side, target given (2026-12-08; Claude judged, user checked half
       and set the rules): **passes** — Sonnet 67/70, Qwen3.8-27B 56/70 (at the line), Qwen2.5-VL-7B
       31/70 (fails); DeepSeek 63/70 (post hoc). Click-based placement subset dropped → E4j.
-- [ ] **E4j** LLM / VLM moves joints on renders (joint dump in the generator, ~40 scenes, beat a
-      canonical-pose baseline); planned in NEXT_STAGE §8, to build in a new session.
+- [ ] **E4j** LLM / VLM moves joints on renders. Built 2026-12-08: joint dump in `e1b_gen.py`;
+      40 scenes (`bench/e4j_gen.py`, `runs/e4j/scenes`), 10 canonical + 30 scene-goal; body
+      frame; harness `bench/e4j_editor.py`; rule in MODERN_BASE_EVAL "E4j", written before any
+      answer. Next: the user runs the four answerers.
 - [ ] **E5** reversibility (later, outside the demo).
 
 ## Open checks and debts

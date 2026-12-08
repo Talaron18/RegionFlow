@@ -2901,3 +2901,92 @@ plus new ones in O / G: the third arm is not caused by the old arm in the refere
 **E4 placement subset — dropped (2026-12-08, the user).** Clicking wrists on real images and
 asking a VLM for one pixel tests the wrong thing; joint editing will be tested on renders with
 exact before / after skeletons (E4j, NEXT_STAGE §8), with no pose estimator. Nothing was run.
+
+## E4j — can an LLM / VLM move joints? (rule written before any scene answer, 2026-12-08)
+
+**Question.** Given the scene's joints and a natural instruction (no target pose), can a model
+put the arm where the instruction says? This is the joint half of the coarse stage (NEXT_STAGE
+§3.1); E4 tested only the op half. Renders, not real images: the skeleton comes from the renderer
+(standing in for the reversed detail flow + attribution graph), so no pose estimator is used.
+
+**Design change before any data (2026-12-08, the user, from a CPU check).** As first planned,
+every "after" arm would be one of the generator's 5 canonical poses + jitter, described by its own
+pose words. A keyword → canonical-pose table then lands a median 0.05 arm lengths from the true
+wrist (p90 0.08; elbow angle within ~3°), so no model could beat it. The user chose **mixed
+scenes**: most goals come from the scene (where a lookup table cannot follow), with a canonical
+subset kept as a parity check. They also chose **body frame**: all joints are given in the target
+person's own frame (x = their left, y = their forward, z = up, origin on the floor under them),
+and the E4j scenes pose arms in that frame (E1b's `pose_arm` aims in world directions and
+ignores the ±30° body turn; E1b data is unchanged).
+
+**Scenes** (`bench/e4j_gen.py`, generator `e4j-2026-12-08a`, seed 20261208 ≠ E1b's 20261202,
+`--assets synthetic`, no HDRI, 768 px, 32 samples; rendered in the cloud container with the
+`bpy` 5.2.2 wheel + MPFB 2.0.18). One E1b scene (2–4 MPFB people, camera aimed at the target),
+one prop on the floor in view, everyone's arms in rest poses (down / side_low / chest, body
+frame), then one arm of the target moved. Instructions always name the person (p1..pN, ids
+shuffled) and the arm (their left / right). 40 scenes, task counts fixed:
+
+| type | n | instruction (template) | truth |
+|---|---|---|---|
+| canonical | 10 | "pK moves their left arm so that it is raised straight up." (E1b pose words) | E1b target pose + jitter 0.1 |
+| hip | 4 | "… puts their left hand on their left hip." | IK: own hip joint + 13 cm out, 10 cm up; elbow out / back |
+| head | 4 | "… puts their left hand on top of their head." | IK: head top + 10 cm to that side, 2 cm down; elbow out / up |
+| across | 4 | "… puts their left hand on their right shoulder." | IK: other shoulder + 10 cm forward, 3 cm down; elbow down / forward |
+| reach | 5 | "… rests their left hand on p3's shoulder." | IK: nearest person's nearer shoulder + 5 cm up; the arm on that person's side; that person steps closer (≤ 5 cm steps, origins ≥ 0.5 m apart) until the shoulder is within 0.97 arm |
+| point_person | 5 | "… points at p3 with their left arm held straight." | straight arm, shoulder → nearest person's head |
+| point_object | 4 | "… points at the red ball on the floor with their left arm held straight." | straight arm, shoulder → the prop |
+| side_out | 4 | "… holds their left arm straight out to the side at shoulder height." | straight arm along their x |
+
+IK: two bones, lengths from the rig, elbow toward a fixed pole per type. The rig is posed along
+the planned bones and the joints are read back after posing; scenes count only if the rendered
+arm is within 1 cm of the plan, nothing else moved, and bone lengths are unchanged. The scored
+truth is the rendered "after" arm.
+
+**Input** (`bench/e4j_editor.py`, prompt hashed per answer): JSON with every person's joints
+(shoulders, elbows, wrists, hand ends, hips, pelvis, neck, head, head top; metres, 2 decimals)
+and the prop (kind, colour, position), all in the target's body frame; the target's four arm
+bone lengths; the instruction. **Output:** one fenced JSON block
+`{"arm": "pK.arm_L|arm_R", "elbow": [x, y, z], "wrist": [x, y, z]}`, parsed strictly (anything
+else = failure, raw answer logged). **Fixed step:** the shoulder stays; elbow′ = shoulder + L1 ·
+unit(elbow − shoulder), wrist′ = elbow′ + L2 · unit(wrist − elbow).
+
+**Score** (automatic, vs the rendered "after" joints; arm length L = L1 + L2, ≈ 0.42–0.52 m):
+a case **passes** if the arm is right (person and side) AND wrist error ≤ **0.25 L** AND elbow
+error ≤ **0.30 L**. Reported per case: wrist / elbow error over L and elbow-angle error. A wrong
+arm fails.
+
+**Baseline (keyword → canonical pose).** The named arm, the true shoulder and bone lengths, and
+canonical directions with no jitter. Canonical instructions use their own pose word (exact).
+Each other instruction type gets the ONE canonical pose (of the 6, `down` included) with the
+lowest median wrist error over that type's scenes, **chosen with the truth**: no fixed keyword
+table can do better, so the test against it is conservative. Also reported, not tested: the
+best canonical pose per case (oracle) and "no move".
+
+**Answerers** (same four as E4, one run each, no prompt tuning on these scenes, all four
+pre-registered): Sonnet (subagent at medium effort, only the prompt text in view, like E4),
+DeepSeek-chat (API, temperature 0), Qwen3.8-27B (the E4 llama-server settings, temperature 0),
+Qwen2.5-VL-7B-Instruct (transformers, greedy, text only). Max 600 new tokens (Qwen3.8 reasoning
+off, as in E4).
+
+**Reading** (per answerer, on the 30 non-canonical scenes, paired with the baseline):
+b = scenes the model passes and the baseline fails, c = the reverse.
+
+| result | reading |
+|---|---|
+| b − c ≥ 4 and exact two-sided McNemar p ≤ 0.05, AND ≥ 18/30 non-canonical, AND ≥ 7/10 canonical | **joint editing passes** (text side) |
+| beats the baseline as above but misses 18/30 or 7/10 | **partial**: one revision of the prompt / output format, pre-registered before it runs |
+| does not beat the baseline | **fails** for that model |
+
+**E4j passes if at least one answerer passes** (best of four: stated, not corrected). If it
+passes, the demo's layout arm (the E1b-zero map's blue arm, today drawn by hand) can come from
+the LLM's joints. If no answerer beats the baseline, joints for the layout come from a pose library
+(the canonical poses) or by hand, and joint editing is not claimed. Reported: the four results side
+by side, pass counts per type, unparsed and wrong-arm counts, median wrist error.
+
+**VLM variant (descriptive only, not part of the reading):** the same prompt plus the labelled
+"before" render (ids written above the heads): Qwen2.5-VL-7B with the image (`--image`) and Sonnet
+with the image. Scored the same way.
+
+Not tested here: real images (joints from a pose estimator), hands and fingers (only the elbow
+and wrist move; the hand follows the forearm), body collisions (the scorer does not check whether
+an arm passes through the body), several arms or people moving at once.
