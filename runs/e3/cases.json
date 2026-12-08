@@ -1,0 +1,198 @@
+{
+ "ids": [
+  "e3_002",
+  "e3_003",
+  "e3_004",
+  "e3_005",
+  "e3_006",
+  "e3_012",
+  "e3_013",
+  "e3_014",
+  "e3_016",
+  "e3_017",
+  "e3_018",
+  "e3_019",
+  "e3_023",
+  "e3_025",
+  "e3_026",
+  "e3_027",
+  "e3_028",
+  "e3_029",
+  "e3_030",
+  "e3_031",
+  "e3_032",
+  "e3_033",
+  "e3_034",
+  "e3_038",
+  "e3_039",
+  "e3_042",
+  "e3_045",
+  "e3_046",
+  "e3_049",
+  "e3_050"
+ ],
+ "truth_ids": [
+  "e3_016",
+  "e3_017",
+  "e3_019",
+  "e3_025",
+  "e3_029",
+  "e3_032",
+  "e3_033",
+  "e3_034",
+  "e3_039",
+  "e3_049"
+ ],
+ "of": 60,
+ "not_ok": [
+  [
+   "e3_000",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_001",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_007",
+   {
+    "grip": false
+   }
+  ],
+  [
+   "e3_008",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_009",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_010",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_011",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_015",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_020",
+   {
+    "hand_visible": false,
+    "object_visible": false,
+    "grip": false
+   }
+  ],
+  [
+   "e3_021",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_022",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_024",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_035",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_036",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_037",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_040",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_041",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_043",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_044",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_047",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_048",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_052",
+   {
+    "hand_visible": false,
+    "object_visible": false,
+    "grip": false,
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_054",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_058",
+   {
+    "heads_in_frame": false
+   }
+  ]
+ ]
+}
