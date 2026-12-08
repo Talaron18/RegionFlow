@@ -3284,6 +3284,10 @@ truth-shaped answer through import → builder gives a map identical to O pixel 
 map's flat colours pasted, the run stops and is read as "the map is taken as paint on renders"
 (image side; the pipeline is not judged).
 
+*Early-stop result (2026-12-08):* the user viewed O on e3_002–004. One of three (e3_002, the flag) keeps
+some of the map's blue arm colour around the hand; e3_003 (book) and e3_004 (microphone) look right.
+That is not all 3, so the run continues unchanged. That case is judged like any other (`residue` exists for it).
+
 **Judging.** One blind sitting, judged by the user: 4 arms × 30 + truth × 10 = **130 panels**.
 - Each panel shows source | output and the instruction, with no person marked. Arms and scenes
   are shuffled (seed 20261209).
