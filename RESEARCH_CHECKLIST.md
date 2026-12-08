@@ -68,7 +68,9 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       editors reported as an upper bound only.
 - [x] **E4** coarse editor, text side, target given (2026-12-08; Claude judged, user checked half
       and set the rules): **passes** — Sonnet 67/70, Qwen3.8-27B 56/70 (at the line), Qwen2.5-VL-7B
-      31/70 (fails); DeepSeek 63/70 (post hoc). Placement subset (20 wrists): to run.
+      31/70 (fails); DeepSeek 63/70 (post hoc). Click-based placement subset dropped → E4j.
+- [ ] **E4j** LLM / VLM moves joints on renders (joint dump in the generator, ~40 scenes, beat a
+      canonical-pose baseline); planned in NEXT_STAGE §8, to build in a new session.
 - [ ] **E5** reversibility (later, outside the demo).
 
 ## Open checks and debts

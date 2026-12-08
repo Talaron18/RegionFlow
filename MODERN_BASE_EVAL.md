@@ -2897,3 +2897,7 @@ the reference removes the old arm the model was copying but leaves it nothing to
 pastes the filled map (flat blue arms, grey blocks) even more often than A. Kept old arms (third
 arms) appear in all three arms in the same cases (alps4 flag, yama1 umbrella, Rembrandt lantern),
 plus new ones in O / G: the third arm is not caused by the old arm in the reference.
+
+**E4 placement subset — dropped (2026-12-08, the user).** Clicking wrists on real images and
+asking a VLM for one pixel tests the wrong thing; joint editing will be tested on renders with
+exact before / after skeletons (E4j, NEXT_STAGE §8), with no pose estimator. Nothing was run.

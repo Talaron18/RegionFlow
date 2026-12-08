@@ -333,6 +333,22 @@ pairs with per-part labels.
 
 ## 8. Immediate next step
 
+**Next (2026-12-08, the user's plan, to be built in a new session): E4j — can an LLM / VLM move
+joints and bones?** Test it on renders, not real images: the skeleton comes from the renderer
+(standing in for the reversed detail flow + attribution graph), so no pose estimator is used.
+- Data: add a joint dump to `bench/e1b_gen.py` (every person's shoulder / elbow / wrist / hand,
+  3D and projected 2D, before and after, bone lengths, camera); render ~40 held-out scenes
+  (the bpy wheel works in the cloud container).
+- Input: graph with source joints + a natural instruction (no target pose); VLM variant also
+  gets the render. Output: new joint positions / bone directions for the arm it moves; a fixed
+  step keeps bone lengths.
+- Score (automatic, vs the rendered "after" joints): wrist error / arm length, elbow angle,
+  right vs wrong arm. **Must beat a canonical-pose baseline** (the generator's 5 poses + jitter:
+  instruction keyword → canonical direction), not only a threshold. Rule to be written before
+  any answer. Models as E4: Sonnet, DeepSeek, Qwen3.8-27B, Qwen2.5-VL-7B.
+- Replaces the click-based `--placement` subset of E4 (real images, VLM wrist pixel), which is
+  dropped.
+
 **Updated 2026-12-05 after E1b trained: KILL.** The map-conditioned LoRA did not beat
 E1b-zero (within-R b = 7 vs c = 3, p = 0.172; MODERN_BASE_EVAL.md "E1b trained — result"):
 it stopped the map being pasted but drew objects in the render look. By the rule, the image
