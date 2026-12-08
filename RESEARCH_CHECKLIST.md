@@ -72,7 +72,8 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
 - [ ] **E4j** LLM / VLM moves joints on renders. Built 2026-12-08: joint dump in `e1b_gen.py`;
       40 scenes (`bench/e4j_gen.py`, `runs/e4j/scenes`), 10 canonical + 30 scene-goal; body
       frame; harness `bench/e4j_editor.py`; rule in MODERN_BASE_EVAL "E4j", written before any
-      answer. Next: the user runs the four answerers.
+      answer. **Sonnet passes: 27/30 scene-goal** (baseline 0/30; canonical 1/10, descriptive).
+      E4j passes by the rule. Still to run: Qwen3.8-27B, DeepSeek, Qwen2.5-VL-7B.
 - [ ] **E5** reversibility (later, outside the demo).
 
 ## Open checks and debts

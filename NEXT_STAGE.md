@@ -339,8 +339,8 @@ poses, and a keyword table lands within 0.05 arm lengths of those (CPU check), s
 beat it. The 40 scenes are mixed instead: 10 canonical as a parity check, plus 30 whose goal comes
 from the scene (hip, head, other shoulder, a neighbour's shoulder, point at a person or prop,
 arm out to the side). All joints are in the target's body frame. The baseline gets 0/30 on the
-non-canonical scenes. Waiting on the user: the four answerers (`bench/e4j_editor.py` docstring
-has the commands).
+non-canonical scenes. **Sonnet passes (27/30), so E4j passes**; Qwen3.8-27B, DeepSeek and
+Qwen2.5-VL-7B are still to run (`bench/e4j_editor.py` docstring has the commands).
 
 **Next (2026-12-08, the user's plan, to be built in a new session): E4j — can an LLM / VLM move
 joints and bones?** Test it on renders, not real images: the skeleton comes from the renderer
