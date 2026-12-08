@@ -2950,7 +2950,7 @@ bone lengths; the instruction. **Output:** one fenced JSON block
 else = failure, raw answer logged). **Fixed step:** the shoulder stays; elbow′ = shoulder + L1 ·
 unit(elbow − shoulder), wrist′ = elbow′ + L2 · unit(wrist − elbow).
 
-**Score** (automatic, vs the rendered "after" joints; arm length L = L1 + L2, ≈ 0.42–0.52 m):
+**Score** (automatic, vs the rendered "after" joints; arm length L = L1 + L2, 0.41–0.59 m on the 40 scenes):
 a case **passes** if the arm is right (person and side) AND wrist error ≤ **0.25 L** AND elbow
 error ≤ **0.30 L**. Reported per case: wrist / elbow error over L and elbow-angle error. A wrong
 arm fails.
@@ -3001,8 +3001,8 @@ habit 1: score reasonable answers before trusting the metric. Findings:
   descriptive only.** The reading uses the 30 scene-goal scenes alone: beat the baseline (b − c ≥ 4,
   p ≤ 0.05) AND ≥ 18/30. A model that misses only the canonical scenes is not "partial".
 - The elbow criterion is not just a test of the generator's pole choice. Swivelling the true
-  elbow ±30° about the shoulder–wrist line passes 17/17; ±45° passes 16/17 (the miss is a sharply
-  bent `reach` arm, 0.32 L).
+  elbow ±30° about the shoulder–wrist line passes 34/34 (17 scenes × 2 signs); ±45° passes 32/34
+  (both misses: one sharply bent `reach` arm, 0.32 L).
 - Pointing tolerance: a direction off by 10° passes 13/13, and off by 15° passes 0/13
   (0.25 L ≈ 14°).
 - `hip`: the wrist at the given hip-joint coordinates (inside the pelvis) fails 0/4; 10 cm
