@@ -3017,3 +3017,37 @@ baseline passes 0/30 of the scene-goal cases. "b − c ≥ 4 and p ≤ 0.05" the
 adds is the evidence that no fixed pose table, even one chosen with the truth (the oracle
 canonical pose per case also passes 0/30), does any of these. Passing therefore means the
 model placed joints a pose library cannot. It does not mean it beat a strong competitor.
+
+**E4j — Sonnet result (2026-12-08): Sonnet passes, so E4j passes** (pre-registered rule; text
+side; the other three answerers are still to run and will be reported next to it).
+- How it was run: Claude Sonnet as 4 subagents at medium effort, 10 scenes each, the exact
+  `--dump-prompts` text plus the system message. Batch 0 had the prompts inline and made 0 tool
+  calls. Batches 1–3 each made exactly 1 tool call: reading their own prompt file from an
+  otherwise empty folder (checked from the tool-use counts). None could see `runs/e4j/scenes`.
+  One run, no prompt tuning. Imported with `--import-answers`
+  (`runs/e4j/answers_sonnet.jsonl`), scored with `--score` (`runs/e4j/scores_sonnet.json`).
+
+| answerer | scene-goal pass (of 30) | b | c | McNemar p | canonical* | unparsed | wrong arm | median wrist err (scene-goal) | reading |
+|---|---|---|---|---|---|---|---|---|---|
+| keyword baseline | 0/30 | | | | 10/10 | | | 0.844 | |
+| Sonnet | **27/30** | 27 | 0 | < 0.0001 | 1/10 | 0 | 0 | 0.096 | **passes** |
+
+\* descriptive only (amendment above).
+
+Per type: hip 2/4 · head 4/4 · across 4/4 · reach 5/5 · point_person 4/5 · point_object 4/4 ·
+side_out 4/4. Looked at the arms drawn on the "after" renders before recording
+(`runs/e4j/overlay_sonnet_{0,1}.png`, green = truth, magenta = Sonnet). The arms coincide on
+nearly every pass. The three misses are near misses:
+- two `hip` scenes: wrist error 0.28 / 0.29 L, and the elbow straight out to the side where the
+  truth has it out and back (elbow error 0.31 L);
+- one `point_person` (e4j_032): the arm points about 20° off the person.
+
+Canonical 1/10: the pose words read literally ("raised straight up" = vertical, "raised up to the
+side" = a straight arm out and up), exactly as the probe predicted. This is a mismatch between the
+generator and its own words, not a reading error.
+
+Reading: **an LLM can place an arm's joints from a scene graph and a natural instruction**,
+including goals no pose table reaches (another person's shoulder, a prop on the floor). The
+caveats from the amendment stand: the baseline binds only as b ≥ 6, so the 18/30 floor is the
+real bar; text side only; renders, not real images. Not yet known: whether a local model
+(Qwen3.8-27B) is enough, which decides whether the demo needs an API model for this step.
