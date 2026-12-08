@@ -13,6 +13,7 @@ joints.
     python bench/e4j_gen.py --out runs/e4j/scenes --n 40
     python bench/e4j_editor.py --check-scenes                  # task counts, IK check, baselines
     python bench/e4j_editor.py --contact                       # before / after sheet with skeletons
+    python bench/e4j_editor.py --probe                         # sensible hand-written answers, scored
     # answerers (same four as E4), each with its own --tag:
     python bench/e4j_editor.py --run --tag qwen25_7b --model Qwen/Qwen2.5-VL-7B-Instruct   # text only
     python bench/e4j_editor.py --run --tag qwen25_7b_vlm --model Qwen/Qwen2.5-VL-7B-Instruct --image
@@ -60,7 +61,8 @@ SCHEDULE = (["canonical"] * 10 + ["hip"] * 4 + ["head"] * 4 + ["across"] * 4 + [
             + ["point_person"] * 5 + ["point_object"] * 4 + ["side_out"] * 4)
 NON_CANON = ("hip", "head", "across", "reach", "point_person", "point_object", "side_out")
 PASS_NONCANON = 18        # of 30
-PASS_CANON = 7            # of 10
+# canonical scenes: descriptive only (amendment before any answer, 2026-12-08): the E1b pose
+# words do not pin the E1b poses ("raised straight up" read literally misses by 0.31 L)
 BEAT_BC = 4               # b - c >= 4 and exact two-sided McNemar p <= 0.05 (as E1b)
 BEAT_P = 0.05
 REST_POSES = ("down", "down", "side_low", "chest")
@@ -431,10 +433,11 @@ def mcnemar_p(b, c):
     return min(1.0, 2 * p)
 
 
-def reading(n_nc, n_c, b, c):
+def reading(n_nc, b, c):
+    """On the 30 non-canonical scenes only (canonical: descriptive)."""
     p = mcnemar_p(b, c)
     beats = (b - c) >= BEAT_BC and p <= BEAT_P
-    if beats and n_nc >= PASS_NONCANON and n_c >= PASS_CANON:
+    if beats and n_nc >= PASS_NONCANON:
         return "passes", p
     if beats:
         return "partial", p
@@ -628,7 +631,7 @@ def cmd_score(a):
         n_c = sum(per[i]["pass"] for i in c_ids)
         b = sum(per[i]["pass"] and not base[i]["pass"] for i in nc_ids)
         c = sum(base[i]["pass"] and not per[i]["pass"] for i in nc_ids)
-        rd, p = reading(n_nc, n_c, b, c)
+        rd, p = reading(n_nc, b, c)
         errs = [per[i]["wrist_err"] for i in nc_ids if per[i]["wrist_err"] is not None]
         by_type = {t: f"{sum(per[s['id']]['pass'] for s in scenes if s['task']['type'] == t)}/"
                       f"{sum(s['task']['type'] == t for s in scenes)}" for t in ("canonical",) + NON_CANON}
@@ -640,11 +643,66 @@ def cmd_score(a):
     bn = sum(base[s["id"]]["pass"] for s in scenes if s["task"]["type"] != "canonical")
     bc = sum(base[s["id"]]["pass"] for s in scenes if s["task"]["type"] == "canonical")
     print(f"keyword baseline: non-canonical {bn}, canonical {bc}; table {table}")
-    print(f"{'tag':<16} {'non-canon':>9} {'canon':>6} {'b':>3} {'c':>3} {'p':>7}  reading   "
+    print(f"{'tag':<16} {'non-canon':>9} {'canon*':>6} {'b':>3} {'c':>3} {'p':>7}  reading   "
           f"unparsed wrong-arm med-wrist-err  by type")
     for t, nnc, NNC, nc, NC, b, c, p, rd, up, wa, med, bt in rows:
         print(f"{t:<16} {nnc:>4}/{NNC:<4} {nc:>3}/{NC:<2} {b:>3} {c:>3} {p:>7.4f}  {rd:<9} "
               f"{up:>8} {wa:>9} {med:>13.3f}  {bt}")
+    print("* canonical: descriptive only (not in the reading)")
+
+
+def rot_about(v, axis, deg):
+    k, t, v = unit(axis), math.radians(deg), np.asarray(v, float)
+    return v * math.cos(t) + np.cross(k, v) * math.sin(t) + k * k.dot(v) * (1 - math.cos(t))
+
+
+def probe_answers(s):
+    """Hand-written, reasonable answers per instruction type (habit 1: score sensible answers on
+    the metric before trusting it). Returns {name: (elbow, wrist)} in the body frame."""
+    t = s["task"]["type"]
+    S, E_t, W_t = truth(s)
+    L1, L2 = lengths(s)
+    side = s["arm"]
+    sx = 1 if side == "L" else -1
+    T = body_joints(s, "before")[s["target"]]
+    straight = lambda d: chain(S, d, d, L1, L2)  # noqa: E731
+    ik = lambda G, pole: ik_two_bone(S, G, L1, L2, pole)[:2]  # noqa: E731
+    c = {}
+    if t == "canonical":
+        lit = {"high": straight([0, 0, 1]), "raise": straight([sx, 0, 1]), "forward": straight([0, 1, 0]),
+               "side_low": straight([0.2 * sx, 0.3, -1]),
+               "chest": chain(S, [0, 0.3, -1], [-0.5 * sx, 1, 0], L1, L2)}
+        c[f"literal {s['task']['pose']}"] = lit[s["task"]["pose"]]
+    elif t == "head":
+        c["wrist at head_top"] = ik(T["head_top"], [sx, 0, 0.5])
+        c["wrist at head_top + 5 cm side"] = ik(np.asarray(T["head_top"]) + [sx * 0.05, 0, 0], [sx, 0, 0.5])
+    elif t == "across":
+        c["wrist at other shoulder"] = ik(T[f"shoulder_{'R' if side == 'L' else 'L'}"], [0, 0.3, -1])
+    elif t == "hip":
+        c["wrist at hip joint"] = ik(T[f"hip_{side}"], [sx, -0.5, 0])
+        c["wrist at hip + 10 cm out"] = ik(np.asarray(T[f"hip_{side}"]) + [sx * 0.10, 0, 0], [sx, -0.5, 0])
+    elif t == "reach":
+        Q = body_joints(s, "before")[s["task"]["ref"]]
+        c["wrist at their shoulder joint"] = ik(Q[s["task"]["ref_joint"]], [sx * 0.3, 0, -1])
+    else:
+        d = unit(W_t - S)
+        for deg in (10, 15):
+            c[f"direction off {deg} deg"] = straight(rot_about(d, np.cross(d, [0, 0, 1]), deg))
+    if t in ("hip", "head", "across", "reach"):
+        for deg in (30, 45, -30, -45):
+            c[f"truth, elbow swivel {deg:+d} deg"] = (S + rot_about(E_t - S, W_t - S, deg), W_t)
+    return c
+
+
+def cmd_probe(a):
+    from collections import defaultdict  # noqa: PLC0415
+    res = defaultdict(list)
+    for s in load_scenes(a.scenes):
+        for k, (E, W) in probe_answers(s).items():
+            res[(s["task"]["type"], k)].append(score_pred(s, s["target"], s["arm"], E, W))
+    for (t, k), v in sorted(res.items()):
+        print(f"{t:<13} {k:<32} pass {sum(r['pass'] for r in v)}/{len(v)}  median wrist "
+              f"{np.median([r['wrist_err'] for r in v]):.2f}  elbow {np.median([r['elbow_err'] for r in v]):.2f}")
 
 
 def cmd_contact(a):
@@ -769,8 +827,9 @@ def self_test():
     # McNemar
     assert mcnemar_p(0, 0) == 1.0 and abs(mcnemar_p(10, 3) - 0.0923) < 1e-3
     assert abs(mcnemar_p(7, 3) - 0.3438) < 1e-3 and mcnemar_p(12, 0) < 0.001
-    assert reading(20, 8, 10, 1)[0] == "passes" and reading(15, 8, 10, 1)[0] == "partial"
-    assert reading(25, 9, 5, 2)[0] == "fails"
+    assert reading(20, 10, 1)[0] == "passes" and reading(15, 10, 1)[0] == "partial"
+    assert reading(25, 5, 2)[0] == "fails" and reading(18, 6, 0)[0] == "passes"
+    assert reading(18, 5, 0)[0] == "fails"           # 5-0: p = 0.0625
     # schedule
     s = schedule(20261208)
     assert len(s) == 40 and s.count("canonical") == 10 and set(s) == {"canonical", *NON_CANON}
@@ -810,6 +869,7 @@ def main(argv=None):
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--check-scenes", action="store_true")
     ap.add_argument("--contact", action="store_true")
+    ap.add_argument("--probe", action="store_true", help="score hand-written sensible answers")
     ap.add_argument("--run", action="store_true")
     ap.add_argument("--dump-prompts", metavar="DIR")
     ap.add_argument("--import-answers", metavar="FILE")
@@ -830,6 +890,8 @@ def main(argv=None):
         return cmd_check(a)
     if a.contact:
         return cmd_contact(a)
+    if a.probe:
+        return cmd_probe(a)
     if a.dump_prompts:
         return cmd_dump(a)
     if a.score:

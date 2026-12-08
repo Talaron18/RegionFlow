@@ -2990,3 +2990,30 @@ with the image. Scored the same way.
 Not tested here: real images (joints from a pose estimator), hands and fingers (only the elbow
 and wrist move; the hand follows the forearm), body collisions (the scorer does not check whether
 an arm passes through the body), several arms or people moving at once.
+
+**E4j — amendment before any answer (2026-12-08, the user, from a probe).**
+`bench/e4j_editor.py --probe` scores hand-written, sensible answers on the 40 scenes. This is
+habit 1: score reasonable answers before trusting the metric. Findings:
+- The E1b pose words do not pin the E1b poses. "Raised straight up" answered literally (arm
+  vertical) misses the `high` wrist by a median 0.31 L (0/3 pass). "Raised up to the side" read as
+  a straight arm at 45° up and out misses `raise` by 0.48 L (0/2). So the ≥ 7/10 canonical gate
+  would test the generator's reading of its own words. **Change: the 10 canonical scenes are
+  descriptive only.** The reading uses the 30 scene-goal scenes alone: beat the baseline (b − c ≥ 4,
+  p ≤ 0.05) AND ≥ 18/30. A model that misses only the canonical scenes is not "partial".
+- The elbow criterion is not just a test of the generator's pole choice. Swivelling the true
+  elbow ±30° about the shoulder–wrist line passes 17/17; ±45° passes 16/17 (the miss is a sharply
+  bent `reach` arm, 0.32 L).
+- Pointing tolerance: a direction off by 10° passes 13/13, and off by 15° passes 0/13
+  (0.25 L ≈ 14°).
+- `hip`: the wrist at the given hip-joint coordinates (inside the pelvis) fails 0/4; 10 cm
+  outside the joint passes 3/4. **Kept** (the user): a hand cannot be inside the pelvis, and
+  knowing the joint is internal is part of the test. `head`: the wrist at the head-top joint passes
+  4/4; `across`: the wrist at the other shoulder joint passes 4/4; `reach`: the wrist at the other
+  person's shoulder joint passes 5/5.
+
+**What the baseline does and does not bind (stated plainly).** On these scenes the keyword
+baseline passes 0/30 of the scene-goal cases. "b − c ≥ 4 and p ≤ 0.05" then reduces to b ≥ 6
+(6–0: p = 0.031; 5–0: p = 0.0625), so the **18/30 floor is the real bar**. What the baseline
+adds is the evidence that no fixed pose table, even one chosen with the truth (the oracle
+canonical pose per case also passes 0/30), does any of these. Passing therefore means the
+model placed joints a pose library cannot. It does not mean it beat a strong competitor.
