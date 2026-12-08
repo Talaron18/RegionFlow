@@ -3106,3 +3106,58 @@ the baseline, under 18/30). By the rule, a partial allows **one revision of the 
 format, pre-registered before it runs**. Whether to spend it (for example, on the local 27B, so
 the demo need not depend on an API) is the user's decision. A local 27B, as prompted here, is
 not enough for scene-relative goals: pointing and reaching to other people or objects.
+
+**E4j revision r1 — pre-registered 2026-12-08, before any r1 answer.** The one revision the rule
+allows a partial, spent on **Qwen3.8-27B** (user's decision, so the demo can stay local).
+
+- **What changes: the output format only.** The scene graph, instruction, scenes, thresholds and
+  pass rule are unchanged; only the prompt's last paragraph is new (`IK_TAIL` in
+  `bench/e4j_editor.py`). The model gives `{"arm": "pN.arm_X", "target": [x, y, z],
+  "elbow": one of down / out / back / forward / up}`. A two-bone IK step then places the arm:
+  - it uses the true shoulder and the true bone lengths;
+  - the elbow bends toward the pole the word names (body frame; "out" is the arm's own side);
+  - an out-of-reach target gives a straight arm toward it (clamped at 0.999 of full reach).
+
+  The result is scored exactly like a joints answer. The answer may carry no other keys; an
+  unknown elbow word or a malformed target counts as unparsed, which is a failure.
+- **Why this format:** the 27B's misses were geometry it was asked to do by hand, not reading
+  the scene:
+  - a reach that stops short;
+  - a bent pointing arm;
+  - an elbow placed inconsistently with the wrist.
+
+  The IK step is the "fixed step" of the original rule made larger. It is the deterministic
+  editor the demo would use anyway. It does not know the task.
+- **What the format allows (probe, run before any answer; `--probe --format ik`):**
+  - the truth wrist as target with the best elbow word passes 30/30 scene-goal; with "down"
+    every time, 22/30 (head and hip need "out" / "up"). The format does not cap the score.
+  - Sensible literal answers:
+    - head_top, any elbow word: 4/4;
+    - the other shoulder: 4/4;
+    - the neighbour's shoulder, "down": 5/5;
+    - the person's head or the object as target (pointing): 4/5 and 4/4;
+    - 2 m out to that side: 4/4;
+    - hip: the hip joint itself, 0/4 (it is inside the pelvis, as in the first probe); 10 cm
+      outside it, 3/4.
+
+    A model that reads every goal literally and sensibly scores about 25–28/30.
+- **Runs (two configurations of the same model, both by the user, same server and weights):**
+  1. `qwen_27b_ik`: reasoning off (`--reasoning off`, as in the first run), 600 new tokens.
+  2. `qwen_27b_ik_think`: reasoning on (server started without `--reasoning off`), 8192 new
+     tokens. Reasoning arrives in `reasoning_content` and is not parsed; only `content` is.
+     `finish_reason` and the reasoning length are now logged per answer (`api_meta`), so an
+     empty answer can be told apart from a truncated one.
+- **Reading (same rule):**
+  - per case: right arm, wrist ≤ 0.25 L, elbow ≤ 0.30 L;
+  - per configuration: b − c ≥ 4 and exact McNemar p ≤ 0.05 against the same keyword baseline,
+    and ≥ 18/30 scene-goal;
+  - canonical scenes are descriptive only.
+
+  **The 27B passes r1 if either configuration passes; best of two, stated here.** Two tries
+  inflate the chance of a lucky pass slightly; with the baseline at 4/30 and the floor at 18/30,
+  this is small. If both fall under 18/30, the local 27B is recorded as **not enough for E4j**,
+  and the demo uses an API model for this step. There is no r2.
+- **DeepSeek is not re-run** (user's decision): it stays **partial at 17/30** by the rule. Its 7
+  empty answers are consistent with a reasoning model running out of the 600-token budget
+  before writing content. The user judges it would pass with a larger limit. That is recorded as
+  a judgment, not a result.

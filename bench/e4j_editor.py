@@ -24,6 +24,11 @@ joints.
     python bench/e4j_editor.py --dump-prompts DIR [--image]    # for Sonnet (subagent, prompt only)
     python bench/e4j_editor.py --import-answers FILE --tag sonnet --model sonnet
     python bench/e4j_editor.py --score [--tag T ...]           # all tags found if none given
+    # revision r1 (Qwen3.8-27B only; MODERN_BASE_EVAL "E4j revision r1"): wrist target + elbow word, IK
+    python bench/e4j_editor.py --run --format ik --tag qwen_27b_ik --backend openai \
+        --base-url http://localhost:8080/v1 --model qwen38-27b-official             # server: --reasoning off
+    python bench/e4j_editor.py --run --format ik --tag qwen_27b_ik_think --backend openai \
+        --base-url http://localhost:8080/v1 --model qwen38-27b-official --max-new 8192   # server: reasoning on
 
 Body frame of the target person: origin = the point on the floor under the person (rig
 origin), x = the person's own left, y = the person's forward, z = up; metres.
@@ -300,6 +305,24 @@ Reply with one block exactly like this (example format only, not the answer):
 ```
 `arm` is {t}.arm_L or {t}.arm_R; `elbow` and `wrist` are the new positions in the frame above."""
 
+# revision r1 (pre-registered 2026-12-08, for Qwen3.8-27B): the model names the wrist's target
+# point and the elbow's bend; two-bone IK (fixed lengths, true shoulder) places the arm. A target
+# out of reach gives a straight arm toward it.
+IK_TAIL = """Move one arm of {t} to do this. Give the point the wrist should go to (`target`, in the frame above) and which way the elbow should bend (`elbow`: one of down, out, back, forward, up; "out" = away from the body on that arm's side). An inverse-kinematics step then places the arm: the shoulder stays where it is and the bone lengths do not change; if the target is out of reach, the arm is held straight toward it. Reply with one block exactly like this (example format only, not the answer):
+```json
+{{"arm": "{t}.arm_L", "target": [0.30, 0.10, 0.95], "elbow": "down"}}
+```
+`arm` is {t}.arm_L or {t}.arm_R."""
+ELBOW_WORDS = ("down", "out", "back", "forward", "up")
+FORMAT = ["joints"]        # "joints" (the pre-registered E4j format) or "ik" (revision r1)
+
+
+def elbow_pole(word, side):
+    sx = 1 if side == "L" else -1
+    return {"down": [0, 0, -1], "out": [sx, 0, 0], "back": [0, -1, 0], "forward": [0, 1, 0],
+            "up": [0, 0, 1]}[word]
+
+
 IMAGE_NOTE = (" The attached image is the scene before the edit, with each person's id written at "
               "their head.")
 
@@ -319,10 +342,14 @@ def prompt_scene(scene):
     return {"persons": persons, "objects": objs}
 
 
-def make_prompt(scene, image=False):
-    return USER_TMPL.format(t=scene["target"], instruction=scene["instruction"],
+def make_prompt(scene, image=False, fmt=None):
+    text = USER_TMPL.format(t=scene["target"], instruction=scene["instruction"],
                             scene=json.dumps(prompt_scene(scene), separators=(",", ":")),
                             image_note=IMAGE_NOTE if image else "")
+    if (fmt or FORMAT[0]) == "ik":
+        head = text[:text.index("Move one arm of")]
+        text = head + IK_TAIL.format(t=scene["target"])
+    return text
 
 
 def sha(text):
@@ -360,6 +387,40 @@ def parse_answer(text, target):
             return None, f"{k} {v!r}"
         pts[k] = [float(x) for x in v]
     return {"person": am.group(1), "side": am.group(2), **pts}, None
+
+
+def parse_answer_ik(text, target):
+    """Revision r1: exactly one fenced JSON object with arm, target (3 finite numbers), elbow (word)."""
+    m = FENCE.findall(strip_think(text))
+    if len(m) != 1:
+        return None, f"{len(m)} fenced JSON blocks"
+    try:
+        d = json.loads(m[0])
+    except json.JSONDecodeError as e:
+        return None, f"json: {e}"
+    if not isinstance(d, dict) or set(d) != {"arm", "target", "elbow"}:
+        return None, f"keys {sorted(d) if isinstance(d, dict) else type(d).__name__}"
+    am = re.fullmatch(r"(p\d+)\.arm_([LR])", str(d["arm"]).strip())
+    if not am:
+        return None, f"arm {d['arm']!r}"
+    v = d["target"]
+    if not (isinstance(v, list) and len(v) == 3 and all(isinstance(x, (int, float)) and not isinstance(x, bool)
+                                                          and math.isfinite(x) for x in v)):
+        return None, f"target {v!r}"
+    if d["elbow"] not in ELBOW_WORDS:
+        return None, f"elbow {d['elbow']!r}"
+    return {"person": am.group(1), "side": am.group(2), "target": [float(x) for x in v],
+            "elbow_bend": d["elbow"]}, None
+
+
+def arm_from_parsed(scene, p):
+    """(elbow, wrist) in the body frame from either answer format."""
+    if "target" not in p:
+        return p["elbow"], p["wrist"]
+    S, _, _ = truth(scene)
+    L1, L2 = lengths(scene)
+    E, W, _ = ik_two_bone(S, p["target"], L1, L2, elbow_pole(p["elbow_bend"], p["side"]))
+    return E, W
 
 
 # ---------------------------------------------------------------- scoring
@@ -523,17 +584,27 @@ def gen_openai(base_url, model_id, image):
         req = urllib.request.Request(url, data=body, headers=hd)
         try:
             with urllib.request.urlopen(req, timeout=600) as r:
-                return json.loads(r.read())["choices"][0]["message"]["content"]
+                ch = json.loads(r.read())["choices"][0]
+                msg = ch["message"]
+                LAST_META.clear()
+                LAST_META.update(finish_reason=ch.get("finish_reason"),
+                                 reasoning_chars=len(msg.get("reasoning_content") or ""))
+                return msg.get("content") or ""
         except urllib.error.HTTPError as e:
             raise SystemExit(f"HTTP {e.code} from {url}: {e.read()[:500].decode(errors='replace')}")
     return gen
 
 
+LAST_META = {}
+
+
 def record(scene, raw, model, tag, image):
     prompt = make_prompt(scene, image)
-    parsed, err = parse_answer(raw, scene["target"])
-    return {"id": scene["id"], "model": model, "tag": tag, "image": bool(image),
-            "prompt_sha": sha(prompt), "raw": raw, "parsed": parsed, "parse_error": err}
+    parse = parse_answer_ik if FORMAT[0] == "ik" else parse_answer
+    parsed, err = parse(raw, scene["target"])
+    return {"id": scene["id"], "model": model, "tag": tag, "image": bool(image), "format": FORMAT[0],
+            "prompt_sha": sha(prompt), "raw": raw, "parsed": parsed, "parse_error": err,
+            "api_meta": dict(LAST_META)}
 
 
 def cmd_run(a):
@@ -624,7 +695,8 @@ def cmd_score(a):
                                 "missing": r is None, "wrist_err": None}
                 continue
             p = r["parsed"]
-            per[s["id"]] = score_pred(s, p["person"], p["side"], p["elbow"], p["wrist"]) | {"parsed": True}
+            E, W = arm_from_parsed(s, p)
+            per[s["id"]] = score_pred(s, p["person"], p["side"], E, W) | {"parsed": True}
         nc_ids = [s["id"] for s in scenes if s["task"]["type"] != "canonical"]
         c_ids = [s["id"] for s in scenes if s["task"]["type"] == "canonical"]
         n_nc = sum(per[i]["pass"] for i in nc_ids)
@@ -694,11 +766,49 @@ def probe_answers(s):
     return c
 
 
+def probe_answers_ik(s):
+    """Sensible revision-r1 answers: {name: parsed dict} (target + elbow word)."""
+    t, side = s["task"]["type"], s["arm"]
+    sx = 1 if side == "L" else -1
+    T = body_joints(s, "before")[s["target"]]
+    S = np.asarray(T[f"shoulder_{side}"])
+    ans = lambda tgt, w: {"person": s["target"], "side": side, "target": list(np.asarray(tgt, float)),  # noqa: E731
+                          "elbow_bend": w}
+    c = {}
+    if t == "hip":
+        c["target hip joint, out"] = ans(T[f"hip_{side}"], "out")
+        c["target hip + 10 cm out, out"] = ans(np.asarray(T[f"hip_{side}"]) + [sx * 0.10, 0, 0], "out")
+    elif t == "head":
+        c["target head_top, out"] = ans(T["head_top"], "out")
+        c["target head_top, up"] = ans(T["head_top"], "up")
+    elif t == "across":
+        c["target other shoulder, down"] = ans(T[f"shoulder_{'R' if side == 'L' else 'L'}"], "down")
+    elif t == "reach":
+        Q = body_joints(s, "before")[s["task"]["ref"]]
+        for w in ("down", "out"):
+            c[f"target their shoulder, {w}"] = ans(Q[s["task"]["ref_joint"]], w)
+    elif t == "point_person":
+        c["target their head, down"] = ans(body_joints(s, "before")[s["task"]["ref"]]["head"], "down")
+    elif t == "point_object":
+        c["target the object, down"] = ans(body_objects(s)[0]["position"], "down")
+    elif t == "side_out":
+        c["target 2 m to that side, down"] = ans(S + [sx * 2, 0, 0], "down")
+    else:
+        lit = {"high": [0, 0, 2], "raise": [sx * 2, 0, 2], "forward": [0, 2, 0], "side_low": [sx * 0.4, 0.6, -2],
+               "chest": [-sx * 0.15, 0.3, -0.15]}
+        c[f"literal {s['task']['pose']}"] = ans(S + lit[s["task"]["pose"]], "down")
+    return c
+
+
 def cmd_probe(a):
     from collections import defaultdict  # noqa: PLC0415
     res = defaultdict(list)
     for s in load_scenes(a.scenes):
-        for k, (E, W) in probe_answers(s).items():
+        if FORMAT[0] == "ik":
+            items = {k: arm_from_parsed(s, p) for k, p in probe_answers_ik(s).items()}
+        else:
+            items = probe_answers(s)
+        for k, (E, W) in items.items():
             res[(s["task"]["type"], k)].append(score_pred(s, s["target"], s["arm"], E, W))
     for (t, k), v in sorted(res.items()):
         print(f"{t:<13} {k:<32} pass {sum(r['pass'] for r in v)}/{len(v)}  median wrist "
@@ -860,6 +970,32 @@ def self_test():
     print(f"synthetic: keyword baseline passes {sum(base[x['id']]['pass'] for x in nc)}/{len(nc)} non-canonical, "
           f"oracle canonical {sum(oracle[x['id']]['pass'] for x in nc)}/{len(nc)}, "
           f"no move {sum(still[x['id']]['pass'] for x in nc)}/{len(nc)}; table {table}")
+    # revision r1 (IK format)
+    okik = '```json\n{"arm": "p2.arm_R", "target": [0.1, 0.4, 1.3], "elbow": "out"}\n```'
+    p, e = parse_answer_ik(okik, "p2")
+    assert p == {"person": "p2", "side": "R", "target": [0.1, 0.4, 1.3], "elbow_bend": "out"}, e
+    for bad in (okik.replace('"out"', '"sideways"'), okik.replace("[0.1, 0.4, 1.3]", "[0.1, 0.4]"),
+                okik.replace('"elbow"', '"bend"'), ok):
+        assert parse_answer_ik(bad, "p2")[0] is None, bad
+    for sc in scenes:
+        S, E_t, W_t = truth(sc)
+        t = sc["task"]["type"]
+        if t in ("point_person", "point_object", "side_out"):
+            # a target far along the true direction gives the true straight arm, whatever the word
+            pr = {"person": sc["target"], "side": sc["arm"], "target": list(S + 5 * (W_t - S)), "elbow_bend": "up"}
+            E, W = arm_from_parsed(sc, pr)
+            r = score_pred(sc, sc["target"], sc["arm"], E, W)       # 0.999 reach clamp: ~0.001 L, elbow ~0.03 L
+            assert r["wrist_err"] < 0.01 and r["elbow_err"] < 0.05, (t, r)
+        if np.linalg.norm(W_t - S) < 0.99 * sum(lengths(sc)):
+            pr = {"person": sc["target"], "side": sc["arm"], "target": list(W_t), "elbow_bend": "down"}
+            E, W = arm_from_parsed(sc, pr)
+            assert np.linalg.norm(W - W_t) < 1e-6                  # a reachable target is reached
+    old_fmt = FORMAT[0]
+    FORMAT[0] = "ik"
+    pr = make_prompt(scenes[0])
+    FORMAT[0] = old_fmt
+    assert '"target"' in pr and "inverse-kinematics" in pr and pr != make_prompt(scenes[0])
+    assert make_prompt(scenes[0]).count("fixed step") == 1          # the joints format is unchanged
     print("SELF-TEST OK")
 
 
@@ -879,11 +1015,14 @@ def main(argv=None):
     ap.add_argument("--model", default="Qwen/Qwen2.5-VL-7B-Instruct")
     ap.add_argument("--backend", choices=("transformers", "openai"), default="transformers")
     ap.add_argument("--base-url", default="http://localhost:8080/v1")
+    ap.add_argument("--format", choices=("joints", "ik"), default="joints",
+                    help="ik = revision r1: wrist target + elbow bend word, arm placed by IK")
     ap.add_argument("--image", action="store_true", help="VLM variant: the labelled before render too")
     ap.add_argument("--max-new", type=int, default=MAX_NEW)
     ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args(argv)
     MAX_NEW_RUN[0] = a.max_new
+    FORMAT[0] = a.format
     if a.self_test:
         return self_test()
     if a.check_scenes:

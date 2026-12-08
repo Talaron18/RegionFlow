@@ -75,7 +75,8 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       answer. **Sonnet passes: 27/30 scene-goal** (baseline 0/30; canonical 1/10, descriptive).
       E4j passes by the rule. DeepSeek 17/30 and Qwen3.8-27B 11/30: partial (7 DeepSeek answers
       came back empty from the API). Qwen2.5-VL-7B fails (0/30; copies the format example).
-      Open: spend the one allowed revision on the 27B? (user)
+      Revision r1 (IK format: wrist target + elbow word) pre-registered for the 27B; reasoning
+      off / on, best of two. Waiting on the user's runs. DeepSeek not re-run (stays partial).
 - [ ] **E5** reversibility (later, outside the demo).
 
 ## Open checks and debts
