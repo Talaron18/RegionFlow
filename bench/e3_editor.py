@@ -15,14 +15,16 @@ plus the GPU generation step. Order:
     python bench/e3_editor.py --generate --arm P --tag sonnet
     python bench/e3_editor.py --generate --arm klein
     python bench/e3_editor.py --generate --arm qwen --qwen-nf4-dir <dir>
-    # 3. one blind sitting (130 panels), then the reading
+    python bench/e3_editor.py --generate --arm PL --tag sonnet --lora <E1b LoRA dir>
+    # 3. one blind sitting (160 panels), then the reading
     python bench/e3_editor.py --panels --tag sonnet
     python bench/e3_editor.py --score
     python bench/e3_editor.py --self-test
 
 Arms: P = LLM plan -> builder R + map -> E1b-zero inpaint; O = the rendered after arm through the
 same builder and inpaint (oracle plan); klein / qwen = instruction-only editors on the whole
-image (the arm-T "plain" call); truth = the rendered after image, on 10 cases (judge calibration).
+image (the arm-T "plain" call); PL = P's map through the E1b-trained LoRA (arm C of E1b trained:
+klein-base-4B + final LoRA, 28 steps, guidance 4.0; secondary test, PL vs P); truth = the rendered after image, on 10 cases (judge calibration).
 P and O get the same inpaint prompt (scene["e1b_prompt"] + MAP_SUFFIX): the map is the only
 difference. The person is never given: the instruction names them by position in the image.
 """
@@ -51,7 +53,7 @@ N_CASES = 30
 N_TRUTH = 10
 SHUFFLE_SEED = 20261209
 OBJECT_KINDS = ("ball", "balloon", "book", "bottle", "candle", "flag", "microphone", "mug", "umbrella")
-ARMS = ("P", "O", "klein", "qwen")
+ARMS = ("P", "O", "klein", "qwen", "PL")      # PL: amendment 2026-12-09, before any PL image
 # rubric: E1's, plus `wrong_pose` (the instructed hand / arm pose not followed) after wrong_owner
 VERDICTS = ("no_object", "wrong_owner", "wrong_pose", "anatomy", "residue", "identity", "off_target",
             "degraded", "clean")
@@ -247,6 +249,17 @@ def out_path(cid, arm):
     return OUT / "out" / f"{cid}_{arm}.png"
 
 
+def lora_sha(d):
+    """Hash of the LoRA weight files (logged with every PL output)."""
+    fs = sorted(Path(d).glob("*.safetensors"))
+    if not fs:
+        raise SystemExit(f"no *.safetensors in {d}")
+    h = hashlib.sha256()
+    for f in fs:
+        h.update(f.read_bytes())
+    return h.hexdigest()[:12]
+
+
 def no_edit_reason(d: Path, mtag):
     """Why a map arm leaves the source unedited: no R written (unparsed plan) or R empty (the
     planned arm and object are outside the image). Both count as the plan's failure."""
@@ -266,11 +279,19 @@ def cmd_generate(a):
     (OUT / "out").mkdir(parents=True, exist_ok=True)
     log = (OUT / "generate.jsonl").open("a")
     me = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
-    if a.arm in ("P", "O"):
-        if a.arm == "P" and not a.tag:
-            raise SystemExit("--arm P needs --tag (the answers' tag)")
+    if a.arm in ("P", "O", "PL"):
+        if a.arm in ("P", "PL") and not a.tag:
+            raise SystemExit(f"--arm {a.arm} needs --tag (the answers' tag)")
         s = json.loads((ROOT / "runs" / "e1" / "settings.json").read_text())     # E1b-zero, frozen 2026-12-01
+        if a.arm == "PL":                       # E1b trained arm C settings, pre-registered 2026-12-02
+            if not a.lora:
+                raise SystemExit("--arm PL needs --lora <the final E1b LoRA dir>")
+            s = dict(s, repo=a.repo_base, steps=E1.E1B_STEPS, guidance=E1.E1B_GUIDANCE, lora=a.lora,
+                     lora_sha=lora_sha(a.lora))
         pipe = E1.load_pipe(s["repo"], a.offload)
+        if s.get("lora"):
+            pipe.load_lora_weights(s["lora"])
+            print(f"LoRA loaded from {s['lora']} (sha {s['lora_sha']})")
         mtag = "O" if a.arm == "O" else a.tag
         for c in cs:
             p = out_path(c["id"], a.arm)
@@ -370,6 +391,18 @@ def reading(er, b_pk, c_pk, b_pq, c_pq, b_ok, c_ok, b_oq, c_oq, truth_er):
     return "FAIL: structure (even an oracle plan) does not beat instruction-only editors on these renders", notes
 
 
+def reading_lora(b_lp, c_lp, pl_k, pl_q, main_pass):
+    """Secondary rule for arm PL (MODERN_BASE_EVAL.md "E3r amendment 2", fixed before any PL image).
+    The main reading stays on P. In-domain caveat: the LoRA was trained on renders from the same
+    generator family and assets; a PL win does not reopen the E1b-trained KILL on photos."""
+    beats = lambda b, c: b - c >= BEAT_BC and J.mcnemar_p(b, c) <= BEAT_P      # noqa: E731
+    r = ("the LoRA helps the pipeline on renders (PL beats P)" if beats(b_lp, c_lp)
+         else "no LoRA claim (PL does not beat P)")
+    if not main_pass and beats(*pl_k) and beats(*pl_q):
+        r += "; PL beats both editors where P does not: passes only with the in-domain LoRA, not the headline result"
+    return r
+
+
 def cmd_score(a):
     d = OUT / "blind"
     led = {x["panel"]: x for x in json.loads((d / "ledger.json").read_text())}
@@ -404,6 +437,11 @@ def cmd_score(a):
     print("READING:", r)
     for n in notes:
         print("  note:", n)
+    b_lp, c_lp = bc("PL", "P")
+    print(f"PL vs P     b={b_lp} c={c_lp} p={J.mcnemar_p(b_lp, c_lp):.4f}")
+    for nm, (b, c) in (("PL vs klein", bc("PL", "klein")), ("PL vs qwen", bc("PL", "qwen"))):
+        print(f"{nm:11s} b={b} c={c} p={J.mcnemar_p(b, c):.4f}  (reported; not a PASS route)")
+    print("SECONDARY (LoRA):", reading_lora(b_lp, c_lp, bc("PL", "klein"), bc("PL", "qwen"), r.startswith("PASS")))
 
 
 # ---------------------------------------------------------------- self-test
@@ -468,6 +506,10 @@ def self_test():
     assert reading(er, 5, 2, 4, 2, 5, 3, 11, 1, 10)[0].startswith("FAIL")
     assert "strict" in reading(er, 12, 2, 10, 2, 13, 1, 11, 1, 7)[1][0]
     assert "costs 6" in reading(er | {"P": 16}, 12, 2, 10, 2, 13, 1, 11, 1, 10)[1][0]
+    assert reading_lora(10, 2, (12, 2), (10, 2), True).startswith("the LoRA helps")
+    assert reading_lora(5, 2, (12, 2), (10, 2), True) == "no LoRA claim (PL does not beat P)"
+    assert "in-domain LoRA" in reading_lora(5, 2, (12, 2), (10, 2), False)
+    assert "in-domain" not in reading_lora(5, 2, (12, 2), (3, 2), False)
     print("SELF-TEST OK")
 
 
@@ -491,6 +533,8 @@ def main(argv=None):
     ap.add_argument("--qwen-repo", default="Qwen/Qwen-Image-Edit-2511")
     ap.add_argument("--qwen-mode", choices=("nf4", "sequential", "full"), default="nf4")
     ap.add_argument("--qwen-nf4-dir", default="")
+    ap.add_argument("--lora", default="", help="arm PL: the final E1b LoRA dir")
+    ap.add_argument("--repo-base", default="black-forest-labs/FLUX.2-klein-base-4B", help="arm PL base model")
     a = ap.parse_args(argv)
     if a.self_test:
         return self_test()

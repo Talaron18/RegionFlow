@@ -3325,3 +3325,29 @@ That is not all 3, so the run continues unchanged. That case is judged like any 
 - **The answering subagents never see the truth.** `scene.json` holds the target and the
   after joints. Each Sonnet subagent gets the prompt text inline, not a path, and its tool-use
   count is checked; any file read voids that answer, which is re-asked in a fresh subagent.
+
+**E3r plans and early stop (2026-12-08).** Sonnet answers: three subagents, 10 prompts each,
+prompt text inline, 0 tool uses each (no answer voided). 30/30 parsed; person, arm and object
+right on 30/30 (the image-position phrase read correctly every time); median wrist distance to the
+rendered arm 0.30 L (descriptive). `runs/e3/answers_sonnet.jsonl`. Early stop: see above (1 of 3
+O outputs keeps some map colour; the run continues).
+
+**E3r amendment 2 — arm PL, the E1b-trained LoRA (2026-12-09, the user; before any PL image).**
+- **Arm PL** = P's map through E1b trained arm C, unchanged: `FLUX.2-klein-base-4B` + the
+  **final** 3,000-step LoRA (the top-level weights of the training `--out` dir, not a `ckpt_*`),
+  28 steps, guidance 4.0, seed 0; the same `R_sonnet` / `map_sonnet`, crop window,
+  `e1b_prompt + MAP_SUFFIX` and no-edit rule as P. The LoRA's file hash is logged per output.
+- **The main reading stays on P, unchanged.** PL is a secondary test: PL vs P paired on
+  edit-right, b − c ≥ 4 and McNemar p ≤ 0.05 → "the LoRA helps the pipeline on renders";
+  otherwise no LoRA claim. PL vs klein and PL vs qwen are reported, not a PASS route. If PL beats
+  both editors (same rule) while P does not, the label is fixed now: **"passes only with the
+  in-domain LoRA, not the headline result"**.
+- **In-domain caveat.** The LoRA was trained on renders from the same generator family and the
+  same assets (asset version v2: MPFB system assets + Poly Haven HDRIs, procedural props); E3r
+  scenes are pack + HDRI too. Scenes are disjoint (E1b seed 20261202, validation `--start
+  100000`; E3r seed 20261209, rng = Random(seed·1,000,003 + n)), but props, clothes and
+  backgrounds are shared. E1b trained failed on photos mostly through render-look objects
+  (`degraded`); on render sources those may simply fit in. So a PL win here **does not reopen the
+  E1b-trained KILL on photos**.
+- **Sitting:** one blind sitting of **5 arms × 30 + truth × 10 = 160 panels** (panels were not yet
+  built; PL is shuffled in with the others). No PL output is viewed before the sitting.

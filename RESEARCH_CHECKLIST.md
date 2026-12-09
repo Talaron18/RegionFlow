@@ -68,6 +68,8 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       builder R + map → E1b-zero, vs oracle plan, klein plain, Qwen plain; 130-panel blind sitting.
       Built and cloud-smoked (builder IoU 1.0 on all 3 smoke scenes); rule in MODERN_BASE_EVAL "E3r".
       Waiting on: scenes (user's machine), builder check, Sonnet answers, GPU runs.
+      Sonnet plans 30/30 right person/arm/object (2026-12-08); early stop passed. Amendment 2
+      (2026-12-09): arm PL = P's map + E1b LoRA (arm C settings), secondary PL vs P; sitting 160 panels.
 - [x] **E4** coarse editor, text side, target given (2026-12-08; Claude judged, user checked half
       and set the rules): **passes** — Sonnet 67/70, Qwen3.8-27B 56/70 (at the line), Qwen2.5-VL-7B
       31/70 (fails); DeepSeek 63/70 (post hoc). Click-based placement subset dropped → E4j.
