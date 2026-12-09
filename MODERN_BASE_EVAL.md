@@ -3382,7 +3382,8 @@ What the failures are (descriptive):
   those notes name flat map colours (flat blue arm, red patch at the object, grey halo); the
   other two are a ghost of the old arm and a grey patch. On photos (E1b-zero, arm A) map paint was
   8 of 12 failures; on renders it is the dominant failure. The LoRA removes it (PL residue 2/30).
-- **The plan costs nothing here:** P = O = 7/30, P vs O 6 / 6. Sonnet picked the right person,
+- **The plan costs nothing through E1b-zero:** P = O = 7/30, P vs O 6 / 6. Both are swamped by map paint,
+  so this says nothing about the plan's cost under the LoRA (there is no oracle+LoRA arm). Sonnet picked the right person,
   arm and object in 30/30.
 - **Plain editors fail on targeting, not drawing:** klein and qwen are wrong_owner / wrong_pose on
   16 and 17 of 30 (the position phrase or the named hand missed); klein also changes other people
@@ -3417,7 +3418,7 @@ is p = 0.096 and the label does not apply. **The scored result stands.** The lab
 these two judgements, which the user should re-check; they can no longer be judged blind. Truth
 would be 9/10 under the same corrections. No other arm has these two misreads (searched by note
 and by key), and O's `residue` notes all name map colours, so the main reading does not move:
-O would need 8 more.
+O would need 8 more. At 9/10, truth would also clear the judging-strict note (< 8/10).
 
 Setup check (`runs/e3/generate.jsonl`, parsed):
 - 30 records per arm, no duplicates, no no-edit records.
@@ -3425,6 +3426,7 @@ Setup check (`runs/e3/generate.jsonl`, parsed):
 - PL: base-4B snapshot `a3b4f48…`, 28 steps, guidance 4.0, LoRA `/data/lora/e1b` (top-level,
   final), one hash `fa7c9bcb0ac5` for all 30.
 - klein / qwen: `editor` klein / qwen.
+Not from the jsonl, which logs only `editor: qwen`; this comes from the user's session messages:
 - Qwen ran in the user's container from the saved NF4 folder (`transformer/` = block0 re-quantised,
   `text_encoder/` NF4). `bitsandbytes` was installed by hand first, and loading crashed once with a
   CUDA driver error and "too many open files". The fix used and the library versions are still to

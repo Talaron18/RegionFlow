@@ -71,8 +71,9 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       Sonnet plans 30/30 right person/arm/object (2026-12-08); early stop passed. Amendment 2
       (2026-12-09): arm PL = P's map + E1b LoRA (arm C settings), secondary PL vs P; sitting 160 panels.
       **Result (2026-12-09):** O 7/30 → image side is the bottleneck (E1b-zero pastes the map on renders,
-      residue 35/60 on P+O). P = O = 7/30 (plan costs nothing). klein 13, qwen 11. Secondary: **PL (LoRA) 21/30,
-      beats P 15 vs 1 (p = 0.0005)**; beats qwen (p = 0.013), not klein (p = 0.096). In-domain caveat.
+      residue 35/60 on P+O). P = O = 7/30 (no plan cost visible through E1b-zero). klein 13, qwen 11. Secondary: **PL (LoRA) 21/30,
+      beats P 15 vs 1 (p = 0.0005)**; beats qwen (p = 0.013), not klein (p = 0.096). In-domain caveat. Two PL panels
+      (0151, 0061) are likely misreads; corrected, PL also beats klein (p = 0.021) → user to re-check.
 - [x] **E4** coarse editor, text side, target given (2026-12-08; Claude judged, user checked half
       and set the rules): **passes** — Sonnet 67/70, Qwen3.8-27B 56/70 (at the line), Qwen2.5-VL-7B
       31/70 (fails); DeepSeek 63/70 (post hoc). Click-based placement subset dropped → E4j.
