@@ -302,8 +302,8 @@ def cmd_generate(a):
             if a.arm == "OL":                   # OL must differ from PL only in the map
                 pl = [r["settings"] for r in read_jsonl(OUT / "generate.jsonl")
                       if r.get("arm") == "PL" and "settings" in r]
-                diff = {k: (pl[0][k], s[k]) for k in ("repo", "steps", "guidance", "lora_sha")
-                        if pl and pl[0][k] != s[k]}
+                diff = {k: (pl[0].get(k), s.get(k)) for k in set(s) | set(pl[0] if pl else {})
+                        if k != "lora" and pl and pl[0].get(k) != s.get(k)}
                 if not pl or diff:
                     raise SystemExit(f"OL settings must match PL's: {diff or 'no PL record'}")
         pipe = E1.load_pipe(s["repo"], a.offload)
@@ -379,7 +379,7 @@ def cmd_panels(a):
     ledger, key = [], []
     for n, (cid, arm, p) in enumerate(items):
         c = cs[cid]
-        pid = f"panel_{n:04d}"
+        pid = f"panel_{n:04d}" if a.sitting == 1 else f"s{a.sitting}_{n:04d}"   # ids never repeat across sittings
         panel(Image.open(Path(c["_dir"]) / "source.png"), Image.open(p), None, c["instruction"]).save(d / f"{pid}.png")
         ledger.append({"panel": pid, "verdict": None, "limb": None, "notes": "", "instruction": c["instruction"]})
         key.append({"panel": pid, "id": cid, "arm": arm})
@@ -387,6 +387,19 @@ def cmd_panels(a):
     (d / "key.json").write_text(json.dumps(key, indent=1))
     print(f"{len(items)} panels -> {d}; verdicts, first that applies: {' > '.join(VERDICTS)}; "
           f"limb: {', '.join(LIMBS)}; do not open key.json")
+
+
+def cmd_review_page(a):
+    """review.html for checking Claude's blind first pass: panels in ledger order, no key."""
+    import html  # noqa: PLC0415
+    d = sitting_dir(a.sitting)
+    parts = ["<html><body><p>Claude's blind first pass. Correct verdict/limb in ledger.json; append "
+             "'user:' to notes for changes.</p>"]
+    for x in json.loads((d / "ledger.json").read_text()):
+        parts.append(f"<div><h3>{x['panel']} — <b>{x['verdict']}</b> / {x['limb']}</h3><p>claude first pass: "
+                     f"{html.escape(x.get('notes') or '')}</p><img src=\"{x['panel']}.png\" width=\"1200\"></div><hr>")
+    (d / "review.html").write_text("".join(parts) + "</body></html>")
+    print(f"-> {d / 'review.html'}")
 
 
 def edit_right(v):
@@ -608,6 +621,7 @@ def main(argv=None):
     ap.add_argument("--generate", action="store_true")
     ap.add_argument("--panels", action="store_true")
     ap.add_argument("--score", action="store_true")
+    ap.add_argument("--review-page", action="store_true")
     ap.add_argument("--arm", choices=GEN_ARMS)
     ap.add_argument("--sitting", type=int, choices=(1, 2), default=1)
     ap.add_argument("--tag")
@@ -641,6 +655,8 @@ def main(argv=None):
         return cmd_panels(a)
     if a.score:
         return cmd_score(a)
+    if a.review_page:
+        return cmd_review_page(a)
     ap.print_help()
 
 

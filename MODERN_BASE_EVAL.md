@@ -3444,15 +3444,16 @@ says nothing about that, because E1b-zero buries both arms in map paint.
 
 **Arm OL.** O's R and map (the rendered after arm through the builder), run through exactly PL's
 setup: base-4B, final E1b LoRA (sha must be `fa7c9bcb0ac5`), 28 steps, guidance 4.0, same prompt. OL
-differs from PL only in the map. `--generate --arm OL` refuses to run unless repo, steps, guidance
-and LoRA sha match the logged PL records.
+differs from PL only in the map. `--generate --arm OL` refuses to run unless every setting except the LoRA path
+(repo, steps, guidance, LoRA sha, …) matches the logged PL record.
 
 **Sitting 2 (separate, 70 panels).**
 - OL 30 + PL 30, re-panelled with new ids and a new order (seed + 1), + the same 10 truth panels.
 - OL and PL both carry the LoRA look, so the rater cannot tell them apart. That is why PL is judged
   again here instead of reusing its sitting-1 verdicts.
 - Same rubric and edit-right definition. Claude does a blind first pass, then the user checks it.
-- Caveat: the user has seen the PL panels in sitting 1.
+- Panel ids are `s2_0000`…, so they never collide with sitting 1's `panel_…`.
+- Caveat: the user has seen the PL panels and the 10 truth panels (including the three failures) in sitting 1.
 
 **Rule (`reading_ol`; b = OL right & PL wrong, c = the reverse; both from sitting 2).**
 - OL beats PL (b − c ≥ 4 and McNemar p ≤ 0.05) → **the plan costs OL − PL cases under the LoRA:
@@ -3474,5 +3475,6 @@ and LoRA sha match the logged PL records.
 ```
 python bench/e3_editor.py --generate --arm OL --lora /data/lora/e1b --repo-base /data/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d
 python bench/e3_editor.py --panels --sitting 2
+python bench/e3_editor.py --review-page --sitting 2     # after Claude's blind first pass
 python bench/e3_editor.py --score --sitting 2
 ```

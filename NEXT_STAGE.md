@@ -365,6 +365,10 @@ panels the judge probably misread, it would beat klein too (13 / 3, p = 0.021); 
 whether an oracle + LoRA arm should split PL's cost between the plan and the image model, and whether the
 LoRA route should be reopened for photos by another means (more photo-like props or data).
 
+**Next: E3r amendment 3 (2026-12-09).** Arm OL = oracle map + the same LoRA, judged against PL in a
+second sitting (70 panels). It measures what Sonnet's plan costs under the LoRA. Rule and commands in
+MODERN_BASE_EVAL.md "E3r amendment 3".
+
 **Next (2026-12-08, the user's plan, to be built in a new session): E4j — can an LLM / VLM move
 joints and bones?** Test it on renders, not real images: the skeleton comes from the renderer
 (standing in for the reversed detail flow + attribution graph), so no pose estimator is used.
