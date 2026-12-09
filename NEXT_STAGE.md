@@ -354,6 +354,16 @@ instruction-only klein and Qwen, in one blind sitting of 130 panels.
 Code: `bench/e3_gen.py`, `bench/e3_map.py`, `bench/e3_editor.py`. Next: the user generates the scenes and
 runs the builder check.
 
+**E3r result (2026-12-09; MODERN_BASE_EVAL.md "E3r — result").** By the rule, **the image side is the
+bottleneck on renders**: the oracle plan through E1b-zero is edit-right on 7/30, the same as the Sonnet plan
+(7/30). The cause is that E1b-zero pastes the map (35 of 60 P and O panels). The plan side holds: Sonnet chose
+the right person, arm and object in 30/30, and P = O. The plain editors miss the target (klein 13/30, qwen
+11/30; wrong owner or wrong hand in about 16 of 30 each). The secondary arm PL (the same plan, drawn with the
+E1b LoRA) is edit-right on 21/30 and beats P 15 to 1. It is in-domain for the LoRA, so it does not reopen the
+photo KILL, but on renders the full pipeline with the LoRA is the best arm. Open questions for the user:
+whether an oracle + LoRA arm should split PL's cost between the plan and the image model, and whether the
+LoRA route should be reopened for photos by another means (more photo-like props or data).
+
 **Next (2026-12-08, the user's plan, to be built in a new session): E4j — can an LLM / VLM move
 joints and bones?** Test it on renders, not real images: the skeleton comes from the renderer
 (standing in for the reversed detail flow + attribution graph), so no pose estimator is used.

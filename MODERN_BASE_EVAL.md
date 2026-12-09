@@ -3351,3 +3351,54 @@ O outputs keeps some map colour; the run continues).
   E1b-trained KILL on photos**.
 - **Sitting:** one blind sitting of **5 arms × 30 + truth × 10 = 160 panels** (panels were not yet
   built; PL is shuffled in with the others). No PL output is viewed before the sitting.
+
+**E3r — result (2026-12-09).** One blind sitting of 160 panels (5 arms × 30 + truth × 10,
+shuffled). Claude's first pass (four blind subagents, each opened only its 40 panel images, 40
+tool uses each; `key.json` not opened), then the user checked: 10 panels changed (verdicts
+clean ↔ degraded / off_target and notes: "arm too long", "fingers cut into the candle", "candle
+floating above the palm" …), none moving a panel in or out of edit-right. Scored with
+`python bench/e3_editor.py --score`:
+
+| arm | edit-right | verdicts |
+|---|---|---|
+| P  Sonnet plan + E1b-zero | 7/30 | residue 18, clean 5, wrong_owner 2, anatomy 2, off_target 2, wrong_pose 1 |
+| O  oracle plan + E1b-zero | 7/30 | residue 17, clean 5, wrong_owner 3, degraded 2, anatomy 2, wrong_pose 1 |
+| klein plain | 13/30 | off_target 10, wrong_owner 10, wrong_pose 6, clean 3, identity 1 |
+| qwen plain | 11/30 | wrong_owner 9, wrong_pose 8, clean 7, off_target 3, identity 1, degraded 1, residue 1 |
+| **PL** Sonnet plan + E1b LoRA | **21/30** | clean 11, degraded 10, no_object 3, wrong_owner 2, residue 2, wrong_pose 1, anatomy 1 |
+| truth (rendered after) | 7/10 | |
+
+Paired: P vs klein b = 4, c = 10; P vs qwen 3 / 7; O vs klein 2 / 8; O vs qwen 5 / 9; P vs O 6 / 6.
+**PL vs P b = 15, c = 1, p = 0.0005**; PL vs klein 13 / 5, p = 0.096; PL vs qwen 12 / 2, p = 0.013.
+
+**Reading (rule above): image side is the bottleneck on renders** — the oracle plan through
+E1b-zero is edit-right on 7/30 (< 15), so the pipeline is not judged. Note fired: judging strict
+(truth 7/10). **Secondary (amendment 2): the LoRA helps the pipeline on renders (PL beats P,
+15 vs 1).** PL beats qwen but not klein by the rule (p = 0.096), so the pre-registered label
+"passes only with the in-domain LoRA" does **not** apply; the in-domain caveat stands either way.
+
+What the failures are (descriptive):
+- **E1b-zero pastes the map on renders.** 35 of P's and O's 60 panels are `residue`, and 33 of
+  those notes name flat map colours (flat blue arm, red patch at the object, grey halo); the
+  other two are a ghost of the old arm and a grey patch. On photos (E1b-zero, arm A) map paint was
+  8 of 12 failures; on renders it is the dominant failure. The LoRA removes it (PL residue 2/30).
+- **The plan costs nothing here:** P = O = 7/30, P vs O 6 / 6. Sonnet picked the right person,
+  arm and object in 30/30.
+- **Plain editors fail on targeting, not drawing:** klein and qwen are wrong_owner / wrong_pose on
+  16 and 17 of 30 (the position phrase or the named hand missed); klein also changes other people
+  (off_target 10).
+- **PL's remaining cost is look, not structure:** 10 of its 21 edit-right are `degraded` (prop
+  shape, grip, arm length), as on photos; but on render sources they read as fitting the scene.
+
+Truth panels that failed (viewed): e3_039 — the render itself hides the mug behind the
+neighbour's head with the arm crossing her (a generator case the checks passed; judged
+`no_object`); e3_049 — the procedural umbrella's flat untextured canopy was called `residue`
+(the rubric line "flat colour = residue" also hits render props); e3_017 — tagged `anatomy /
+added` for a hand at the hip that is the person's other hand (rater error, not corrected). So 2
+of 3 are judging errors; corrected, truth would be 9/10. Neither changes the reading: O would
+need 8 more edit-right panels, and O's residue notes are map colours, not props.
+
+Caveats: one rater pair (Claude first pass + the user's check), one seed, renders only; PL is
+in-domain for the LoRA (same generator and assets) and does not reopen the E1b-trained KILL on
+photos. There is no oracle + LoRA arm, so PL's 21/30 is not split into plan and image cost
+(P = O suggests the plan cost is small).

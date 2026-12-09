@@ -64,12 +64,15 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       grey ref + map 8/30, 22/30; vs E1b-zero 17/30, 13/30 (b = 1 vs c = 11 / 10). Outlines get
       traced as lines; greying the reference makes map paste worse. Demo keeps E1b-zero.
 - [-] **E2** copy check: not run — the LoRA is not used (E1b trained killed).
-- [ ] **E3r** (replaces E3 on real images, the user 2026-12-08): full pipeline on renders. Sonnet plan →
+- [x] **E3r** (replaces E3 on real images, the user 2026-12-08): full pipeline on renders. Sonnet plan →
       builder R + map → E1b-zero, vs oracle plan, klein plain, Qwen plain; 130-panel blind sitting.
       Built and cloud-smoked (builder IoU 1.0 on all 3 smoke scenes); rule in MODERN_BASE_EVAL "E3r".
       Waiting on: scenes (user's machine), builder check, Sonnet answers, GPU runs.
       Sonnet plans 30/30 right person/arm/object (2026-12-08); early stop passed. Amendment 2
       (2026-12-09): arm PL = P's map + E1b LoRA (arm C settings), secondary PL vs P; sitting 160 panels.
+      **Result (2026-12-09):** O 7/30 → image side is the bottleneck (E1b-zero pastes the map on renders,
+      residue 35/60 on P+O). P = O = 7/30 (plan costs nothing). klein 13, qwen 11. Secondary: **PL (LoRA) 21/30,
+      beats P 15 vs 1 (p = 0.0005)**; beats qwen (p = 0.013), not klein (p = 0.096). In-domain caveat.
 - [x] **E4** coarse editor, text side, target given (2026-12-08; Claude judged, user checked half
       and set the rules): **passes** — Sonnet 67/70, Qwen3.8-27B 56/70 (at the line), Qwen2.5-VL-7B
       31/70 (fails); DeepSeek 63/70 (post hoc). Click-based placement subset dropped → E4j.
