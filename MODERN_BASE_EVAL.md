@@ -3435,7 +3435,8 @@ Not from the jsonl, which logs only `editor: qwen`; this comes from the user's s
   `text_encoder/` NF4). `bitsandbytes` was installed by hand first, and loading crashed once with a
   CUDA driver error and "too many open files". The user then loaded it after running both
   `ulimit -n 65536` and `export HF_ENABLE_PARALLEL_LOADING=false` in the shell (in `/workspace`),
-  so which of the two was needed is not known. Library versions were not recorded.
+  so which of the two was needed is not known. Versions (user, 2026-12-09): transformers 5.16.1,
+  diffusers 0.40.0, bitsandbytes 0.50.2, torch 2.6.0+cu124.
 
 Caveats: one rater pair (Claude first pass + the user's check), one seed, renders only; PL is
 in-domain for the LoRA (same generator and assets) and does not reopen the E1b-trained KILL on
