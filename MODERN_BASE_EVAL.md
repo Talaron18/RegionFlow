@@ -3543,6 +3543,17 @@ OL-right / PL-wrong cases, only e3_034 (a tiny white blob instead of a candle) m
 difference between the plans. **Every inconsistency favours PL, so the reading stands under any
 correction: the plan costs little under the LoRA.**
 
+**The user re-checked all three after unblinding (2026-12-09) and agrees they are misreads**
+(e3_039 as edit-right for both arms, as with OL). These are unblinded corrections, kept next to
+the scored result; `ledger.json` is unchanged. With them, and with the two sitting-1 corrections:
+- OL 27/30, PL 28/30, OL vs PL 1 / 2 (p = 1.0); truth 9/10.
+- The reading is the same: the plan costs little under the LoRA.
+- The re-rating note still fires: PL is 23 in sitting 1 and 28 in sitting 2, with the same call
+  on 25/30. So the two sittings set the degraded line differently. That is why the OL vs PL
+  comparison is made within sitting 2 only.
+- The cases where OL and PL still differ are e3_026, e3_034 and e3_038. That is too few to name
+  a plan error pattern.
+
 **Setup check:**
 - The 30 `*_OL.png` were pushed. Each differs from both its PL and its O image (mean absolute pixel
   difference over the full frame: vs PL min 0.16, mean 1.14; vs O mean 1.47, out of 255; the edit is local).
