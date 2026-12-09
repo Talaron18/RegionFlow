@@ -19,12 +19,19 @@ plus the GPU generation step. Order:
     # 3. one blind sitting (160 panels), then the reading
     python bench/e3_editor.py --panels --tag sonnet
     python bench/e3_editor.py --score
+    # 4. amendment 3 (2026-12-09, after sitting 1): arm OL = oracle map + the LoRA; sitting 2 = OL + PL
+    #    (re-shown, new ids and order) + the 10 truth panels, so the plan's cost under the LoRA is
+    #    judged in one sitting where OL and PL look alike
+    python bench/e3_editor.py --generate --arm OL --lora <E1b LoRA dir>
+    python bench/e3_editor.py --panels --sitting 2
+    python bench/e3_editor.py --score --sitting 2
     python bench/e3_editor.py --self-test
 
 Arms: P = LLM plan -> builder R + map -> E1b-zero inpaint; O = the rendered after arm through the
 same builder and inpaint (oracle plan); klein / qwen = instruction-only editors on the whole
 image (the arm-T "plain" call); PL = P's map through the E1b-trained LoRA (arm C of E1b trained:
-klein-base-4B + final LoRA, 28 steps, guidance 4.0; secondary test, PL vs P); truth = the rendered after image, on 10 cases (judge calibration).
+klein-base-4B + final LoRA, 28 steps, guidance 4.0; secondary test, PL vs P); OL = the oracle map
+(O's R + map) through the same LoRA and settings as PL (amendment 3, sitting 2: OL vs PL); truth = the rendered after image, on 10 cases (judge calibration).
 P and O get the same inpaint prompt (scene["e1b_prompt"] + MAP_SUFFIX): the map is the only
 difference. The person is never given: the instruction names them by position in the image.
 """
@@ -53,13 +60,17 @@ N_CASES = 30
 N_TRUTH = 10
 SHUFFLE_SEED = 20261209
 OBJECT_KINDS = ("ball", "balloon", "book", "bottle", "candle", "flag", "microphone", "mug", "umbrella")
-ARMS = ("P", "O", "klein", "qwen", "PL")      # PL: amendment 2026-12-09, before any PL image
+ARMS = ("P", "O", "klein", "qwen", "PL")      # sitting 1; PL: amendment 2026-12-09, before any PL image
+ARMS2 = ("OL", "PL")                          # sitting 2; OL: amendment 3 2026-12-09, before any OL image
+GEN_ARMS = ARMS + ("OL",)
+MAP_ARMS, LORA_ARMS = ("P", "O", "PL", "OL"), ("PL", "OL")
 # rubric: E1's, plus `wrong_pose` (the instructed hand / arm pose not followed) after wrong_owner
 VERDICTS = ("no_object", "wrong_owner", "wrong_pose", "anatomy", "residue", "identity", "off_target",
             "degraded", "clean")
 LIMBS = ("unchanged", "moved", "added", "shared", "removed", "other")
 EDIT_OK = ("clean", "off_target", "degraded")
 BEAT_BC, BEAT_P, O_FLOOR, TRUTH_FLOOR, NONINF = 4, 0.05, 15, 8, 3
+RERATE_AGREE = 24          # amendment 3: PL re-rated in sitting 2 should match sitting 1 on >= 24/30
 JOINTS_SHOWN = ("shoulder_L", "elbow_L", "wrist_L", "hand_end_L", "shoulder_R", "elbow_R", "wrist_R",
                 "hand_end_R", "hip_L", "hip_R", "pelvis", "neck", "head", "head_top")
 
@@ -279,20 +290,27 @@ def cmd_generate(a):
     (OUT / "out").mkdir(parents=True, exist_ok=True)
     log = (OUT / "generate.jsonl").open("a")
     me = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
-    if a.arm in ("P", "O", "PL"):
+    if a.arm in MAP_ARMS:
         if a.arm in ("P", "PL") and not a.tag:
             raise SystemExit(f"--arm {a.arm} needs --tag (the answers' tag)")
         s = json.loads((ROOT / "runs" / "e1" / "settings.json").read_text())     # E1b-zero, frozen 2026-12-01
-        if a.arm == "PL":                       # E1b trained arm C settings, pre-registered 2026-12-02
+        if a.arm in LORA_ARMS:                  # E1b trained arm C settings, pre-registered 2026-12-02
             if not a.lora:
-                raise SystemExit("--arm PL needs --lora <the final E1b LoRA dir>")
+                raise SystemExit(f"--arm {a.arm} needs --lora <the final E1b LoRA dir>")
             s = dict(s, repo=a.repo_base, steps=E1.E1B_STEPS, guidance=E1.E1B_GUIDANCE, lora=a.lora,
                      lora_sha=lora_sha(a.lora))
+            if a.arm == "OL":                   # OL must differ from PL only in the map
+                pl = [r["settings"] for r in read_jsonl(OUT / "generate.jsonl")
+                      if r.get("arm") == "PL" and "settings" in r]
+                diff = {k: (pl[0][k], s[k]) for k in ("repo", "steps", "guidance", "lora_sha")
+                        if pl and pl[0][k] != s[k]}
+                if not pl or diff:
+                    raise SystemExit(f"OL settings must match PL's: {diff or 'no PL record'}")
         pipe = E1.load_pipe(s["repo"], a.offload)
         if s.get("lora"):
             pipe.load_lora_weights(s["lora"])
             print(f"LoRA loaded from {s['lora']} (sha {s['lora_sha']})")
-        mtag = "O" if a.arm == "O" else a.tag
+        mtag = "O" if a.arm in ("O", "OL") else a.tag
         for c in cs:
             p = out_path(c["id"], a.arm)
             if p.exists():
@@ -301,7 +319,7 @@ def cmd_generate(a):
             src = np.asarray(Image.open(d / "source.png").convert("RGB"))
             why = no_edit_reason(d, mtag)
             if why:                                          # no plan / plan off-frame: no edit
-                if a.arm == "O":
+                if a.arm in ("O", "OL"):
                     raise SystemExit(f"{d.name}: oracle {why}: run bench/e3_map.py --truth")
                 Image.fromarray(src).save(p)
                 log.write(json.dumps({"id": c["id"], "arm": a.arm, "no_edit": why, "script_sha": me}) + "\n")
@@ -338,18 +356,23 @@ def cmd_generate(a):
 
 
 # ---------------------------------------------------------------- blind sitting
+def sitting_dir(n):
+    return OUT / ("blind" if n == 1 else f"blind{n}")
+
+
 def cmd_panels(a):
     from PIL import Image  # noqa: PLC0415
     from attach_audit import panel  # noqa: PLC0415
     cs = {c["id"]: c for c in load_cases(a.scenes)}
     truth_ids = json.loads((OUT / "cases.json").read_text())["truth_ids"]
-    items = [(cid, arm, out_path(cid, arm)) for cid in cs for arm in ARMS]
+    arms = ARMS if a.sitting == 1 else ARMS2
+    items = [(cid, arm, out_path(cid, arm)) for cid in cs for arm in arms]
     items += [(cid, "truth", Path(cs[cid]["_dir"]) / "target.png") for cid in truth_ids]
     miss = [str(p) for _, _, p in items if not p.exists()]
     if miss:
         raise SystemExit(f"missing outputs: {miss[:3]} ... ({len(miss)})")
-    random.Random(SHUFFLE_SEED).shuffle(items)
-    d = OUT / "blind"
+    random.Random(SHUFFLE_SEED + (a.sitting - 1)).shuffle(items)
+    d = sitting_dir(a.sitting)
     d.mkdir(parents=True, exist_ok=True)
     if (d / "ledger.json").exists():
         raise SystemExit(f"{d}/ledger.json exists; not overwriting a sitting")
@@ -403,19 +426,45 @@ def reading_lora(b_lp, c_lp, pl_k, pl_q, main_pass):
     return r
 
 
-def cmd_score(a):
-    d = OUT / "blind"
+def load_sitting(n):
+    d = sitting_dir(n)
     led = {x["panel"]: x for x in json.loads((d / "ledger.json").read_text())}
     key = json.loads((d / "key.json").read_text())
     bad = [k["panel"] for k in key if led[k["panel"]]["verdict"] not in VERDICTS
            or led[k["panel"]]["limb"] not in LIMBS]
     if bad:
-        raise SystemExit(f"{len(bad)} panels without a valid verdict / limb, e.g. {bad[:5]}")
+        raise SystemExit(f"sitting {n}: {len(bad)} panels without a valid verdict / limb, e.g. {bad[:5]}")
     res = {}
     for k in key:
         x = led[k["panel"]]
         ok = edit_right(x["verdict"]) and x["limb"] not in ("added", "shared")
         res[(k["id"], k["arm"])] = (ok, x["verdict"])
+    return res
+
+
+def reading_ol(b_ol, c_ol, er_ol, er_pl, truth_er, pl_agree, pl_er1):
+    """Amendment 3 rule (MODERN_BASE_EVAL.md "E3r amendment 3"), fixed before any OL image.
+    b_ol / c_ol: cases OL right and PL wrong / PL right and OL wrong, both from sitting 2."""
+    beats = lambda b, c: b - c >= BEAT_BC and J.mcnemar_p(b, c) <= BEAT_P      # noqa: E731
+    notes = []
+    if truth_er is not None and truth_er < TRUTH_FLOOR:
+        notes.append(f"judging strict: the rendered truth is edit-right on only {truth_er}/{N_TRUTH}")
+    if pl_agree < RERATE_AGREE or abs(er_pl - pl_er1) > NONINF:
+        notes.append(f"re-rating unstable: PL agrees with sitting 1 on {pl_agree}/30, edit-right "
+                     f"{er_pl} vs {pl_er1}; read the plan cost with care")
+    if beats(b_ol, c_ol):
+        r = f"the plan costs {er_ol - er_pl} cases under the LoRA (OL beats PL): planning is a bottleneck"
+    elif er_pl >= er_ol - NONINF:
+        r = "the plan costs little under the LoRA (PL >= OL - 3, OL does not beat PL)"
+    else:
+        r = f"inconclusive: OL leads PL by {er_ol - er_pl} but does not beat it by the rule"
+    return r, notes
+
+
+def cmd_score(a):
+    if a.sitting == 2:
+        return cmd_score2(a)
+    res = load_sitting(1)
     ids = sorted({i for i, _ in res})
     er = {arm: sum(res[(i, arm)][0] for i in ids) for arm in ARMS}
     t_ids = [i for i in ids if (i, "truth") in res]
@@ -442,6 +491,34 @@ def cmd_score(a):
     for nm, (b, c) in (("PL vs klein", bc("PL", "klein")), ("PL vs qwen", bc("PL", "qwen"))):
         print(f"{nm:11s} b={b} c={c} p={J.mcnemar_p(b, c):.4f}  (reported; not a PASS route)")
     print("SECONDARY (LoRA):", reading_lora(b_lp, c_lp, bc("PL", "klein"), bc("PL", "qwen"), r.startswith("PASS")))
+
+
+def cmd_score2(a):
+    """Sitting 2: OL vs PL in one sitting. OL vs the editors crosses sittings: reported, not ruled."""
+    res, res1 = load_sitting(2), load_sitting(1)
+    ids = sorted({i for i, arm in res if arm != "truth"})
+    er = {arm: sum(res[(i, arm)][0] for i in ids) for arm in ARMS2}
+    t_ids = [i for i in ids if (i, "truth") in res]
+    truth_er = sum(res[(i, "truth")][0] for i in t_ids) if t_ids else None
+    b = sum(res[(i, "OL")][0] and not res[(i, "PL")][0] for i in ids)
+    c = sum(res[(i, "PL")][0] and not res[(i, "OL")][0] for i in ids)
+    pl_er1 = sum(res1[(i, "PL")][0] for i in ids)
+    agree = sum(res[(i, "PL")][0] == res1[(i, "PL")][0] for i in ids)
+    for arm in ARMS2:
+        print(f"{arm:6s} edit-right {er[arm]:2d}/{len(ids)}  {dict(Counter(res[(i, arm)][1] for i in ids))}")
+    if t_ids:
+        t1 = sum(res1[(i, "truth")][0] for i in t_ids)
+        print(f"truth  edit-right {truth_er}/{len(t_ids)} (sitting 1: {t1})")
+    print(f"OL vs PL    b={b} c={c} p={J.mcnemar_p(b, c):.4f}")
+    print(f"PL re-rated: {er['PL']}/30 here, {pl_er1}/30 in sitting 1, same call on {agree}/30")
+    for ed in ("klein", "qwen"):
+        bb = sum(res[(i, "OL")][0] and not res1[(i, ed)][0] for i in ids)
+        cc = sum(res1[(i, ed)][0] and not res[(i, "OL")][0] for i in ids)
+        print(f"OL vs {ed:5s} b={bb} c={cc} p={J.mcnemar_p(bb, cc):.4f}  (across sittings; reported, not ruled)")
+    r, notes = reading_ol(b, c, er["OL"], er["PL"], truth_er, agree, pl_er1)
+    print("READING (amendment 3):", r)
+    for n in notes:
+        print("  note:", n)
 
 
 # ---------------------------------------------------------------- self-test
@@ -510,6 +587,13 @@ def self_test():
     assert reading_lora(5, 2, (12, 2), (10, 2), True) == "no LoRA claim (PL does not beat P)"
     assert "in-domain LoRA" in reading_lora(5, 2, (12, 2), (10, 2), False)
     assert "in-domain" not in reading_lora(5, 2, (12, 2), (3, 2), False)
+    assert reading_ol(8, 1, 25, 18, 9, 27, 21)[0].startswith("the plan costs 7")
+    assert reading_ol(3, 2, 22, 21, 9, 27, 21)[0].startswith("the plan costs little")
+    assert reading_ol(6, 2, 25, 21, 9, 27, 21)[0].startswith("inconclusive")
+    assert reading_ol(3, 2, 22, 21, 7, 27, 21)[1][0].startswith("judging strict")
+    assert "unstable" in reading_ol(3, 2, 22, 21, 9, 20, 21)[1][0]
+    assert "unstable" in reading_ol(3, 2, 22, 16, 9, 27, 21)[1][0]
+    assert sitting_dir(1).name == "blind" and sitting_dir(2).name == "blind2"
     print("SELF-TEST OK")
 
 
@@ -524,7 +608,8 @@ def main(argv=None):
     ap.add_argument("--generate", action="store_true")
     ap.add_argument("--panels", action="store_true")
     ap.add_argument("--score", action="store_true")
-    ap.add_argument("--arm", choices=ARMS)
+    ap.add_argument("--arm", choices=GEN_ARMS)
+    ap.add_argument("--sitting", type=int, choices=(1, 2), default=1)
     ap.add_argument("--tag")
     ap.add_argument("--model", default="sonnet")
     ap.add_argument("--limit", type=int, default=0)
@@ -533,8 +618,8 @@ def main(argv=None):
     ap.add_argument("--qwen-repo", default="Qwen/Qwen-Image-Edit-2511")
     ap.add_argument("--qwen-mode", choices=("nf4", "sequential", "full"), default="nf4")
     ap.add_argument("--qwen-nf4-dir", default="")
-    ap.add_argument("--lora", default="", help="arm PL: the final E1b LoRA dir")
-    ap.add_argument("--repo-base", default="black-forest-labs/FLUX.2-klein-base-4B", help="arm PL base model")
+    ap.add_argument("--lora", default="", help="arms PL / OL: the final E1b LoRA dir")
+    ap.add_argument("--repo-base", default="black-forest-labs/FLUX.2-klein-base-4B", help="arms PL / OL base model")
     a = ap.parse_args(argv)
     if a.self_test:
         return self_test()

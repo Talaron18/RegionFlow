@@ -3436,3 +3436,43 @@ Caveats: one rater pair (Claude first pass + the user's check), one seed, render
 in-domain for the LoRA (same generator and assets) and does not reopen the E1b-trained KILL on
 photos. There is no oracle + LoRA arm, so PL's 21/30 is not split into plan and image cost
 (P = O through E1b-zero, where both are swamped by map paint, says nothing about the plan's cost under the LoRA).
+
+### E3r amendment 3 — arm OL, oracle map + LoRA (rule written 2026-12-09, after sitting 1, before any OL image)
+
+**Question.** How much does Sonnet's plan cost when the LoRA does the inpainting? In sitting 1, P = O
+says nothing about that, because E1b-zero buries both arms in map paint.
+
+**Arm OL.** O's R and map (the rendered after arm through the builder), run through exactly PL's
+setup: base-4B, final E1b LoRA (sha must be `fa7c9bcb0ac5`), 28 steps, guidance 4.0, same prompt. OL
+differs from PL only in the map. `--generate --arm OL` refuses to run unless repo, steps, guidance
+and LoRA sha match the logged PL records.
+
+**Sitting 2 (separate, 70 panels).**
+- OL 30 + PL 30, re-panelled with new ids and a new order (seed + 1), + the same 10 truth panels.
+- OL and PL both carry the LoRA look, so the rater cannot tell them apart. That is why PL is judged
+  again here instead of reusing its sitting-1 verdicts.
+- Same rubric and edit-right definition. Claude does a blind first pass, then the user checks it.
+- Caveat: the user has seen the PL panels in sitting 1.
+
+**Rule (`reading_ol`; b = OL right & PL wrong, c = the reverse; both from sitting 2).**
+- OL beats PL (b − c ≥ 4 and McNemar p ≤ 0.05) → **the plan costs OL − PL cases under the LoRA:
+  planning is a bottleneck**. Next: look at the cases where OL is right and PL wrong, and name the
+  plan error in each.
+- Else, if PL ≥ OL − 3 → **the plan costs little under the LoRA**. The remaining failures are on
+  the image side, so there is no further plan work on renders.
+- Else → **inconclusive**. Report the gap, and run no further diagnostics on it.
+
+**Notes.**
+- Truth < 8/10 → judging strict.
+- If PL's sitting-2 calls agree with sitting 1 on fewer than 24/30, or PL's edit-right moves by more
+  than 3 → re-rating unstable. The note is printed, and the rule's verdict is reported with it.
+- OL vs klein / qwen crosses sittings, so it is reported only. Nothing about the editors is ruled
+  on in sitting 2.
+- Sitting 1 stays as scored.
+
+**Commands.**
+```
+python bench/e3_editor.py --generate --arm OL --lora /data/lora/e1b --repo-base /data/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d
+python bench/e3_editor.py --panels --sitting 2
+python bench/e3_editor.py --score --sitting 2
+```
