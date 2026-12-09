@@ -3390,15 +3390,47 @@ What the failures are (descriptive):
 - **PL's remaining cost is look, not structure:** 10 of its 21 edit-right are `degraded` (prop
   shape, grip, arm length), as on photos; but on render sources they read as fitting the scene.
 
-Truth panels that failed (viewed): e3_039 — the render itself hides the mug behind the
-neighbour's head with the arm crossing her (a generator case the checks passed; judged
-`no_object`); e3_049 — the procedural umbrella's flat untextured canopy was called `residue`
-(the rubric line "flat colour = residue" also hits render props); e3_017 — tagged `anatomy /
-added` for a hand at the hip that is the person's other hand (rater error, not corrected). So 2
-of 3 are judging errors; corrected, truth would be 9/10. Neither changes the reading: O would
-need 8 more edit-right panels, and O's residue notes are map colours, not props.
+Truth panels that failed (viewed): e3_039: the render itself hides the mug behind the
+neighbour's head, with the arm crossing her. It is a generator case the checks passed and was
+judged `no_object`. e3_049: the procedural umbrella's flat, untextured canopy was called
+`residue`; the rule "flat colour = residue" also catches render props. e3_017: tagged
+`anatomy / added` because of a hand at the hip, which is the person's other hand. That is a rater
+error.
+
+**The same two errors, checked in every arm, after the key was opened (sensitivity only; the
+ledger is not changed).** The same misreads appear in exactly two non-truth panels, both PL,
+both viewed:
+- e3_017 PL, panel 0151: the same "hand at hip" note as its truth panel. The raised arm is the
+  left; the right hand is at the hip as in the source. Called `anatomy / added`.
+- e3_012 PL, panel 0061: a smooth black render-look canopy, not map colour. Called `residue`.
+- Not counted: e3_031 PL, panel 0076. Its flat lavender-blue disc for a "grey" umbrella may be
+  the map's blue, so it stays.
+
+Counting those two as edit-right gives PL 23/30:
+- vs P: 17 / 1;
+- vs klein: **13 / 3, p = 0.021**;
+- vs qwen: 14 / 2, p = 0.004.
+
+With them, PL would beat both editors while P does not. That would trigger the pre-registered
+label **"passes only with the in-domain LoRA, not the headline result"**. As scored, PL vs klein
+is p = 0.096 and the label does not apply. **The scored result stands.** The label depends on
+these two judgements, which the user should re-check; they can no longer be judged blind. Truth
+would be 9/10 under the same corrections. No other arm has these two misreads (searched by note
+and by key), and O's `residue` notes all name map colours, so the main reading does not move:
+O would need 8 more.
+
+Setup check (`runs/e3/generate.jsonl`, parsed):
+- 30 records per arm, no duplicates, no no-edit records.
+- P and O: frozen klein-4B, 4 steps, guidance 1.0.
+- PL: base-4B snapshot `a3b4f48…`, 28 steps, guidance 4.0, LoRA `/data/lora/e1b` (top-level,
+  final), one hash `fa7c9bcb0ac5` for all 30.
+- klein / qwen: `editor` klein / qwen.
+- Qwen ran in the user's container from the saved NF4 folder (`transformer/` = block0 re-quantised,
+  `text_encoder/` NF4). `bitsandbytes` was installed by hand first, and loading crashed once with a
+  CUDA driver error and "too many open files". The fix used and the library versions are still to
+  be recorded by the user.
 
 Caveats: one rater pair (Claude first pass + the user's check), one seed, renders only; PL is
 in-domain for the LoRA (same generator and assets) and does not reopen the E1b-trained KILL on
 photos. There is no oracle + LoRA arm, so PL's 21/30 is not split into plan and image cost
-(P = O suggests the plan cost is small).
+(P = O through E1b-zero, where both are swamped by map paint, says nothing about the plan's cost under the LoRA).
