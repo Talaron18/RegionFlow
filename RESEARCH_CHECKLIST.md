@@ -77,9 +77,9 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       **PL passes only with the in-domain LoRA** (unblinded correction; the ledger as scored says p = 0.096).
 - [x] **E3r amendment 3** (2026-12-09): arm OL = oracle map + LoRA, sitting 2 (OL + PL re-shown + 10 truth,
       70 panels). **Result: the plan costs little under the LoRA.** OL 27/30, PL 25/30, OL vs PL 4 / 2 (p = 0.69);
-      truth 8/10. Note: re-rating unstable (PL 21 → 25, mostly confirmed misreads and the rubric clarification).
-      Two rater inconsistencies (e3_039, e3_029), if fixed, give OL = PL = 27. OL vs klein 14/0, vs qwen 17/1
-      (across sittings, not ruled). OL generate.jsonl records still to be pushed.
+      truth 8/10. Note: re-rating unstable (PL 21 → 25; 6 PL calls changed, mostly across the degraded line).
+      Three rater inconsistencies (e3_012, e3_029, e3_039), if fixed, give PL 28 / OL 27. OL vs klein 14/0, vs qwen
+      17/1 (across sittings, not ruled; inflated by the re-rate). OL generate.jsonl records still to be pushed.
 - [x] **E4** coarse editor, text side, target given (2026-12-08; Claude judged, user checked half
       and set the rules): **passes** — Sonnet 67/70, Qwen3.8-27B 56/70 (at the line), Qwen2.5-VL-7B
       31/70 (fails); DeepSeek 63/70 (post hoc). Click-based placement subset dropped → E4j.

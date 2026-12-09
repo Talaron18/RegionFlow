@@ -3508,20 +3508,28 @@ in `runs/e3/blind2/ledger.json`. Below is the `--score --sitting 2` output on th
 - **READING (rule fixed before any OL image): the plan costs little under the LoRA.** PL ≥ OL − 3,
   and OL does not beat PL.
 - **Note fired: re-rating unstable.** PL's call agrees with sitting 1 on 24/30, which meets the
-  floor. But its edit-right count moved from 21 to 25, more than the 3 allowed. Of the 6 PL calls
-  that changed (5 up, 1 down):
-  - two are the type-0151 and type-0061 misreads that the user confirmed after unblinding;
-  - three are no_object / residue / wrong_pose calls in sitting 1 that became `degraded`, under
-    the sitting-2 rubric clarifications;
-  - one (e3_029) went down, from clean to identity; see below.
+  floor. But its edit-right count moved from 21 to 25, more than the 3 allowed. The 6 PL calls that
+  changed (sitting 1 → sitting 2):
+  - e3_017: anatomy → clean (the 0151 misread the user confirmed);
+  - e3_003: wrong_pose → degraded;
+  - e3_031: residue → degraded;
+  - e3_046: no_object → degraded;
+  - e3_050: no_object → degraded;
+  - e3_029: clean → identity (a misread; see below).
 
-  Against sitting 1 with the confirmed corrections (23/30), the move is 2.
+  Apart from e3_017, the changes are mostly the no_object / wrong_pose / residue ↔ degraded line
+  moving between sittings. No cause is assigned. e3_012 (the 0061 misread) did not change: it is
+  `residue` again.
 - **No judging-strict note:** truth is 8/10.
 - **OL vs the plain editors** (across sittings, reported only): vs klein 14 / 0, vs qwen 17 / 1.
 
 **Disagreements, viewed after unblinding (sensitivity only; the ledger is unchanged).** All 6 cases
-where OL and PL differ were listed. Two of them look like rater inconsistency rather than a
-difference between the arms:
+where OL and PL differ were listed. Three of them, all OL-right / PL-wrong, look like rater
+inconsistency rather than a difference between the arms:
+- **e3_012.** PL (s2_0025) is the same image the user agreed, in sitting 1 (panel 0061), is a
+  smooth render-look canopy, not map paint. Here it is `residue` again ("halo outline, flat disc").
+  OL (s2_0051) is the same kind of smooth black canopy with a faint halo and was called `degraded`.
+  Viewed side by side, PL's canopy is if anything the better one (ribs and shaft visible).
 - **e3_039.** OL (s2_0012) and PL (s2_0004) are almost the same picture: the blue-shirt arm crosses
   to the neighbour's face with the mug. This is the bad-render case from sitting 1. The user changed
   OL to `degraded / moved` but left PL at `wrong_owner / shared`.
@@ -3529,9 +3537,11 @@ difference between the arms:
   to profile"). Cropped side by side, the head is the same three-quarter pose as in the source, in
   PL, OL and truth alike. It is a misread; OL's panel (s2_0058) was called clean.
 
-If both are made consistent with the OL calls, OL is 27, PL 27, b = c = 2, and truth is 9/10. If
-e3_039 goes the other way (both wrong), OL is 26, PL 26. **Either way the reading stands: the plan
-costs little under the LoRA.**
+If all three are made consistent with the OL calls, OL is 27 and PL is 28 (b = 1, c = 2), and
+truth is 9/10. If e3_039 goes the other way (both wrong), OL is 26 and PL is 27. Of the four
+OL-right / PL-wrong cases, only e3_034 (a tiny white blob instead of a candle) may be a real
+difference between the plans. **Every inconsistency favours PL, so the reading stands under any
+correction: the plan costs little under the LoRA.**
 
 **Setup check:**
 - The 30 `*_OL.png` were pushed. Each differs from both its PL and its O image (mean absolute pixel
@@ -3543,9 +3553,12 @@ costs little under the LoRA.**
 **What E3r says, with both sittings:**
 - On renders, the image model is what decides the result. Through E1b-zero both plans fail on map
   paint (7/30).
-- Through the E1b LoRA:
-  - the Sonnet plan comes within 2 of the oracle plan (25 vs 27);
-  - both arms are far above the plain editors.
+- Through the E1b LoRA, the Sonnet plan comes within 2 of the oracle plan (25 vs 27; level or
+  ahead once the three inconsistencies are fixed).
+- Against the plain editors, the only within-sitting comparison is PL vs klein in sitting 1: p =
+  0.096 as scored, and p = 0.021 with the unblinded corrections. OL vs klein (14 / 0) crosses
+  sittings, and sitting 2 rated PL 4 higher than sitting 1, so that gap is probably inflated. It is
+  not used as evidence.
 - The plan side (Sonnet + builder) is not the bottleneck on renders.
 
 **Caveats:**
