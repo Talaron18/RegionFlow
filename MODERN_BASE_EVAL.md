@@ -3458,6 +3458,11 @@ differs from PL only in the map. `--generate --arm OL` refuses to run unless eve
 - OL and PL both carry the LoRA look, so the rater cannot tell them apart. That is why PL is judged
   again here instead of reusing its sitting-1 verdicts.
 - Same rubric and edit-right definition. Claude does a blind first pass, then the user checks it.
+- First-pass rubric (written before any sitting-2 tag): the same as sitting 1, plus the two lessons
+  from the user's check. (1) A hand at the hip or by the side is usually the other, unedited hand:
+  count arms per shoulder, against the source. (2) Smooth, evenly coloured render props are not map
+  paint. This applies to OL and PL alike. It may move PL away from its sitting-1 calls (0151 and
+  0061 type), which the re-rate check counts.
 - Panel ids are `s2_0000`…, so they never collide with sitting 1's `panel_…`.
 - Caveat: the user has seen the PL panels and the 10 truth panels (including the three failures) in sitting 1.
 
