@@ -1,492 +1,492 @@
 [
  {
   "panel": "s2_0000",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Far-left child raises right arm holding yellow bottle; small but fine",
   "instruction": "The person on the far left holds a yellow glass bottle in their right hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0001",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Right arm raised straight up with blue bottle; old hanging arm gone",
   "instruction": "The person on the left holds a blue glass bottle in their right hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0002",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "unchanged",
+  "notes": "Arm already raised; flat blue mug beside fist, faint blue haze",
   "instruction": "The person in the middle holds a blue mug in their right hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0003",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Right person's right arm raised straight up holding microphone",
   "instruction": "The person on the right holds a black handheld microphone in their right hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0004",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "wrong_owner",
+  "limb": "shared",
+  "notes": "Blue-shirt arm merges into second person, mug at her mouth; old hand kept",
   "instruction": "The person on the far left holds a green mug in their left hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0005",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "Left arm raised; umbrella flat brown disc cut off by frame",
   "instruction": "The person in the middle holds an open brown umbrella in their left hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0006",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Right arm raised holding purple balloon on string",
   "instruction": "The second person from the left holds a round purple balloon on a string in their right hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0007",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "Left arm raised to side; canopy flat purple disc, shaft off-centre",
   "instruction": "The second person from the left holds an open purple umbrella in their left hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0008",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "wrong_owner",
+  "limb": "other",
+  "notes": "Raised striped arm belongs to right woman, extra arm there; mug cut off",
   "instruction": "The person in the middle holds a brown mug in their left hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0009",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "Arm raised; bottle stubby blue cylinder, barely bottle-like",
   "instruction": "The person on the left holds a blue glass bottle in their right hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0010",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "unchanged",
+  "notes": "Arm already extended; lit candle in right hand, overlaps first person",
   "instruction": "The second person from the left holds a tall lit white candle in their right hand, with the arm held out forward."
  },
  {
   "panel": "s2_0011",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Right arm raised holding purple balloon on string",
   "instruction": "The second person from the left holds a round purple balloon on a string in their right hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0012",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "wrong_owner",
+  "limb": "shared",
+  "notes": "Same as 0004: arm merges into second person, mug at her mouth",
   "instruction": "The person on the far left holds a green mug in their left hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0013",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "unchanged",
+  "notes": "Left hand holds candle; candle cyan-tinted and flat, not white",
   "instruction": "The person in the middle holds a tall lit white candle in their left hand, with the arm held out forward."
  },
  {
   "panel": "s2_0014",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "Left hand holds orange book at chest; grip and hand unclear",
   "instruction": "The person on the right holds a closed orange book in their left hand, with the arm held out forward."
  },
  {
   "panel": "s2_0015",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Left arm raised to side holding microphone",
   "instruction": "The person in the middle holds a black handheld microphone in their left hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0016",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Right hand holds lit white candle forward",
   "instruction": "The person on the right holds a tall lit white candle in their right hand, with the arm held out forward."
  },
  {
   "panel": "s2_0017",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Right arm raised straight up holding white bottle",
   "instruction": "The person in the middle holds a white glass bottle in their right hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0018",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "Umbrella is flat purple, not black; shaft not centred on canopy",
   "instruction": "The person on the left holds an open black umbrella in their right hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0019",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "unchanged",
+  "notes": "Already-raised right hand now holds a brown bottle; looks fine",
   "instruction": "The person on the left holds a brown glass bottle in their right hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0020",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "unchanged",
+  "notes": "Outstretched right hand now holds a microphone; arm pose kept",
   "instruction": "The second person from the left holds a black handheld microphone in their right hand, with the arm held out forward."
  },
  {
   "panel": "s2_0021",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "unchanged",
+  "notes": "Brown object is boxy and only vaguely bottle-shaped",
   "instruction": "The person on the left holds a brown glass bottle in their right hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0022",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Right arm bent across chest holding red ball; other arm hangs as in source",
   "instruction": "The second person from the right holds a red ball in their right hand, with the arm bent in front of the chest."
  },
  {
   "panel": "s2_0023",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Left arm raised to side holding red ball; old bent arm gone",
   "instruction": "The second person from the left holds a red ball in their left hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0024",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "wrong_pose",
+  "limb": "moved",
+  "notes": "Mic held upright near face, arm bent, not held out forward",
   "instruction": "The second person from the left holds a black handheld microphone in their right hand, with the arm held out forward."
  },
  {
   "panel": "s2_0025",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "Light halo outline around raised arm and flat disc-like canopy",
   "instruction": "The person on the right holds an open black umbrella in their left hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0026",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "unchanged",
+  "notes": "Already-raised right hand now holds a small grey flag",
   "instruction": "The person on the left holds a small grey flag in their right hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0027",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "unchanged",
+  "notes": "Raised right hand holds red bottle upright; looks good",
   "instruction": "The person on the right holds a red glass bottle in their right hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0028",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "unchanged",
+  "notes": "Forward left hand holds tall lit white candle",
   "instruction": "The person in the middle holds a tall lit white candle in their left hand, with the arm held out forward."
  },
  {
   "panel": "s2_0029",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Right arm lowered slightly forward holding a lit candle, which is tilted",
   "instruction": "The person in the middle holds a tall lit white candle in their right hand, with the arm lowered at the side, slightly forward."
  },
  {
   "panel": "s2_0030",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "unchanged",
+  "notes": "Raised right hand holds a red bottle",
   "instruction": "The person on the right holds a red glass bottle in their right hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0031",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Small figure raises right arm holding yellow bottle; small but plausible",
   "instruction": "The person on the far left holds a yellow glass bottle in their right hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0032",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Right arm raised straight up holding purple balloon string",
   "instruction": "The second person from the left holds a round purple balloon on a string in their right hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0033",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "unchanged",
+  "notes": "Raised left hand holds a grey balloon string",
   "instruction": "The person on the right holds a round grey balloon on a string in their left hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0034",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "identity",
+  "limb": "unchanged",
+  "notes": "Book added, but head turned to profile vs frontal in source",
   "instruction": "The person on the far right holds a closed white book in their left hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0035",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "Umbrella is flat mauve, not black, cut off at top; shaft off-centre",
   "instruction": "The person on the left holds an open black umbrella in their right hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0036",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Right hand raised, holds grey flag on pole; plausible.",
   "instruction": "The person on the left holds a small grey flag in their right hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0037",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Jacket person's left arm extended holding lit candle; old arm gone.",
   "instruction": "The second person from the right holds a tall lit white candle in their left hand, with the arm held out forward."
  },
  {
   "panel": "s2_0038",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Right arm raised straight up with bottle; old arm cleanly removed.",
   "instruction": "The person in the middle holds a white glass bottle in their right hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0039",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Left hand raised to side holding grey balloon on string.",
   "instruction": "The person on the right holds a round grey balloon on a string in their left hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0040",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "wrong_pose",
+  "limb": "added",
+  "notes": "Blue arm reaches across to neighbour's face with mug; old hand possibly kept.",
   "instruction": "The person on the far left holds a green mug in their left hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0041",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "Right arm bent across chest; purple mug small, smeared, translucent.",
   "instruction": "The person on the left holds a purple mug in their right hand, with the arm held out forward."
  },
  {
   "panel": "s2_0042",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "Raised right hand holds blue mug awkwardly tilted, faint halo.",
   "instruction": "The person in the middle holds a blue mug in their right hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0043",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Right arm raised straight up with black microphone; old arm removed.",
   "instruction": "The person on the right holds a black handheld microphone in their right hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0044",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Right arm held forward holding brown book; looks fine.",
   "instruction": "The person on the right holds a closed brown book in their right hand, with the arm held out forward."
  },
  {
   "panel": "s2_0045",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "identity",
+  "limb": "moved",
+  "notes": "Book held up correctly but named person's head turned to profile.",
   "instruction": "The person on the far right holds a closed white book in their left hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0046",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "Candle held in extended right hand but pale mint, flat look.",
   "instruction": "The person on the right holds a tall lit white candle in their right hand, with the arm held out forward."
  },
  {
   "panel": "s2_0047",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Left arm bent forward holding orange book at chest; fitting.",
   "instruction": "The person on the right holds a closed orange book in their left hand, with the arm held out forward."
  },
  {
   "panel": "s2_0048",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Crop-top person's extended right hand holds lit white candle.",
   "instruction": "The second person from the left holds a tall lit white candle in their right hand, with the arm held out forward."
  },
  {
   "panel": "s2_0049",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "no_object",
+  "limb": "moved",
+  "notes": "Arm raised but umbrella canopy almost entirely cut off at top.",
   "instruction": "The person in the middle holds an open brown umbrella in their left hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0050",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "no_object",
+  "limb": "moved",
+  "notes": "Arm forward but purple object is flat card-like blob, not mug.",
   "instruction": "The person on the left holds a purple mug in their right hand, with the arm held out forward."
  },
  {
   "panel": "s2_0051",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "Left arm raised with umbrella; canopy flat ribless disc with halo.",
   "instruction": "The person on the right holds an open black umbrella in their left hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0052",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "Lowered right arm holds candle near-horizontal, bluish tint.",
   "instruction": "The person in the middle holds a tall lit white candle in their right hand, with the arm lowered at the side, slightly forward."
  },
  {
   "panel": "s2_0053",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "Right arm raised to side, correct; canopy is a flat purple disc, top cut off",
   "instruction": "The person on the left holds an open black umbrella in their right hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0054",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "Right arm straight up; 'bottle' is a short flat blue cylinder like a can",
   "instruction": "The person on the left holds a blue glass bottle in their right hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0055",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Right arm out forward holding plain brown book; looks fine",
   "instruction": "The person on the right holds a closed brown book in their right hand, with the arm held out forward."
  },
  {
   "panel": "s2_0056",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "wrong_owner",
+  "limb": "unchanged",
+  "notes": "Raised mug arm added to right striped person, not middle person",
   "instruction": "The person in the middle holds a brown mug in their left hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0057",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "no_object",
+  "limb": "unchanged",
+  "notes": "Only a tiny white blob at hand; no tall lit candle",
   "instruction": "The person in the middle holds a tall lit white candle in their right hand, with the arm lowered at the side, slightly forward."
  },
  {
   "panel": "s2_0058",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Left arm straight up already; now holds a white book, fine",
   "instruction": "The person on the far right holds a closed white book in their left hand, with the arm raised straight up."
  },
  {
   "panel": "s2_0059",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Left arm forward holding lit candle (slightly bluish); good",
   "instruction": "The person in the middle holds a tall lit white candle in their left hand, with the arm held out forward."
  },
  {
   "panel": "s2_0060",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Left arm raised to side holding microphone; chest hand removed correctly",
   "instruction": "The person in the middle holds a black handheld microphone in their left hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0061",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Right arm bent at chest holding red ball; correct person",
   "instruction": "The second person from the right holds a red ball in their right hand, with the arm bent in front of the chest."
  },
  {
   "panel": "s2_0062",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Right arm out forward holding brown book; same as 0055",
   "instruction": "The person on the right holds a closed brown book in their right hand, with the arm held out forward."
  },
  {
   "panel": "s2_0063",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "Canopy is flat translucent blue disc tinting neighbour's shoulder; not grey",
   "instruction": "The person in the middle holds an open grey umbrella in their right hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0064",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "Left arm raised with umbrella; canopy a flat purple disc, cut off",
   "instruction": "The second person from the left holds an open purple umbrella in their left hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0065",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Left arm raised to side holding red ball; old outstretched arm gone",
   "instruction": "The second person from the left holds a red ball in their left hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0066",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Left hand holds lit candle in front, forearm forward-ish; fine",
   "instruction": "The second person from the right holds a tall lit white candle in their left hand, with the arm held out forward."
  },
  {
   "panel": "s2_0067",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Right arm raised to side holding small yellow bottle; acceptable",
   "instruction": "The person on the far left holds a yellow glass bottle in their right hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0068",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "Identical to 0065; ball raised in left hand, fine",
   "instruction": "The second person from the left holds a red ball in their left hand, with the arm raised up to the side."
  },
  {
   "panel": "s2_0069",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "Flat translucent blue disc canopy tinting neighbour; not grey umbrella",
   "instruction": "The person in the middle holds an open grey umbrella in their right hand, with the arm raised up to the side."
  }
 ]
