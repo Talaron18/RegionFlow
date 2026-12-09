@@ -3546,9 +3546,13 @@ correction: the plan costs little under the LoRA.**
 **Setup check:**
 - The 30 `*_OL.png` were pushed. Each differs from both its PL and its O image (mean absolute pixel
   difference over the full frame: vs PL min 0.16, mean 1.14; vs O mean 1.47, out of 255; the edit is local).
-- The OL records in `runs/e3/generate.jsonl` were **not pushed**. So the settings guard's pass
-  (repo, steps, guidance, LoRA sha = PL's) cannot be re-checked here: the guard refuses to run on a
-  mismatch, but its log is not in the repo yet.
+- `runs/e3/generate.jsonl` (pushed later, parsed):
+  - 30 OL records, one per case, none with no_edit.
+  - Every OL settings dict equals PL's exactly, the LoRA path included: base-4B snapshot
+    `a3b4f48…`, 28 steps, guidance 4.0, LoRA sha `fa7c9bcb0ac5`.
+  - Map `O` throughout; window and prompt are identical to arm O's for every case.
+  - The script sha is `8224e6d4223b`, the committed `bench/e3_editor.py` of `93de9dd` (with the
+    full-settings guard).
 
 **What E3r says, with both sittings:**
 - On renders, the image model is what decides the result. Through E1b-zero both plans fail on map
