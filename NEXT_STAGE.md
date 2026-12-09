@@ -370,6 +370,13 @@ the headline result.** Still open: whether the LoRA route should be reopened for
 second sitting (70 panels). It measures what Sonnet's plan costs under the LoRA. Rule and commands in
 MODERN_BASE_EVAL.md "E3r amendment 3".
 
+**E3r amendment 3 result (2026-12-09).** **The plan costs little under the LoRA.** The oracle map plus the
+LoRA (OL) is edit-right on 27/30 and the Sonnet map plus the LoRA (PL) on 25/30; OL does not beat PL (4 / 2,
+p = 0.69). On renders, the Sonnet plan and the builder are not the bottleneck; the image model is. Through the
+LoRA, both plans are far above the plain editors (OL vs klein 14 / 0, across sittings). This is in-domain for
+the LoRA and does not reopen the photo KILL. So the open question is the one already named: how to get the
+LoRA's effect on photos.
+
 **Next (2026-12-08, the user's plan, to be built in a new session): E4j — can an LLM / VLM move
 joints and bones?** Test it on renders, not real images: the skeleton comes from the renderer
 (standing in for the reversed detail flow + attribution graph), so no pose estimator is used.

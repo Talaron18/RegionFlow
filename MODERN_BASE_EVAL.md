@@ -3491,3 +3491,67 @@ python bench/e3_editor.py --panels --sitting 2
 python bench/e3_editor.py --review-page --sitting 2     # after Claude's blind first pass
 python bench/e3_editor.py --score --sitting 2
 ```
+
+### E3r amendment 3 — result (2026-12-09)
+
+Sitting 2: Claude did the blind first pass (four taggers, each allowed to read only its own panel
+PNGs). The user then checked every panel and changed 12 calls; each changed call is marked `user:`
+in `runs/e3/blind2/ledger.json`. Below is the `--score --sitting 2` output on the checked ledger.
+
+| arm | edit-right | verdicts |
+|---|---|---|
+| OL (oracle map + LoRA) | **27/30** | clean 13, degraded 14, wrong_owner 1, no_object 1, wrong_pose 1 |
+| PL (Sonnet map + LoRA), re-rated | **25/30** | clean 14, degraded 11, anatomy 1, residue 1, identity 1, no_object 1, wrong_owner 1 |
+| truth | 8/10 (sitting 1: 7) | |
+
+- **OL vs PL:** b = 4, c = 2, p = 0.69.
+- **READING (rule fixed before any OL image): the plan costs little under the LoRA.** PL ≥ OL − 3,
+  and OL does not beat PL.
+- **Note fired: re-rating unstable.** PL's call agrees with sitting 1 on 24/30, which meets the
+  floor. But its edit-right count moved from 21 to 25, more than the 3 allowed. Of the 6 PL calls
+  that changed (5 up, 1 down):
+  - two are the type-0151 and type-0061 misreads that the user confirmed after unblinding;
+  - three are no_object / residue / wrong_pose calls in sitting 1 that became `degraded`, under
+    the sitting-2 rubric clarifications;
+  - one (e3_029) went down, from clean to identity; see below.
+
+  Against sitting 1 with the confirmed corrections (23/30), the move is 2.
+- **No judging-strict note:** truth is 8/10.
+- **OL vs the plain editors** (across sittings, reported only): vs klein 14 / 0, vs qwen 17 / 1.
+
+**Disagreements, viewed after unblinding (sensitivity only; the ledger is unchanged).** All 6 cases
+where OL and PL differ were listed. Two of them look like rater inconsistency rather than a
+difference between the arms:
+- **e3_039.** OL (s2_0012) and PL (s2_0004) are almost the same picture: the blue-shirt arm crosses
+  to the neighbour's face with the mug. This is the bad-render case from sitting 1. The user changed
+  OL to `degraded / moved` but left PL at `wrong_owner / shared`.
+- **e3_029.** PL (s2_0045) and the truth panel (s2_0034) were both called `identity` ("head turned
+  to profile"). Cropped side by side, the head is the same three-quarter pose as in the source, in
+  PL, OL and truth alike. It is a misread; OL's panel (s2_0058) was called clean.
+
+If both are made consistent with the OL calls, OL is 27, PL 27, b = c = 2, and truth is 9/10. If
+e3_039 goes the other way (both wrong), OL is 26, PL 26. **Either way the reading stands: the plan
+costs little under the LoRA.**
+
+**Setup check:**
+- The 30 `*_OL.png` were pushed. Each differs from both its PL and its O image (mean absolute pixel
+  difference 0.16–5 / 255 over the full frame; the edit is local).
+- The OL records in `runs/e3/generate.jsonl` were **not pushed**. So the settings guard's pass
+  (repo, steps, guidance, LoRA sha = PL's) cannot be re-checked here: the guard refuses to run on a
+  mismatch, but its log is not in the repo yet.
+
+**What E3r says, with both sittings:**
+- On renders, the image model is what decides the result. Through E1b-zero both plans fail on map
+  paint (7/30).
+- Through the E1b LoRA:
+  - the Sonnet plan comes within 2 of the oracle plan (25 vs 27);
+  - both arms are far above the plain editors.
+- The plan side (Sonnet + builder) is not the bottleneck on renders.
+
+**Caveats:**
+- In-domain: the LoRA was trained on renders from the same generator and assets. This does not
+  reopen the photo KILL.
+- One seed; one rater pair.
+- The user had seen the PL and truth panels in sitting 1.
+- Many of the LoRA's right edits are `degraded` (14 of OL's 27, 11 of PL's 25): flat, untextured
+  props, mostly purple or blue umbrella canopies, cut off by the frame.

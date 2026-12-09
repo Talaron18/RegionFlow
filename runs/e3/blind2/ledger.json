@@ -8,9 +8,9 @@
  },
  {
   "panel": "s2_0001",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "Right arm raised straight up with blue bottle; old hanging arm gone",
+  "notes": "Right arm raised straight up with blue bottle; old hanging arm gone | user: was clean/moved, now degraded/moved",
   "instruction": "The person on the left holds a blue glass bottle in their right hand, with the arm raised straight up."
  },
  {
@@ -57,9 +57,9 @@
  },
  {
   "panel": "s2_0008",
-  "verdict": "wrong_owner",
-  "limb": "other",
-  "notes": "Raised striped arm belongs to right woman, extra arm there; mug cut off",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "Raised striped arm belongs to right woman, extra arm there; mug cut off | user: was wrong_owner/other, now anatomy/added",
   "instruction": "The person in the middle holds a brown mug in their left hand, with the arm raised straight up."
  },
  {
@@ -85,9 +85,9 @@
  },
  {
   "panel": "s2_0012",
-  "verdict": "wrong_owner",
-  "limb": "shared",
-  "notes": "Same as 0004: arm merges into second person, mug at her mouth",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "Same as 0004: arm merges into second person, mug at her mouth | user: was wrong_owner/shared, now degraded/moved",
   "instruction": "The person on the far left holds a green mug in their left hand, with the arm raised up to the side."
  },
  {
@@ -120,9 +120,9 @@
  },
  {
   "panel": "s2_0017",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "Right arm raised straight up holding white bottle",
+  "notes": "Right arm raised straight up holding white bottle | user: was clean/moved, now degraded/moved",
   "instruction": "The person in the middle holds a white glass bottle in their right hand, with the arm raised straight up."
  },
  {
@@ -211,9 +211,9 @@
  },
  {
   "panel": "s2_0030",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "unchanged",
-  "notes": "Raised right hand holds a red bottle",
+  "notes": "Raised right hand holds a red bottle | user: was clean/unchanged, now degraded/unchanged",
   "instruction": "The person on the right holds a red glass bottle in their right hand, with the arm raised up to the side."
  },
  {
@@ -267,9 +267,9 @@
  },
  {
   "panel": "s2_0038",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "Right arm raised straight up with bottle; old arm cleanly removed.",
+  "notes": "Right arm raised straight up with bottle; old arm cleanly removed. | user: was clean/moved, now degraded/moved",
   "instruction": "The person in the middle holds a white glass bottle in their right hand, with the arm raised straight up."
  },
  {
@@ -330,9 +330,9 @@
  },
  {
   "panel": "s2_0047",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "Left arm bent forward holding orange book at chest; fitting.",
+  "notes": "Left arm bent forward holding orange book at chest; fitting. | user: was clean/moved, now degraded/moved",
   "instruction": "The person on the right holds a closed orange book in their left hand, with the arm held out forward."
  },
  {
@@ -344,9 +344,9 @@
  },
  {
   "panel": "s2_0049",
-  "verdict": "no_object",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "Arm raised but umbrella canopy almost entirely cut off at top.",
+  "notes": "Arm raised but umbrella canopy almost entirely cut off at top. | user: was no_object/moved, now degraded/moved",
   "instruction": "The person in the middle holds an open brown umbrella in their left hand, with the arm raised straight up."
  },
  {
@@ -386,9 +386,9 @@
  },
  {
   "panel": "s2_0055",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "Right arm out forward holding plain brown book; looks fine",
+  "notes": "Right arm out forward holding plain brown book; looks fine | user: was clean/moved, now degraded/moved",
   "instruction": "The person on the right holds a closed brown book in their right hand, with the arm held out forward."
  },
  {
@@ -435,16 +435,16 @@
  },
  {
   "panel": "s2_0062",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "Right arm out forward holding brown book; same as 0055",
+  "notes": "Right arm out forward holding brown book; same as 0055 | user: was clean/moved, now degraded/moved",
   "instruction": "The person on the right holds a closed brown book in their right hand, with the arm held out forward."
  },
  {
   "panel": "s2_0063",
-  "verdict": "residue",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "Canopy is flat translucent blue disc tinting neighbour's shoulder; not grey",
+  "notes": "Canopy is flat translucent blue disc tinting neighbour's shoulder; not grey | user: was residue/moved, now degraded/moved",
   "instruction": "The person in the middle holds an open grey umbrella in their right hand, with the arm raised up to the side."
  },
  {
@@ -484,9 +484,9 @@
  },
  {
   "panel": "s2_0069",
-  "verdict": "residue",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "Flat translucent blue disc canopy tinting neighbour; not grey umbrella",
+  "notes": "Flat translucent blue disc canopy tinting neighbour; not grey umbrella | user: was residue/moved, now degraded/moved",
   "instruction": "The person in the middle holds an open grey umbrella in their right hand, with the arm raised up to the side."
  }
 ]
