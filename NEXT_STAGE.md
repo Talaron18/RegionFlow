@@ -360,10 +360,11 @@ bottleneck on renders**: the oracle plan through E1b-zero is edit-right on 7/30,
 the right person, arm and object in 30/30, and P = O. The plain editors miss the target (klein 13/30, qwen
 11/30; wrong owner or wrong hand in about 16 of 30 each). The secondary arm PL (the same plan, drawn with the
 E1b LoRA) is edit-right on 21/30 and beats P 15 to 1. It is in-domain for the LoRA, so it does not reopen the
-photo KILL. It has the most edit-right panels and beats P and qwen by the rule, but not klein (p = 0.096). With two
-panels the judge probably misread, it would beat klein too (13 / 3, p = 0.021); the user should re-check them. Open questions for the user:
-whether an oracle + LoRA arm should split PL's cost between the plan and the image model, and whether the
-LoRA route should be reopened for photos by another means (more photo-like props or data).
+photo KILL. It has the most edit-right panels and beats P and qwen by the rule, but not klein (p = 0.096). The user
+re-checked two panels after unblinding and agrees they are misreads. Corrected, PL beats klein too
+(13 / 3, p = 0.021), which gives the pre-registered label: **PL passes only with the in-domain LoRA, not
+the headline result.** Still open: whether the LoRA route should be reopened for photos by another means
+(more photo-like props or data).
 
 **Next: E3r amendment 3 (2026-12-09).** Arm OL = oracle map + the same LoRA, judged against PL in a
 second sitting (70 panels). It measures what Sonnet's plan costs under the LoRA. Rule and commands in

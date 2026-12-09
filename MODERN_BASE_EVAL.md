@@ -3415,7 +3415,11 @@ Counting those two as edit-right gives PL 23/30:
 With them, PL would beat both editors while P does not. That would trigger the pre-registered
 label **"passes only with the in-domain LoRA, not the headline result"**. As scored, PL vs klein
 is p = 0.096 and the label does not apply. **The scored result stands.** The label depends on
-these two judgements, which the user should re-check; they can no longer be judged blind. Truth
+these two judgements. **The user re-checked both after unblinding (2026-12-09) and agrees they are
+misreads.** So the corrected reading is that PL beats both editors while P does not: **PL passes only
+with the in-domain LoRA, not the headline result.** This is an unblinded correction, recorded next to
+the scored result rather than in place of it; `ledger.json` is unchanged, and `--score` still prints
+p = 0.096. Truth
 would be 9/10 under the same corrections. No other arm has these two misreads (searched by note
 and by key), and O's `residue` notes all name map colours, so the main reading does not move:
 O would need 8 more. At 9/10, truth would also clear the judging-strict note (< 8/10).
@@ -3429,8 +3433,9 @@ Setup check (`runs/e3/generate.jsonl`, parsed):
 Not from the jsonl, which logs only `editor: qwen`; this comes from the user's session messages:
 - Qwen ran in the user's container from the saved NF4 folder (`transformer/` = block0 re-quantised,
   `text_encoder/` NF4). `bitsandbytes` was installed by hand first, and loading crashed once with a
-  CUDA driver error and "too many open files". The fix used and the library versions are still to
-  be recorded by the user.
+  CUDA driver error and "too many open files". The user then loaded it after running both
+  `ulimit -n 65536` and `export HF_ENABLE_PARALLEL_LOADING=false` in the shell (in `/workspace`),
+  so which of the two was needed is not known. Library versions were not recorded.
 
 Caveats: one rater pair (Claude first pass + the user's check), one seed, renders only; PL is
 in-domain for the LoRA (same generator and assets) and does not reopen the E1b-trained KILL on
@@ -3469,7 +3474,9 @@ differs from PL only in the map. `--generate --arm OL` refuses to run unless eve
   than 3 → re-rating unstable. The note is printed, and the rule's verdict is reported with it.
 - OL vs klein / qwen crosses sittings, so it is reported only. Nothing about the editors is ruled
   on in sitting 2.
-- Sitting 1 stays as scored.
+- Sitting 1 stays as scored. The PL re-rate check compares against the sitting-1 ledger as scored,
+  which still has 0151 and 0061 wrong. If sitting 2 calls those two right, that accounts for 2
+  disagreements on its own.
 
 **Commands.**
 ```

@@ -73,7 +73,8 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       **Result (2026-12-09):** O 7/30 → image side is the bottleneck (E1b-zero pastes the map on renders,
       residue 35/60 on P+O). P = O = 7/30 (no plan cost visible through E1b-zero). klein 13, qwen 11. Secondary: **PL (LoRA) 21/30,
       beats P 15 vs 1 (p = 0.0005)**; beats qwen (p = 0.013), not klein (p = 0.096). In-domain caveat. Two PL panels
-      (0151, 0061) are likely misreads; corrected, PL also beats klein (p = 0.021) → user to re-check.
+      (0151, 0061) misread; the user agreed after unblinding. Corrected, PL also beats klein (p = 0.021):
+      **PL passes only with the in-domain LoRA** (unblinded correction; the ledger as scored says p = 0.096).
 - [ ] **E3r amendment 3** (2026-12-09): arm OL = oracle map + LoRA, sitting 2 (OL + PL re-shown + 10 truth,
       70 panels); OL vs PL → plan cost under the LoRA. Code ready (`--arm OL`, `--sitting 2`); waiting on GPU run.
 - [x] **E4** coarse editor, text side, target given (2026-12-08; Claude judged, user checked half
