@@ -3535,7 +3535,7 @@ costs little under the LoRA.**
 
 **Setup check:**
 - The 30 `*_OL.png` were pushed. Each differs from both its PL and its O image (mean absolute pixel
-  difference 0.16–5 / 255 over the full frame; the edit is local).
+  difference over the full frame: vs PL min 0.16, mean 1.14; vs O mean 1.47, out of 255; the edit is local).
 - The OL records in `runs/e3/generate.jsonl` were **not pushed**. So the settings guard's pass
   (repo, steps, guidance, LoRA sha = PL's) cannot be re-checked here: the guard refuses to run on a
   mismatch, but its log is not in the repo yet.
