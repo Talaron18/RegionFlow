@@ -378,6 +378,14 @@ with the unblinded corrections). This is in-domain for
 the LoRA and does not reopen the photo KILL. So the open question is the one already named: how to get the
 LoRA's effect on photos.
 
+**E3g result (2026-12-10; MODERN_BASE_EVAL.md "E3g — result").** Giving Sonnet the full part graph
+(parts, garments, part_of / attached_to / occludes edges, 18 joints with 2D position and visibility)
+instead of the joints JSON **fails the pre-registered rule**: person 28/30 (bar 29). Arm and object are 30/30,
+and the median wrist error is unchanged (0.303 vs 0.301 L). Both misses are "on the right" / "second from the right" picks. The graph
+prompt has no per-person `image_x`, so the order has to be read from joint pixels inside a 9–20k character prompt.
+The joints prompt stays. On this set the graph can only fail to help; a test where it could help
+needs harder cases (occlusion, occupied hand, sleeve), with `image_x` kept.
+
 **Next (2026-12-08, the user's plan, to be built in a new session): E4j — can an LLM / VLM move
 joints and bones?** Test it on renders, not real images: the skeleton comes from the renderer
 (standing in for the reversed detail flow + attribution graph), so no pose estimator is used.

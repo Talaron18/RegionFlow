@@ -3635,3 +3635,57 @@ Answers go to `runs/e3/answers_sonnet_graph.jsonl`; `--plan-report --tag sonnet_
   pre-registered step if it comes up.
 - Reported, not ruled: prompt length; wrist and elbow error per case; how many answers mention
   parts or edges in any reasoning text.
+
+## E3g — result (2026-12-10)
+
+**FAIL by the rule: person, arm and object right on 28/30 (bar ≥ 29).** Median wrist error 0.303 L
+(bar ≤ 0.40; joints prompt 0.301). The joints prompt stays the planner's input.
+
+| | person | arm | object | median wrist err |
+|---|---|---|---|---|
+| joints (`sonnet`) | 30/30 | 30/30 | 30/30 | 0.301 L |
+| graph (`sonnet_graph`) | 28/30 | 30/30 | 30/30 | 0.303 L |
+
+**The two misses, checked before explaining them.** Both are wrong picks of *which person*, from a
+left/right ordering phrase. The prompt's ids and pixel positions were correct: they were checked
+against the scene's `image_x`, so the misses are not a mapping bug.
+
+| case | instruction phrase | target | graph answer |
+|---|---|---|---|
+| e3_004 | "the person on the right" | p2, rightmost (pelvis x ≈ 400) | p1, the leftmost (x ≈ 109) |
+| e3_005 | "the second person from the right" | p2 (x ≈ 392) | p3, third from the right (x ≈ 294) |
+
+- In both cases the graph answer picks the target's arm side and object, as written in the
+  instruction.
+- The joints prompt gives each person one `image_x` number. The graph prompt drops it, by design, so
+  image order must be read from 18 per-joint pixel positions inside a 9–20k character prompt. That
+  is where both errors are.
+- What is unknown: whether this is the missing summary or the prompt's length. The rule does not
+  allow a graph + `image_x` re-run to change this verdict; such a re-run would be a new, separately
+  registered arm.
+
+**Images clause: not triggered.**
+- Relative to the joints plan, 2/30 cases change person, arm or object (e3_004 and e3_005).
+- No case moves the wrist by more than 0.5 L. The largest moves are e3_028 at 0.32 L, e3_003 at
+  0.30, e3_027 at 0.28 and e3_030 at 0.25; the rest are ≤ 0.19.
+- 2 is below the bar of 5, so no images are generated.
+
+**Reported, not ruled.**
+- Prompt length: 9.2k / 13.6k / 19.6k characters (min / median / max), against 2.8k for joints.
+- No answer has text outside the JSON block, so the "mentions parts or edges" count is 0/30 by
+  construction.
+- Per-case wrist and elbow error: `--plan-report --tag sonnet_graph`. Where the person is right, the
+  errors are close to the joints arm's, with no systematic gain: e3_003 0.46 → 0.22, e3_030
+  0.03 → 0.23.
+
+**Protocol check.**
+- Six subagents. Each opened only `SYSTEM.txt` and its own 5 prompt files; the paths were pulled
+  from each transcript, with no outside path.
+- Answers were extracted from the transcripts by script, not retyped.
+- `answers_sonnet_graph.jsonl`: 30 records, `input: graph`, `prompt_sha` of the graph prompt.
+
+**Reading.** On cases that joints alone already solve, the full graph adds nothing measurable. It
+costs 2 person-resolution errors, because image order is no longer given directly. The up-front
+limit stands: this set cannot show the graph helping. That needs harder cases, such as occluded
+arms, an occupied hand, or a sleeve that must move. If such a set is built, its graph arm should
+keep a per-person `image_x`.
