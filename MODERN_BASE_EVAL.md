@@ -3613,8 +3613,13 @@ that must move. Those would be a separate, harder set.
 - Output: exactly the joints arm's block, so `parse_answer`, `plan_score` and `e3_map.py` run
   unchanged. Only the input differs.
 
-**Protocol.** As E3r: Sonnet subagents, 10 prompts each, prompt text inline, tool-use count
-checked to be 0 (any file read voids that answer, which is re-asked in a fresh subagent).
+**Protocol.** As E3r, except for one change (made before any answer, because the graph prompts are
+9–20k characters, median 13.6k, against 2.8k for joints, too long to paste inline):
+- Six Sonnet subagents, 5 cases each.
+- Each reads its own 5 prompt files, plus `SYSTEM.txt`, from a scratch folder that holds only the
+  dumped prompts (`--dump-prompts --graph`; no scene, key or answer files).
+- After each run, the file paths it opened are pulled from its transcript. Any path outside its own
+  files voids that batch, which is re-asked in a fresh subagent.
 Answers go to `runs/e3/answers_sonnet_graph.jsonl`; `--plan-report --tag sonnet_graph`.
 
 **Rule (paired with the joints answers, `answers_sonnet.jsonl`).**

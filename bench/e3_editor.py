@@ -132,9 +132,90 @@ def scene_json(scene):
     return json.dumps({"persons": persons}, separators=(",", ":"))
 
 
-def make_prompt(scene):
+def make_prompt(scene, graph=False):
+    if graph:
+        return GRAPH_TMPL.format(scene=graph_scene(scene), objects=", ".join(OBJECT_KINDS),
+                                 instruction=scene["instruction"])
     return USER_TMPL.format(scene=scene_json(scene), objects=", ".join(OBJECT_KINDS),
                             instruction=scene["instruction"])
+
+
+# ---------------------------------------------------------------- E3g: the full part graph as input
+GRAPH_SYSTEM = ("You plan edits to a 3D scene of people given as a part graph. You never change anything "
+                "except what the instruction asks. Answer with one fenced JSON block and nothing important "
+                "outside it.")
+GRAPH_TMPL = """Scene of a rendered image, as a part graph (JSON). Persons are p1..pN (ids are arbitrary, \
+not in image order). `image_size` is [width, height] in pixels.
+- `joints`: per joint, `body` = position in metres in THAT person's own body frame (origin on the floor \
+under them, x = their own left, y = their forward, z = up); `image` = pixel position [x, y] in the image \
+(x from the left edge, y from the top); `visible` = whether the camera sees that person at that point.
+- `parts`: every body part and garment piece of the person, as [name, kind, visible_px, amodal_px]: \
+kind is body or cloth; visible_px = pixels of it seen in the image, amodal_px = pixels it would cover \
+with nothing in front of it. Cloth names are garment.part (e.g. outfit.forearm_L covers forearm_L).
+- `edges`: [type, a, b(, px)]. part_of: a is attached below b in the body chain (hand_L part_of \
+forearm_L ...). attached_to: garment piece a moves with body part b. occludes: a (one person) is in \
+front of b (another person) over px pixels.
+L / R in names are from the person's own point of view. `bone_lengths` are their arm bones; they do \
+not change.
+
+{scene}
+
+Objects that can be added: {objects}.
+
+Instruction: {instruction}
+
+Plan the edit: which person, which of their arms, which object goes in that hand, and where that arm's \
+elbow and wrist go (in that person's body frame) so the hand holds the object as instructed. Only the \
+elbow and wrist of that arm move; the shoulder stays where it is, and a fixed step afterwards restores \
+the bone lengths along the directions you give. Reply with one block exactly like this (example format \
+only, not the answer):
+```json
+{{"person": "p1", "arm": "p1.arm_L", "object": "ball", "elbow": [0.25, 0.05, 1.20], "wrist": [0.30, 0.10, 0.95]}}
+```"""
+GRAPH_LEAKS = ("char_", "obj_", "joints_after", "target", "after")
+
+
+def graph_scene(scene):
+    """The renderer's BEFORE part graph (bench/e3_graph.py) with the joints added, in the prompt's
+    ids: instances renamed char_N -> pN, palette colours dropped, `part_of person` edges folded into
+    each person's part list (lossless), joints with body-frame 3D, image 2D and visibility."""
+    from PIL import Image  # noqa: PLC0415
+    d = Path(scene["_dir"])
+    g = json.loads((d / "graph_before.json").read_text())
+    idmap = np.asarray(Image.open(d / "graph_before_id.png").convert("RGB"))
+    pid_of = {P["inst"]: pid for pid, P in scene["persons"].items()}
+    owner = {tuple(p["colour"]): p["key"].split(".", 1)[0] for p in g["parts"]}
+
+    def ren(key):
+        inst, tail = key.split(".", 1)
+        return f"{pid_of[inst]}.{tail}"
+    H, W = idmap.shape[:2]
+    persons = []
+    for pid in sorted(scene["persons"], key=lambda q: int(q[1:])):
+        P, b = scene["persons"][pid], body(scene, pid)
+        jts = {}
+        for k in sorted(P["joints_2d_before"]):
+            x, y = P["joints_2d_before"][k]
+            xi, yi = int(round(x)), int(round(y))
+            vis = 0 <= xi < W and 0 <= yi < H and owner.get(tuple(int(v) for v in idmap[yi, xi])) == P["inst"]
+            jts[k] = {"body": [round(float(v), 2) for v in b[k]], "image": [round(x), round(y)], "visible": bool(vis)}
+        parts = [[p["key"].split(".", 1)[1], p["kind"], p["visible_px"], p["amodal_px"]]
+                 for p in g["parts"] if p["instance"] == P["inst"]]
+        persons.append({"id": pid, "joints": jts, "parts": parts,
+                        "bone_lengths": {k: round(v, 3) for k, v in P["bone_lengths_before"].items()}})
+    edges = []
+    for e in g["edges"]:
+        if e["type"] == "part_of" and "." not in e["b"]:
+            continue                      # part_of the person: implied by the person's part list
+        row = [e["type"], ren(e["a"]), ren(e["b"])]
+        if "px" in e:
+            row.append(e["px"])
+        edges.append(row)
+    out = json.dumps({"image_size": [W, H], "persons": persons, "edges": edges}, separators=(",", ":"))
+    bad = [w for w in GRAPH_LEAKS if w in out]
+    if bad:
+        raise ValueError(f"{scene['id']}: graph prompt leaks {bad}")
+    return out
 
 
 def sha(t):
@@ -213,16 +294,17 @@ def cmd_freeze(a):
 def cmd_dump(a):
     d = Path(a.dump_prompts)
     d.mkdir(parents=True, exist_ok=True)
-    (d / "SYSTEM.txt").write_text(SYSTEM)
+    (d / "SYSTEM.txt").write_text(GRAPH_SYSTEM if a.graph else SYSTEM)
     cs = load_cases(a.scenes)
     for s in cs:
-        (d / f"{s['id']}.txt").write_text(make_prompt(s))
+        (d / f"{s['id']}.txt").write_text(make_prompt(s, a.graph))
     print(f"{len(cs)} prompts -> {d}")
 
 
-def record(scene, raw, model, tag):
+def record(scene, raw, model, tag, graph=False):
     p, err = parse_answer(raw, scene)
-    return {"id": scene["id"], "model": model, "tag": tag, "prompt_sha": sha(make_prompt(scene)), "raw": raw,
+    return {"id": scene["id"], "model": model, "tag": tag, "prompt_sha": sha(make_prompt(scene, graph)),
+            "input": "graph" if graph else "joints", "raw": raw,
             "parsed": p, "parse_error": err}
 
 
@@ -231,7 +313,7 @@ def cmd_import(a):
     path = answers_path(a.tag)
     if path.exists():
         raise SystemExit(f"{path} exists; not appending")
-    recs = [record(by[r["id"]], r["raw"], a.model, a.tag) for r in read_jsonl(a.import_answers)]
+    recs = [record(by[r["id"]], r["raw"], a.model, a.tag, a.graph) for r in read_jsonl(a.import_answers)]
     if sorted(r["id"] for r in recs) != sorted(by):
         raise SystemExit("answers must cover the 30 cases exactly once")
     path.write_text("".join(json.dumps(r) + "\n" for r in recs))
@@ -625,6 +707,7 @@ def main(argv=None):
     ap.add_argument("--arm", choices=GEN_ARMS)
     ap.add_argument("--sitting", type=int, choices=(1, 2), default=1)
     ap.add_argument("--tag")
+    ap.add_argument("--graph", action="store_true", help="E3g: the full part graph as the planner's input")
     ap.add_argument("--model", default="sonnet")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--offload", action="store_true")
