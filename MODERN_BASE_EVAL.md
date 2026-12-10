@@ -3638,13 +3638,13 @@ Answers go to `runs/e3/answers_sonnet_graph.jsonl`; `--plan-report --tag sonnet_
 
 ## E3g — result (2026-12-10)
 
-**FAIL by the rule: person, arm and object right on 28/30 (bar ≥ 29).** Median wrist error 0.303 L
+**FAIL by the rule: person, arm and object right on 28/30 (bar ≥ 29; `plan_score` checks the arm's side letter, which is right in all 30, but on the wrong person in 2).** Median wrist error 0.303 L
 (bar ≤ 0.40; joints prompt 0.301). The joints prompt stays the planner's input.
 
-| | person | arm | object | median wrist err |
+| | person | arm side | object | median wrist err |
 |---|---|---|---|---|
 | joints (`sonnet`) | 30/30 | 30/30 | 30/30 | 0.301 L |
-| graph (`sonnet_graph`) | 28/30 | 30/30 | 30/30 | 0.303 L |
+| graph (`sonnet_graph`) | 28/30 | 30/30 (on the wrong person in 2) | 30/30 | 0.303 L |
 
 **The two misses, checked before explaining them.** Both are wrong picks of *which person*, from a
 left/right ordering phrase. The prompt's ids and pixel positions were correct: they were checked
@@ -3657,10 +3657,17 @@ against the scene's `image_x`, so the misses are not a mapping bug.
 
 - In both cases the graph answer picks the target's arm side and object, as written in the
   instruction.
-- The joints prompt gives each person one `image_x` number. The graph prompt drops it, by design, so
-  image order must be read from 18 per-joint pixel positions inside a 9–20k character prompt. That
-  is where both errors are.
-- What is unknown: whether this is the missing summary or the prompt's length. The rule does not
+- Both source renders were viewed. Neither phrase is ambiguous in the picture:
+  - e3_004: the target is the woman in grey leggings, the rightmost of three, with no one to her right.
+  - e3_005: the target is the woman in the striped top and skirt, second of four from the right.
+- **Hypothesis, not settled.** The joints prompt gives each person one `image_x` number. The graph
+  prompt drops it by design, so image order must be read from 18 per-joint pixel positions inside a
+  9–20k character prompt.
+  - This fits e3_005, an off-by-one miss, more naturally than e3_004, a full left/right reversal.
+  - The reversal may instead be a confusion between image x and the body frame's x (the person's
+    own left).
+  - The subagents' visible reasoning is a one-line summary and does not say which.
+- Unknown: whether the cause is the missing summary, the prompt's length, or a frame confusion. The rule does not
   allow a graph + `image_x` re-run to change this verdict; such a re-run would be a new, separately
   registered arm.
 
@@ -3672,8 +3679,9 @@ against the scene's `image_x`, so the misses are not a mapping bug.
 
 **Reported, not ruled.**
 - Prompt length: 9.2k / 13.6k / 19.6k characters (min / median / max), against 2.8k for joints.
-- No answer has text outside the JSON block, so the "mentions parts or edges" count is 0/30 by
-  construction.
+- "Mentions parts or edges": 0/30, counted from the transcripts. Each subagent left one short
+  thinking summary (137–305 characters), and none names a part, garment, occlusion or edge. No answer
+  has text outside its JSON block.
 - Per-case wrist and elbow error: `--plan-report --tag sonnet_graph`. Where the person is right, the
   errors are close to the joints arm's, with no systematic gain: e3_003 0.46 → 0.22, e3_030
   0.03 → 0.23.
@@ -3682,6 +3690,7 @@ against the scene's `image_x`, so the misses are not a mapping bug.
 - Six subagents. Each opened only `SYSTEM.txt` and its own 5 prompt files; the paths were pulled
   from each transcript, with no outside path.
 - Answers were extracted from the transcripts by script, not retyped.
+- Serving model: `claude-sonnet-5-5` in all six transcripts; no fallback.
 - `answers_sonnet_graph.jsonl`: 30 records, `input: graph`, `prompt_sha` of the graph prompt.
 
 **Reading.** On cases that joints alone already solve, the full graph adds nothing measurable. It

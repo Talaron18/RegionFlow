@@ -82,9 +82,10 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       corrected PL 28 / OL 27 (1 / 2), truth 9/10, same reading. OL vs klein 14/0, vs qwen
       17/1 (across sittings, not ruled; inflated by the re-rate). OL log checked: settings = PL's, LoRA sha fa7c9bcb0ac5, map O, script 93de9dd.
 - [x] **E3g** (2026-12-10, the user): full renderer part graph instead of joints as Sonnet's planner input,
-      same 30 E3r cases, rule in MODERN_BASE_EVAL "E3g". **FAIL: person 28/30 (bar 29)**, arm and object 30,
-      median wrist 0.303 L (joints 0.301). Both misses (e3_004, e3_005) are left/right ordering picks; the graph
-      prompt drops `image_x`. Images clause not triggered (2/30 changed, no wrist move > 0.5 L). Joints prompt
+      same 30 E3r cases, rule in MODERN_BASE_EVAL "E3g". **FAIL: person 28/30 (bar 29)**, arm side and object 30
+      (side on the wrong person in 2), median wrist 0.303 L (joints 0.301). Both misses (e3_004 reversal, e3_005
+      off-by-one) are left/right ordering picks; phrases unambiguous in the renders. Cause open (hypothesis: no
+      `image_x` in the graph prompt, or prompt length, or image-x vs body-x confusion). Images clause not triggered (2/30 changed, no wrist move > 0.5 L). Joints prompt
       stays. This set can only show "does not hurt"; a harder set is the real test.
 - [x] **E4** coarse editor, text side, target given (2026-12-08; Claude judged, user checked half
       and set the rules): **passes** — Sonnet 67/70, Qwen3.8-27B 56/70 (at the line), Qwen2.5-VL-7B
