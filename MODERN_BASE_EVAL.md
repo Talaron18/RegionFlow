@@ -3583,3 +3583,50 @@ the scored result; `ledger.json` is unchanged. With them, and with the two sitti
 - The user had seen the PL and truth panels in sitting 1.
 - Many of the LoRA's right edits are `degraded` (14 of OL's 27, 11 of PL's 25): flat, untextured
   props, mostly purple or blue umbrella canopies, cut off by the frame.
+
+## E3g — the full part graph as the planner's input (rule written 2026-12-10, before any graph prompt was answered)
+
+**Question (the user, 2026-12-10).** The E3r planner saw only joints: per person, 14 body-frame
+joints, the arm bone lengths and the head's `image_x`. Does Sonnet plan as well when it gets the
+renderer's full part graph instead?
+
+**Limit, stated up front.** On these 30 cases, joints-only Sonnet is already right on person, arm
+and object 30/30, and through the LoRA its plan matches the oracle (E3r amendment 3). So E3g can
+show at most that the graph does not hurt. A test where the graph could help needs cases where
+joints alone are not enough, such as occluded arms, a hand already holding something, or a sleeve
+that must move. Those would be a separate, harder set.
+
+**Input (arm G; code: `bench/e3_graph.py`, `e3_editor.py --graph`).**
+- The BEFORE scene's part graph (`e0_render.graph`, from a fresh ID render of each saved
+  `scene.blend`, new object hidden) gives:
+  - every body part and garment piece per person, as name, kind, and visible / amodal pixel counts;
+  - edges: `part_of` (body chain), `attached_to` (garment piece → body part), `occludes` (across
+    people, ≥ 50 px).
+- Joints: all 18 per person, each with its body-frame 3D position (as before), its 2D image
+  position, and a visibility flag (does the ID map show that person at the point?).
+  `image_x` is dropped; the 2D joint positions replace it. Knees and ankles are new.
+- No-leak rules:
+  - instances are renamed `char_N → pN`, the same ids as the joints prompt;
+  - palette colours are dropped;
+  - `part_of person` edges are folded into each person's part list (lossless);
+  - the prompt is asserted free of `char_`, `obj_`, `joints_after`, `target`, `after`.
+- Output: exactly the joints arm's block, so `parse_answer`, `plan_score` and `e3_map.py` run
+  unchanged. Only the input differs.
+
+**Protocol.** As E3r: Sonnet subagents, 10 prompts each, prompt text inline, tool-use count
+checked to be 0 (any file read voids that answer, which is re-asked in a fresh subagent).
+Answers go to `runs/e3/answers_sonnet_graph.jsonl`; `--plan-report --tag sonnet_graph`.
+
+**Rule (paired with the joints answers, `answers_sonnet.jsonl`).**
+- **PASS (the graph does not hurt):** person, arm and object right on ≥ 29/30, and the median
+  wrist error vs the rendered arm ≤ 0.30 + 0.10 = **0.40 L**. → The graph becomes the planner's
+  input. No images are generated: the image step cannot tell apart plans that already match the
+  oracle.
+- **FAIL:** either condition missed → report it and keep the joints prompt. Look at the
+  wrong cases before saying why.
+- **Images only if plans differ materially:** if ≥ 5 of 30 cases change person, arm or object, or
+  move the wrist by > 0.5 L relative to the joints plan, those cases' maps are built and run
+  through the LoRA (PL settings) and judged blind against the PL panels. That is a separate,
+  pre-registered step if it comes up.
+- Reported, not ruled: prompt length; wrist and elbow error per case; how many answers mention
+  parts or edges in any reasoning text.
