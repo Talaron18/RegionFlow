@@ -1,802 +1,802 @@
 [
  {
   "panel": "s3_0000",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: book in right hand held out, but a second floating book and a blue blob beside it",
   "instruction": "The person on the right holds a closed brown book in their right hand, with the arm held out forward.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0001",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: lit candle in right hand, arm lowered forward; no paint",
   "instruction": "The person in the middle holds a tall lit white candle in their right hand, with the arm lowered at the side, slightly forward.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0002",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: mic in raised left hand; arm looks natural",
   "instruction": "The person in the middle holds a black handheld microphone in their left hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0003",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: bottle raised in right hand; flat blue/red/white patch and halo where the old arm was",
   "instruction": "The person on the left holds a blue glass bottle in their right hand, with the arm raised straight up.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0004",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: yellow bottle raised in right hand; arm natural",
   "instruction": "The person on the far left holds a yellow glass bottle in their right hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0005",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: ball at chest in right hand; large flat blue patch over body with red marker",
   "instruction": "The second person from the right holds a red ball in their right hand, with the arm bent in front of the chest.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0006",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: grey flag raised in right hand; flat blue halo around hand",
   "instruction": "The person on the left holds a small grey flag in their right hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0007",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: mic held out; large flat blue/red/white blocks over torso, face also altered",
   "instruction": "The second person from the left holds a black handheld microphone in their right hand, with the arm held out forward.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0008",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: bottle raised straight up; arm painted flat blue, grey halo around arm and bottle",
   "instruction": "The person in the middle holds a white glass bottle in their right hand, with the arm raised straight up.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0009",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "wrong_owner",
+  "limb": "moved",
+  "notes": "claude first pass: raised arm with mug has a striped sleeve and rises from the striped (right) person's shoulder, not the middle person's; flat blue arm and red patch (uncertain owner call)",
   "instruction": "The person in the middle holds a brown mug in their left hand, with the arm raised straight up.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0010",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "anatomy",
+  "limb": "moved",
+  "notes": "claude first pass: balloon hand floats detached above a flat blue arm shape with a red fist painted on it; grey sleeve stub",
   "instruction": "The person on the right holds a round grey balloon on a string in their left hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0011",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "wrong_pose",
+  "limb": "moved",
+  "notes": "claude first pass: orange book in left hand but the arm hangs down at the side, not held out forward; no paint",
   "instruction": "The person on the right holds a closed orange book in their left hand, with the arm held out forward.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0012",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: lit candle in left hand, arm forward; no paint",
   "instruction": "The person in the middle holds a tall lit white candle in their left hand, with the arm held out forward.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0013",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: ball held at chest, but a large flat blue/red arm shape painted below it",
   "instruction": "The second person from the right holds a red ball in their right hand, with the arm bent in front of the chest.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0014",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: mic raised straight up in right hand; natural",
   "instruction": "The person on the right holds a black handheld microphone in their right hand, with the arm raised straight up.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0015",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: balloon raised; arm is a flat blue/red stripe with a white halo up to the balloon",
   "instruction": "The second person from the left holds a round purple balloon on a string in their right hand, with the arm raised straight up.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0016",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "anatomy",
+  "limb": "other",
+  "notes": "claude first pass: umbrella raised in right hand, but a hand-less striped sleeve hangs where the old arm was; white glow blobs; no map colours",
   "instruction": "The person on the left holds an open black umbrella in their right hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0017",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: mic raised; large flat blue/white/red strip along the raised arm",
   "instruction": "The person on the right holds a black handheld microphone in their right hand, with the arm raised straight up.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0018",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "unchanged",
+  "notes": "claude first pass: red ball floats at the end of a translucent flat-blue ghost arm with a halo; the real arm stays at the waist",
   "instruction": "The second person from the left holds a red ball in their left hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0019",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: white book held up in raised left hand; book plain white as instructed, no map colour",
   "instruction": "The person on the far right holds a closed white book in their left hand, with the arm raised straight up.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0020",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: candle held forward in right hand; forearm painted flat red",
   "instruction": "The person on the right holds a tall lit white candle in their right hand, with the arm held out forward.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0021",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: raised arm is a flat blue/orange map shape with white halo; hand and flag float at the end",
   "instruction": "The person on the left holds a small grey flag in their right hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0022",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: natural raised arm holding the balloon string; no map colour",
   "instruction": "The second person from the left holds a round purple balloon on a string in their right hand, with the arm raised straight up.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0023",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: raised arm holds umbrella (drawn closed/inverted, not open); flat light-blue map blob left at old arm position; grey seam strip beside head",
   "instruction": "The person in the middle holds an open brown umbrella in their left hand, with the arm raised straight up.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0024",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: forward arm with candle; upper arm painted flat red; grey halo patch around candle",
   "instruction": "The person on the right holds a tall lit white candle in their right hand, with the arm held out forward.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0025",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: palm-up forward arm; large flat red and blue map blobs; candle is a tiny white stub on the red blob, not held",
   "instruction": "The second person from the left holds a tall lit white candle in their right hand, with the arm held out forward.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0026",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: candle held up in left hand with blue sleeve; flat red map blob hangs below the hand",
   "instruction": "The person in the middle holds a tall lit white candle in their left hand, with the arm held out forward.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0027",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: raised arm from far-left person holds green mug in front of neighbour's face; sleeve flat blue with grey smudge over neighbour's face; paint call somewhat uncertain (person wears blue shirt)",
   "instruction": "The person on the far left holds a green mug in their left hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0028",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: grey balloon held up correctly; flat red blob on the hand and grey halo shape around forearm",
   "instruction": "The person on the right holds a round grey balloon on a string in their left hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0029",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: natural raised arm; object reads more as a blue glass jar/cup than a bottle",
   "instruction": "The person on the left holds a blue glass bottle in their right hand, with the arm raised straight up.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0030",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: candle held forward well; small flat red sliver at the elbow (minor)",
   "instruction": "The person in the middle holds a tall lit white candle in their left hand, with the arm held out forward.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0031",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: purple mug held forward naturally; flat red map wedge behind the mug and grey shadow patch on shirt",
   "instruction": "The person on the left holds a purple mug in their right hand, with the arm held out forward.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0032",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: raised arm is flat blue/red map shapes with a grey arch structure; book held at top",
   "instruction": "The person on the far right holds a closed white book in their left hand, with the arm raised straight up.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0033",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: candle held forward; forearm and candle base painted flat red",
   "instruction": "The person on the right holds a tall lit white candle in their right hand, with the arm held out forward.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0034",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "no_object",
+  "limb": "moved",
+  "notes": "claude first pass: no red ball and no real arm; only a large flat blue map blob where the raised arm should be",
   "instruction": "The second person from the left holds a red ball in their left hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0035",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: raised arm is a flat blue/red strip with white halo running over the front person's face; mug at top",
   "instruction": "The person in the middle holds a brown mug in their left hand, with the arm raised straight up.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0036",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: flag held up correctly; flat blue halo around hand and grey border around flag",
   "instruction": "The person on the left holds a small grey flag in their right hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0037",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: candle held forward; upper arm painted flat bright blue with grey patch at shoulder",
   "instruction": "The second person from the left holds a tall lit white candle in their right hand, with the arm held out forward.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0038",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: candle held low; arm is bare skin over the suit (sleeve lost); large flat blue/red map blob beside it",
   "instruction": "The person in the middle holds a tall lit white candle in their right hand, with the arm lowered at the side, slightly forward.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0039",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: candle held low and forward in suit sleeve; natural; pose a bit more forward than 'lowered at side' but acceptable",
   "instruction": "The person in the middle holds a tall lit white candle in their right hand, with the arm lowered at the side, slightly forward.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0040",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: flat red/blue blocks and a white paper with gibberish text; small orange book held; face changed to bearded man (identity too)",
   "instruction": "The person on the right holds a closed orange book in their left hand, with the arm held out forward.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0041",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: black umbrella held up by bare arm; large flat white fill with hard edges around arm and a mesh texture on the shirt; paint call: flat white fill, not map colours, uncertain",
   "instruction": "The person on the right holds an open black umbrella in their left hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0042",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: red ball raised in suit sleeve; natural",
   "instruction": "The second person from the left holds a red ball in their left hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0043",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "wrong_owner",
+  "limb": "moved",
+  "notes": "claude first pass: umbrella arm appears as dark suit sleeve from the man on the left, target's raised arm removed (owner call uncertain); flat red/blue blob at hand and large white halo",
   "instruction": "The person in the middle holds an open grey umbrella in their right hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0044",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: jacket person holds candle forward; natural",
   "instruction": "The second person from the right holds a tall lit white candle in their left hand, with the arm held out forward.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0045",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "no_object",
+  "limb": "moved",
+  "notes": "claude first pass: no green mug and no raised arm; flat blue/red/light-blue map shapes over the neighbour's torso, a skin-coloured blob",
   "instruction": "The person on the far left holds a green mug in their left hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0046",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: umbrella raised in striped sleeve, natural; faint grey haze near the elbow and old arm spot (minor)",
   "instruction": "The person on the right holds an open black umbrella in their left hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0047",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: raised arm is flat blue/grey/red map shape; umbrella at top drawn closed, not open",
   "instruction": "The person in the middle holds an open brown umbrella in their left hand, with the arm raised straight up.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0048",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: red glass bottle raised in right hand; natural",
   "instruction": "The person on the right holds a red glass bottle in their right hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0049",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: microphone held forward naturally; flat bright-blue map blob on the upper arm and red band on the mic handle",
   "instruction": "The second person from the left holds a black handheld microphone in their right hand, with the arm held out forward.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0050",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "wrong_pose",
+  "limb": "moved",
+  "notes": "claude first pass: orange book held but arm hangs low at the side, not held out forward; no paint",
   "instruction": "The person on the right holds a closed orange book in their left hand, with the arm held out forward.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0051",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: balloon raised naturally; arm drawn with a long navy sleeve though the person wears a short-sleeve tee (shaded, not flat map colour)",
   "instruction": "The second person from the left holds a round purple balloon on a string in their right hand, with the arm raised straight up.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0052",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "unchanged",
+  "notes": "claude first pass: arm already raised in source; blue mug placed in hand; flat red map disc behind the hand",
   "instruction": "The person in the middle holds a blue mug in their right hand, with the arm raised straight up.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0053",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: yellow bottle raised naturally; flat blue map oval behind the hand",
   "instruction": "The person on the far left holds a yellow glass bottle in their right hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0054",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: candle held low and forward in suit sleeve, held diagonally; flame faint",
   "instruction": "The person in the middle holds a tall lit white candle in their right hand, with the arm lowered at the side, slightly forward.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0055",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: open black umbrella raised in striped sleeve; natural",
   "instruction": "The person on the left holds an open black umbrella in their right hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0056",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: yellow bottle raised; flat blue map oval behind the hand",
   "instruction": "The person on the far left holds a yellow glass bottle in their right hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0057",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "unchanged",
+  "notes": "claude first pass: arm already raised in source; output arm flat blue with red line drawing on it; two bottles (one floating) and grey patch at hand",
   "instruction": "The person on the left holds a brown glass bottle in their right hand, with the arm raised straight up.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0058",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "unchanged",
+  "notes": "claude first pass: arm already raised in source; output arm is a flat blue baton-like shape with red cap, mug on top; a skin hand grips the shape from the side (possible anatomy)",
   "instruction": "The person in the middle holds a blue mug in their right hand, with the arm raised straight up.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0059",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "anatomy",
+  "limb": "other",
+  "notes": "claude first pass: disembodied hand floating on a flat blue map disc; candle floats separately, not held; target arm not drawn",
   "instruction": "The second person from the right holds a tall lit white candle in their left hand, with the arm held out forward.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0060",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "unchanged",
+  "notes": "claude first pass: original waving arm unchanged; umbrella floats above, not held; flat red/blue map shape under the umbrella",
   "instruction": "The person in the middle holds an open grey umbrella in their right hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0061",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "unchanged",
+  "notes": "claude first pass: arm already raised in source; grey balloon held; flat blue dot and grey halo shape around the hand",
   "instruction": "The person on the right holds a round grey balloon on a string in their left hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0062",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "unchanged",
+  "notes": "claude first pass: original waving arm unchanged; umbrella floats above, gripped by a flat blue hand shape with a red map blob",
   "instruction": "The person in the middle holds an open grey umbrella in their right hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0063",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: brown book held forward but covered by flat blue panel; flat red patch on upper arm; white halo and ghost of old arm",
   "instruction": "The person on the right holds a closed brown book in their right hand, with the arm held out forward.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0064",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: microphone held forward naturally; flat blue blob on upper arm and red square on mic handle",
   "instruction": "The second person from the left holds a black handheld microphone in their right hand, with the arm held out forward.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0065",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "wrong_owner",
+  "limb": "other",
+  "notes": "claude first pass: a new bearded man is drawn holding the red bottle up; target's raised arm replaced by flat blue/red map shape and white blob",
   "instruction": "The person on the right holds a red glass bottle in their right hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0066",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "claude first pass: umbrella raised correctly, but a hand-less striped sleeve still hangs at the old arm position (third arm); shaded, not flat map colour",
   "instruction": "The person on the left holds an open black umbrella in their right hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0067",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: purple umbrella raised in striped sleeve; slight pale halo beside the arm (minor)",
   "instruction": "The second person from the left holds an open purple umbrella in their left hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0068",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "unchanged",
+  "notes": "claude first pass: arm already raised in source; blue mug placed in hand cleanly",
   "instruction": "The person in the middle holds a blue mug in their right hand, with the arm raised straight up.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0069",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "wrong_owner",
+  "limb": "moved",
+  "notes": "claude first pass: mug held up to the face by an arm in the striped sleeve of the second person, not the far-left person in the blue shirt; no paint",
   "instruction": "The person on the far left holds a green mug in their left hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0070",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: microphone raised up to the side; natural",
   "instruction": "The person in the middle holds a black handheld microphone in their left hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0071",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "no_object",
+  "limb": "moved",
+  "notes": "claude first pass: no purple mug, only a tiny purple handle-like scrap in a floating hand; large flat light-blue blob, red/blue ring shape and white halo",
   "instruction": "The person on the left holds a purple mug in their right hand, with the arm held out forward.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0072",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: microphone raised straight up; natural",
   "instruction": "The person on the right holds a black handheld microphone in their right hand, with the arm raised straight up.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0073",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: brown book (plain board, cardboard-like) held forward; natural arm",
   "instruction": "The person on the right holds a closed brown book in their right hand, with the arm held out forward.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0074",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: purple umbrella raised in striped sleeve; faint ghost umbrella shadow behind (minor)",
   "instruction": "The second person from the left holds an open purple umbrella in their left hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0075",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: candle held forward naturally; flat red map band on forearm and red shape behind the hand",
   "instruction": "The person in the middle holds a tall lit white candle in their left hand, with the arm held out forward.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0076",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "no_object",
+  "limb": "moved",
+  "notes": "claude first pass: raised arm is a flat light-blue strip with red block at the old hand; only a tiny white blob in the fist, no bottle",
   "instruction": "The person in the middle holds a white glass bottle in their right hand, with the arm raised straight up.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0077",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: red ball held bent in front of chest in striped sleeve; flat blue blob over hip/old arm and blue patch at shoulder",
   "instruction": "The second person from the right holds a red ball in their right hand, with the arm bent in front of the chest.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0078",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "unchanged",
+  "notes": "claude first pass: arm already raised in source; brown bottle held; forearm flat bright blue and grey halo around hand",
   "instruction": "The person on the left holds a brown glass bottle in their right hand, with the arm raised straight up.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0079",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "identity",
+  "limb": "moved",
+  "notes": "claude first pass: candle held forward from the jacket person's shoulder, but the sleeve is blue (matches the neighbour's shirt), not the green jacket; shaded, not flat paint; owner/identity uncertain",
   "instruction": "The second person from the right holds a tall lit white candle in their left hand, with the arm held out forward.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0080",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: arm raised straight up naturally; object reads as a blue glass jar rather than a bottle",
   "instruction": "The person on the left holds a blue glass bottle in their right hand, with the arm raised straight up.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0081",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "wrong_pose",
+  "limb": "moved",
+  "notes": "claude first pass: far-left person's blue sleeve reaches across and holds a green jug-like mug in front of the neighbour's face, not raised up to the side; no paint",
   "instruction": "The person on the far left holds a green mug in their left hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0082",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: purple mug held forward naturally; flat red map wedge behind the mug",
   "instruction": "The person on the left holds a purple mug in their right hand, with the arm held out forward.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0083",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: raised arm partly jacket, partly flat blue; large flat red map blob hangs at old arm; umbrella at top drawn closed/inverted",
   "instruction": "The person in the middle holds an open brown umbrella in their left hand, with the arm raised straight up.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0084",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: arm raised in striped sleeve holding a pole; canopy is a huge flat untextured purple disc, not a black umbrella; paint call uncertain (flat fill, not typical map colour)",
   "instruction": "The person on the left holds an open black umbrella in their right hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0085",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "anatomy",
+  "limb": "moved",
+  "notes": "claude first pass: raised limb is leg-like (bent knee shape) holding the yellow bottle, over large flat blue/red map shapes covering the torso",
   "instruction": "The person on the far left holds a yellow glass bottle in their right hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0086",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: raised arm is a flat white/red map shape with white cloud halo; hand and mic only at the top",
   "instruction": "The person in the middle holds a black handheld microphone in their left hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0087",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: candle held forward; upper arm flat red/blue map with grey halo at shoulder",
   "instruction": "The second person from the left holds a tall lit white candle in their right hand, with the arm held out forward.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0088",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "added",
+  "notes": "claude first pass: original suit arm still extended; red ball held by a translucent flat blue map arm with pale halo (paint arm added; possible anatomy)",
   "instruction": "The second person from the left holds a red ball in their left hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0089",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "unchanged",
+  "notes": "claude first pass: arm already raised in source; brown bottle held; forearm flat bright blue with pink/red edges and grey halo",
   "instruction": "The person on the left holds a brown glass bottle in their right hand, with the arm raised straight up.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0090",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: umbrella raised in striped sleeve, natural; faint grey haze near elbow (minor)",
   "instruction": "The person on the right holds an open black umbrella in their left hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0091",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "unchanged",
+  "notes": "claude first pass: arm already raised in source; white book placed in hand cleanly",
   "instruction": "The person on the far right holds a closed white book in their left hand, with the arm raised straight up.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0092",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: arm is a flat light-blue map shape with red block below; umbrella at top with pale disc halo and gibberish text",
   "instruction": "The second person from the left holds an open purple umbrella in their left hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0093",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "unchanged",
+  "notes": "claude first pass: arm already raised in source; white book in hand; flat red block and blue-grey disc halo behind it",
   "instruction": "The person on the far right holds a closed white book in their left hand, with the arm raised straight up.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0094",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: purple balloon raised on a string; natural arm",
   "instruction": "The second person from the left holds a round purple balloon on a string in their right hand, with the arm raised straight up.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0095",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: arm raised straight up naturally; blue bottle held sideways (short, reads as a can/bottle)",
   "instruction": "The person on the left holds a blue glass bottle in their right hand, with the arm raised straight up.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0096",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: white bottle held up; raised arm flat bright blue with grey halo outline",
   "instruction": "The person in the middle holds a white glass bottle in their right hand, with the arm raised straight up.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0097",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "wrong_owner",
+  "limb": "moved",
+  "notes": "claude first pass: mug raised by an arm in the striped sleeve of the front long-haired person, not the middle person in blue; flat red map blob below",
   "instruction": "The person in the middle holds a brown mug in their left hand, with the arm raised straight up.",
-  "paint": null
+  "paint": true
  },
  {
   "panel": "s3_0098",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "claude first pass: red glass bottle raised in right hand; natural",
   "instruction": "The person on the right holds a red glass bottle in their right hand, with the arm raised up to the side.",
-  "paint": null
+  "paint": false
  },
  {
   "panel": "s3_0099",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "wrong_pose",
+  "limb": "moved",
+  "notes": "claude first pass: brown book held with arm angled down, not out forward; a second identical book floats in the air",
   "instruction": "The person on the right holds a closed brown book in their right hand, with the arm held out forward.",
-  "paint": null
+  "paint": false
  }
 ]
