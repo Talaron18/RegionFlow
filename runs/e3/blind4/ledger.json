@@ -9,7 +9,7 @@
  },
  {
   "panel": "s4_0001",
-  "verdict": "residue",
+  "verdict": "anatomy",
   "limb": "moved",
   "notes": "claude first pass: flat blue/grey/red map shape for the arm, white patch over the next face; mug on top",
   "instruction": "The person in the middle holds a brown mug in their left hand, with the arm raised straight up.",
@@ -97,7 +97,7 @@
  },
  {
   "panel": "s4_0012",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "unchanged",
   "notes": "claude first pass: arm already up; red bottle held",
   "instruction": "The person on the right holds a red glass bottle in their right hand, with the arm raised up to the side.",
@@ -553,7 +553,7 @@
  },
  {
   "panel": "s4_0069",
-  "verdict": "clean",
+  "verdict": "anatomy",
   "limb": "moved",
   "notes": "claude first pass: right arm straight up holding purple balloon string; original arm gone",
   "instruction": "The second person from the left holds a round purple balloon on a string in their right hand, with the arm raised straight up.",
@@ -569,7 +569,7 @@
  },
  {
   "panel": "s4_0071",
-  "verdict": "degraded",
+  "verdict": "clean",
   "limb": "moved",
   "notes": "claude first pass: striped arm raised to the side holding a pole; canopy a flat dark-purple disc, not a black umbrella",
   "instruction": "The person on the left holds an open black umbrella in their right hand, with the arm raised up to the side.",
@@ -577,7 +577,7 @@
  },
  {
   "panel": "s4_0072",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "claude first pass: bare arm raised to the side holding black mic; original arm gone",
   "instruction": "The person in the middle holds a black handheld microphone in their left hand, with the arm raised up to the side.",
@@ -713,9 +713,9 @@
  },
  {
   "panel": "s4_0089",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "claude first pass: striped sleeve raised to the side holding open purple umbrella; original arm gone",
+  "notes": "weird shadow",
   "instruction": "The second person from the left holds an open purple umbrella in their left hand, with the arm raised up to the side.",
   "paint": false
  },
@@ -769,8 +769,8 @@
  },
  {
   "panel": "s4_0096",
-  "verdict": "residue",
-  "limb": "moved",
+  "verdict": "anatomy",
+  "limb": "added",
   "notes": "claude first pass: arm up holding brown mug, but flat blue/red map shapes down over the front woman's shirt",
   "instruction": "The person in the middle holds a brown mug in their left hand, with the arm raised straight up.",
   "paint": true
@@ -778,7 +778,7 @@
  {
   "panel": "s4_0097",
   "verdict": "residue",
-  "limb": "moved",
+  "limb": "added",
   "notes": "claude first pass: arm up holding white bottle, drawn as a flat blue streak with grey halo",
   "instruction": "The person in the middle holds a white glass bottle in their right hand, with the arm raised straight up.",
   "paint": true
