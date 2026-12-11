@@ -94,6 +94,12 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       - Q2 broken: edit-right 0 vs 7, b=7 c=0. Its paint rose to 29/30.
       Truth 8/10. The user changed 11/100 first-pass calls (no paint call). Not killed; any follow-up is the
       user's call and needs its own kill criterion.
+- [ ] **E3q2** (2026-12-11, the user; rule written before any image): sitting 4 = F re-judged, QT (Q2 with the
+      text kept: `isotext`), QE (source / map queries cannot read text or output: `refs`). Per arm vs F: broken >
+      less paint > more paint > no change; PASS if either is less paint. Sitting 4 is the last mask variant
+      whatever the label. Rule and commands in MODERN_BASE_EVAL "E3q2 / E3q-n". Code self-tested (CPU).
+- [ ] **E3q-n** (after E3q2): Q vs F on 60 new cases (`scenes_n`, `cases_n.json`), ruled on the new pairs
+      alone (no pooling). No drop = KILL: the source ↔ map line ends. Power ≈ 0.83 only if Q never adds paint.
 - [x] **E4** coarse editor, text side, target given (2026-12-08; Claude judged, user checked half
       and set the rules): **passes** — Sonnet 67/70, Qwen3.8-27B 56/70 (at the line), Qwen2.5-VL-7B
       31/70 (fails); DeepSeek 63/70 (post hoc). Click-based placement subset dropped → E4j.

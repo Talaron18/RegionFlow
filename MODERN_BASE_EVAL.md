@@ -3857,3 +3857,145 @@ block, so neither PASS nor KILL.
 source ↔ map mixing idea at a large effect size. It says nothing about identity references (the Tokai Teio
 case), gpt-image, Qwen or the LoRA. Under the rule the line is not killed. Whether to continue is the user's call;
 any follow-up needs its own kill criterion first.
+
+## E3q2 / E3q-n — two follow-ups to E3q (rules written 2026-12-11, before any QT, QE or new-case image)
+
+**Why (the user, 2026-12-11).** E3q was inconclusive. Q (direct cut) dropped paint on 4 cases with no rise
+(below the bar), and Q2 broke. Q2 differs from Q in two ways at once: it closes the two-hop path into the
+source, and it stops the references reading the text and the output. Two follow-ups, run in this order:
+1. **E3q2** (sitting 4): Q2 with the text kept (QT), plus a new arm from the user (QE).
+2. **E3q-n** (sitting 5): Q vs F again on 60 new cases, the last test of the direct path.
+
+### E3q2 — arms (sitting 4)
+
+Blocked (query group → key group) cells. t = text, o = output, s = source, m = map. Masks from
+`bench/e3q_attn.build_mask`; figure: `docs/figures/e3q_arms.svg`.
+
+| arm | mode | blocked | count | what still reaches the source from the map |
+|---|---|---|---|---|
+| F | `open` | none | 0 | direct |
+| Q (E3q) | `cut` | s→m, m→s | 2 | two hops (via text or output) |
+| Q2 (E3q) | `iso` | s→t, s→o, s→m, m→t, m→o, m→s | 6 | nothing |
+| **QT** | `isotext` | s→o, s→m, m→o, m→s | 4 | two hops via the text only |
+| **QE** | `refs` | s→t, s→o, m→t, m→o | 4 | direct (source ↔ map open) |
+
+- **QT = "Q2 with text first"**: Q2 with the references' text reads given back. If Q2 broke because the
+  references lost the prompt, QT should not break.
+- **QE = the user's arm**: the source and map queries cannot read text or output. The circled block stays
+  open. QE and Q are disjoint and together make Q2 (QE ∪ Q = Q2).
+- QT ∪ QE = Q2 too; they share the two references → output cells.
+- The output and text queries read everything in every arm. Outside R, pixels are still pasted back.
+- Settings, window, prompt and oracle map exactly as arm O / F (the script refuses otherwise).
+
+**CPU self-test** (`python bench/e3q_attn.py --self-test`, diffusers 0.43.0, also 0.40.0 code path),
+for each mode:
+- the exact blocked cells (and QT ∪ QE = Q2, Q ∪ QE = Q2 disjoint);
+- after block 0: QT keeps source and map independent; QE does not (they read each other);
+- by the end of the pass: map content reaches the source in QT (two hops via the text) and in QE (directly),
+  and never in Q2;
+- the map still reaches the output in every mode; the open wrapper equals stock; stock leaks in block 0.
+
+### E3q2 — rule (`reading_q2`, self-tested)
+
+**F is re-judged in sitting 4** and the rule uses sitting 4's F calls, so each comparison is within one sitting.
+F's images were seen in sitting 3, so blindness here is to the arm only, not to the image. Report only:
+F's paint agreement sitting 3 vs 4 (a note if under 24/30).
+
+Per arm X in (QT, QE), paired with F, the first that applies (same bar as E3q: b − c ≥ 4 and McNemar
+p ≤ 0.05; paint = the `paint` field):
+1. **broken**: F beats X on edit-right, or X's `no_object` + `degraded` is ≥ 6 above F's;
+2. **less paint**: F beats X on paint;
+3. **more paint**: X beats F on paint (the reverse, same bar);
+4. **no change**.
+
+What each outcome means:
+
+| arm | less paint | more paint | broken | no change |
+|---|---|---|---|---|
+| QT | closing source ↔ map and the references' reads of the output, text kept, reduces paint. Does **not** single out the circled block from the output cells | the shared ref → output cut raises paint, as in Q2 | Q2's break is not only the lost text | text back removes Q2's break and paint rise; paint does not drop |
+| QE | paint comes through the references' outside reads (text, output), not the circled block | the outside cut, not the circled block, caused Q2's rise | the outside cut, not the circled block, caused Q2's break | the references' outside reads do not carry paint |
+
+Labels:
+- **PASS** if either arm is "less paint".
+- **KILL (mask variants)** if neither is "less paint" and at least one is not broken.
+- **VOID** if both are broken.
+- **Whatever the label, sitting 4 is the last mask variant.** No further attention-mask arm is added after
+  it, and no per-layer or per-head sweep. Only E3q-n (registered below) follows.
+
+Notes (report only): judging strict if truth < 8/10; "little room" if F paint < 10/30; F stability as above.
+
+Power: as E3q (30 pairs; e.g. b = 6, c = 0 passes, b = 7, c = 1 does not). The "more paint" test has the
+same bar. Q2's rise (c = 10, b = 0) would clear it.
+
+### E3q-n — Q vs F on new cases (sitting 5)
+
+**Why.** Q's 4 drops with no rise are below the bar at 30 pairs. One more look, on new cases only.
+
+**Cases.**
+- 100 new renders: `e3_gen.py --out runs/e3/scenes_n --start 60 --n 100`, same seed and assets as before. Ids
+  e3_060…e3_159 never overlap the first 60.
+- `--freeze --cases cases_n.json` takes the first **60** ok scenes. It refuses if the folder holds any scene
+  from the first case list. If fewer than 60 are ok (36/60 were before), render more with `--start 160`.
+- The 6 unused ok scenes from the first 60 are **not** used: they were drawn under the first freeze, and
+  mixing folders gains little.
+- 10 truth panels, drawn with seed +5. The builder check (`e3_map.py --truth`, IoU ≥ 0.98) gates the run, as
+  in E3r.
+
+**Arms.** F and Q only, as in E3q (same settings and wrapper). Sitting 5: 60 + 60 + 10 = 130 panels, ids
+`s5_NNNN`, shuffle seed +4.
+
+**Rule** (`reading_qn`, self-tested). Q vs F on the **60 new pairs alone**:
+1. **broken**: F beats Q on edit-right, or Q's `no_object` + `degraded` is ≥ 12 above F's (6 per 30, scaled);
+2. **PASS**: F beats Q on paint (b − c ≥ 4, p ≤ 0.05). The source ↔ map block contributes to the mixing in
+   zero-shot Klein;
+3. **KILL**: otherwise. The source ↔ map line ends: no more cases, arms or diagnostics.
+
+- **No pooling with sitting 3.** Adding cases after seeing an inconclusive result and ruling on the total is
+  optional stopping. The pooled 90 pairs are printed as a note only.
+- A broken Q here is read "inconclusive", and the line still ends (no third look).
+- Power, stated up front (simulated, 60 pairs): if Q drops paint on 4/30 cases and never adds it, P(PASS)
+  ≈ 0.83. With one reverse case per 30 it is ≈ 0.36; with 3 drops and 1 reverse per 30, ≈ 0.17. A KILL
+  is "no effect the size of sitting 3's best case", not "no effect".
+
+### How the two results read together
+
+| E3q2 | E3q-n | reading |
+|---|---|---|
+| any | KILL | the direct source ↔ map path is not shown to carry paint. The line ends. A QE / QT PASS then points at the references' outside reads, not the circled block |
+| KILL | PASS | the direct path carries some paint (a small effect: about 4 drops in 30). Closing more around the references adds nothing that survives. No more mask variants; whether to use the cut anywhere is the user's call |
+| PASS (QT) | PASS | the cut reduces paint, and closing the output path with the text kept does too. The circled block contributes |
+| PASS (QE) | PASS | both the circled block and the outside reads carry paint |
+
+Neither result says anything about the LoRA, identity references, gpt-image or Qwen (scope as E3q).
+
+### Judging (both sittings)
+
+- Rubric and paint field as sitting 3. Claude makes the blind first pass; the user checks it.
+- First-pass check from sitting 3: **look for a leftover original arm (a third arm) before calling
+  `clean`.**
+- Smoke first: `--generate --arm QT --limit 1`; report time per image and peak GPU memory (still not
+  reported for E3q).
+
+### Commands (user's machine)
+
+E3q2:
+```
+python bench/e3q_attn.py --self-test
+python bench/e3_editor.py --self-test
+python bench/e3_editor.py --generate --arm QT --limit 1      # smoke: time / memory, look at the image
+python bench/e3_editor.py --generate --arm QT
+python bench/e3_editor.py --generate --arm QE
+python bench/e3_editor.py --panels --sitting 4               # F (stored images), QT, QE + 10 truth = 100
+python bench/e3_editor.py --review-page --sitting 4          # after the first pass
+python bench/e3_editor.py --score --sitting 4
+```
+E3q-n (after sitting 4 is scored):
+```
+python bench/e3_gen.py --out runs/e3/scenes_n --start 60 --n 100 --assets pack --hdri-dir /data/scene
+python bench/e3_editor.py --freeze --cases cases_n.json --scenes runs/e3/scenes_n
+python bench/e3_map.py --scenes runs/e3/scenes_n --truth     # builder check: IoU >= 0.98 on the 60
+python bench/e3_editor.py --generate --arm F --cases cases_n.json
+python bench/e3_editor.py --generate --arm Q --cases cases_n.json
+python bench/e3_editor.py --panels --sitting 5               # 130 panels
+python bench/e3_editor.py --score --sitting 5
+```

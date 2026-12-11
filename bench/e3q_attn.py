@@ -14,6 +14,12 @@ This module swaps those processors for one that always passes a boolean mask (Tr
           still reach the source through two hops (source reads output / text, which read the map).
 - "iso":  each reference reads only its own tokens (the KV processor's pattern, per reference);
           source tokens' states then never depend on the map at all.
+E3q2 (MODERN_BASE_EVAL "E3q2", written after the E3q result, before any E3q2 image):
+- "isotext" (arm QT): as iso, but each reference also reads the text. Q2's six blocked cells minus the two
+          reference -> text cells. Map content still reaches the source in two hops through the text
+          (text reads the map, the source reads the text), so this is not "no path".
+- "refs"  (arm QE): the references read only the references (source and map read each other), not the
+          text or the output. Q2's six blocked cells minus Q's two (source <-> map).
 The mask is indexed from the END of the sequence ([... text | out | src | map]), with the
 per-image token count n taken from the double-block image stream (3n tokens), so it is right for
 any text length (cond and uncond passes).
@@ -25,7 +31,15 @@ from __future__ import annotations
 import argparse
 import sys
 
-MODES = ("open", "cut", "iso")
+MODES = ("open", "cut", "iso", "isotext", "refs")
+# blocked (query group, key group) cells per mode; groups t = text, o = output, s = source, m = map
+BLOCKED = {
+    "open": set(),
+    "cut": {("s", "m"), ("m", "s")},
+    "iso": {("s", "t"), ("s", "o"), ("s", "m"), ("m", "t"), ("m", "o"), ("m", "s")},
+    "isotext": {("s", "o"), ("s", "m"), ("m", "o"), ("m", "s")},
+    "refs": {("s", "t"), ("s", "o"), ("m", "t"), ("m", "o")},
+}
 DIFFUSERS_READ = ("0.40.0", "0.43.0")   # versions whose source this was checked against (layout and processors)
 
 
@@ -41,15 +55,10 @@ def build_mask(L, n, mode, device=None):
     if n <= 0 or L <= 3 * n:
         raise ValueError(f"bad layout: L={L}, n={n}")
     m = torch.ones(L, L, dtype=torch.bool, device=device)
-    s0, m0 = L - 2 * n, L - n          # source = [s0, m0), map = [m0, L)
-    if mode == "cut":
-        m[s0:m0, m0:] = False
-        m[m0:, s0:m0] = False
-    elif mode == "iso":
-        m[s0:m0, :] = False
-        m[s0:m0, s0:m0] = True
-        m[m0:, :] = False
-        m[m0:, m0:] = True
+    o0, s0, m0 = L - 3 * n, L - 2 * n, L - n          # text = [0, o0), out = [o0, s0), source = [s0, m0), map = [m0, L)
+    span = {"t": (0, o0), "o": (o0, s0), "s": (s0, m0), "m": (m0, L)}
+    for q, k in BLOCKED[mode]:
+        m[span[q][0]:span[q][1], span[k][0]:span[k][1]] = False
     return m[None, None]
 
 
@@ -179,15 +188,30 @@ def self_test():
         if not ok:
             fails.append(name)
 
-    # mask layout
-    m = build_mask(3 * 4 + 5, 4, "cut")[0, 0]
-    check("cut mask: src x map and map x src blocked, all else open",
-          (~m).sum().item() == 2 * 16 and not m[9:13, 13:].any() and not m[13:, 9:13].any())
-    m = build_mask(3 * 4 + 5, 4, "iso")[0, 0]
-    check("iso mask: src rows read only src, map rows only map; text/out rows read all",
-          m[:9].all().item() and m[9:13].sum().item() == 16 and m[13:].sum().item() == 16
-          and m[9:13, 9:13].all().item() and m[13:, 13:].all().item())
+    # mask layout: exactly the BLOCKED cells are False, for every mode (text 5, n 4)
+    L, n4 = 3 * 4 + 5, 4
+    span = {"t": (0, 5), "o": (5, 9), "s": (9, 13), "m": (13, 17)}
+    for mode in MODES:
+        m = build_mask(L, n4, mode)[0, 0]
+        ok = True
+        for q in "tosm":
+            for k in "tosm":
+                blk = m[span[q][0]:span[q][1], span[k][0]:span[k][1]]
+                want_blocked = (q, k) in BLOCKED[mode]
+                ok &= bool((~blk).all()) if want_blocked else bool(blk.all())
+        check(f"{mode} mask: exactly {sorted(BLOCKED[mode])} blocked", ok)
+    check("isotext + refs block exactly iso's cells, sharing only the two ref -> output cells",
+          BLOCKED["isotext"] | BLOCKED["refs"] == BLOCKED["iso"]
+          and BLOCKED["isotext"] & BLOCKED["refs"] == {("s", "o"), ("m", "o")})
+    check("cut + refs = iso, disjoint", BLOCKED["cut"] | BLOCKED["refs"] == BLOCKED["iso"]
+          and not BLOCKED["cut"] & BLOCKED["refs"])
 
+    # expected behaviour per mode: (source after block 0 independent of the map,
+    #   map after block 0 independent of the source, map reaches the source by the end of the pass)
+    EXPECT = {"cut": (True, True, True),       # two hops through output / text
+              "iso": (True, True, False),      # no path at all
+              "isotext": (True, True, True),   # two hops through the text
+              "refs": (False, False, True)}    # direct: source and map read each other
     for n_txt in (5, 9):                                      # cond / uncond text lengths differ
         x, txt, ii, ti, n = _inputs(n_txt)
         stock, _ = _run(base, x, txt, ii, ti)
@@ -202,22 +226,21 @@ def self_test():
         x2[:, 2 * n:] += 3 * torch.randn_like(x2[:, 2 * n:])  # perturb the map only
         x3 = x.clone()
         x3[:, n:2 * n] += 3 * torch.randn_like(x3[:, n:2 * n])  # perturb the source only
-        for mode in ("cut", "iso"):
+        for mode, (src_b0, map_b0, reach) in EXPECT.items():
             a, a0 = _run(mods[mode], x, txt, ii, ti, hook_first=True)
             b, b0 = _run(mods[mode], x2, txt, ii, ti, hook_first=True)
             c, c0 = _run(mods[mode], x3, txt, ii, ti, hook_first=True)
-            check(f"[txt {n_txt}] {mode}: map change leaves source unchanged after block 0",
-                  torch.allclose(a0[:, n:2 * n], b0[:, n:2 * n], atol=1e-6))
-            check(f"[txt {n_txt}] {mode}: source change leaves map unchanged after block 0",
-                  torch.allclose(a0[:, 2 * n:], c0[:, 2 * n:], atol=1e-6))
+            same = torch.allclose(a0[:, n:2 * n], b0[:, n:2 * n], atol=1e-6)
+            check(f"[txt {n_txt}] {mode}: map change {'leaves source unchanged' if src_b0 else 'reaches the source'} "
+                  f"after block 0", same == src_b0)
+            same = torch.allclose(a0[:, 2 * n:], c0[:, 2 * n:], atol=1e-6)
+            check(f"[txt {n_txt}] {mode}: source change {'leaves map unchanged' if map_b0 else 'reaches the map'} "
+                  f"after block 0", same == map_b0)
             check(f"[txt {n_txt}] {mode}: map change still reaches the output tokens",
                   not torch.allclose(a[:, :n], b[:, :n], atol=1e-4))
             src_final_same = torch.allclose(a[:, n:2 * n], b[:, n:2 * n], atol=1e-6)
-            if mode == "iso":
-                check(f"[txt {n_txt}] iso: map change leaves source unchanged after the full pass", src_final_same)
-            else:
-                check(f"[txt {n_txt}] cut: map change DOES reach the source by the end (two hops; the stated limit)",
-                      not src_final_same)
+            check(f"[txt {n_txt}] {mode}: map change {'DOES' if reach else 'does NOT'} reach the source by the end",
+                  (not src_final_same) == reach)
         # stock, for contrast: the map reaches the source in the very first block
         _, s0 = _run(base, x, txt, ii, ti, hook_first=True)
         _, s1 = _run(base, x2, txt, ii, ti, hook_first=True)

@@ -25,6 +25,13 @@ plus the GPU generation step. Order:
     python bench/e3_editor.py --generate --arm OL --lora <E1b LoRA dir>
     python bench/e3_editor.py --panels --sitting 2
     python bench/e3_editor.py --score --sitting 2
+    # 5. E3q (sitting 3: F, Q, Q2), E3q2 (sitting 4: F re-judged, QT, QE) and E3q-n (sitting 5: F, Q on
+    #    60 new cases, runs/e3/cases_n.json): MODERN_BASE_EVAL "E3q", "E3q2 / E3q-n"
+    python bench/e3_editor.py --generate --arm QT && python bench/e3_editor.py --generate --arm QE
+    python bench/e3_editor.py --panels --sitting 4 && python bench/e3_editor.py --score --sitting 4
+    python bench/e3_editor.py --freeze --cases cases_n.json --scenes runs/e3/scenes_n
+    python bench/e3_editor.py --generate --arm F --cases cases_n.json   # then --arm Q
+    python bench/e3_editor.py --panels --sitting 5 && python bench/e3_editor.py --score --sitting 5
     python bench/e3_editor.py --self-test
 
 Arms: P = LLM plan -> builder R + map -> E1b-zero inpaint; O = the rendered after arm through the
@@ -63,12 +70,21 @@ OBJECT_KINDS = ("ball", "balloon", "book", "bottle", "candle", "flag", "micropho
 ARMS = ("P", "O", "klein", "qwen", "PL")      # sitting 1; PL: amendment 2026-12-09, before any PL image
 ARMS2 = ("OL", "PL")                          # sitting 2; OL: amendment 3 2026-12-09, before any OL image
 ARMS3 = ("F", "Q", "Q2")                      # sitting 3; E3q (MODERN_BASE_EVAL "E3q"), before any E3q image
-ATTN_MODE = {"F": "open", "Q": "cut", "Q2": "iso"}   # bench/e3q_attn.py; all three through the same wrapper
+ARMS4 = ("F", "QT", "QE")                     # sitting 4; E3q2 (MODERN_BASE_EVAL "E3q2"), before any QT / QE image
+ARMS5 = ("F", "Q")                            # sitting 5; E3q-n: 60 new cases (cases_n.json), before any of their images
+SITTING_ARMS = {1: ARMS, 2: ARMS2, 3: ARMS3, 4: ARMS4, 5: ARMS5}
+SITTING_CASES = {5: "cases_n.json"}           # every other sitting: cases.json
+PAINT_SITTINGS = (3, 4, 5)                    # E3q amendment 1: a separate true/false `paint` call on every panel
+ATTN_MODE = {"F": "open", "Q": "cut", "Q2": "iso",          # bench/e3q_attn.py; all through the same wrapper
+             "QT": "isotext", "QE": "refs"}                 # E3q2: Q2 with the text kept; refs read only refs
+ATTN_ARMS = tuple(ATTN_MODE)
 STOCK_RERUN = "Os"                            # arm O re-generated with stock processors: reproduction check, not judged
-GEN_ARMS = ARMS + ("OL",) + ARMS3 + (STOCK_RERUN,)
-MAP_ARMS, LORA_ARMS = ("P", "O", "PL", "OL") + ARMS3 + (STOCK_RERUN,), ("PL", "OL")
-ORACLE_ARMS = ("O", "OL") + ARMS3 + (STOCK_RERUN,)   # use the oracle map / R
-BREAK_DELTA = 6            # E3q: no_object + degraded up by >= 6 vs F = the cut breaks the model
+GEN_ARMS = ARMS + ("OL",) + ATTN_ARMS + (STOCK_RERUN,)
+MAP_ARMS, LORA_ARMS = ("P", "O", "PL", "OL") + ATTN_ARMS + (STOCK_RERUN,), ("PL", "OL")
+ORACLE_ARMS = ("O", "OL") + ATTN_ARMS + (STOCK_RERUN,)   # use the oracle map / R
+BREAK_DELTA = 6            # E3q: no_object + degraded up by >= 6 vs F = the cut breaks the model (per 30 cases)
+N_CASES_N = 60             # E3q-n: new cases, scenes e3_060 on (fresh --start), none seen by any arm
+F_AGREE = 24               # E3q2: F's paint call in sitting 4 should match sitting 3 on >= 24/30 (note only)
 # rubric: E1's, plus `wrong_pose` (the instructed hand / arm pose not followed) after wrong_owner
 VERDICTS = ("no_object", "wrong_owner", "wrong_pose", "anatomy", "residue", "identity", "off_target",
             "degraded", "clean")
@@ -110,10 +126,14 @@ def read_jsonl(p):
     return [json.loads(ln) for ln in p.read_text().splitlines() if ln.strip()] if p.exists() else []
 
 
-def load_cases(scenes=None):
-    """The frozen 30 (runs/e3/cases.json), each with its scene.json and folder."""
-    root = Path(scenes or SCENES)
-    ids = json.loads((OUT / "cases.json").read_text())["ids"]
+def load_cases(scenes=None, cases="cases.json"):
+    """A frozen case list (runs/e3/cases.json: the 30; cases_n.json: E3q-n's 60), each with its scene.json
+    and folder. The scenes folder is the one stored in the case file, else --scenes, else runs/e3/scenes."""
+    cf = json.loads((OUT / cases).read_text())
+    root = Path(cf.get("scenes") or scenes or SCENES)
+    if not root.is_absolute():
+        root = ROOT / root
+    ids = cf["ids"]
     out = []
     for i in ids:
         s = json.loads((root / i / "scene.json").read_text())
@@ -283,17 +303,27 @@ def cmd_freeze(a):
     man = sorted({r["n"]: r for r in read_jsonl(root / "manifest.jsonl")}.values(),   # last record per scene
                  key=lambda r: r["n"])
     ok = [r["id"] for r in man if r.get("ok")]
-    if len(ok) < N_CASES:
-        raise SystemExit(f"only {len(ok)} ok scenes of {len(man)}; generate more first")
-    if (OUT / "cases.json").exists():
-        raise SystemExit("runs/e3/cases.json exists; the case list is frozen")
+    extra = {}
+    if a.cases == "cases.json":
+        n_want, seed = N_CASES, SHUFFLE_SEED
+    else:                                  # E3q-n: new scenes only, none in the first case list
+        n_want, seed = N_CASES_N, SHUFFLE_SEED + 5
+        old = json.loads((OUT / "cases.json").read_text())
+        seen = set(old["ids"]) | {r[0] for r in old.get("not_ok", [])}
+        if seen & {r["id"] for r in man}:
+            raise SystemExit(f"{root} holds scenes from the first case list; E3q-n renders new ones (fresh --start)")
+        extra = {"scenes": str(root.resolve().relative_to(ROOT)) if root.resolve().is_relative_to(ROOT) else str(root)}
+    if len(ok) < n_want:
+        raise SystemExit(f"only {len(ok)} ok scenes of {len(man)}; need {n_want}: generate more first")
+    if (OUT / a.cases).exists():
+        raise SystemExit(f"runs/e3/{a.cases} exists; the case list is frozen")
     OUT.mkdir(parents=True, exist_ok=True)
-    ids = ok[:N_CASES]
-    truth = sorted(random.Random(SHUFFLE_SEED).sample(ids, N_TRUTH))
-    (OUT / "cases.json").write_text(json.dumps({"ids": ids, "truth_ids": truth, "of": len(man),
-                                                "not_ok": [(r["id"], {k: v for k, v in r.get("checks", {}).items() if not v}
-                                                            or r.get("error")) for r in man if not r.get("ok")]}, indent=1))
-    print(f"frozen {len(ids)} of {len(man)} generated ({len(ok)} ok); truth panels for {truth}")
+    ids = ok[:n_want]
+    truth = sorted(random.Random(seed).sample(ids, N_TRUTH))
+    (OUT / a.cases).write_text(json.dumps({"ids": ids, "truth_ids": truth, "of": len(man), **extra,
+                                           "not_ok": [(r["id"], {k: v for k, v in r.get("checks", {}).items() if not v}
+                                                       or r.get("error")) for r in man if not r.get("ok")]}, indent=1))
+    print(f"frozen {len(ids)} of {len(man)} generated ({len(ok)} ok) -> {a.cases}; truth panels for {truth}")
 
 
 def cmd_dump(a):
@@ -373,7 +403,7 @@ def no_edit_reason(d: Path, mtag):
 def cmd_generate(a):
     from PIL import Image  # noqa: PLC0415
     import e1_inpaint as E1  # noqa: PLC0415
-    cs = load_cases(a.scenes)[:a.limit or None]
+    cs = load_cases(a.scenes, a.cases)[:a.limit or None]
     (OUT / "out").mkdir(parents=True, exist_ok=True)
     log = (OUT / "generate.jsonl").open("a")
     me = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
@@ -393,7 +423,7 @@ def cmd_generate(a):
                         if k != "lora" and pl and pl[0].get(k) != s.get(k)}
                 if not pl or diff:
                     raise SystemExit(f"OL settings must match PL's: {diff or 'no PL record'}")
-        if a.arm in ARMS3 + (STOCK_RERUN,):    # E3q: arm O's settings exactly; the attention routing is the only change
+        if a.arm in ATTN_ARMS + (STOCK_RERUN,):    # E3q: arm O's settings exactly; the attention routing is the only change
             import diffusers  # noqa: PLC0415
             import torch  # noqa: PLC0415
             o = [r["settings"] for r in read_jsonl(OUT / "generate.jsonl") if r.get("arm") == "O" and "settings" in r]
@@ -461,9 +491,10 @@ def sitting_dir(n):
 def cmd_panels(a):
     from PIL import Image  # noqa: PLC0415
     from attach_audit import panel  # noqa: PLC0415
-    cs = {c["id"]: c for c in load_cases(a.scenes)}
-    truth_ids = json.loads((OUT / "cases.json").read_text())["truth_ids"]
-    arms = {1: ARMS, 2: ARMS2, 3: ARMS3}[a.sitting]
+    cases = SITTING_CASES.get(a.sitting, "cases.json")
+    cs = {c["id"]: c for c in load_cases(a.scenes, cases)}
+    truth_ids = json.loads((OUT / cases).read_text())["truth_ids"]
+    arms = SITTING_ARMS[a.sitting]
     items = [(cid, arm, out_path(cid, arm)) for cid in cs for arm in arms]
     items += [(cid, "truth", Path(cs[cid]["_dir"]) / "target.png") for cid in truth_ids]
     miss = [str(p) for _, _, p in items if not p.exists()]
@@ -480,7 +511,7 @@ def cmd_panels(a):
         pid = f"panel_{n:04d}" if a.sitting == 1 else f"s{a.sitting}_{n:04d}"   # ids never repeat across sittings
         panel(Image.open(Path(c["_dir"]) / "source.png"), Image.open(p), None, c["instruction"]).save(d / f"{pid}.png")
         row = {"panel": pid, "verdict": None, "limb": None, "notes": "", "instruction": c["instruction"]}
-        if a.sitting == 3:              # E3q amendment 1: map paint judged on every panel, whatever the verdict
+        if a.sitting in PAINT_SITTINGS:  # E3q amendment 1: map paint judged on every panel, whatever the verdict
             row["paint"] = None
         ledger.append(row)
         key.append({"panel": pid, "id": cid, "arm": arm})
@@ -547,10 +578,10 @@ def load_sitting(n):
     key = json.loads((d / "key.json").read_text())
     bad = [k["panel"] for k in key if led[k["panel"]]["verdict"] not in VERDICTS
            or led[k["panel"]]["limb"] not in LIMBS
-           or (n == 3 and not isinstance(led[k["panel"]].get("paint"), bool))]
+           or (n in PAINT_SITTINGS and not isinstance(led[k["panel"]].get("paint"), bool))]
     if bad:
         raise SystemExit(f"sitting {n}: {len(bad)} panels without a valid verdict / limb"
-                         f"{' / paint (true|false)' if n == 3 else ''}, e.g. {bad[:5]}")
+                         f"{' / paint (true|false)' if n in PAINT_SITTINGS else ''}, e.g. {bad[:5]}")
     res = {}
     for k in key:
         x = led[k["panel"]]
@@ -642,6 +673,151 @@ def cmd_score3(a):
         print("  note:", n)
 
 
+def reading_q2(res_bc, er_bc, broke, truth_er, f_residue, f_agree):
+    """E3q2 rule (MODERN_BASE_EVAL.md "E3q2 / E3q-n"), fixed before any QT / QE image. Per arm X in (QT, QE),
+    against F as re-judged in the same sitting 4: res_bc[X] = (F paint and X not, X paint and F not);
+    er_bc[X] = (F edit-right and X not, X edit-right and F not); broke[X] = X's no_object + degraded minus F's.
+    Per arm: broken > less paint > more paint > no change. Whatever the label, sitting 4 is the last mask
+    variant: no further arm is added after it (only E3q-n, already registered, follows)."""
+    beats = lambda b, c: b - c >= BEAT_BC and J.mcnemar_p(b, c) <= BEAT_P      # noqa: E731
+    notes, per = [], {}
+    if truth_er is not None and truth_er < TRUTH_FLOOR:
+        notes.append(f"judging strict: the rendered truth is edit-right on only {truth_er}/{N_TRUTH}")
+    if f_residue < 10:
+        notes.append(f"F has only {f_residue}/30 paint here: little room to show a drop")
+    if f_agree is not None and f_agree < F_AGREE:
+        notes.append(f"F re-judged unstable: its paint call matches sitting 3 on only {f_agree}/30")
+    for x in ("QT", "QE"):
+        if x not in res_bc:
+            continue
+        if beats(*er_bc[x]) or broke[x] >= BREAK_DELTA:
+            per[x] = "broken"
+        elif beats(*res_bc[x]):
+            per[x] = "less paint"
+        elif beats(*res_bc[x][::-1]):
+            per[x] = "more paint"
+        else:
+            per[x] = "no change"
+    mean = {
+        ("QT", "less paint"): "closing source<->map and the references' reads of the output, with the text kept, "
+                              "reduces paint (this does not single out the circled block from the output cells)",
+        ("QT", "more paint"): "QT repeats Q2's paint rise with the text kept: the references' cut-off output reads "
+                              "(shared with Q2) raise paint",
+        ("QT", "broken"): "QT breaks with the text kept: Q2's break is not only the lost text reads",
+        ("QT", "no change"): "giving the references the text back removes Q2's break and its paint rise, and "
+                             "paint does not drop",
+        ("QE", "less paint"): "blocking the references' reads of text and output reduces paint with source<->map "
+                              "open: paint comes through the references' outside reads, not the circled block",
+        ("QE", "more paint"): "QE repeats Q2's paint rise: the outside cut (shared with Q2), not the circled "
+                              "block, caused it",
+        ("QE", "broken"): "QE repeats Q2's break: the outside cut (shared with Q2), not the circled block, caused it",
+        ("QE", "no change"): "the references' reads of text and output do not carry the paint",
+    }
+    for x, v in per.items():
+        notes.append(f"{x} {v}: {mean[(x, v)]}")
+    got = set(per.values())
+    if "less paint" in got:
+        xs = [x for x, v in per.items() if v == "less paint"]
+        r = f"PASS ({', '.join(xs)}): a mask variant reduces map paint in zero-shot Klein"
+    elif got and got != {"broken"}:
+        r = "KILL (mask variants): no mask variant reduces map paint; no further attention-mask arm is tried"
+    elif got:
+        r = "VOID: both arms broken; no further attention-mask arm is tried"
+    else:
+        r = "no arm judged"
+    return r, per, notes
+
+
+def reading_qn(res_bc, er_bc, broke, truth_er, n, pooled=None):
+    """E3q-n rule (MODERN_BASE_EVAL.md "E3q2 / E3q-n"), fixed before any E3q-n image: Q vs F on the n new
+    cases ALONE (sitting 5). Pooling with sitting 3 would be optional stopping: the pooled 90 is a note.
+    broken > less paint > no drop; `no drop` ends the source<->map line."""
+    beats = lambda b, c: b - c >= BEAT_BC and J.mcnemar_p(b, c) <= BEAT_P      # noqa: E731
+    notes = []
+    if truth_er is not None and truth_er < TRUTH_FLOOR:
+        notes.append(f"judging strict: the rendered truth is edit-right on only {truth_er}/{N_TRUTH}")
+    if pooled is not None:
+        b, c = pooled
+        notes.append(f"pooled with sitting 3 (note only, not ruled): paint b={b} c={c} p={J.mcnemar_p(b, c):.4f}")
+    if beats(*res_bc[::-1]):
+        notes.append("Q raises paint over F on the new cases")
+    if beats(*er_bc) or broke >= math.ceil(BREAK_DELTA * n / 30):
+        return "inconclusive: Q broken on the new cases (a broken arm says nothing about the block)", notes
+    if beats(*res_bc):
+        return ("PASS: cutting source<->map reduces map paint on new cases; the circled block contributes "
+                "to the mixing (zero-shot Klein)"), notes
+    return ("KILL: Q does not reduce map paint on new cases; the source<->map line ends here (no more cases, "
+            "no more arms)"), notes
+
+
+def paint_compare(res, ids, arms, base="F"):
+    """Per arm: paint / edit-right counts printed; b/c pairs against `base` for paint and edit-right."""
+    paint = {x: {i: res[(i, x)][2] for i in ids} for x in arms}
+    ok = {x: {i: res[(i, x)][0] for i in ids} for x in arms}
+    bad = {x: sum(res[(i, x)][1] in ("no_object", "degraded") for i in ids) for x in arms}
+    res_bc, er_bc, broke = {}, {}, {}
+    for x in arms:
+        print(f"{x:3s} paint {sum(paint[x].values()):2d}/{len(ids)}  edit-right {sum(ok[x].values()):2d}/{len(ids)}  "
+              f"{dict(Counter(res[(i, x)][1] for i in ids))}")
+        if x == base:
+            continue
+        res_bc[x] = (sum(paint[base][i] and not paint[x][i] for i in ids), sum(paint[x][i] and not paint[base][i] for i in ids))
+        er_bc[x] = (sum(ok[base][i] and not ok[x][i] for i in ids), sum(ok[x][i] and not ok[base][i] for i in ids))
+        broke[x] = bad[x] - bad[base]
+        print(f"    paint {base}->{x}: b={res_bc[x][0]} c={res_bc[x][1]} p={J.mcnemar_p(*res_bc[x]):.4f}; "
+              f"edit-right {base} vs {x}: b={er_bc[x][0]} c={er_bc[x][1]} p={J.mcnemar_p(*er_bc[x]):.4f}; "
+              f"no_object+degraded {bad[x]} vs {base} {bad[base]}")
+    return paint, res_bc, er_bc, broke
+
+
+def truth_of(res, ids):
+    t_ids = [i for i in ids if (i, "truth") in res]
+    t = sum(res[(i, "truth")][0] for i in t_ids) if t_ids else None
+    if t_ids:
+        print(f"truth edit-right {t}/{len(t_ids)}")
+    return t
+
+
+def cmd_score4(a):
+    """Sitting 4 (E3q2): F re-judged, QT, QE, plus 10 truth. F's sitting-4 calls are the ones ruled on."""
+    res = load_sitting(4)
+    ids = sorted({i for i, arm in res if arm != "truth"})
+    arms = [x for x in ARMS4 if all((i, x) in res for i in ids)]
+    paint, res_bc, er_bc, broke = paint_compare(res, ids, arms)
+    truth_er = truth_of(res, ids)
+    try:
+        r3 = load_sitting(3)
+        f_agree = sum(r3[(i, "F")][2] == paint["F"][i] for i in ids)
+        print(f"F paint: {sum(paint['F'].values())}/30 here, {sum(r3[(i, 'F')][2] for i in ids)}/30 in sitting 3, "
+              f"same call on {f_agree}/30 (F's images were seen in sitting 3: blind only to the arm)")
+    except (FileNotFoundError, SystemExit):
+        f_agree = None
+    r, per, notes = reading_q2(res_bc, er_bc, broke, truth_er, sum(paint["F"].values()), f_agree)
+    print("READING (E3q2):", r)
+    for n in notes:
+        print("  note:", n)
+
+
+def cmd_score5(a):
+    """Sitting 5 (E3q-n): F and Q on the 60 new cases, plus 10 truth; ruled on these cases alone."""
+    res = load_sitting(5)
+    ids = sorted({i for i, arm in res if arm != "truth"})
+    paint, res_bc, er_bc, broke = paint_compare(res, ids, ARMS5)
+    truth_er = truth_of(res, ids)
+    pooled = None
+    try:
+        r3 = load_sitting(3)
+        i3 = sorted({i for i, arm in r3 if arm != "truth"})
+        pooled = (res_bc["Q"][0] + sum(r3[(i, "F")][2] and not r3[(i, "Q")][2] for i in i3),
+                  res_bc["Q"][1] + sum(r3[(i, "Q")][2] and not r3[(i, "F")][2] for i in i3))
+    except (FileNotFoundError, SystemExit):
+        pass
+    r, notes = reading_qn(res_bc["Q"], er_bc["Q"], broke["Q"], truth_er, len(ids), pooled)
+    print("READING (E3q-n):", r)
+    for n in notes:
+        print("  note:", n)
+
+
 def cmd_reproduce(a):
     """E3q reproduction check (reported, not ruled): stored O vs stock re-run Os, Os vs F (kernel effect)."""
     from PIL import Image  # noqa: PLC0415
@@ -659,6 +835,10 @@ def cmd_reproduce(a):
 
 
 def cmd_score(a):
+    if a.sitting == 5:
+        return cmd_score5(a)
+    if a.sitting == 4:
+        return cmd_score4(a)
     if a.sitting == 3:
         return cmd_score3(a)
     if a.sitting == 2:
@@ -829,7 +1009,29 @@ def self_test():
             pass
     OUT = keep_out
     assert "little room" in rq({"Q": (3, 1)}, {"Q": (2, 2)}, {"Q": 0}, f=8)[2][0]
-    assert ATTN_MODE == {"F": "open", "Q": "cut", "Q2": "iso"} and set(ARMS3) <= set(ORACLE_ARMS)
+    assert ATTN_MODE == {"F": "open", "Q": "cut", "Q2": "iso", "QT": "isotext", "QE": "refs"}
+    assert set(ARMS3 + ARMS4 + ARMS5) <= set(ORACLE_ARMS) and set(ARMS3 + ARMS4 + ARMS5) <= set(GEN_ARMS)
+    import e3q_attn  # noqa: PLC0415
+    assert set(ATTN_MODE.values()) == set(e3q_attn.MODES)
+    # E3q2 reading table: broken > less paint > more paint > no change
+    r2 = lambda rb, eb, br, t=9, f=17, ag=27: reading_q2(rb, eb, br, t, f, ag)     # noqa: E731
+    z = {"QT": (2, 2), "QE": (2, 2)}
+    assert r2({"QT": (8, 1), "QE": (2, 2)}, z, {"QT": 0, "QE": 0})[0].startswith("PASS (QT)")
+    assert r2({"QT": (2, 2), "QE": (8, 0)}, z, {"QT": 0, "QE": 0})[0].startswith("PASS (QE)")
+    k = r2({"QT": (2, 2), "QE": (0, 9)}, z, {"QT": 0, "QE": 0})
+    assert k[0].startswith("KILL") and k[1] == {"QT": "no change", "QE": "more paint"}
+    assert any("outside cut" in n for n in k[2])
+    k = r2({"QT": (9, 0), "QE": (2, 2)}, {"QT": (7, 0), "QE": (2, 2)}, {"QT": 0, "QE": 6})
+    assert k[0].startswith("VOID") and k[1] == {"QT": "broken", "QE": "broken"}
+    assert r2({"QT": (3, 1), "QE": (2, 2)}, z, {"QT": 0, "QE": 0})[0].startswith("KILL")
+    assert "unstable" in r2({"QT": (3, 1)}, {"QT": (2, 2)}, {"QT": 0}, ag=20)[2][0]
+    # E3q-n: ruled on the new cases alone; pooled is a note; break threshold scales with n (12 at 60)
+    assert reading_qn((8, 0), (2, 3), 0, 9, 60)[0].startswith("PASS")
+    assert reading_qn((5, 2), (2, 3), 0, 9, 60, pooled=(9, 2))[0].startswith("KILL")   # pooled would pass: ignored
+    assert reading_qn((8, 0), (2, 3), 12, 9, 60)[0].startswith("inconclusive")
+    assert reading_qn((8, 0), (2, 3), 11, 9, 60)[0].startswith("PASS")
+    assert reading_qn((8, 0), (9, 1), 0, 9, 60)[0].startswith("inconclusive")
+    assert "raises paint" in reading_qn((0, 8), (2, 3), 0, 9, 60)[1][0]
     print("SELF-TEST OK")
 
 
@@ -846,7 +1048,8 @@ def main(argv=None):
     ap.add_argument("--score", action="store_true")
     ap.add_argument("--review-page", action="store_true")
     ap.add_argument("--arm", choices=GEN_ARMS)
-    ap.add_argument("--sitting", type=int, choices=(1, 2, 3), default=1)
+    ap.add_argument("--sitting", type=int, choices=tuple(SITTING_ARMS), default=1)
+    ap.add_argument("--cases", default="cases.json", help="case list in runs/e3 (E3q-n: cases_n.json)")
     ap.add_argument("--reproduce", action="store_true", help="E3q: stored O vs stock re-run Os vs F (reported)")
     ap.add_argument("--tag")
     ap.add_argument("--graph", action="store_true", help="E3g: the full part graph as the planner's input")

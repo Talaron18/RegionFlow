@@ -1,4 +1,4 @@
-# Generates docs/figures/e3q_arms.svg: the four E3q arms as attention masks.
+# Generates docs/figures/e3q_arms.svg: the E3q arms (sitting 3) and the E3q2 arms (sitting 4) as attention masks.
 # The grids are read from bench/e3q_attn.build_mask itself (needs torch), not drawn by hand.
 import html
 import sys
@@ -48,6 +48,14 @@ ARMS = [
                                           "no path into the source at all, but refs also",
                                           "stop reading text and output (untrained regime)"],
      "paint 29/30 · edit-right 0/30 → broken"),
+    ("QT", "isotext", "E3q2: Q2 with text kept", ["source and map read themselves and the text;",
+                                                  "not the output, not each other",
+                                                  "map → text → source: two hops via text only"],
+     "sitting 4: not yet run"),
+    ("QE", "refs", "E3q2: refs read only refs", ["source and map read each other, not text/output",
+                                                 "circled block open; QE + Q = Q2 (disjoint)",
+                                                 "tests whether Q2's break was the outside cut"],
+     "sitting 4: not yet run"),
 ]
 
 o = []
@@ -68,16 +76,17 @@ def ln(x1, y1, x2, y2, stroke, sw=2.5, dash="", arrow=False):
     o.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{stroke}" stroke-width="{sw}"{d}{a}/>')
 
 
-PW, cell = 330, 44
-W, H = 4 * PW + 40, 664
-t(20, 34, "E3q arms: who may read whom inside Klein's attention (all 5 double + 20 single blocks)", 18, weight="bold")
+PW, PH, cell, NCOL = 330, 556, 44, 3
+W, H = NCOL * PW + 40, 112 + 2 * (PH + 16) + 20
+t(20, 34, "E3q / E3q2 arms: who may read whom inside Klein's attention (all 5 double + 20 single blocks)", 18, weight="bold")
 t(20, 56, "Sequence [text | output T=0 | source T=10 | map T=20]. Row = query (the token reading), column = key "
-          "(the token read). Dark = allowed, red ✕ = blocked. Grids are read from bench/e3q_attn.build_mask.",
-  12, C["mute"])
+          "(the token read).", 12, C["mute"])
+t(20, 74, "Dark = allowed, red ✕ = blocked. Grids are read from bench/e3q_attn.build_mask.", 12, C["mute"])
 
 for k, (name, mode, title, lines, result) in enumerate(ARMS):
-    x0, y0 = 20 + k * PW, 96
-    r(x0 - 6, y0 - 22, PW - 14, H - 112, "none", stroke=C["line"], rx=8)
+    x0, y0 = 20 + (k % NCOL) * PW, 112 + (k // NCOL) * (PH + 16)
+    yb = y0 - 22 + PH                        # panel bottom
+    r(x0 - 6, y0 - 22, PW - 14, PH, "none", stroke=C["line"], rx=8)
     t(x0 + 4, y0, f"{name}  ·  {title}", 15, weight="bold")
     B = blocks(mode)
     gx, gy = x0 + 84, y0 + 40
@@ -125,8 +134,8 @@ for k, (name, mode, title, lines, result) in enumerate(ARMS):
     ty = fy + 140
     for i, s in enumerate(lines):
         t(x0 + 4, ty + 18 * i, s, 11.5, C["ink"] if i == 0 else C["mute"])
-    r(x0 - 2, H - 88, PW - 22, 30, "#f1f3f4", rx=6)
-    t(x0 + 6, H - 68, result, 12.5, C["ink"], weight="bold")
+    r(x0 - 2, yb - 40, PW - 22, 30, "#f1f3f4", rx=6)
+    t(x0 + 6, yb - 20, result, 12.5, C["ink"], weight="bold")
 
 t(20, H - 14, "Same for every arm: oracle map, region R, arm O's settings (klein-4B, 4 steps, guidance 1.0, seed 0). "
               "Outside R no pixel changes in any arm (latents reset, composite_exact).", 11, C["mute"])
