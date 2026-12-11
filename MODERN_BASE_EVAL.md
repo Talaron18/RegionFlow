@@ -3886,6 +3886,8 @@ Blocked (query group → key group) cells. t = text, o = output, s = source, m =
 - QT ∪ QE = Q2 too; they share the two references → output cells.
 - The output and text queries read everything in every arm. Outside R, pixels are still pasted back.
 - Settings, window, prompt and oracle map exactly as arm O / F (the script refuses otherwise).
+- F's images are reused, so QT / QE must also match F's logged settings, diffusers and torch versions
+  (`check_vs_f`; refused otherwise). E3q-n renders F and Q fresh.
 
 **CPU self-test** (`python bench/e3q_attn.py --self-test`, diffusers 0.43.0, also 0.40.0 code path),
 for each mode:
@@ -3935,7 +3937,7 @@ same bar. Q2's rise (c = 10, b = 0) would clear it.
 - 100 new renders: `e3_gen.py --out runs/e3/scenes_n --start 60 --n 100`, same seed and assets as before. Ids
   e3_060…e3_159 never overlap the first 60.
 - `--freeze --cases cases_n.json` takes the first **60** ok scenes. It refuses if the folder holds any scene
-  from the first case list. If fewer than 60 are ok (36/60 were before), render more with `--start 160`.
+  numbered below 60 (the first 60 renders). If fewer than 60 are ok (36/60 were before), render more with `--start 160`.
 - The 6 unused ok scenes from the first 60 are **not** used: they were drawn under the first freeze, and
   mixing folders gains little.
 - 10 truth panels, drawn with seed +5. The builder check (`e3_map.py --truth`, IoU ≥ 0.98) gates the run, as

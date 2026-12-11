@@ -310,7 +310,7 @@ def cmd_freeze(a):
         n_want, seed = N_CASES_N, SHUFFLE_SEED + 5
         old = json.loads((OUT / "cases.json").read_text())
         seen = set(old["ids"]) | {r[0] for r in old.get("not_ok", [])}
-        if seen & {r["id"] for r in man}:
+        if seen & {r["id"] for r in man} or any(r["n"] < old["of"] for r in man):
             raise SystemExit(f"{root} holds scenes from the first case list; E3q-n renders new ones (fresh --start)")
         extra = {"scenes": str(root.resolve().relative_to(ROOT)) if root.resolve().is_relative_to(ROOT) else str(root)}
     if len(ok) < n_want:
@@ -400,6 +400,20 @@ def no_edit_reason(d: Path, mtag):
     return None
 
 
+def check_vs_f(arm, s, log):
+    """E3q2: QT / QE are judged against F images made earlier, so they must run with F's logged settings,
+    diffusers and torch (everything but the attention routing); refused otherwise."""
+    if arm not in ("QT", "QE"):
+        return
+    f = [r["settings"] for r in log if r.get("arm") == "F" and "settings" in r]
+    if not f:
+        raise SystemExit(f"--arm {arm}: no F record to match")
+    want = {k: v for k, v in f[0].items() if k != "attn"}
+    if want != s:
+        diff = {k: (want.get(k), s.get(k)) for k in set(want) | set(s) if want.get(k) != s.get(k)}
+        raise SystemExit(f"--arm {arm} must match F's logged settings / versions: {diff}")
+
+
 def cmd_generate(a):
     from PIL import Image  # noqa: PLC0415
     import e1_inpaint as E1  # noqa: PLC0415
@@ -430,6 +444,7 @@ def cmd_generate(a):
             if not o or o[0] != s:
                 raise SystemExit(f"E3q arms must use arm O's logged settings: {o[0] if o else 'no O record'} vs {s}")
             s = dict(s, diffusers=diffusers.__version__, torch=torch.__version__)
+            check_vs_f(a.arm, s, read_jsonl(OUT / "generate.jsonl"))
         pipe = E1.load_pipe(s["repo"], a.offload)
         if a.arm in ATTN_MODE:
             from e3q_attn import install  # noqa: PLC0415
@@ -742,7 +757,8 @@ def reading_qn(res_bc, er_bc, broke, truth_er, n, pooled=None):
     if beats(*res_bc[::-1]):
         notes.append("Q raises paint over F on the new cases")
     if beats(*er_bc) or broke >= math.ceil(BREAK_DELTA * n / 30):
-        return "inconclusive: Q broken on the new cases (a broken arm says nothing about the block)", notes
+        return ("inconclusive: Q broken on the new cases (a broken arm says nothing about the block); the line "
+                "still ends: no third look"), notes
     if beats(*res_bc):
         return ("PASS: cutting source<->map reduces map paint on new cases; the circled block contributes "
                 "to the mixing (zero-shot Klein)"), notes
@@ -1031,6 +1047,17 @@ def self_test():
     assert reading_qn((8, 0), (2, 3), 12, 9, 60)[0].startswith("inconclusive")
     assert reading_qn((8, 0), (2, 3), 11, 9, 60)[0].startswith("PASS")
     assert reading_qn((8, 0), (9, 1), 0, 9, 60)[0].startswith("inconclusive")
+    sf = {"repo": "k", "steps": 4, "diffusers": "0.40.0", "torch": "2.9"}
+    log = [{"arm": "F", "settings": dict(sf, attn={"mode": "open"})}]
+    check_vs_f("QT", dict(sf), log)
+    check_vs_f("Q", dict(sf, diffusers="0.43.0"), log)            # only QT / QE are judged against stored F
+    for bad in (dict(sf, diffusers="0.43.0"), dict(sf, steps=8)):
+        try:
+            check_vs_f("QE", bad, log)
+            raise AssertionError("QE must refuse settings or versions that differ from F's")
+        except SystemExit:
+            pass
+    assert "no third look" in reading_qn((8, 0), (9, 1), 0, 9, 60)[0]
     assert "raises paint" in reading_qn((0, 8), (2, 3), 0, 9, 60)[1][0]
     print("SELF-TEST OK")
 
