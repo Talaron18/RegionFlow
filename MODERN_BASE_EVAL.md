@@ -3784,3 +3784,21 @@ c = 1 does not (p = 0.070). A no-drop is therefore "no large effect", not "no ef
 - It says nothing about the LoRA (trained with the block open), identity references such as the
   Tokai Teio test, gpt-image (whose architecture is not public), or Qwen (whose references are
   also timestep-0 and named in the prompt).
+
+**E3q amendments 1–2 (2026-12-11, still before any E3q image; from the final review).**
+- **1. Paint is judged on its own.** Verdicts are "first that applies", and `no_object`,
+  `wrong_owner`, `wrong_pose` and `anatomy` rank above `residue`. A cut that turns a painted arm
+  into a mangled one would therefore lower `residue` without removing any paint.
+  - Sitting 3's ledger has a separate `paint` field (true / false), called on every panel whatever
+    the verdict: is map colour (flat blue arm, red patch, grey halo) visible in the output?
+  - The rule's residue counts are counts of `paint`, not `verdict == residue`. The verdict count is
+    printed beside them.
+  - `load_sitting(3)` refuses a panel without a paint call. The self-test covers residue → anatomy
+    with the paint still present.
+- **2. No KILL without Q2.** Q alone leaves the two-hop path into the source open, so a Q no-drop
+  cannot show that the paint comes from the output reading the map.
+  - With Q2 dropped, a Q no-drop reads "inconclusive: the two-hop path is still open".
+  - KILL needs Q2 judged and no cut arm reducing paint.
+- **Smoke first.** Run `--generate --arm F --limit 1` and report the time per image and peak GPU
+  memory. The masked kernel at about 12.8k tokens has not run on a GPU yet. The full run then skips
+  the case already done.

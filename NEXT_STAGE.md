@@ -397,6 +397,7 @@ attention block? The arms are zero-shot Klein with the oracle map: F (open mask)
 machine, in this order:
 
     python bench/e3q_attn.py --self-test
+    python bench/e3_editor.py --generate --arm F --limit 1      # smoke: report time per image and peak GPU memory
     python bench/e3_editor.py --generate --arm Os
     python bench/e3_editor.py --generate --arm F
     python bench/e3_editor.py --generate --arm Q
@@ -405,7 +406,9 @@ machine, in this order:
     python bench/e3_editor.py --panels --sitting 3
 
 Then push `runs/e3/out/*_{Os,F,Q,Q2}.png`, `runs/e3/generate.jsonl` and `runs/e3/blind3/`. Claude makes the blind
-first pass, the user checks it, then `--score --sitting 3`. KILL if no cut reduces residue.
+first pass (verdict, limb and a separate `paint` call on every panel), the user checks it, then
+`--score --sitting 3`. KILL only if neither Q nor Q2 reduces paint; with Q2 dropped, the test can only pass or be
+inconclusive.
 
 **Next (2026-12-08, the user's plan, to be built in a new session): E4j — can an LLM / VLM move
 joints and bones?** Test it on renders, not real images: the skeleton comes from the renderer

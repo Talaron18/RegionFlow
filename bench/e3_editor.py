@@ -479,7 +479,10 @@ def cmd_panels(a):
         c = cs[cid]
         pid = f"panel_{n:04d}" if a.sitting == 1 else f"s{a.sitting}_{n:04d}"   # ids never repeat across sittings
         panel(Image.open(Path(c["_dir"]) / "source.png"), Image.open(p), None, c["instruction"]).save(d / f"{pid}.png")
-        ledger.append({"panel": pid, "verdict": None, "limb": None, "notes": "", "instruction": c["instruction"]})
+        row = {"panel": pid, "verdict": None, "limb": None, "notes": "", "instruction": c["instruction"]}
+        if a.sitting == 3:              # E3q amendment 1: map paint judged on every panel, whatever the verdict
+            row["paint"] = None
+        ledger.append(row)
         key.append({"panel": pid, "id": cid, "arm": arm})
     (d / "ledger.json").write_text(json.dumps(ledger, indent=1))
     (d / "key.json").write_text(json.dumps(key, indent=1))
@@ -494,7 +497,8 @@ def cmd_review_page(a):
     parts = ["<html><body><p>Claude's blind first pass. Correct verdict/limb in ledger.json; append "
              "'user:' to notes for changes.</p>"]
     for x in json.loads((d / "ledger.json").read_text()):
-        parts.append(f"<div><h3>{x['panel']} — <b>{x['verdict']}</b> / {x['limb']}</h3><p>claude first pass: "
+        pt = f" / paint {x['paint']}" if "paint" in x else ""
+        parts.append(f"<div><h3>{x['panel']} — <b>{x['verdict']}</b> / {x['limb']}{pt}</h3><p>claude first pass: "
                      f"{html.escape(x.get('notes') or '')}</p><img src=\"{x['panel']}.png\" width=\"1200\"></div><hr>")
     (d / "review.html").write_text("".join(parts) + "</body></html>")
     print(f"-> {d / 'review.html'}")
@@ -542,14 +546,16 @@ def load_sitting(n):
     led = {x["panel"]: x for x in json.loads((d / "ledger.json").read_text())}
     key = json.loads((d / "key.json").read_text())
     bad = [k["panel"] for k in key if led[k["panel"]]["verdict"] not in VERDICTS
-           or led[k["panel"]]["limb"] not in LIMBS]
+           or led[k["panel"]]["limb"] not in LIMBS
+           or (n == 3 and not isinstance(led[k["panel"]].get("paint"), bool))]
     if bad:
-        raise SystemExit(f"sitting {n}: {len(bad)} panels without a valid verdict / limb, e.g. {bad[:5]}")
+        raise SystemExit(f"sitting {n}: {len(bad)} panels without a valid verdict / limb"
+                         f"{' / paint (true|false)' if n == 3 else ''}, e.g. {bad[:5]}")
     res = {}
     for k in key:
         x = led[k["panel"]]
         ok = edit_right(x["verdict"]) and x["limb"] not in ("added", "shared")
-        res[(k["id"], k["arm"])] = (ok, x["verdict"])
+        res[(k["id"], k["arm"])] = (ok, x["verdict"], x.get("paint"))
     return res
 
 
@@ -596,9 +602,11 @@ def reading_q(res_bc, er_bc, broke, truth_er, f_residue):
         xs = [x for x, v in per.items() if v == "less paint"]
         r = (f"PASS ({', '.join(xs)}): cutting the source-map path reduces map paint in zero-shot Klein; "
              "the circled block contributes to the mixing")
-    elif got == {"no drop"}:
+    elif got == {"no drop"} and per.get("Q2") == "no drop":
         r = ("KILL: no cut reduces map paint; the paint is not shown to come through the source-map block, "
              "so it comes from the output reading the map. This line ends here")
+    elif got == {"no drop"}:            # amendment 2: Q alone leaves the two-hop path open, so it cannot KILL
+        r = "inconclusive: Q shows no drop, but the two-hop path into the source is still open (Q2 not judged)"
     else:
         r = f"inconclusive: {per} (a broken arm says nothing about the block)"
     return r, per, notes
@@ -611,12 +619,12 @@ def cmd_score3(a):
     t_ids = [i for i in ids if (i, "truth") in res]
     truth_er = sum(res[(i, "truth")][0] for i in t_ids) if t_ids else None
     arms = [x for x in ARMS3 if all((i, x) in res for i in ids)]
-    resid = {x: {i: res[(i, x)][1] == "residue" for i in ids} for x in arms}
+    resid = {x: {i: res[(i, x)][2] for i in ids} for x in arms}     # amendment 1: the `paint` field, not the verdict
     ok = {x: {i: res[(i, x)][0] for i in ids} for x in arms}
     bad = {x: sum(res[(i, x)][1] in ("no_object", "degraded") for i in ids) for x in arms}
     res_bc, er_bc, broke = {}, {}, {}
     for x in arms:
-        print(f"{x:3s} residue {sum(resid[x].values()):2d}/30  edit-right {sum(ok[x].values()):2d}/30  "
+        print(f"{x:3s} paint {sum(resid[x].values()):2d}/30 (verdict residue {sum(res[(i, x)][1] == 'residue' for i in ids)})  edit-right {sum(ok[x].values()):2d}/30  "
               f"{dict(Counter(res[(i, x)][1] for i in ids))}")
         if x == "F":
             continue
@@ -793,6 +801,33 @@ def self_test():
     assert rq({"Q": (9, 0), "Q2": (2, 2)}, {"Q": (8, 1), "Q2": (1, 1)}, {"Q": 0, "Q2": 0})[0].startswith("inconclusive")
     assert rq({"Q": (9, 0), "Q2": (2, 2)}, {"Q": (2, 2), "Q2": (1, 1)}, {"Q": 6, "Q2": 0})[1]["Q"] == "broken"
     assert rq({"Q": (9, 0)}, {"Q": (2, 2)}, {"Q": 0})[0].startswith("PASS (Q)")          # Q2 dropped
+    assert rq({"Q": (3, 1)}, {"Q": (2, 2)}, {"Q": 0})[0].startswith("inconclusive: Q shows no drop")   # no KILL without Q2
+    # amendment 1: a painted arm that becomes a mangled one (residue -> anatomy, paint still there) is not a drop
+    import tempfile  # noqa: PLC0415
+    global OUT
+    keep_out = OUT
+    with tempfile.TemporaryDirectory() as td:
+        OUT = Path(td)
+        d3 = sitting_dir(3)
+        d3.mkdir(parents=True)
+        key, led = [], []
+        for i in range(30):
+            for arm, v in (("F", "residue"), ("Q", "anatomy")):
+                pid = f"s3_{len(key):04d}"
+                key.append({"panel": pid, "id": f"e3_{i:03d}", "arm": arm})
+                led.append({"panel": pid, "verdict": v, "limb": "moved", "paint": True})
+        (d3 / "key.json").write_text(json.dumps(key))
+        (d3 / "ledger.json").write_text(json.dumps(led))
+        r3 = load_sitting(3)
+        assert sum(r3[(f"e3_{i:03d}", "Q")][2] for i in range(30)) == 30      # paint counted although verdict anatomy
+        led[0].pop("paint")
+        (d3 / "ledger.json").write_text(json.dumps(led))
+        try:
+            load_sitting(3)
+            raise AssertionError("sitting 3 must refuse a panel without a paint call")
+        except SystemExit:
+            pass
+    OUT = keep_out
     assert "little room" in rq({"Q": (3, 1)}, {"Q": (2, 2)}, {"Q": 0}, f=8)[2][0]
     assert ATTN_MODE == {"F": "open", "Q": "cut", "Q2": "iso"} and set(ARMS3) <= set(ORACLE_ARMS)
     print("SELF-TEST OK")
