@@ -1,0 +1,802 @@
+[
+ {
+  "panel": "s3_0000",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds a closed brown book in their right hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0001",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds a tall lit white candle in their right hand, with the arm lowered at the side, slightly forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0002",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds a black handheld microphone in their left hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0003",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the left holds a blue glass bottle in their right hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0004",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the far left holds a yellow glass bottle in their right hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0005",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the right holds a red ball in their right hand, with the arm bent in front of the chest.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0006",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the left holds a small grey flag in their right hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0007",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the left holds a black handheld microphone in their right hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0008",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds a white glass bottle in their right hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0009",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds a brown mug in their left hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0010",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds a round grey balloon on a string in their left hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0011",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds a closed orange book in their left hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0012",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds a tall lit white candle in their left hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0013",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the right holds a red ball in their right hand, with the arm bent in front of the chest.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0014",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds a black handheld microphone in their right hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0015",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the left holds a round purple balloon on a string in their right hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0016",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the left holds an open black umbrella in their right hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0017",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds a black handheld microphone in their right hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0018",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the left holds a red ball in their left hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0019",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the far right holds a closed white book in their left hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0020",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds a tall lit white candle in their right hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0021",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the left holds a small grey flag in their right hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0022",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the left holds a round purple balloon on a string in their right hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0023",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds an open brown umbrella in their left hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0024",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds a tall lit white candle in their right hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0025",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the left holds a tall lit white candle in their right hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0026",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds a tall lit white candle in their left hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0027",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the far left holds a green mug in their left hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0028",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds a round grey balloon on a string in their left hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0029",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the left holds a blue glass bottle in their right hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0030",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds a tall lit white candle in their left hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0031",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the left holds a purple mug in their right hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0032",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the far right holds a closed white book in their left hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0033",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds a tall lit white candle in their right hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0034",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the left holds a red ball in their left hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0035",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds a brown mug in their left hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0036",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the left holds a small grey flag in their right hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0037",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the left holds a tall lit white candle in their right hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0038",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds a tall lit white candle in their right hand, with the arm lowered at the side, slightly forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0039",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds a tall lit white candle in their right hand, with the arm lowered at the side, slightly forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0040",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds a closed orange book in their left hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0041",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds an open black umbrella in their left hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0042",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the left holds a red ball in their left hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0043",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds an open grey umbrella in their right hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0044",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the right holds a tall lit white candle in their left hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0045",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the far left holds a green mug in their left hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0046",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds an open black umbrella in their left hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0047",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds an open brown umbrella in their left hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0048",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds a red glass bottle in their right hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0049",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the left holds a black handheld microphone in their right hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0050",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds a closed orange book in their left hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0051",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the left holds a round purple balloon on a string in their right hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0052",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds a blue mug in their right hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0053",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the far left holds a yellow glass bottle in their right hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0054",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds a tall lit white candle in their right hand, with the arm lowered at the side, slightly forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0055",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the left holds an open black umbrella in their right hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0056",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the far left holds a yellow glass bottle in their right hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0057",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the left holds a brown glass bottle in their right hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0058",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds a blue mug in their right hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0059",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the right holds a tall lit white candle in their left hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0060",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds an open grey umbrella in their right hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0061",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds a round grey balloon on a string in their left hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0062",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds an open grey umbrella in their right hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0063",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds a closed brown book in their right hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0064",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the left holds a black handheld microphone in their right hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0065",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds a red glass bottle in their right hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0066",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the left holds an open black umbrella in their right hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0067",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the left holds an open purple umbrella in their left hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0068",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds a blue mug in their right hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0069",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the far left holds a green mug in their left hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0070",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds a black handheld microphone in their left hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0071",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the left holds a purple mug in their right hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0072",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds a black handheld microphone in their right hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0073",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds a closed brown book in their right hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0074",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the left holds an open purple umbrella in their left hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0075",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds a tall lit white candle in their left hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0076",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds a white glass bottle in their right hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0077",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the right holds a red ball in their right hand, with the arm bent in front of the chest.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0078",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the left holds a brown glass bottle in their right hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0079",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the right holds a tall lit white candle in their left hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0080",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the left holds a blue glass bottle in their right hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0081",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the far left holds a green mug in their left hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0082",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the left holds a purple mug in their right hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0083",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds an open brown umbrella in their left hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0084",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the left holds an open black umbrella in their right hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0085",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the far left holds a yellow glass bottle in their right hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0086",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds a black handheld microphone in their left hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0087",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the left holds a tall lit white candle in their right hand, with the arm held out forward.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0088",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the left holds a red ball in their left hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0089",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the left holds a brown glass bottle in their right hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0090",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds an open black umbrella in their left hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0091",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the far right holds a closed white book in their left hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0092",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the left holds an open purple umbrella in their left hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0093",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the far right holds a closed white book in their left hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0094",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The second person from the left holds a round purple balloon on a string in their right hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0095",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the left holds a blue glass bottle in their right hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0096",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds a white glass bottle in their right hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0097",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person in the middle holds a brown mug in their left hand, with the arm raised straight up.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0098",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds a red glass bottle in their right hand, with the arm raised up to the side.",
+  "paint": null
+ },
+ {
+  "panel": "s3_0099",
+  "verdict": null,
+  "limb": null,
+  "notes": "",
+  "instruction": "The person on the right holds a closed brown book in their right hand, with the arm held out forward.",
+  "paint": null
+ }
+]
