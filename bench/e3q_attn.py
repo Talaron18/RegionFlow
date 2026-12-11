@@ -1,0 +1,248 @@
+"""E3q: attention routing between the source and the map inside FLUX.2 Klein inpaint.
+
+Read from diffusers 0.40.0 (2026-12-10; figure docs/figures/ref_token_marking.svg); 0.43.0 differs in
+these files only in device handling and type hints, and the self-test passes on both:
+- Flux2KleinInpaintPipeline feeds the transformer one image sequence [output | source | map]
+  (ref_images = [image_latents_encoded] + [image_reference]); text tokens come first.
+  All three images share the H/W grid; only RoPE T differs (0 / 10 / 20).
+- The stock processors (Flux2AttnProcessor in the double blocks, Flux2ParallelSelfAttnProcessor
+  in the single blocks) get no mask: every token reads every token.
+
+This module swaps those processors for one that always passes a boolean mask (True = may read):
+- "open": everything True. Same kernel as the cut arms, so F vs Q differs only in the cut.
+- "cut":  source rows cannot read map keys and map rows cannot read source keys. Map content can
+          still reach the source through two hops (source reads output / text, which read the map).
+- "iso":  each reference reads only its own tokens (the KV processor's pattern, per reference);
+          source tokens' states then never depend on the map at all.
+The mask is indexed from the END of the sequence ([... text | out | src | map]), with the
+per-image token count n taken from the double-block image stream (3n tokens), so it is right for
+any text length (cond and uncond passes).
+
+CPU self-test (needs torch + diffusers==0.40.0):  python bench/e3q_attn.py --self-test
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+
+MODES = ("open", "cut", "iso")
+DIFFUSERS_READ = ("0.40.0", "0.43.0")   # versions whose source this was checked against (layout and processors)
+
+
+def stock_names():
+    return {"Flux2AttnProcessor", "Flux2ParallelSelfAttnProcessor"}
+
+
+def build_mask(L, n, mode, device=None):
+    """(1, 1, L, L) bool; layout [text (L-3n) | out n | src n | map n]; True = query may read key."""
+    import torch  # noqa: PLC0415
+    if mode not in MODES:
+        raise ValueError(mode)
+    if n <= 0 or L <= 3 * n:
+        raise ValueError(f"bad layout: L={L}, n={n}")
+    m = torch.ones(L, L, dtype=torch.bool, device=device)
+    s0, m0 = L - 2 * n, L - n          # source = [s0, m0), map = [m0, L)
+    if mode == "cut":
+        m[s0:m0, m0:] = False
+        m[m0:, s0:m0] = False
+    elif mode == "iso":
+        m[s0:m0, :] = False
+        m[s0:m0, s0:m0] = True
+        m[m0:, :] = False
+        m[m0:, m0:] = True
+    return m[None, None]
+
+
+class _State:
+    def __init__(self, mode):
+        self.mode, self.n, self.cache = mode, None, {}
+
+    def mask(self, L, device):
+        if self.n is None:
+            raise RuntimeError("single block ran before any double block set n")
+        k = (L, self.n, str(device))
+        if k not in self.cache:
+            self.cache = {k: build_mask(L, self.n, self.mode, device)}
+        return self.cache[k]
+
+
+class RoutedDouble:
+    """Wraps Flux2AttnProcessor: sequence inside is [text | image], image = [out | src | map]."""
+
+    def __init__(self, inner, state):
+        self.inner, self.state = inner, state
+
+    def __call__(self, attn, hidden_states, encoder_hidden_states=None, attention_mask=None,
+                 image_rotary_emb=None):
+        if attention_mask is not None:
+            raise RuntimeError("E3q: an attention_mask is already being passed; refusing to override it")
+        N = hidden_states.shape[1]
+        if N % 3:
+            raise RuntimeError(f"E3q: image stream of {N} tokens is not [out | src | map] of equal size")
+        self.state.n = N // 3
+        L = N + (encoder_hidden_states.shape[1] if encoder_hidden_states is not None else 0)
+        return self.inner(attn, hidden_states, encoder_hidden_states,
+                          self.state.mask(L, hidden_states.device), image_rotary_emb)
+
+
+class RoutedSingle:
+    """Wraps Flux2ParallelSelfAttnProcessor: sequence is [text | out | src | map]."""
+
+    def __init__(self, inner, state):
+        self.inner, self.state = inner, state
+
+    def __call__(self, attn, hidden_states, attention_mask=None, image_rotary_emb=None):
+        if attention_mask is not None:
+            raise RuntimeError("E3q: an attention_mask is already being passed; refusing to override it")
+        return self.inner(attn, hidden_states, self.state.mask(hidden_states.shape[1], hidden_states.device),
+                          image_rotary_emb)
+
+
+def install(transformer, mode, check_version=True):
+    """Replace every block's processor with the routed one. Refuses anything but the stock
+    processors of the diffusers version this was read against."""
+    import diffusers  # noqa: PLC0415
+    if check_version and diffusers.__version__ not in DIFFUSERS_READ:
+        raise SystemExit(f"E3q was checked against diffusers {DIFFUSERS_READ} (layout, processor "
+                         f"signatures); this is {diffusers.__version__}. Re-read the source first.")
+    from diffusers.models.attention_dispatch import _AttentionBackendRegistry  # noqa: PLC0415
+    name, _ = _AttentionBackendRegistry.get_active_backend()
+    if str(getattr(name, "value", name)) != "native":
+        raise SystemExit(f"E3q needs the native (SDPA) attention backend for masks; active: {name}")
+    state = _State(mode)
+    seen = []
+    for blk in transformer.transformer_blocks:
+        p = blk.attn.processor
+        if type(p).__name__ != "Flux2AttnProcessor":
+            raise SystemExit(f"E3q: unexpected double-block processor {type(p).__name__}")
+        blk.attn.set_processor(RoutedDouble(p, state))
+        seen.append("d")
+    for blk in transformer.single_transformer_blocks:
+        p = blk.attn.processor
+        if type(p).__name__ != "Flux2ParallelSelfAttnProcessor":
+            raise SystemExit(f"E3q: unexpected single-block processor {type(p).__name__}")
+        blk.attn.set_processor(RoutedSingle(p, state))
+        seen.append("s")
+    return {"mode": mode, "double": seen.count("d"), "single": seen.count("s"),
+            "diffusers": diffusers.__version__}
+
+
+# ---------------------------------------------------------------- CPU self-test
+def _tiny():
+    import torch  # noqa: PLC0415
+    from diffusers import Flux2Transformer2DModel  # noqa: PLC0415
+    torch.manual_seed(0)
+    return Flux2Transformer2DModel(patch_size=1, in_channels=16, out_channels=None, num_layers=2,
+                                   num_single_layers=2, attention_head_dim=16, num_attention_heads=2,
+                                   joint_attention_dim=24, timestep_guidance_channels=32, mlp_ratio=2.0,
+                                   axes_dims_rope=(4, 4, 4, 4), rope_theta=2000, guidance_embeds=False).eval()
+
+
+def _inputs(n_txt, hw=(3, 4), seed=1):
+    """[out | src | map] of equal size, ids as the inpaint pipeline builds them (T = 0 / 10 / 20)."""
+    import torch  # noqa: PLC0415
+    g = torch.Generator().manual_seed(seed)
+    h, w = hw
+    n = h * w
+    x = torch.randn(1, 3 * n, 16, generator=g)
+    txt = torch.randn(1, n_txt, 24, generator=g)
+    ids = []
+    for T in (0, 10, 20):
+        ids.append(torch.cartesian_prod(torch.tensor([T]), torch.arange(h), torch.arange(w), torch.arange(1)))
+    img_ids = torch.cat(ids)[None]
+    txt_ids = torch.cartesian_prod(torch.arange(1), torch.arange(1), torch.arange(1), torch.arange(n_txt))[None]
+    return x, txt, img_ids, txt_ids, n
+
+
+def _run(model, x, txt, img_ids, txt_ids, hook_first=False):
+    import torch  # noqa: PLC0415
+    cap = {}
+    h = None
+    if hook_first:
+        h = model.transformer_blocks[0].register_forward_hook(lambda m, i, o: cap.__setitem__("b0", o[1].detach()))
+    with torch.no_grad():
+        out = model(hidden_states=x, encoder_hidden_states=txt, timestep=torch.tensor([0.5]),
+                    img_ids=img_ids, txt_ids=txt_ids, return_dict=False)[0]
+    if h:
+        h.remove()
+    return out, cap.get("b0")
+
+
+def self_test():
+    import copy  # noqa: PLC0415
+    import torch  # noqa: PLC0415
+    base = _tiny()
+    fails = []
+
+    def check(name, ok):
+        print(("ok   " if ok else "FAIL ") + name)
+        if not ok:
+            fails.append(name)
+
+    # mask layout
+    m = build_mask(3 * 4 + 5, 4, "cut")[0, 0]
+    check("cut mask: src x map and map x src blocked, all else open",
+          (~m).sum().item() == 2 * 16 and not m[9:13, 13:].any() and not m[13:, 9:13].any())
+    m = build_mask(3 * 4 + 5, 4, "iso")[0, 0]
+    check("iso mask: src rows read only src, map rows only map; text/out rows read all",
+          m[:9].all().item() and m[9:13].sum().item() == 16 and m[13:].sum().item() == 16
+          and m[9:13, 9:13].all().item() and m[13:, 13:].all().item())
+
+    for n_txt in (5, 9):                                      # cond / uncond text lengths differ
+        x, txt, ii, ti, n = _inputs(n_txt)
+        stock, _ = _run(base, x, txt, ii, ti)
+        mods = {}
+        for mode in MODES:
+            mm = copy.deepcopy(base)
+            install(mm, mode, check_version=True)
+            mods[mode] = mm
+        o_open, _ = _run(mods["open"], x, txt, ii, ti)
+        check(f"[txt {n_txt}] open wrapper == stock (allclose 1e-5)", torch.allclose(o_open, stock, atol=1e-5))
+        x2 = x.clone()
+        x2[:, 2 * n:] += 3 * torch.randn_like(x2[:, 2 * n:])  # perturb the map only
+        x3 = x.clone()
+        x3[:, n:2 * n] += 3 * torch.randn_like(x3[:, n:2 * n])  # perturb the source only
+        for mode in ("cut", "iso"):
+            a, a0 = _run(mods[mode], x, txt, ii, ti, hook_first=True)
+            b, b0 = _run(mods[mode], x2, txt, ii, ti, hook_first=True)
+            c, c0 = _run(mods[mode], x3, txt, ii, ti, hook_first=True)
+            check(f"[txt {n_txt}] {mode}: map change leaves source unchanged after block 0",
+                  torch.allclose(a0[:, n:2 * n], b0[:, n:2 * n], atol=1e-6))
+            check(f"[txt {n_txt}] {mode}: source change leaves map unchanged after block 0",
+                  torch.allclose(a0[:, 2 * n:], c0[:, 2 * n:], atol=1e-6))
+            check(f"[txt {n_txt}] {mode}: map change still reaches the output tokens",
+                  not torch.allclose(a[:, :n], b[:, :n], atol=1e-4))
+            src_final_same = torch.allclose(a[:, n:2 * n], b[:, n:2 * n], atol=1e-6)
+            if mode == "iso":
+                check(f"[txt {n_txt}] iso: map change leaves source unchanged after the full pass", src_final_same)
+            else:
+                check(f"[txt {n_txt}] cut: map change DOES reach the source by the end (two hops; the stated limit)",
+                      not src_final_same)
+        # stock, for contrast: the map reaches the source in the very first block
+        _, s0 = _run(base, x, txt, ii, ti, hook_first=True)
+        _, s1 = _run(base, x2, txt, ii, ti, hook_first=True)
+        check(f"[txt {n_txt}] stock: map change reaches the source in block 0 (the circled block is open)",
+              not torch.allclose(s0[:, n:2 * n], s1[:, n:2 * n], atol=1e-4))
+    # refusals
+    mm = copy.deepcopy(base)
+    install(mm, "cut")
+    try:
+        install(mm, "cut")
+        check("install refuses an already-wrapped processor", False)
+    except SystemExit:
+        check("install refuses an already-wrapped processor", True)
+    print("SELF-TEST", "FAILED: " + "; ".join(fails) if fails else "PASSED")
+    return not fails
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--self-test", action="store_true")
+    a = ap.parse_args(argv)
+    if a.self_test:
+        sys.exit(0 if self_test() else 1)
+    ap.print_help()
+
+
+if __name__ == "__main__":
+    main()

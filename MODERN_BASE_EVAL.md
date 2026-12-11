@@ -3698,3 +3698,89 @@ costs 2 person-resolution errors, because image order is no longer given directl
 limit stands: this set cannot show the graph helping. That needs harder cases, such as occluded
 arms, an occupied hand, or a sleeve that must move. If such a set is built, its graph arm should
 keep a per-person `image_x`.
+
+## E3q — does cutting source ↔ map attention reduce map paint? (rule written 2026-12-11, before any E3q image)
+
+**Question (the user, 2026-12-10/11).** Inside Klein, the source and the map read each other at every
+layer (the circled block in `docs/figures/ref_token_marking.svg`). Is that why the map is painted
+into the output? If so, cutting that path should reduce `residue`.
+
+**What the code does now (diffusers 0.40.0; 0.43.0 is the same in these files).**
+- `Flux2KleinInpaintPipeline` builds one image sequence `[output | source | map]` after the text.
+  All three share the H/W grid; only RoPE T differs (0 / 10 / 20).
+- The processors get no mask: every token reads every token.
+- Outside R, no pixel can change. The latents are reset to the noised source every step, and
+  `composite_exact` pastes the source back. So this test is only about what happens inside R.
+
+**Arms.** All use the oracle map and R, with arm O's exact settings (E1b-zero, `runs/e1/settings.json`:
+klein-4B, 4 steps, guidance 1.0, seed 0), window and prompt. The script refuses to run if they
+differ from arm O's logged settings.
+
+| arm | attention (`bench/e3q_attn.py`) | judged |
+|---|---|---|
+| F | `open`: the wrapper passes an all-True mask (same masked kernel as Q / Q2) | yes |
+| Q | `cut`: source rows cannot read map keys and map rows cannot read source keys | yes |
+| Q2 | `iso`: each reference reads only its own tokens (the KV processor's pattern, per reference) | yes |
+| Os | stock processors, no mask (a re-run of arm O) | no: reproduction check |
+
+- F, not stock, is the baseline: passing any mask moves SDPA off the flash kernel, so stock vs Q
+  would mix the cut with a kernel change.
+- **Q's stated limit.** Q blocks only the direct path. Map content still reaches the source in two
+  hops (the source reads output and text tokens, which read the map). Q2 closes every path into the
+  source, but it is a bigger departure from how the model was trained: its references also stop
+  reading text and output.
+- **CPU self-test** (`python bench/e3q_attn.py --self-test`, tiny random `Flux2Transformer2DModel`,
+  passes on 0.40.0 and 0.43.0) checks:
+  - the open wrapper equals stock;
+  - in Q and Q2, changing the map leaves the source unchanged after block 0, and the reverse;
+  - in Q, map content still reaches the source by the end of the pass (the stated limit);
+  - in Q2, it never does;
+  - stock leaks in block 0;
+  - the mask is right for two text lengths.
+- `install` refuses any other diffusers version, any non-native attention backend, and
+  non-stock processors.
+
+**Judging.**
+- Sitting 3 holds F, Q and Q2 (30 each) plus the 10 truth panels, 100 in all, shuffled with seed
+  +2, ids `s3_NNNN`.
+- Rubric as E3r: Claude makes the blind first pass, then the user checks it.
+- Dropping Q2 is allowed before generation (70 panels); the rule then reads Q alone.
+
+**Automatic residue measure: tried, not used.**
+- Two pixel measures were scored against sitting 1's judged O and P panels before the run:
+  palette colours, and flat changed pixels that lean blue, red or grey. Their AUC was only 0.61–0.75.
+- A render truth image scored up to 0.58: the render props are flat-coloured too.
+- So `residue` stays a blind-judged verdict only.
+
+**Rule** (`reading_q`, self-tested). For each cut arm X in (Q, Q2), paired with F:
+- **broken** if F beats X on edit-right (b − c ≥ 4 and McNemar p ≤ 0.05), or if X's
+  `no_object` + `degraded` count is ≥ 6 above F's;
+- else **less paint** if F beats X on residue: b = F residue and X not, c = X residue and F not,
+  with b − c ≥ 4 and p ≤ 0.05;
+- else **no drop**.
+
+What the arm labels mean:
+- **PASS:** at least one arm reduces paint. The source-map block contributes to the mixing in
+  zero-shot Klein. Which arm passed sets the next step: Q means the direct path is enough; Q2 only
+  means the indirect paths matter too.
+- **KILL:** every judged cut arm is "no drop". The paint is not shown to come through the
+  source-map block, so it comes from the output reading the map, which only the LoRA has fixed.
+  This line ends: no deeper attention diagnostics, no per-layer or per-head sweeps.
+- **Inconclusive:** otherwise, i.e. a broken arm and no pass. A broken arm says nothing about
+  the block.
+
+**Notes (reported only).**
+- Judging strict if the truth panels score below 8/10.
+- "Little room" if F has under 10/30 residue.
+- `--reproduce` (pixel diffs): stored O vs Os (is the run reproducible?) and Os vs F (the kernel
+  effect).
+
+**Power, stated up front.** Arm O had residue on 17/30 in sitting 1. With 30 pairs, only a large
+drop clears the bar: for example b = 6, c = 0 (p = 0.031) or b = 8, c = 1 (p = 0.039); b = 7,
+c = 1 does not (p = 0.070). A no-drop is therefore "no large effect", not "no effect".
+
+**Scope.**
+- Zero-shot Klein, renders, the map as the reference.
+- It says nothing about the LoRA (trained with the block open), identity references such as the
+  Tokai Teio test, gpt-image (whose architecture is not public), or Qwen (whose references are
+  also timestep-0 and named in the prompt).

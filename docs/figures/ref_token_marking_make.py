@@ -71,7 +71,7 @@ t(40, 68, "Read from the pipeline + transformer source and the model configs on 
 y = 110
 r(20, y - 26, W - 40, 600, "none", C["line"], 10)
 t(40, y, "A. FLUX.2 Klein inpaint — our E1b-zero / E3r / LoRA path", 18, weight="bold")
-t(40, y + 21, "Flux2KleinInpaintPipeline(image=source, mask_image=mask, image_reference=map) · bench/e1b_train.py:359 · klein-base-4B", 12, C["mute"])
+t(40, y + 21, "Flux2KleinInpaintPipeline(image=source, mask_image=mask, image_reference=map) · bench/e1_inpaint.py:inpaint · klein-4B (zero-shot), klein-base-4B (LoRA)", 12, C["mute"])
 t(40, y + 62, "one joint sequence →", 13, C["mute"])
 seq(y + 40, [
     (190, 140, C["txt"], "text", "prompt tokens"),
