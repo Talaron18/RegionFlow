@@ -17,9 +17,9 @@
  },
  {
   "panel": "s3_0002",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "claude first pass: mic in raised left hand; arm looks natural",
+  "notes": "arm too thick, far cry from the unchanged arm",
   "instruction": "The person in the middle holds a black handheld microphone in their left hand, with the arm raised up to the side.",
   "paint": false
  },
@@ -73,7 +73,7 @@
  },
  {
   "panel": "s3_0009",
-  "verdict": "wrong_owner",
+  "verdict": "anatomy",
   "limb": "moved",
   "notes": "claude first pass: raised arm with mug has a striped sleeve and rises from the striped (right) person's shoulder, not the middle person's; flat blue arm and red patch (uncertain owner call)",
   "instruction": "The person in the middle holds a brown mug in their left hand, with the arm raised straight up.",
@@ -177,9 +177,9 @@
  },
  {
   "panel": "s3_0022",
-  "verdict": "clean",
+  "verdict": "anatomy",
   "limb": "moved",
-  "notes": "claude first pass: natural raised arm holding the balloon string; no map colour",
+  "notes": "3 arms",
   "instruction": "The second person from the left holds a round purple balloon on a string in their right hand, with the arm raised straight up.",
   "paint": false
  },
@@ -233,9 +233,9 @@
  },
  {
   "panel": "s3_0029",
-  "verdict": "clean",
+  "verdict": "anatomy",
   "limb": "moved",
-  "notes": "claude first pass: natural raised arm; object reads more as a blue glass jar/cup than a bottle",
+  "notes": "3 arms",
   "instruction": "The person on the left holds a blue glass bottle in their right hand, with the arm raised straight up.",
   "paint": false
  },
@@ -339,7 +339,7 @@
   "panel": "s3_0042",
   "verdict": "clean",
   "limb": "moved",
-  "notes": "claude first pass: red ball raised in suit sleeve; natural",
+  "notes": "big hand",
   "instruction": "The second person from the left holds a red ball in their left hand, with the arm raised up to the side.",
   "paint": false
  },
@@ -385,9 +385,9 @@
  },
  {
   "panel": "s3_0048",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "claude first pass: red glass bottle raised in right hand; natural",
+  "notes": "not grabbing",
   "instruction": "The person on the right holds a red glass bottle in their right hand, with the arm raised up to the side.",
   "paint": false
  },
@@ -409,9 +409,9 @@
  },
  {
   "panel": "s3_0051",
-  "verdict": "clean",
+  "verdict": "anatomy",
   "limb": "moved",
-  "notes": "claude first pass: balloon raised naturally; arm drawn with a long navy sleeve though the person wears a short-sleeve tee (shaded, not flat map colour)",
+  "notes": "3 arms",
   "instruction": "The second person from the left holds a round purple balloon on a string in their right hand, with the arm raised straight up.",
   "paint": false
  },
@@ -537,9 +537,9 @@
  },
  {
   "panel": "s3_0067",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "claude first pass: purple umbrella raised in striped sleeve; slight pale halo beside the arm (minor)",
+  "notes": "the position of shadow is wrong",
   "instruction": "The second person from the left holds an open purple umbrella in their left hand, with the arm raised up to the side.",
   "paint": false
  },
@@ -561,9 +561,9 @@
  },
  {
   "panel": "s3_0070",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "claude first pass: microphone raised up to the side; natural",
+  "notes": "arm big",
   "instruction": "The person in the middle holds a black handheld microphone in their left hand, with the arm raised up to the side.",
   "paint": false
  },
@@ -593,9 +593,9 @@
  },
  {
   "panel": "s3_0074",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "claude first pass: purple umbrella raised in striped sleeve; faint ghost umbrella shadow behind (minor)",
+  "notes": "weird shadow",
   "instruction": "The second person from the left holds an open purple umbrella in their left hand, with the arm raised up to the side.",
   "paint": false
  },
@@ -641,9 +641,9 @@
  },
  {
   "panel": "s3_0080",
-  "verdict": "clean",
+  "verdict": "anatomy",
   "limb": "moved",
-  "notes": "claude first pass: arm raised straight up naturally; object reads as a blue glass jar rather than a bottle",
+  "notes": "3 arms",
   "instruction": "The person on the left holds a blue glass bottle in their right hand, with the arm raised straight up.",
   "paint": false
  },
@@ -785,9 +785,9 @@
  },
  {
   "panel": "s3_0098",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "claude first pass: red glass bottle raised in right hand; natural",
+  "notes": "noe grabbing",
   "instruction": "The person on the right holds a red glass bottle in their right hand, with the arm raised up to the side.",
   "paint": false
  },
