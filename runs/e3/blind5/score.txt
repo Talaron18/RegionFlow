@@ -1,0 +1,6 @@
+F   paint 38/60  edit-right 12/60  {'wrong_owner': 1, 'anatomy': 6, 'wrong_pose': 4, 'clean': 11, 'residue': 35, 'no_object': 1, 'degraded': 2}
+Q   paint 30/60  edit-right 21/60  {'residue': 28, 'clean': 17, 'wrong_pose': 5, 'anatomy': 5, 'degraded': 4, 'no_object': 1}
+    paint F->Q: b=8 c=0 p=0.0078; edit-right F vs Q: b=0 c=9 p=0.0039; no_object+degraded 5 vs F 3
+truth edit-right 10/10
+READING (E3q-n): PASS: cutting source<->map reduces map paint on new cases; the circled block contributes to the mixing (zero-shot Klein)
+  note: pooled with sitting 3 (note only, not ruled): paint b=12 c=0 p=0.0005

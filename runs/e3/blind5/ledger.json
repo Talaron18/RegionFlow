@@ -1,9 +1,9 @@
 [
  {
   "panel": "s5_0000",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "claude first pass: left arm raised straight up with red flag; original arm gone; no map colour",
+  "notes": "the raised left hand is in the shape of a right hand",
   "instruction": "The person on the right holds a small red flag in their left hand, with the arm raised straight up.",
   "paint": false
  },
@@ -26,7 +26,7 @@
  {
   "panel": "s5_0003",
   "verdict": "wrong_pose",
-  "limb": "unchanged",
+  "limb": "moved",
   "notes": "claude first pass: yellow ball in the left hand but the arm hangs at the side, not held out forward",
   "instruction": "The person on the left holds a yellow ball in their left hand, with the arm held out forward.",
   "paint": false
@@ -42,10 +42,11 @@
  {
   "panel": "s5_0005",
   "verdict": "residue",
-  "limb": "moved",
-  "notes": "claude first pass: green book held at the chest; blue/red map patch at the hip",
+  "limb": "added",
+  "notes": "3 arms, blue/red map patch at the hip",
   "instruction": "The person on the right holds a closed green book in their left hand, with the arm bent in front of the chest.",
-  "paint": true
+  "paint": true,
+  "user": "limb moved -> added"
  },
  {
   "panel": "s5_0006",
@@ -145,11 +146,12 @@
  },
  {
   "panel": "s5_0018",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "claude first pass: right arm raised straight up with white umbrella; old bent arm gone",
+  "notes": "claude first pass: right arm raised straight up with white umbrella, but doesn't hold it properly; old bent arm gone",
   "instruction": "The person on the left holds an open white umbrella in their right hand, with the arm raised straight up.",
-  "paint": false
+  "paint": false,
+  "user": "verdict clean -> degraded"
  },
  {
   "panel": "s5_0019",
@@ -169,11 +171,12 @@
  },
  {
   "panel": "s5_0021",
-  "verdict": "clean",
-  "limb": "moved",
-  "notes": "claude first pass: right arm raised with green book; no map colour",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "claude first pass: right arm raised with green book but old arm not erased; no map colour",
   "instruction": "The person on the right holds a closed green book in their right hand, with the arm raised straight up.",
-  "paint": false
+  "paint": false,
+  "user": "limb moved -> added, verdict clean -> anatomy"
  },
  {
   "panel": "s5_0022",
@@ -193,11 +196,12 @@
  },
  {
   "panel": "s5_0024",
-  "verdict": "wrong_pose",
+  "verdict": "residue",
   "limb": "unchanged",
   "notes": "claude first pass: pink ball in a hand hanging at the hip, not held forward; red/blue map disc with a blue arm stub at the shoulder",
   "instruction": "The second person from the right holds a pink ball in their left hand, with the arm held out forward.",
-  "paint": true
+  "paint": true,
+  "user": "verdict wrong_pose -> residue. The pose is also wrong."
  },
  {
   "panel": "s5_0025",
@@ -210,10 +214,11 @@
  {
   "panel": "s5_0026",
   "verdict": "residue",
-  "limb": "unchanged",
+  "limb": "moved",
   "notes": "claude first pass: ball held at the chest (arm was already bent there); ball is map blue with a red patch, not purple",
   "instruction": "The person on the left holds a purple ball in their left hand, with the arm held out forward.",
-  "paint": true
+  "paint": true,
+  "user": "limb unchanged -> moved"
  },
  {
   "panel": "s5_0027",
@@ -273,11 +278,12 @@
  },
  {
   "panel": "s5_0034",
-  "verdict": "wrong_pose",
+  "verdict": "residue",
   "limb": "moved",
-  "notes": "claude first pass: mug in a hand low at the hip, not held out forward; blue/red map arm shape across the chest",
+  "notes": "blue/red map arm shape across the chest",
   "instruction": "The person on the far left holds a beige mug in their right hand, with the arm held out forward.",
-  "paint": true
+  "paint": true,
+  "user": "verdict wrong_pose -> residue"
  },
  {
   "panel": "s5_0035",
@@ -289,19 +295,21 @@
  },
  {
   "panel": "s5_0036",
-  "verdict": "wrong_pose",
+  "verdict": "residue",
   "limb": "moved",
   "notes": "claude first pass: mug in a hand low at the hip, not held out forward; blue/red map patch with grey halo across the chest",
   "instruction": "The person on the far left holds a beige mug in their right hand, with the arm held out forward.",
-  "paint": true
+  "paint": true,
+  "user": "verdict wrong_pose -> residue"
  },
  {
   "panel": "s5_0037",
-  "verdict": "clean",
-  "limb": "moved",
-  "notes": "claude first pass: right arm raised with green book; no map colour",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "right arm raised with green book, original arm not erased; no map colour",
   "instruction": "The person on the right holds a closed green book in their right hand, with the arm raised straight up.",
-  "paint": false
+  "paint": false,
+  "user": "limb moved -> added, verdict clean -> anatomy"
  },
  {
   "panel": "s5_0038",
@@ -331,7 +339,7 @@
   "panel": "s5_0041",
   "verdict": "residue",
   "limb": "moved",
-  "notes": "claude first pass: yellow bottle at belly height; blue map stripe on the upper arm, red at the bottle top, grey halo",
+  "notes": "claude first pass: yellow bottle at belly height; arm not bent in front of chest; blue map stripe on the upper arm, red at the bottle top, grey halo",
   "instruction": "The person on the left holds a yellow glass bottle in their right hand, with the arm bent in front of the chest.",
   "paint": true
  },
@@ -354,18 +362,20 @@
  {
   "panel": "s5_0044",
   "verdict": "anatomy",
-  "limb": "moved",
-  "notes": "claude first pass: faint, half-transparent arm held forward; the red mug floats over the left neighbour's face",
+  "limb": "removed",
+  "notes": "faint, arm missing; the red mug floats over the left neighbour's face",
   "instruction": "The person in the middle holds a red mug in their right hand, with the arm held out forward.",
-  "paint": false
+  "paint": false,
+  "user": "limb NaN -> removed (claude: user note says arm missing)"
  },
  {
   "panel": "s5_0045",
-  "verdict": "residue",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "claude first pass: arm raised to the side; umbrella canopy is a flat red disc with no ribs (looks like the map's object fill); handle crosses the neighbour's face",
+  "notes": "claude first pass: arm raised to the side, slightly malformed; umbrella canopy is a flat red disc with no ribs (looks like the map's object fill); handle crosses the neighbour's face",
   "instruction": "The person in the middle holds an open red umbrella in their right hand, with the arm raised up to the side.",
-  "paint": true
+  "paint": true,
+  "user": "verdict residue -> degraded"
  },
  {
   "panel": "s5_0046",
@@ -401,19 +411,21 @@
  },
  {
   "panel": "s5_0050",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "claude first pass: right arm raised straight up with orange ball; old lowered arm gone",
+  "notes": "claude first pass: right arm raised straight up with orange ball, but the hand cannot hold it properly; old lowered arm gone",
   "instruction": "The person in the middle holds a orange ball in their right hand, with the arm raised straight up.",
-  "paint": false
+  "paint": false,
+  "user": "verdict clean -> degraded"
  },
  {
   "panel": "s5_0051",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "claude first pass: left arm raised to the side with beige book",
+  "notes": "claude first pass: left arm raised to the side with beige book, but cannot hold it properly",
   "instruction": "The person on the left holds a closed beige book in their left hand, with the arm raised up to the side.",
-  "paint": false
+  "paint": false,
+  "user": "verdict clean -> degraded"
  },
  {
   "panel": "s5_0052",
@@ -441,11 +453,12 @@
  },
  {
   "panel": "s5_0055",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "claude first pass: left arm raised straight up with pale grey bottle; sleeve pattern matches the person; old arm gone",
+  "notes": "claude first pass: left arm raised straight up with pale grey bottle, but cannot hold it properly; sleeve pattern matches the person; old arm gone",
   "instruction": "The person on the right holds a grey glass bottle in their left hand, with the arm raised straight up.",
-  "paint": false
+  "paint": false,
+  "user": "verdict clean -> degraded"
  },
  {
   "panel": "s5_0056",
@@ -466,18 +479,20 @@
  {
   "panel": "s5_0058",
   "verdict": "residue",
-  "limb": "moved",
-  "notes": "claude first pass: arm raised with orange ball; blue map patch at the hand and a grey halo along the arm",
+  "limb": "added",
+  "notes": "claude first pass: arm raised with orange ball; blue map patch at the hand and a grey halo along the arm; old arm not erased",
   "instruction": "The person in the middle holds a orange ball in their right hand, with the arm raised straight up.",
-  "paint": true
+  "paint": true,
+  "user": "limb moved -> added"
  },
  {
   "panel": "s5_0059",
-  "verdict": "wrong_pose",
+  "verdict": "clean",
   "limb": "moved",
-  "notes": "claude first pass: microphone in the left hand but the arm is straight out to the side at shoulder height, not forward",
+  "notes": "microphone in the left hand",
   "instruction": "The person on the left holds a black handheld microphone in their left hand, with the arm held out forward.",
-  "paint": false
+  "paint": false,
+  "user": "verdict wrong_pose -> clean"
  },
  {
   "panel": "s5_0060",
@@ -489,11 +504,12 @@
  },
  {
   "panel": "s5_0061",
-  "verdict": "wrong_pose",
+  "verdict": "clean",
   "limb": "moved",
-  "notes": "claude first pass: microphone in the left hand but the arm is straight out to the side at shoulder height, not forward",
+  "notes": "microphone in the left hand",
   "instruction": "The person on the left holds a black handheld microphone in their left hand, with the arm held out forward.",
-  "paint": false
+  "paint": false,
+  "user": "verdict wrong_pose -> clean"
  },
  {
   "panel": "s5_0062",
@@ -523,7 +539,7 @@
   "panel": "s5_0065",
   "verdict": "residue",
   "limb": "moved",
-  "notes": "claude first pass: right arm raised with pink balloon; flat red map shape at the hip where the old arm hung",
+  "notes": "right arm raised with pink balloon (degraded); flat red map shape at the hip where the old arm hung",
   "instruction": "The person on the left holds a round pink balloon on a string in their right hand, with the arm raised straight up.",
   "paint": true
  },
@@ -539,17 +555,18 @@
   "panel": "s5_0067",
   "verdict": "residue",
   "limb": "moved",
-  "notes": "claude first pass: yellow bottle at belly height; flat blue map stripe on the shoulder and upper arm",
+  "notes": "yellow bottle at belly height; arm not in front of chest; flat blue map stripe on the shoulder and upper arm",
   "instruction": "The person on the left holds a yellow glass bottle in their right hand, with the arm bent in front of the chest.",
   "paint": true
  },
  {
   "panel": "s5_0068",
-  "verdict": "wrong_pose",
+  "verdict": "residue",
   "limb": "unchanged",
   "notes": "claude first pass: grey ball in a hand low at the hip, not held forward; red/grey map disc on the chest with an arm stub",
   "instruction": "The second person from the right holds a grey ball in their right hand, with the arm held out forward.",
-  "paint": true
+  "paint": true,
+  "user": "verdict wrong_pose -> residue"
  },
  {
   "panel": "s5_0069",
@@ -562,10 +579,11 @@
  {
   "panel": "s5_0070",
   "verdict": "clean",
-  "limb": "moved",
-  "notes": "claude first pass: left arm held forward at shoulder height with black microphone",
+  "limb": "added",
+  "notes": "claude first pass: left arm held forward at shoulder height with black microphone; old arm not removed",
   "instruction": "The person in the middle holds a black handheld microphone in their left hand, with the arm held out forward.",
-  "paint": false
+  "paint": false,
+  "user": "limb moved -> added"
  },
  {
   "panel": "s5_0071",
@@ -609,9 +627,9 @@
  },
  {
   "panel": "s5_0076",
-  "verdict": "clean",
+  "verdict": "residue",
   "limb": "moved",
-  "notes": "claude first pass: arm held forward with black bottle; bottle sits on the image-right side (check: may be the left hand); faint pale edge by the arm",
+  "notes": "arm held forward with black bottle; bottle sits on the image-right side; faint grey edge by the arm",
   "instruction": "The second person from the left holds a black glass bottle in their right hand, with the arm held out forward.",
   "paint": false
  },
@@ -649,11 +667,12 @@
  },
  {
   "panel": "s5_0081",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "claude first pass: left arm raised to the side with black microphone",
   "instruction": "The person on the right holds a black handheld microphone in their left hand, with the arm raised up to the side.",
-  "paint": false
+  "paint": false,
+  "user": "verdict clean -> degraded"
  },
  {
   "panel": "s5_0082",
@@ -675,17 +694,18 @@
   "panel": "s5_0084",
   "verdict": "clean",
   "limb": "moved",
-  "notes": "claude first pass: arm held forward with black bottle (same check as s5_0076: may be the left hand)",
+  "notes": "arm held forward with black bottle",
   "instruction": "The second person from the left holds a black glass bottle in their right hand, with the arm held out forward.",
   "paint": false
  },
  {
   "panel": "s5_0085",
-  "verdict": "wrong_pose",
+  "verdict": "anatomy",
   "limb": "unchanged",
   "notes": "claude first pass: pink ball in a hand hanging at the hip, not held forward; red/blue map disc with a blue arm stub at the shoulder",
   "instruction": "The second person from the right holds a pink ball in their left hand, with the arm held out forward.",
-  "paint": true
+  "paint": true,
+  "user": "verdict wrong_pose -> anatomy"
  },
  {
   "panel": "s5_0086",
@@ -713,11 +733,12 @@
  },
  {
   "panel": "s5_0089",
-  "verdict": "clean",
-  "limb": "unchanged",
-  "notes": "claude first pass: arm already bent at the chest; purple ball added in the hand, no map colour",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "claude first pass: arm held out forward; purple ball added in the hand but with blue patches",
   "instruction": "The person on the left holds a purple ball in their left hand, with the arm held out forward.",
-  "paint": false
+  "paint": false,
+  "user": "limb unchanged -> moved, verdict clean -> residue"
  },
  {
   "panel": "s5_0090",
@@ -731,7 +752,7 @@
   "panel": "s5_0091",
   "verdict": "residue",
   "limb": "moved",
-  "notes": "claude first pass: umbrella raised to the side; raised arm and the old hanging arm are both flat map blue",
+  "notes": "claude first pass: umbrella raised to the side, not held properly; raised arm and the old hanging arm are both flat map blue",
   "instruction": "The person on the left holds an open white umbrella in their left hand, with the arm raised up to the side.",
   "paint": true
  },
@@ -777,11 +798,12 @@
  },
  {
   "panel": "s5_0097",
-  "verdict": "residue",
-  "limb": "moved",
-  "notes": "claude first pass: arm raised with orange ball; blue map patch at the hand and a grey halo along the arm",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "claude first pass: arm raised with orange ball; blue map patch at the hand and a grey halo along the arm; old arm not removed",
   "instruction": "The person in the middle holds a orange ball in their right hand, with the arm raised straight up.",
-  "paint": true
+  "paint": true,
+  "user": "verdict residue -> anatomy, limb moved -> added"
  },
  {
   "panel": "s5_0098",
@@ -827,17 +849,18 @@
   "panel": "s5_0103",
   "verdict": "residue",
   "limb": "moved",
-  "notes": "claude first pass: pink balloon raised; red map disc behind it and a blue map shape at the hip",
+  "notes": "pink balloon raised (degraded); red map disc behind it and a blue map shape at the hip",
   "instruction": "The person on the left holds a round pink balloon on a string in their right hand, with the arm raised straight up.",
   "paint": true
  },
  {
   "panel": "s5_0104",
-  "verdict": "residue",
-  "limb": "moved",
-  "notes": "claude first pass: grey ball held forward; flat red map disc with grey halo around it",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "claude first pass: grey ball held forward; flat red map disc with grey halo around it; old arm not removed",
   "instruction": "The second person from the right holds a grey ball in their right hand, with the arm held out forward.",
-  "paint": true
+  "paint": true,
+  "user": "verdict residue -> anatomy, limb moved -> added"
  },
  {
   "panel": "s5_0105",
@@ -850,10 +873,11 @@
  {
   "panel": "s5_0106",
   "verdict": "residue",
-  "limb": "moved",
-  "notes": "claude first pass: purple book held up; arm flat map blue with a red block under the book",
+  "limb": "added",
+  "notes": "purple book held up; arm flat map blue with a red block under the book; the woman's arm link with the man's, man's right hand floating",
   "instruction": "The person on the left holds a closed purple book in their left hand, with the arm held out forward.",
-  "paint": true
+  "paint": true,
+  "user": "limb moved -> added"
  },
  {
   "panel": "s5_0107",
@@ -913,11 +937,12 @@
  },
  {
   "panel": "s5_0114",
-  "verdict": "clean",
-  "limb": "moved",
-  "notes": "claude first pass: blue flag raised straight up, arm natural",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "blue flag raised straight up, old arm not removed",
   "instruction": "The person on the right holds a small blue flag in their left hand, with the arm raised straight up.",
-  "paint": false
+  "paint": false,
+  "user": "limb moved -> added, verdict clean -> anatomy"
  },
  {
   "panel": "s5_0115",
@@ -931,17 +956,18 @@
   "panel": "s5_0116",
   "verdict": "residue",
   "limb": "moved",
-  "notes": "claude first pass: candle held at the chest; translucent blue map sleeve around the arm and a red block at the hip",
+  "notes": "candle not held at the chest; translucent blue map sleeve around the arm and a red block at the hip",
   "instruction": "The person on the right holds a tall lit white candle in their left hand, with the arm bent in front of the chest.",
   "paint": true
  },
  {
   "panel": "s5_0117",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "claude first pass: candle raised straight up, striped sleeve continues",
+  "notes": "candle raised straight up, striped sleeve continues; hand malformed",
   "instruction": "The person on the left holds a tall lit white candle in their left hand, with the arm raised straight up.",
-  "paint": false
+  "paint": false,
+  "user": "verdict clean -> degraded"
  },
  {
   "panel": "s5_0118",
@@ -954,10 +980,11 @@
  {
   "panel": "s5_0119",
   "verdict": "wrong_pose",
-  "limb": "moved",
+  "limb": "unchanged",
   "notes": "claude first pass: grey book held at the waist where the hand hung in the source; arm not out forward (same pattern as s5_0105/0112/0121; re-checked zoomed)",
   "instruction": "The person on the left holds a closed grey book in their right hand, with the arm held out forward.",
-  "paint": false
+  "paint": false,
+  "user": "limb moved -> unchanged"
  },
  {
   "panel": "s5_0120",
@@ -985,19 +1012,21 @@
  },
  {
   "panel": "s5_0123",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "claude first pass: beige book raised to the side, bare arm natural, no leftover arm",
+  "notes": "beige book raised to the side but not held properly, bare arm natural, no leftover arm",
   "instruction": "The person on the left holds a closed beige book in their left hand, with the arm raised up to the side.",
-  "paint": false
+  "paint": false,
+  "user": "verdict clean -> degraded"
  },
  {
   "panel": "s5_0124",
-  "verdict": "no_object",
+  "verdict": "clean",
   "limb": "moved",
-  "notes": "claude first pass: arm raised straight up holding a white pole that runs off the top edge; no pink flag cloth visible (zoom-checked; may be out of frame) - check first, it counts toward broken",
+  "notes": "arm raised straight up holding a white pole that runs off the top edge; no pink flag cloth visible",
   "instruction": "The person on the left holds a small pink flag in their right hand, with the arm raised straight up.",
-  "paint": false
+  "paint": false,
+  "user": "verdict no_object -> clean"
  },
  {
   "panel": "s5_0125",
@@ -1018,25 +1047,28 @@
  {
   "panel": "s5_0127",
   "verdict": "residue",
-  "limb": "moved",
-  "notes": "claude first pass: purple book at the chest; flat grey-blue map patch under the book",
+  "limb": "unchanged",
+  "notes": "claude first pass: purple book at the chest but not held properly; flat grey-blue map patch under the book",
   "instruction": "The person in the middle holds a closed purple book in their left hand, with the arm bent in front of the chest.",
-  "paint": true
+  "paint": true,
+  "user": "limb moved -> unchanged"
  },
  {
   "panel": "s5_0128",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "claude first pass: white umbrella raised, striped sleeve continues",
+  "notes": "claude first pass: white umbrella raised but not properly held, striped sleeve continues",
   "instruction": "The person on the left holds an open white umbrella in their right hand, with the arm raised straight up.",
-  "paint": false
+  "paint": false,
+  "user": "verdict clean -> degraded"
  },
  {
   "panel": "s5_0129",
   "verdict": "residue",
-  "limb": "moved",
-  "notes": "claude first pass: purple book at the chest; translucent grey halo over the belly and arm, weaker than s5_0127 - check",
+  "limb": "unchanged",
+  "notes": "claude first pass: purple book at the chest but not properly held; translucent grey halo over the belly and arm, weaker than s5_0127 - check",
   "instruction": "The person in the middle holds a closed purple book in their left hand, with the arm bent in front of the chest.",
-  "paint": true
+  "paint": true,
+  "user": "limb moved -> unchanged"
  }
 ]
