@@ -801,11 +801,11 @@
  },
  {
   "panel": "s5_0100",
-  "verdict": "clean",
+  "verdict": "residue",
   "limb": "moved",
-  "notes": "claude first pass: red ribbed umbrella raised; arm pale with a pink/blue tint at the shoulder - possibly paint, check against s5_0064",
+  "notes": "claude first pass: red umbrella raised to the side; forearm flat map blue and red at the shoulder (re-checked full size against s5_0064, which is pale and clean)",
   "instruction": "The person in the middle holds an open red umbrella in their right hand, with the arm raised up to the side.",
-  "paint": false
+  "paint": true
  },
  {
   "panel": "s5_0101",
@@ -953,9 +953,9 @@
  },
  {
   "panel": "s5_0119",
-  "verdict": "clean",
+  "verdict": "wrong_pose",
   "limb": "moved",
-  "notes": "claude first pass: grey book held forward at waist height, arm natural",
+  "notes": "claude first pass: grey book held at the waist where the hand hung in the source; arm not out forward (same pattern as s5_0105/0112/0121; re-checked zoomed)",
   "instruction": "The person on the left holds a closed grey book in their right hand, with the arm held out forward.",
   "paint": false
  },
@@ -995,7 +995,7 @@
   "panel": "s5_0124",
   "verdict": "no_object",
   "limb": "moved",
-  "notes": "claude first pass: arm raised straight up holding a white pole that runs off the top edge; no pink flag cloth visible (may be out of frame) - check",
+  "notes": "claude first pass: arm raised straight up holding a white pole that runs off the top edge; no pink flag cloth visible (zoom-checked; may be out of frame) - check first, it counts toward broken",
   "instruction": "The person on the left holds a small pink flag in their right hand, with the arm raised straight up.",
   "paint": false
  },
