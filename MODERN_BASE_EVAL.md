@@ -4103,3 +4103,55 @@ Scope:
 - The judge is Claude, and the user checked every call.
 - Still not reported: smoke time per image, peak GPU memory, and the causes of the 44 failed scenes.
 - Nothing here says anything about the LoRA, identity references, gpt-image or Qwen.
+
+## E3q2 — paint shape (post hoc, not ruled; 2026-12-11)
+
+The user asked what the paint in the second row of `e3q_arms.svg` (Q2, QT, QE) actually is. The user's reading
+was that Q2 and QT look alike and that QE keeps paint in limb shape. Pixel measures from the existing images
+(`bench/e3q_paint_shape.py`, CPU, no model run) and all 30 cases viewed as crops (map | truth | F | Q2 | QT | QE)
+say otherwise. Figure: `docs/figures/e3q2_paint_shape.png`. Nothing here changes the ruled E3q2 / E3q-n results.
+
+**1. Q2 and QE make nearly the same image; QT is a different family.** Mean |a − b| inside R (0–255):
+
+| pair | factor changed | mean diff | R pixels within 12 |
+|---|---|---|---|
+| Q2 vs QE | source ↔ map only | 5.9 | 90% |
+| F vs Q | source ↔ map only (refs read everything else) | 9.3 | 81% |
+| Q2 vs QT | refs read the text only | 54.2 | 19% |
+| F vs QT | refs read output + source ↔ map | 34.2 | 34% |
+
+- Q2 is closer to QE than to QT in 30/30 cases. They share the same hallucinations: the text card in e3_003,
+  the bearded face in e3_013, the stray lettering in e3_045.
+- The masks were checked in `bench/e3q_attn.py`: `refs` leaves source ↔ map open, `iso` cuts it.
+
+**2. Where the paint sits.** Blueness and redness are scored per pixel. Blue paint is measured on the map's arm
+(blue objects left out); red paint on the map's object (red/pink/orange objects left out, since a correctly
+drawn red object is not paint). Chance is that region's area share. The rendered target scores 0.4% / 0.1% of R.
+
+| arm | blue: mass, cases | blue on map arm (median) vs chance | red: mass, cases | red on map object vs chance |
+|---|---|---|---|---|
+| F  | 3.4%, 14/27 | 0.47 vs 0.21 | 0.9%, 9/25  | 0.64 vs 0.10 |
+| Q2 | 7.7%, 20/27 | 0.24 vs 0.21 | 4.5%, 21/25 | 0.00 vs 0.06 |
+| QT | 8.4%, 23/27 | 0.56 vs 0.21 | 1.6%, 9/25  | 0.03 vs 0.10 |
+| QE | 7.8%, 21/27 | 0.24 vs 0.21 | 4.5%, 20/25 | 0.00 vs 0.08 |
+
+- **QT** copies the map in place, as F does but more of it: blue paint follows the map's arm shape (above
+  chance in 20/23 cases, above Q2 in 16/19), often with the grey R halo (e3_017, 029, 038). Its red is too
+  small to judge.
+- **Q2 / QE** put blue at chance with respect to the map's arm. Red is common (20–21/25) and almost never on the
+  object. The images show the pattern: the model often draws a plausible arm and object, then fills the rest
+  of R with flat map-coloured or white slabs that follow no map shape (e3_029, 038, 042, 032). Lighter or
+  shifted hues are common (light blue, orange), and hallucinated content appears (text, a new face).
+
+**3. Reading, by single-factor contrast (post hoc):**
+- Source ↔ map is a minor channel whether or not the refs read text and output (5.9 and 9.3).
+- Whether the references read the **text** decides the kind of paint. With text, it is a layout copy in the
+  map's shapes (F, QT). Without it, it is unstructured map colour plus hallucination (Q2, QE). The prompt
+  carries the colour legend in every arm (MAP_SUFFIX: "the blue shape is where the person's arm and hand go,
+  the red shape is where the object goes …"). One hypothesis is that the text is what gives the map's tokens
+  their role. This is untested, and testing it would be a new arm on a closed line.
+- Cutting the references' reads of the **output** goes with more paint (F → QT: blue mass 3.4 → 8.4% of R),
+  still in layout shape. Attributing F vs QT to the output cut assumes the effects add (Q ≈ F supports
+  that the source ↔ map part is small).
+- Scope: 30 cases, one seed, crude colour scores (tinted paint is only partly caught). The user's limb-shape
+  reading of QE may be a label mix-up, since sitting 4 was judged blind and Q2 was never next to QE.
