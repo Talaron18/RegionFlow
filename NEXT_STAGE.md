@@ -399,9 +399,10 @@ cases (occlusion, occupied hand, sleeve), and keeping `image_x` there is worth t
 - No PASS and no KILL. Whether to continue the line (for example a larger-n Q run, or a Q2 variant that keeps the
   text) is the user's decision, with a kill criterion written first.
 
-**Next: E3q-n (E3q2 done 2026-12-11: KILL for mask variants, see MODERN_BASE_EVAL "E3q2 — result").**
-- Sitting 5: Q vs F on 60 new cases, ruled on those alone. No drop ends the source ↔ map line.
-- Commands are in MODERN_BASE_EVAL "E3q2 / E3q-n". The user runs them (GPU); Claude does the blind first pass.
+**E3q line closed (2026-12-11).** E3q2 = KILL (mask variants), E3q-n = PASS (Q lowers paint on 60 new cases,
+b=8 c=0 p=.0078; see MODERN_BASE_EVAL "E3q-n — result"). Pre-registered reading: the direct source ↔ map path
+carries a small share of the paint. No more mask variants (this also closes the one-direction split). Whether
+to use the Q cut anywhere is the user's call; any new arm needs an explicit override and a new kill criterion.
 
 **Next (2026-12-08, the user's plan, to be built in a new session): E4j — can an LLM / VLM move
 joints and bones?** Test it on renders, not real images: the skeleton comes from the renderer

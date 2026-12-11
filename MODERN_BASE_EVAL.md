@@ -4048,3 +4048,58 @@ Scope:
 - One base model, one seed per case, 30 cases.
 - The judge is Claude, and the user checked every call.
 - The smoke time per image and the peak GPU memory were still not reported.
+
+## E3q-n — result (sitting 5, scored 2026-12-11)
+
+Claude made a blind first pass without opening the key (7e27e01, 2e03a29). The user checked it (bf7bf95) and changed
+35 of 130 panels: 25 verdicts and 16 limbs, mostly toward `degraded`, `anatomy` and limb `added` (an old arm left
+in place). The user changed no paint call. Claude made two edits to the user's file: it restored the s5_0057
+instruction (a stray typo), and it set s5_0044's limb from NaN to `removed`, reading the user's note "arm
+missing". The verdict there is anatomy, so that edit cannot move the score. `--score --sitting 5`
+(`runs/e3/blind5/score.txt`):
+
+| arm | paint | edit-right | no_object+degraded |
+|---|---|---|---|
+| F | 38/60 | 12/60 | 3 |
+| Q | 30/60 | 21/60 | 5 |
+
+- Paint F→Q: b = 8, c = 0, p = 0.0078.
+- Edit-right F vs Q: b = 0, c = 9, p = 0.004, so Q is not broken. no_object+degraded is 5 vs 3, well below +12.
+- Truth edit-right 10/10.
+
+**Reading (pre-registered rule, the 60 new pairs alone): PASS.** Cutting source ↔ map lowers map paint on new
+cases in zero-shot Klein. Joint table, row E3q2 = KILL / E3q-n = PASS: the direct path carries some paint, a
+small effect (8 drops in 60 here, about 4 per 30). No more mask variants. Whether to use the cut anywhere is
+the user's call.
+
+Checks:
+- **Judge sensitivity.** Claude's unchecked first pass gives the same reading: paint b = 8, c = 0, p = 0.0078;
+  edit-right b = 0, c = 7. Its truth score was 8/10.
+- **Margin.** The checked ledger has s5_0089 (Q, e3_102) and s5_0076 (F, e3_169) as residue with paint false.
+  Under the rubric, a grey halo or blue patch could count as paint. Flipping both leaves b = 8. Flipping only
+  0089 gives b = 7, c = 0, p = 0.016. Either way it passes; b = 5, c = 0 (p = 0.0625) would not.
+- **Images.** All 8 paint-discordant pairs were viewed side by side (F | Q). In each, F has flat map colour
+  (a blue arm, a red disc, a blue patch at the hip) and Q has none.
+- **What the drops are, by Q's verdict.** This is not the same picture as sitting 3, where the four drops were
+  "F's image minus a small paint patch". Here only half look like that:
+  - clean edit, 4: e3_075, 124, 125, 171;
+  - degraded, 1: e3_132;
+  - wrong_pose with the arm left at the hip (less was drawn), 1: e3_091;
+  - anatomy with the arm missing, 1: e3_089;
+  - residue whose paint call is debatable, 1: e3_102.
+- **Pooled with sitting 3** (note only, not ruled; adding cases after an inconclusive look is optional
+  stopping): paint b = 12, c = 0, p = 0.0005.
+
+Post hoc, not ruled:
+- **Q's edit-right is higher (21 vs 12).** The rule only tests whether Q is broken. Of the 9 cases where
+  edit-right differs:
+  - 5 are the paint drop counted again, since residue is not edit-right;
+  - 3 are F leaving the old arm in place (e3_065, 080, 090).
+  Sitting 3 leaned the same way (b = 1, c = 3). This is a single pre-registered sample for paint only, so the
+  edit-right gain is an observation, not a result.
+
+Scope:
+- One base model (Klein, zero-shot), one seed per case, 60 cases from the same generator and assets.
+- The judge is Claude, and the user checked every call.
+- Still not reported: smoke time per image, peak GPU memory, and the causes of the 44 failed scenes.
+- Nothing here says anything about the LoRA, identity references, gpt-image or Qwen.

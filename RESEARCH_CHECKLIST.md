@@ -101,8 +101,11 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       text kept: `isotext`), QE (source / map queries cannot read text or output: `refs`). Per arm vs F: broken >
       less paint > more paint > no change; PASS if either is less paint. Sitting 4 is the last mask variant
       whatever the label. Rule and commands in MODERN_BASE_EVAL "E3q2 / E3q-n". Code self-tested (CPU).
-- [ ] **E3q-n** (after E3q2): Q vs F on 60 new cases (`scenes_n`, `cases_n.json`), ruled on the new pairs
-      alone (no pooling). No drop = KILL: the source ↔ map line ends. Power ≈ 0.83 only if Q never adds paint.
+- [x] **E3q-n** (2026-12-11): **PASS** — Q vs F on 60 new cases, ruled on the new pairs alone: paint 30/60 vs
+      38/60 (b=8 c=0 p=.0078); Q not broken (edit-right 21 vs 12; no_object+degraded 5 vs 3). Truth 10/10; user
+      changed 35/130 panels, no paint call; the unchecked first pass gives the same reading. With E3q2 = KILL: a
+      small direct-path effect, no more mask variants; using the cut is the user's call. Result in MODERN_BASE_EVAL
+      "E3q-n — result".
 - [x] **E4** coarse editor, text side, target given (2026-12-08; Claude judged, user checked half
       and set the rules): **passes** — Sonnet 67/70, Qwen3.8-27B 56/70 (at the line), Qwen2.5-VL-7B
       31/70 (fails); DeepSeek 63/70 (post hoc). Click-based placement subset dropped → E4j.

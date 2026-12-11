@@ -43,7 +43,7 @@ ARMS = [
     ("Q", "cut", "source ↔ map cut", ["source cannot read map, map cannot read source",
                                       "two-hop path still open: map → output/text",
                                       "→ source (dashed)"],
-     "paint 15/30 · edit-right 9/30 → no drop"),
+     "30 cases: no drop · 60 new: paint 30 vs 38 → PASS"),
     ("Q2", "iso", "references isolated", ["source and map each read only themselves",
                                           "no path into the source at all, but refs also",
                                           "stop reading text and output (untrained regime)"],
