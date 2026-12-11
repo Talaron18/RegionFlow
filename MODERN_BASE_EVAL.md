@@ -4153,5 +4153,6 @@ drawn red object is not paint). Chance is that region's area share. The rendered
 - Cutting the references' reads of the **output** goes with more paint (F → QT: blue mass 3.4 → 8.4% of R),
   still in layout shape. Attributing F vs QT to the output cut assumes the effects add (Q ≈ F supports
   that the source ↔ map part is small).
-- Scope: 30 cases, one seed, crude colour scores (tinted paint is only partly caught). The user's limb-shape
-  reading of QE may be a label mix-up, since sitting 4 was judged blind and Q2 was never next to QE.
+- Scope: 30 cases, one seed, crude colour scores (tinted paint is only partly caught).
+- The user confirmed they had swapped QT and QE. With the labels corrected, their observation matches the
+  measures: QT keeps paint in limb shape, while Q2 and QE give unstructured paint.
