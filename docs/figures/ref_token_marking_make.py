@@ -135,9 +135,9 @@ G2 = [("text", C["txt"]), ("out ∈ region", C["out"]), ("out ∉ region", C["ou
 matrix(640, y + 50, G2,
        [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 0], [0, 0, 0, 1, 1], [0, 0, 0, 1, 1]],
        "map read only inside the target region", cell=42)
-t(640, y + 340, "Outside the region nothing can copy the map;", 13)
-t(640, y + 359, "which blocks to cut (e.g. map → appearance) is the open design question.", 13)
-t(640, y + 378, "For an identity reference, the in-region row would instead cut the source.", 13)
+t(640, y + 340, "In our inpaint path this changes no pixel outside R: the pipeline resets", 13)
+t(640, y + 359, "latents outside the mask every step and composite_exact pastes the source back.", 13)
+t(640, y + 378, "It matters only for mask-free editors. Inside R, source and map stay open.", 13)
 
 # legend
 ly = y + 420
