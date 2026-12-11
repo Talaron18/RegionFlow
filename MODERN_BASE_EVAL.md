@@ -4027,16 +4027,22 @@ What it means:
 - **QE breaks: 0/30 edit-right, 30/30 paint.** It cuts only the references' outside reads (text and
   output) and leaves the source ↔ map block open. Q2's break therefore came from the outside cut, not
   from the circled block.
-- The images agree. Of the cases where F is unpainted, 11 gain paint in QT and/or QE. Two looked at
-  (order F | QT | QE):
-  - e3_004: F clean. QT has a blue map stripe on the raised arm. QE fills the arm region with flat map
-    colours.
-  - e3_012: F clean. QT has a red map wedge beside the umbrella. QE has a white map slab and the arm
-    is unchanged.
+- The images agree. Of the cases where F has no paint, 11 gain paint in QT and/or QE. Six were looked at
+  (e3_003, 004, 012, 013, 025, 027; order F | QT | QE), and all six show flat map colours in QT and/or QE
+  where F has none:
+  - e3_004: QT has a blue stripe on the raised arm; QE fills the whole arm region.
+  - e3_025: QT has blue/red strips along the arm; QE has a red/blue slab and no arm.
+  - e3_027: QT has a blue block for the forearm; QE has a blue disc behind the candle.
   The rises are map colours in the output, not judging noise.
-- Reading of the whole E3q family: the editor needs the references to read the output (and the text)
-  to keep the edit on track. Blocking those reads lets the map's colours through as paint. Blocking
-  only source ↔ map (Q) changes nothing measurable on 30 cases. E3q-n tests Q on 60 new cases.
+- What the data supports (post hoc; the pre-registered reading is only the KILL above):
+  - **Paint** comes from cutting the references' reads of the output. Q to QT adds that cut (and keeps
+    text), and paint rises from 15 to 27. Q2, QT and QE all share this cut, and all raise paint.
+  - **The break** needs text cut as well. QT keeps text, and its edit-right drop (7 → 2, p = .18) is not a
+    break under the rule. QE and Q2 also cut text, and both break.
+  - Blocking only source ↔ map (Q) changed nothing measurable on 30 cases.
+- What follows (joint-reading table, row E3q2 = KILL): E3q-n alone decides the direct path.
+  - KILL: the path is not shown to carry paint, and the line ends.
+  - PASS: a small effect (about 4 drops in 30), with no more mask variants.
 
 Scope:
 - One base model, one seed per case, 30 cases.
