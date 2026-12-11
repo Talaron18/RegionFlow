@@ -3802,3 +3802,58 @@ c = 1 does not (p = 0.070). A no-drop is therefore "no large effect", not "no ef
 - **Smoke first.** Run `--generate --arm F --limit 1` and report the time per image and peak GPU
   memory. The masked kernel at about 12.8k tokens has not run on a GPU yet. The full run then skips
   the case already done.
+
+## E3q — result (2026-12-11; sitting 3 judged: Claude's blind first pass, checked by the user)
+
+**READING: inconclusive.** Q is "no drop" and Q2 is "broken". By the rule, a broken arm says nothing about the
+block, so neither PASS nor KILL.
+
+| arm | paint (rule count) | verdict residue | edit-right | no_object + degraded |
+|---|---|---|---|---|
+| F (open mask) | 19/30 | 18 | 7/30 | 0 + 3 |
+| Q (source ↔ map cut) | 15/30 | 14 | 9/30 | 0 + 3 |
+| Q2 (each ref reads only itself) | 29/30 | 20 | 0/30 | 4 + 0 |
+
+- **Q vs F.**
+  - Paint: b = 4, c = 0, p = 0.125. That is below the bar (b − c ≥ 4 and p ≤ 0.05), so no drop.
+  - Edit-right: b = 1, c = 3. Not broken.
+- **Q2 vs F.**
+  - Broken on edit-right: b = 7, c = 0, p = 0.016.
+  - Its paint went the other way: b = 0, c = 10, p = 0.002.
+- **Notes.**
+  - Truth is edit-right on 8/10, so no "judging strict" note.
+  - F paint is 19 (at least 10), so no "little room" note.
+  - F matches arm O in sitting 1: residue 18 vs 17, edit-right 7 vs 7. The masked kernel changes every pixel
+    (`--reproduce`: Os vs F differ on 30/30, median mean |diff| 0.023), but not the judged picture.
+  - O vs Os are identical on 30/30, so the run reproduces.
+  - Smoke-step time and memory: not reported.
+
+**Images behind the numbers** (looked at before recording).
+- **Q's four paint drops** (e3_014, e3_029, e3_032, e3_039): Q's image is close to F's in pose, object and owner.
+  Only F's small patch is gone: a red disc behind the mug, a red block with a halo behind the book, a small blue
+  blob, a blue sleeve.
+  - In e3_014 and e3_029 the arm is already raised in the source and only the object is placed. Q is clean.
+  - e3_032 and e3_039 keep F's other faults: a second floating book, and the arm in the wrong sleeve.
+    F was called `residue` there and Q `wrong_pose` / `wrong_owner`. That gap is between verdicts, not between
+    images; the `paint` field (which the rule uses) is the only real difference.
+  - So the direction favours Q, but it is four small patches, below the pre-registered power. Read it as
+    "no large effect of the direct path".
+- **Q2's break** (e.g. e3_004, e3_012, e3_034, where F is clean): Q2 draws the arm as a flat map shape (blue/red
+  strip, white fill, blue/red blob beside a bare arm), or as no arm at all.
+  - Observation only, from an arm the rule discards: isolating the references made the map copy itself into the
+    output far more, not less.
+  - Q2 also stops the references reading text and output tokens. This cannot be read as "source ↔ map reading
+    suppresses copying" or as the reverse.
+
+**Judging.**
+- The user changed 11 of the first pass's 100 calls and no paint call. Every change made the verdict worse:
+  - four `clean` → `anatomy`: a third arm, the original arm left in place, which the first pass missed;
+  - six `clean` → `degraded`: arm too thick, hand not gripping, wrong shadow;
+  - one `wrong_owner` → `anatomy`.
+- They fall on the same cases in F and Q (e3_025, e3_033, e3_042, e3_013, e3_045), so they favour neither arm.
+- First-pass blind spot for future sittings: check for a leftover original arm before calling `clean`.
+
+**Scope, as stated.** Zero-shot Klein, renders, the map as the reference. This neither supports nor refutes the
+source ↔ map mixing idea at a large effect size. It says nothing about identity references (the Tokai Teio
+case), gpt-image, Qwen or the LoRA. Under the rule the line is not killed. Whether to continue is the user's call;
+any follow-up needs its own kill criterion first.

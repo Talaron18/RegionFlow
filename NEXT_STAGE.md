@@ -391,24 +391,13 @@ reversal, e3_005 off by one; neither phrase is ambiguous in the render. The caus
 The joints prompt stays. On this set the graph can only fail to help. A test where it could help needs harder
 cases (occlusion, occupied hand, sleeve), and keeping `image_x` there is worth trying as its own arm.
 
-**Next: E3q (2026-12-11; rule in MODERN_BASE_EVAL.md "E3q").** Does map paint come through the source ↔ map
-attention block? The arms are zero-shot Klein with the oracle map: F (open mask), Q (source ↔ map cut) and Q2
-(each reference reads only itself). Os is a stock re-run, used only as a reproduction check. Run on the GPU
-machine, in this order:
-
-    python bench/e3q_attn.py --self-test
-    python bench/e3_editor.py --generate --arm F --limit 1      # smoke: report time per image and peak GPU memory
-    python bench/e3_editor.py --generate --arm Os
-    python bench/e3_editor.py --generate --arm F
-    python bench/e3_editor.py --generate --arm Q
-    python bench/e3_editor.py --generate --arm Q2
-    python bench/e3_editor.py --reproduce
-    python bench/e3_editor.py --panels --sitting 3
-
-Then push `runs/e3/out/*_{Os,F,Q,Q2}.png`, `runs/e3/generate.jsonl` and `runs/e3/blind3/`. Claude makes the blind
-first pass (verdict, limb and a separate `paint` call on every panel), the user checks it, then
-`--score --sitting 3`. KILL only if neither Q nor Q2 reduces paint; with Q2 dropped, the test can only pass or be
-inconclusive.
+**E3q result (2026-12-11; MODERN_BASE_EVAL.md "E3q — result"): inconclusive.**
+- Cutting the direct source ↔ map path (Q) lowered paint from 19 to 15/30: b=4, c=0, p=0.125, below the bar.
+  The four cases are F's image minus a small paint patch.
+- Isolating every reference (Q2) broke the edit (edit-right 0 vs 7/30), and its paint rose to 29/30. Q2 also cuts
+  the references off from text and output, so it says nothing about the block.
+- No PASS and no KILL. Whether to continue the line (for example a larger-n Q run, or a Q2 variant that keeps the
+  text) is the user's decision, with a kill criterion written first.
 
 **Next (2026-12-08, the user's plan, to be built in a new session): E4j — can an LLM / VLM move
 joints and bones?** Test it on renders, not real images: the skeleton comes from the renderer

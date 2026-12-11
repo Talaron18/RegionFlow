@@ -87,10 +87,13 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       off-by-one) are left/right ordering picks; phrases unambiguous in the renders. Cause open (hypothesis: no
       `image_x` in the graph prompt, or prompt length, or image-x vs body-x confusion). Images clause not triggered (2/30 changed, no wrist move > 0.5 L). Joints prompt
       stays. This set can only show "does not hurt"; a harder set is the real test.
-- [ ] **E3q** (2026-12-11, the user): cut source ↔ map attention inside zero-shot Klein (arms F open / Q cut /
-      Q2 refs isolated, oracle map, arm O's settings); does `residue` drop? Rule in MODERN_BASE_EVAL "E3q",
-      written before any image; wrapper `bench/e3q_attn.py` CPU self-tested (diffusers 0.40.0 and 0.43.0).
-      Waiting for the GPU run (commands in NEXT_STAGE).
+- [x] **E3q** (2026-12-11, the user): cut source ↔ map attention inside zero-shot Klein (arms F open / Q cut /
+      Q2 refs isolated, oracle map, arm O's settings). Rule and result in MODERN_BASE_EVAL "E3q".
+      **INCONCLUSIVE:**
+      - Q no drop: paint 15 vs F 19, b=4 c=0 p=0.125. Same images minus small patches, below the bar.
+      - Q2 broken: edit-right 0 vs 7, b=7 c=0. Its paint rose to 29/30.
+      Truth 8/10. The user changed 11/100 first-pass calls (no paint call). Not killed; any follow-up is the
+      user's call and needs its own kill criterion.
 - [x] **E4** coarse editor, text side, target given (2026-12-08; Claude judged, user checked half
       and set the rules): **passes** — Sonnet 67/70, Qwen3.8-27B 56/70 (at the line), Qwen2.5-VL-7B
       31/70 (fails); DeepSeek 63/70 (post hoc). Click-based placement subset dropped → E4j.
