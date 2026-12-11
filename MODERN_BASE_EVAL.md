@@ -4156,3 +4156,77 @@ drawn red object is not paint). Chance is that region's area share. The rendered
 - Scope: 30 cases, one seed, crude colour scores (tinted paint is only partly caught).
 - The user confirmed they had swapped QT and QE. With the labels corrected, their observation matches the
   measures: QT keeps paint in limb shape, while Q2 and QE give unstructured paint.
+
+## E3t — does the references' text access decide the paint's kind? (rule written 2026-12-11, before any E3t image)
+
+**Override.** After E3q-n the pre-registered reading said "no more mask variants". On 2026-12-11 the user asked
+for this test explicitly, after the post hoc paint-shape note above. This section is that override. It allows
+the three renders below and nothing else.
+
+**Hypothesis (from the post hoc note, formed on the first 30 cases only).** When the references read the text
+directly, map paint is a layout copy in the map's shapes (F, QT). When they cannot, paint is unstructured map
+colour (Q2, QE).
+
+**Cases.** The 60 new cases (`cases_n.json`, `scenes_n`). They have been seen only under F and Q (sitting 5),
+never under any text cut. The first 30 cases are calibration only and never enter the ruling.
+
+**Arms** (all through `bench/e3q_attn.py`, arm O's settings; each checked against the sitting-5 F records of
+exactly these 60 ids, and refused if they differ):
+- Q2 (`iso`) and QT (`isotext`): re-rendered on the new cases. **Test A** is the held-out replication.
+- **N** (`notext`, new): the references cannot read the text; everything else is open. N + QT's cut = Q2's,
+  disjoint. **Test B**, the generalisation, compares it with F (already rendered).
+- The text still reaches the references in N through two hops (the output reads the text, the references read
+  the output). Only Q2 vs QT is direct-vs-none with the output path closed. So B tests direct text access
+  with the output open.
+- 180 new images. No map-only or source-only text split.
+
+**Measure (automatic, frozen in `bench/e3q_paint_shape.py --e3t`, commit of this section).**
+- Blue layout share per case = (blueness on the map's arm) / (blueness on map arm + map grey). Cases whose
+  object is blue are left out.
+- An arm "paints" a case when that blue mass is > 0.5% of R.
+- Paired, over cases where both arms paint: b = the first arm's share exceeds the second's by > 0.10; c = the
+  reverse.
+- Validation on the first 30 cases:
+  - the rendered target scores 0.4% of R (no paint);
+  - QT vs Q2: b=14, c=3, 19 pairs;
+  - F vs Q2: b=9, c=1, 13 pairs;
+  - the near-null F vs Q: b=1, c=1, 12 pairs.
+- The off-layout metric fires on no panel judged paint-free in sittings 3–4 (0/41). Off-layout paint and pixel
+  distances are printed as descriptive only: off-layout mass measures amount (QT scores high on it), not kind.
+
+**Rule** (`reading_t`, self-tested). "Beats" = b − c ≥ 4 and exact McNemar p ≤ 0.05.
+1. **A, primary: QT vs Q2.**
+   - Fewer than 12 pairs: INCONCLUSIVE, and the line ends.
+   - QT does not beat Q2: **KILL**. The post hoc finding does not replicate. No more text-access arms; B is not
+     read.
+2. **B, read only if A passes: F vs N.**
+   - N with ≥ 12 more no-edit cases than F (mean |out − source| inside R < 8): B INCONCLUSIVE ("broken without
+     paint").
+   - Fewer than 12 pairs: B INCONCLUSIVE.
+   - F beats N: **B PASS**. Cutting direct text access unshapes the paint even with the output open.
+   - Otherwise **B KILL**. With the output open, text that reaches the references through the output is
+     enough. Direct access matters only once the output path is cut.
+3. **Whatever the result, this is the last text-access test.** No further arms, splits or diagnostics on this
+   line without a new explicit request and a new kill criterion.
+
+**Expected.** If the old-case effect holds, A ≈ b 28, c 6 on ~38 pairs (passes easily). For B there is no prior
+estimate: F paints in about half the cases, so expect ~25 pairs. A miss there is likely if N's effect is
+weaker than Q2's.
+
+**Looking.** Before any number is recorded, Claude views crops (map | F | Q2 | QT | N) for all 60 cases. Visible
+disagreement with the metric is reported next to the result; it does not overrule the rule. No blind sitting:
+the measure is automatic, and the user may spot-check.
+
+**Commands** (GPU box, `/workspace`, F for cases_n already in `runs/e3/out`):
+
+    python bench/e3q_attn.py --self-test && python bench/e3_editor.py --self-test
+    python bench/e3_editor.py --generate --arm Q2 --cases cases_n.json
+    python bench/e3_editor.py --generate --arm QT --cases cases_n.json
+    python bench/e3_editor.py --generate --arm N  --cases cases_n.json
+    python bench/e3q_paint_shape.py --e3t | tee runs/e3/e3t_score.txt
+    # push what Claude needs to view the crops (runs/ is gitignored):
+    python -c "import json;ids=json.load(open('runs/e3/cases_n.json'))['ids'];print('\n'.join([f'runs/e3/out/{i}_{a}.png' for i in ids for a in ('F','Q2','QT','N')]+[f'runs/e3/scenes_n/{i}/{f}' for i in ids for f in ('source.png','map_O.png','R_O.png','scene.json')]))" > /tmp/e3t_files
+    git add -f $(cat /tmp/e3t_files) runs/e3/cases_n.json runs/e3/e3t_score.txt && git commit -m "E3t renders" && git push origin HEAD:claude/gallant-shannon-dar8t5
+
+Scope: one base model (Klein, zero-shot), one seed per case, the oracle map, a crude colour score (tinted paint
+only partly caught). Nothing here bears on the LoRA, identity references, gpt-image or Qwen.

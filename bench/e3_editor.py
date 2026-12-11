@@ -32,6 +32,9 @@ plus the GPU generation step. Order:
     python bench/e3_editor.py --freeze --cases cases_n.json --scenes runs/e3/scenes_n
     python bench/e3_editor.py --generate --arm F --cases cases_n.json   # then --arm Q
     python bench/e3_editor.py --panels --sitting 5 && python bench/e3_editor.py --score --sitting 5
+    # 6. E3t (MODERN_BASE_EVAL "E3t", user override): Q2, QT, N on cases_n; scored automatically
+    python bench/e3_editor.py --generate --arm Q2 --cases cases_n.json   # then --arm QT, --arm N
+    python bench/e3q_paint_shape.py --e3t
     python bench/e3_editor.py --self-test
 
 Arms: P = LLM plan -> builder R + map -> E1b-zero inpaint; O = the rendered after arm through the
@@ -76,7 +79,9 @@ SITTING_ARMS = {1: ARMS, 2: ARMS2, 3: ARMS3, 4: ARMS4, 5: ARMS5}
 SITTING_CASES = {5: "cases_n.json"}           # every other sitting: cases.json
 PAINT_SITTINGS = (3, 4, 5)                    # E3q amendment 1: a separate true/false `paint` call on every panel
 ATTN_MODE = {"F": "open", "Q": "cut", "Q2": "iso",          # bench/e3q_attn.py; all through the same wrapper
-             "QT": "isotext", "QE": "refs"}                 # E3q2: Q2 with the text kept; refs read only refs
+             "QT": "isotext", "QE": "refs",                 # E3q2: Q2 with the text kept; refs read only refs
+             "N": "notext"}                                 # E3t: refs cannot read the text, all else open
+E3T_ARMS, E3T_CASES = ("Q2", "QT", "N"), "cases_n.json"     # E3t (MODERN_BASE_EVAL "E3t"): new renders on the new cases
 ATTN_ARMS = tuple(ATTN_MODE)
 STOCK_RERUN = "Os"                            # arm O re-generated with stock processors: reproduction check, not judged
 GEN_ARMS = ARMS + ("OL",) + ATTN_ARMS + (STOCK_RERUN,)
@@ -400,14 +405,22 @@ def no_edit_reason(d: Path, mtag):
     return None
 
 
-def check_vs_f(arm, s, log):
+def check_vs_f(arm, s, log, ids=None):
     """E3q2: QT / QE are judged against F images made earlier, so they must run with F's logged settings,
-    diffusers and torch (everything but the attention routing); refused otherwise."""
-    if arm not in ("QT", "QE"):
+    diffusers and torch (everything but the attention routing); refused otherwise.
+    E3t (ids given): matched against the F records of exactly those case ids (the sitting 5 F renders on
+    cases_n), which must all agree; no F record for them, or F records that disagree, is refused."""
+    if arm not in ("QT", "QE") and ids is None:
         return
-    f = [r["settings"] for r in log if r.get("arm") == "F" and "settings" in r]
+    f = [r["settings"] for r in log if r.get("arm") == "F" and "settings" in r
+         and (ids is None or r.get("id") in ids)]
     if not f:
         raise SystemExit(f"--arm {arm}: no F record to match")
+    if ids is None:
+        f = f[:1]
+    norm = {json.dumps({k: v for k, v in x.items() if k != "attn"}, sort_keys=True) for x in f}
+    if len(norm) > 1:
+        raise SystemExit(f"--arm {arm}: F's logged settings differ across its records for these cases")
     want = {k: v for k, v in f[0].items() if k != "attn"}
     if want != s:
         diff = {k: (want.get(k), s.get(k)) for k in set(want) | set(s) if want.get(k) != s.get(k)}
@@ -444,7 +457,10 @@ def cmd_generate(a):
             if not o or o[0] != s:
                 raise SystemExit(f"E3q arms must use arm O's logged settings: {o[0] if o else 'no O record'} vs {s}")
             s = dict(s, diffusers=diffusers.__version__, torch=torch.__version__)
-            check_vs_f(a.arm, s, read_jsonl(OUT / "generate.jsonl"))
+            e3t = a.arm in E3T_ARMS and a.cases == E3T_CASES
+            if a.arm == "N" and not e3t:
+                raise SystemExit(f"--arm N is pre-registered for --cases {E3T_CASES} only")
+            check_vs_f(a.arm, s, read_jsonl(OUT / "generate.jsonl"), ids={c["id"] for c in cs} if e3t else None)
         pipe = E1.load_pipe(s["repo"], a.offload)
         if a.arm in ATTN_MODE:
             from e3q_attn import install  # noqa: PLC0415
@@ -1025,7 +1041,7 @@ def self_test():
             pass
     OUT = keep_out
     assert "little room" in rq({"Q": (3, 1)}, {"Q": (2, 2)}, {"Q": 0}, f=8)[2][0]
-    assert ATTN_MODE == {"F": "open", "Q": "cut", "Q2": "iso", "QT": "isotext", "QE": "refs"}
+    assert ATTN_MODE == {"F": "open", "Q": "cut", "Q2": "iso", "QT": "isotext", "QE": "refs", "N": "notext"}
     assert set(ARMS3 + ARMS4 + ARMS5) <= set(ORACLE_ARMS) and set(ARMS3 + ARMS4 + ARMS5) <= set(GEN_ARMS)
     import e3q_attn  # noqa: PLC0415
     assert set(ATTN_MODE.values()) == set(e3q_attn.MODES)
@@ -1058,6 +1074,19 @@ def self_test():
         except SystemExit:
             pass
     assert "no third look" in reading_qn((8, 0), (9, 1), 0, 9, 60)[0]
+    # E3t: checked against the F records of the cases being generated (sitting 5's F on cases_n), not the first F
+    log = [{"arm": "F", "id": "e3_002", "settings": dict(sf, attn={"mode": "open"})},
+           {"arm": "F", "id": "e3_060", "settings": dict(sf, diffusers="0.43.0", attn={"mode": "open"})},
+           {"arm": "F", "id": "e3_061", "settings": dict(sf, diffusers="0.43.0", attn={"mode": "open"})}]
+    check_vs_f("N", dict(sf, diffusers="0.43.0"), log, ids={"e3_060", "e3_061"})
+    check_vs_f("Q2", dict(sf, diffusers="0.43.0"), log, ids={"e3_060"})
+    for bad_s, bad_ids in ((dict(sf), {"e3_060"}), (dict(sf, diffusers="0.43.0"), {"e3_002", "e3_060"}),
+                           (dict(sf, diffusers="0.43.0"), {"e3_099"})):
+        try:
+            check_vs_f("N", bad_s, log, ids=bad_ids)
+            raise AssertionError(f"E3t check must refuse {bad_ids}")
+        except SystemExit:
+            pass
     assert "raises paint" in reading_qn((0, 8), (2, 3), 0, 9, 60)[1][0]
     print("SELF-TEST OK")
 

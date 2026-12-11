@@ -106,6 +106,10 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       changed 35/130 panels, no paint call; the unchecked first pass gives the same reading. With E3q2 = KILL: a
       small direct-path effect, no more mask variants; using the cut is the user's call. Result in MODERN_BASE_EVAL
       "E3q-n — result".
+- [ ] **E3t** (user override, 2026-12-11): does the references' direct text access decide the paint's kind? On
+      the 60 new cases: A = QT vs Q2 on blue layout share (held-out replication; KILL ends the line), B = F vs N
+      (`notext`, refs cannot read the text) read only if A passes. Automatic, `bench/e3q_paint_shape.py --e3t`;
+      last text-access test whatever the result. Rule in MODERN_BASE_EVAL "E3t". Code self-tested (CPU).
 - [x] **E4** coarse editor, text side, target given (2026-12-08; Claude judged, user checked half
       and set the rules): **passes** — Sonnet 67/70, Qwen3.8-27B 56/70 (at the line), Qwen2.5-VL-7B
       31/70 (fails); DeepSeek 63/70 (post hoc). Click-based placement subset dropped → E4j.

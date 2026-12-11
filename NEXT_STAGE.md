@@ -404,6 +404,14 @@ b=8 c=0 p=.0078; see MODERN_BASE_EVAL "E3q-n — result"). Pre-registered readin
 carries a small share of the paint. No more mask variants (this also closes the one-direction split). Whether
 to use the Q cut anywhere is the user's call; any new arm needs an explicit override and a new kill criterion.
 
+**Next: E3t (user override, 2026-12-11).** The user asked for a text-access test after the post hoc paint-shape
+note (MODERN_BASE_EVAL "E3q2 — paint shape"). Rule in MODERN_BASE_EVAL "E3t":
+- On the 60 new cases: QT vs Q2 (held-out replication, primary), then F vs N (refs cannot read the text, all
+  else open), read only if the replication passes.
+- Automatic measure: blue layout share. A failed replication ends the line. Whatever the result, it is the
+  last text-access test.
+- The user renders Q2, QT and N (commands in the section); Claude views every crop before recording numbers.
+
 **Next (2026-12-08, the user's plan, to be built in a new session): E4j — can an LLM / VLM move
 joints and bones?** Test it on renders, not real images: the skeleton comes from the renderer
 (standing in for the reversed detail flow + attribution graph), so no pose estimator is used.

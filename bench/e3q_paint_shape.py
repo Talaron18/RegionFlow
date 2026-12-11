@@ -19,15 +19,24 @@ Two measures, both inside R:
    - Control: the rendered target (no paint) scores 0.4 % / 0.1 % of R.
 
     python bench/e3q_paint_shape.py [--figure docs/figures/e3q2_paint_shape.png]
+
+E3t (MODERN_BASE_EVAL "E3t", rule written 2026-12-11 before any E3t image): the same blue layout share,
+frozen here, ruled on the 60 new cases (cases_n.json, scenes_n) with every arm read from runs/e3/out:
+    python bench/e3q_paint_shape.py --e3t          # after F (sitting 5) and Q2, QT, N exist for all 60
+    python bench/e3q_paint_shape.py --self-test
 """
 from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from e4j_editor import mcnemar_p  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent / "runs" / "e3"
 OBJ, ARM = np.array((220, 30, 30)), np.array((40, 80, 230))    # e1_inpaint.MAP_OBJ / MAP_ARM
@@ -47,16 +56,19 @@ def panel_out(pid):
     return im[28:, w + 8:].astype(float)
 
 
-def load(cid, arm, k4):
-    if arm in ("QT", "QE"):
+def load(cid, arm, k4, scenes="scenes"):
+    if arm in ("QT", "QE") and k4 is not None:          # E3q2's QT / QE: only the blind4 panels are in the repo
         return panel_out(k4[(cid, arm)])
-    p = ROOT / "scenes" / cid / "target.png" if arm == "truth" else ROOT / "out" / f"{cid}_{arm}.png"
+    if arm == "source":
+        p = ROOT / scenes / cid / "source.png"
+    else:
+        p = ROOT / scenes / cid / "target.png" if arm == "truth" else ROOT / "out" / f"{cid}_{arm}.png"
     return np.asarray(Image.open(p).convert("RGB")).astype(float)
 
 
-def layout(cid):
-    R = np.asarray(Image.open(ROOT / "scenes" / cid / "R_O.png")) > 0
-    mp = np.asarray(Image.open(ROOT / "scenes" / cid / "map_O.png").convert("RGB")).astype(int)
+def layout(cid, scenes="scenes"):
+    R = np.asarray(Image.open(ROOT / scenes / cid / "R_O.png")) > 0
+    mp = np.asarray(Image.open(ROOT / scenes / cid / "map_O.png").convert("RGB")).astype(int)
     A = (np.abs(mp - ARM).sum(-1) < 10) & R
     O = (np.abs(mp - OBJ).sum(-1) < 10) & R
     return R, A, O, R & ~A & ~O, mp
@@ -67,10 +79,124 @@ def colour_scores(img):
     return np.clip((b - np.maximum(r, g) - 50) / 80, 0, 1), np.clip((r - np.maximum(g, b) - 60) / 80, 0, 1)
 
 
+# ---------------------------------------------------------------- E3t (pre-registered, MODERN_BASE_EVAL "E3t")
+PAINT_FLOOR = 0.005    # a case counts for an arm when its blue mass on (map arm + map grey) is > 0.5 % of R
+SHARE_MARGIN = 0.10    # b: the first arm's blue layout share exceeds the second's by > 0.10; c: the reverse
+MIN_PAIRS = 12         # fewer cases where both arms paint: inconclusive
+BEAT_BC, BEAT_P = 4, 0.05
+NOEDIT_LEVEL = 8.0     # mean |out - source| inside R below this (0-255): the arm left R as it was
+NOEDIT_DELTA = 12      # N with >= 12 more no-edit cases than F: N "broken without paint"
+
+
+def blue_share(img, R, A, G):
+    """(blue mass on map arm + grey as a fraction of R, share of it on the map arm)."""
+    bl, _ = colour_scores(img)
+    m = bl[A | G].sum()
+    return m / R.sum(), (bl[A].sum() / m if m > 0 else 0.0)
+
+
+def share_bc(x, y):
+    """x, y: {case: (mass, share)} for two arms. Pairs = cases where both paint; b = x more on layout."""
+    both = [k for k in x if k in y and x[k][0] > PAINT_FLOOR and y[k][0] > PAINT_FLOOR]
+    b = sum(x[k][1] - y[k][1] > SHARE_MARGIN for k in both)
+    c = sum(y[k][1] - x[k][1] > SHARE_MARGIN for k in both)
+    return b, c, len(both)
+
+
+def beats(b, c):
+    return b - c >= BEAT_BC and mcnemar_p(b, c) <= BEAT_P
+
+
+def reading_t(a, bb, noedit_n, noedit_f):
+    """a = (b, c, pairs) for QT vs Q2; bb = (b, c, pairs) for F vs N (b: F more on layout). Returns text."""
+    if a[2] < MIN_PAIRS:
+        return f"INCONCLUSIVE (A: {a[2]} pairs < {MIN_PAIRS}); the line ends, no more text-access arms"
+    if not beats(a[0], a[1]):
+        return ("KILL: QT's layout-shaped paint vs Q2's unstructured paint does not replicate on new cases "
+                "(A not passed); no more text-access arms, B not read")
+    head = "A PASS: direct text access keeps the references' paint in the layout's shape (refs cut from output)"
+    if noedit_n - noedit_f >= NOEDIT_DELTA:
+        return head + f"; B INCONCLUSIVE: N broken without paint ({noedit_n} vs F {noedit_f} no-edit cases)"
+    if bb[2] < MIN_PAIRS:
+        return head + f"; B INCONCLUSIVE ({bb[2]} pairs < {MIN_PAIRS})"
+    if beats(bb[0], bb[1]):
+        return head + "; B PASS: also with the output open, cutting direct text access unshapes the paint"
+    return head + ("; B KILL: with the output open, text that reaches the refs through the output is enough "
+                   "(direct text access matters only once the output path is cut)")
+
+
+def cmd_e3t():
+    cases = json.loads((ROOT / "cases_n.json").read_text())["ids"]
+    colour = {c: json.loads((ROOT / "scenes_n" / c / "scene.json").read_text())["colour"] for c in cases}
+    arms = ("F", "Q2", "QT", "N")
+    miss = [f"{c}_{a}" for c in cases for a in arms if not (ROOT / "out" / f"{c}_{a}.png").exists()]
+    if miss:
+        raise SystemExit(f"missing outputs: {miss[:4]} ... ({len(miss)})")
+    S = {a: {} for a in arms}
+    off = {a: [] for a in arms}
+    noedit = {a: 0 for a in arms}
+    for cid in cases:
+        R, A, O, G, _ = layout(cid, "scenes_n")
+        src = load(cid, "source", None, "scenes_n")
+        for a in arms:
+            img = load(cid, a, None, "scenes_n")
+            noedit[a] += np.abs(img - src).mean(-1)[R].mean() < NOEDIT_LEVEL
+            bl, rd = colour_scores(img)
+            off[a].append(((bl[G].sum() if colour[cid] not in BLUEF else 0)
+                           + (rd[G].sum() if colour[cid] not in REDF else 0)) / R.sum() * 100)
+            if colour[cid] not in BLUEF:
+                S[a][cid] = blue_share(img, R, A, G)
+    ra, rb = share_bc(S["QT"], S["Q2"]), share_bc(S["F"], S["N"])
+    for a in arms:
+        painted = [v for v in S[a].values() if v[0] > PAINT_FLOOR]
+        print(f"{a:3s} blue paint in {len(painted):2d}/{len(S[a])} cases, median layout share "
+              f"{np.median([v[1] for v in painted]) if painted else float('nan'):.2f}; off-layout paint "
+              f"{np.mean(off[a]):.2f}% of R (descriptive); no-edit {noedit[a]}")
+    print(f"A  QT vs Q2: b={ra[0]} c={ra[1]} pairs={ra[2]} p={mcnemar_p(ra[0], ra[1]):.4f}")
+    print(f"B  F vs N:   b={rb[0]} c={rb[1]} pairs={rb[2]} p={mcnemar_p(rb[0], rb[1]):.4f}")
+    print("READING (E3t):", reading_t(ra, rb, noedit["N"], noedit["F"]))
+
+
+def self_test():
+    assert reading_t((28, 6, 34), (20, 2, 26), 0, 0).startswith("A PASS") and "B PASS" in reading_t(
+        (28, 6, 34), (20, 2, 26), 0, 0)
+    assert "B KILL" in reading_t((28, 6, 34), (4, 3, 26), 0, 0)
+    assert reading_t((5, 2, 30), (20, 2, 26), 0, 0).startswith("KILL")           # A fails: B never read
+    assert reading_t((9, 1, 11), (20, 2, 26), 0, 0).startswith("INCONCLUSIVE")   # too few A pairs
+    assert "B INCONCLUSIVE" in reading_t((28, 6, 34), (9, 0, 11), 0, 0)          # too few B pairs
+    assert "broken without paint" in reading_t((28, 6, 34), (20, 2, 26), 14, 2)
+    assert "B PASS" in reading_t((28, 6, 34), (20, 2, 26), 13, 2)                # 11 more no-edit: guard not hit
+    assert not beats(5, 2) and not beats(8, 2) and beats(9, 1) and beats(8, 0)    # p(8, 2) = .11
+    # share_bc: floor and margin
+    x = {"a": (0.02, 0.6), "b": (0.02, 0.3), "c": (0.001, 0.9), "d": (0.02, 0.5)}
+    y = {"a": (0.02, 0.2), "b": (0.02, 0.5), "c": (0.02, 0.1), "d": (0.02, 0.45)}
+    assert share_bc(x, y) == (1, 1, 3)
+    # blue_share on a synthetic layout: map-blue paint on the arm only -> share 1; spread evenly -> area share
+    R = np.ones((10, 10), bool)
+    A = np.zeros_like(R)
+    A[:, :3] = True
+    G = R & ~A
+    img = np.full((10, 10, 3), 120.0)
+    img[A] = ARM
+    m, sh = blue_share(img, R, A, G)
+    assert abs(sh - 1) < 1e-9 and abs(m - 0.3) < 1e-9
+    img[:] = ARM
+    assert abs(blue_share(img, R, A, G)[1] - 0.3) < 1e-9
+    img[:] = 120
+    assert blue_share(img, R, A, G) == (0.0, 0.0)
+    print("SELF-TEST OK")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--figure")
+    ap.add_argument("--e3t", action="store_true", help="the pre-registered E3t rule on cases_n")
+    ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
+    if a.self_test:
+        return self_test()
+    if a.e3t:
+        return cmd_e3t()
     cases = json.loads((ROOT / "cases.json").read_text())["ids"]
     k4 = blind4_key()
     for cid in cases[:3]:                                # the panel crop is exact: blind4's F == out/F
