@@ -51,11 +51,11 @@ ARMS = [
     ("QT", "isotext", "E3q2: Q2 with text kept", ["source and map read themselves and the text;",
                                                   "not the output, not each other",
                                                   "map → text → source: two hops via text only"],
-     "sitting 4: not yet run"),
+     "paint 27/30 · edit-right 2/30 → more paint"),
     ("QE", "refs", "E3q2: refs read only refs", ["source and map read each other, not text/output",
                                                  "circled block open; QE + Q = Q2 (disjoint)",
                                                  "tests whether Q2's break was the outside cut"],
-     "sitting 4: not yet run"),
+     "paint 30/30 · edit-right 0/30 → broken"),
 ]
 
 o = []

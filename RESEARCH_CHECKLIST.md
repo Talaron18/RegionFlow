@@ -94,7 +94,10 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       - Q2 broken: edit-right 0 vs 7, b=7 c=0. Its paint rose to 29/30.
       Truth 8/10. The user changed 11/100 first-pass calls (no paint call). Not killed; any follow-up is the
       user's call and needs its own kill criterion.
-- [ ] **E3q2** (2026-12-11, the user; rule written before any image): sitting 4 = F re-judged, QT (Q2 with the
+- [x] **E3q2** (2026-12-11, the user; rule written before any image) — **KILL (mask variants)**: QT more paint
+      (27/30 vs F 19/30, b=1 c=9 p=.022), QE broken (edit-right 0/30 vs F 7/30, p=.016; paint 30/30). Truth 9/10;
+      user changed 8/100 first-pass calls. Cutting the references' reads of the output raises paint; the outside
+      cut, not the circled block, broke Q2. Result in MODERN_BASE_EVAL "E3q2 — result".: sitting 4 = F re-judged, QT (Q2 with the
       text kept: `isotext`), QE (source / map queries cannot read text or output: `refs`). Per arm vs F: broken >
       less paint > more paint > no change; PASS if either is less paint. Sitting 4 is the last mask variant
       whatever the label. Rule and commands in MODERN_BASE_EVAL "E3q2 / E3q-n". Code self-tested (CPU).

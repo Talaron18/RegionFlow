@@ -399,12 +399,9 @@ cases (occlusion, occupied hand, sleeve), and keeping `image_x` there is worth t
 - No PASS and no KILL. Whether to continue the line (for example a larger-n Q run, or a Q2 variant that keeps the
   text) is the user's decision, with a kill criterion written first.
 
-**Next: E3q2, then E3q-n (the user, 2026-12-11; rules in MODERN_BASE_EVAL.md "E3q2 / E3q-n", written before any
-image).**
-- Sitting 4: F (re-judged), QT (Q2 with the text kept), QE (the source and map read neither text nor output; the
-  circled block open). The last mask variant whatever the result.
+**Next: E3q-n (E3q2 done 2026-12-11: KILL for mask variants, see MODERN_BASE_EVAL "E3q2 — result").**
 - Sitting 5: Q vs F on 60 new cases, ruled on those alone. No drop ends the source ↔ map line.
-- Commands are in that section; the user runs them (GPU), Claude makes the blind first passes.
+- Commands are in MODERN_BASE_EVAL "E3q2 / E3q-n". The user runs them (GPU); Claude does the blind first pass.
 
 **Next (2026-12-08, the user's plan, to be built in a new session): E4j — can an LLM / VLM move
 joints and bones?** Test it on renders, not real images: the skeleton comes from the renderer

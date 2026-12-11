@@ -4001,3 +4001,44 @@ python bench/e3_editor.py --generate --arm Q --cases cases_n.json
 python bench/e3_editor.py --panels --sitting 5               # 130 panels
 python bench/e3_editor.py --score --sitting 5
 ```
+
+## E3q2 — result (sitting 4, scored 2026-12-11)
+
+Blind first pass by Claude without opening the key (commit 0b7e418). The user checked it (eeac2e7) and changed
+8 of 100 verdicts, all about cleanliness or anatomy (s4_0001, 0012, 0069, 0071, 0072, 0089, 0096, 0097). No
+paint call changed. `--score --sitting 4`:
+
+| arm | paint | edit-right | paint vs F (b / c / p) | edit-right F vs arm (b / c / p) | no_object+degraded |
+|---|---|---|---|---|---|
+| F  | 19/30 | 7/30 | — | — | 3 |
+| QT | 27/30 | 2/30 | 1 / 9 / 0.022 | 7 / 2 / 0.18 | 1 |
+| QE | 30/30 | 0/30 | 0 / 11 / 0.001 | 7 / 0 / 0.016 | 1 |
+
+Truth edit-right 9/10. F: paint 19/30 in both sittings 3 and 4, same paint call on 30/30. That checks the
+judging only: the F images were the same ones, and the judge was blind only to the arm.
+
+**Reading (pre-registered rule): QT = more paint, QE = broken, so KILL (mask variants).** No attention-mask
+variant lowers map paint. No further mask arm is tried (sitting 4 was the last one whatever the label).
+
+What it means:
+- **QT raises paint even with text access kept** (9 cases gain paint, 1 loses it). So the cut that Q2,
+  QT and QE share, the references not reading the output, is enough on its own to raise paint. Q keeps
+  those reads and does not raise paint.
+- **QE breaks: 0/30 edit-right, 30/30 paint.** It cuts only the references' outside reads (text and
+  output) and leaves the source ↔ map block open. Q2's break therefore came from the outside cut, not
+  from the circled block.
+- The images agree. Of the cases where F is unpainted, 11 gain paint in QT and/or QE. Two looked at
+  (order F | QT | QE):
+  - e3_004: F clean. QT has a blue map stripe on the raised arm. QE fills the arm region with flat map
+    colours.
+  - e3_012: F clean. QT has a red map wedge beside the umbrella. QE has a white map slab and the arm
+    is unchanged.
+  The rises are map colours in the output, not judging noise.
+- Reading of the whole E3q family: the editor needs the references to read the output (and the text)
+  to keep the edit on track. Blocking those reads lets the map's colours through as paint. Blocking
+  only source ↔ map (Q) changes nothing measurable on 30 cases. E3q-n tests Q on 60 new cases.
+
+Scope:
+- One base model, one seed per case, 30 cases.
+- The judge is Claude, and the user checked every call.
+- The smoke time per image and the peak GPU memory were still not reported.
