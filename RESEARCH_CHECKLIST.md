@@ -108,7 +108,7 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       "E3q-n — result".
 - [x] **E3t** (user override; scored 2026-12-12): **A PASS, B PASS** — on 60 new cases, QT vs Q2 blue layout
       share b=20 c=6 p=.0094 (replication); F vs N (`notext`) b=16 c=5 p=.027. Thin margins (B fails with one
-      flip). Crops of all 60 viewed: direction agrees; N is nearly Q2 (60/60 closer to Q2 than to F). Direct text
+      flip). Crops of all 60 viewed: direction agrees, metric noisy both ways; N much closer to Q2 than to F (60/60). Direct text
       reads by the references decide whether map paint is a layout copy. Last text-access test. Result in
       MODERN_BASE_EVAL "E3t — result".
 - [x] **E4** coarse editor, text side, target given (2026-12-08; Claude judged, user checked half

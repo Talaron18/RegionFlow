@@ -4257,30 +4257,39 @@ layout's shape. That holds with the output path cut (QT vs Q2), and also with th
 - A survives one discordant case flipping (19/7, p = .029) but not two (18/8, p = .076).
 - B fails with a single flip (15/6, p = .078) or one more c case (16/6, p = .053).
 
-**Looking** (done before recording; crops map | F | Q2 | QT | N, all 60 cases). The images agree with the
-direction, and the metric's discordant cases lean against the hypothesis rather than for it:
-- A's six c cases (e3_063, 075, 102, 142, 152, 156): QT is either nearly clean, with blue just over the 0.5%
-  floor (063, 142, 156), or a layout copy carried in red and grey that the blue-only share cannot see (075,
-  152). 102 is ambiguous. None shows QT unstructured next to a structured Q2.
-- B's five c cases (e3_102, 103, 107, 113, 142): F is nearly clean (142, 107) or both arms are unstructured
-  (102, 103, 113).
-- Missed by design, in the hypothesis's favour: white slabs in Q2 / N (e3_085, 097, 122, 127, 138, 171), tinted
-  paint (e3_084), and QT's red object silhouettes (e3_076, 097, 127, 169).
+**Looking** (done before recording; crops map | F | Q2 | QT | N, all 60 cases). Overall the crops agree with the
+direction: QT's paint mostly takes the map's shapes (blue arm, red object silhouette, grey R halo), while Q2's
+and N's mostly does not. This is a reviewer's impression from the crops, not a blind per-case call. The metric
+is noisy in **both** directions:
+- **Near-floor pairs** (either arm's blue mass < 1% of R): A b 1/20 (e3_133), c 1/6 (e3_075); B b 2/16 (e3_074,
+  075), c 1/5 (e3_113).
+- **Against the hypothesis:**
+  - Blue clothing inside R counts as paint: A c e3_063, 142, 156, where QT's crop shows little or no map
+    colour, but blue denim or a blue shirt gives 3–6% "paint" off the map's arm.
+  - Layout copies carried in red and grey are invisible to the blue-only share: A c e3_075, 152.
+- **For the hypothesis:**
+  - Both arms paint an arm shape and differ mainly in placement: A b e3_072, 093, 100, 170.
+  - Small or ambiguous cases: A b e3_091, 117, 133.
+- **Missed by design:** white slabs in Q2 / N (e3_085, 097, 122, 127, 138, 171), tinted paint (e3_084), and QT's
+  red object silhouettes (e3_076, 097, 127, 169). These are not in any count.
+- With margins this thin (B fails on one flip), the ruled PASS for B should be read as "supported, not firm".
 
-**Descriptive (not ruled): N is nearly Q2.** Mean |a − b| inside R:
+**Descriptive (not ruled): N is much closer to Q2 than to F or QT.** Mean |a − b| inside R:
 - N vs Q2: 20.3 (57% of R within 12 levels);
 - N vs F: 58.9;
 - N is closer to Q2 than to F in 60/60 cases, and closer to Q2 than to QT in 60/60.
 
-They share hallucinations (lettering in e3_089 and e3_156, the same white slabs). Cutting only the references'
-text reads moves the image almost all the way to Q2. Q2's further cuts (output, source ↔ map) add about 20
-levels. The old-case relations reproduce on the new cases: F vs Q 8.8 (9.3), F vs QT 34.0 (34.2), Q2 vs QT 56.7
+This is not near-identity: Q2 vs QE was 5.9 (90%) and F vs Q 8.8. But N and Q2 share hallucinations (lettering
+in e3_089 and e3_156, the same white slabs). Cutting only the references' text reads moves the image most of the
+way from F to Q2. Q2's further cuts (output, source ↔ map) leave about 20 levels. The old-case relations reproduce on the new cases: F vs Q 8.8 (9.3), F vs QT 34.0 (34.2), Q2 vs QT 56.7
 (54.2).
 
-What it means, with the E3q results:
+What it means, with the E3q results (the ruled part is only the first bullet; the rest is post hoc):
 - The references' direct reads of the **text** decide whether map paint is a layout copy or unstructured colour
-  plus hallucination.
-- Their reads of the **output** mostly set how much paint there is (E3q2: QT more than F).
+  plus hallucination (A and B).
+- **Both cuts raise the amount**, and the effects do not add:
+  - blue-paint cases F 31 → N 40 (text cut) and F 31 → QT 43 (output cut), but only → Q2 44 with both;
+  - off-layout paint F 1.8% → N 7.1% vs Q2 6.7%.
 - **Source ↔ map** carries a small share (E3q-n).
 - Scope: one base model (Klein, zero-shot), one seed, the oracle map, a blue-only automatic share with thin
   margins. Nothing about the LoRA, identity references, gpt-image or Qwen.
