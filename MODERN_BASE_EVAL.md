@@ -4561,3 +4561,6 @@ training data are E1b's renders. Nothing here bears on identity references, gpt-
   clipped steps, LoRA A / B norms and peak GPU memory. `<out>/log.html` is rewritten at each log line and reloads
   every 30 s, so it can be opened from disk during the run (`bench/train_log_html.py`).
 - Batch stays effective 4 (1 × 4 accumulation), as C and as EasyControl (1 per GPU × 4 GPUs).
+- **Go/no-go on the re-run smoke (20 steps, set before it runs):** ≤45 s/step (from the step-10 → step-19 window)
+  → launch the full 3,000 steps. Above 45 s → don't launch; first read `peak_gpu_gb` against the card's VRAM (spill into
+  shared memory would explain a slowdown better than the kernel). The logged `attn.kernel` must read `split`.
