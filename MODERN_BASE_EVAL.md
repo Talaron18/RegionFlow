@@ -4524,23 +4524,23 @@ shuffled with a new seed (`SHUFFLE_SEED + 6`), new panel ids.
 (EasyControl trains 100k steps per condition, E1d 3,000), D may fall back towards B: paint up, caught by the
 guard.
 
-**Commands** (GPU box; the E1b cache and validation set are reused; paths as in E1b / E3r):
+**Commands** (user's Windows GPU machine, paths from the user 2026-12-12; cache and validation set as in E1b):
 
     python bench/map_lora.py --self-test && python bench/e1b_train.py --self-test && python bench/e3q_attn.py --self-test
     # smoke: report peak GPU and s/step before the full run
-    python bench/e1b_train.py --train --map-lora --cache-dir <E1b cache dir> --repo <base-4B snapshot> \
-        --out /data/lora/e1d_smoke --steps 5
-    python bench/e1b_train.py --sample <E1b val dataset dir> --repo <base-4B snapshot> \
-        --lora /data/lora/e1d_smoke --n 2 --out /data/lora/e1d_smoke/val_sheet.png
+    python bench/e1b_train.py --train --map-lora --cache-dir F:/regionflow-data/cache/e1b_v2d --repo F:/regionflow-data/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d \
+        --out F:/regionflow-data/lora/e1d_smoke --steps 5
+    python bench/e1b_train.py --sample F:/regionflow-data/datasets/e1b_v2d_val --repo F:/regionflow-data/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d \
+        --lora F:/regionflow-data/lora/e1d_smoke --n 2 --out F:/regionflow-data/lora/e1d_smoke/val_sheet.png
     # full run (~25 h at E1b's speed), then the 8-pair sanity sheet (push it for Claude to view)
-    python bench/e1b_train.py --train --map-lora --cache-dir <E1b cache dir> --repo <base-4B snapshot> \
-        --out /data/lora/e1d --save-every 500
-    python bench/e1b_train.py --sample <E1b val dataset dir> --repo <base-4B snapshot> \
-        --lora /data/lora/e1d --out /data/lora/e1d/val_sheet.png
+    python bench/e1b_train.py --train --map-lora --cache-dir F:/regionflow-data/cache/e1b_v2d --repo F:/regionflow-data/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d \
+        --out F:/regionflow-data/lora/e1d --save-every 500
+    python bench/e1b_train.py --sample F:/regionflow-data/datasets/e1b_v2d_val --repo F:/regionflow-data/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d \
+        --lora F:/regionflow-data/lora/e1d --out F:/regionflow-data/lora/e1d/val_sheet.png
     # arm D on the 30 real cases (A = runs/e1/out_map, C = runs/e1/out_map_lora from E1b, on the GPU box), sitting, score
     # if C's 30 images are gone: regenerate them first with E1b's command (logged settings must match E1b's C record):
-    #   python bench/e1_inpaint.py --generate --followup map_lora --lora /data/lora/e1b --repo-base <base-4B snapshot>
-    python bench/e1_inpaint.py --generate --followup map_gated --lora /data/lora/e1d --repo-base <base-4B snapshot>
+    #   python bench/e1_inpaint.py --generate --followup map_lora --lora F:/regionflow-data/lora/e1b --repo-base F:/regionflow-data/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d
+    python bench/e1_inpaint.py --generate --followup map_gated --lora F:/regionflow-data/lora/e1d --repo-base F:/regionflow-data/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d
     python bench/e1_inpaint.py --panels --followup e1d
     python bench/e1_inpaint.py --score --followup e1d    # after the checked ledger
 
