@@ -4546,3 +4546,18 @@ guard.
 
 Scope: one base model (klein-base-4B), one seed, 30 real cases, judged by Claude and checked by the user; the
 training data are E1b's renders. Nothing here bears on identity references, gpt-image or Qwen.
+
+**E1d — amendments after the smoke, before the full run (2026-12-12).**
+- **Smoke (user, 5 steps, Docker, diffusers 0.40.0):** the gated path ran (`map tokens only, 60 LoRA layers`,
+  attention `mapiso`, 5 double + 20 single). **72 s per step** ((361 − 73) / 4), against ~30 s for E1b, so 3,000 steps
+  would take ~60 h. Peak memory was printed only to the console. Sheet (2 pairs, 5 steps), viewed: mug drawn in
+  the hand, bottle drawn but held low, no map colour. Only the code path was being tested.
+- **Fast kernel (same function).** `mapiso` is now computed as two unmasked attention calls: rows before the map
+  read every key, map rows read only map keys. diffusers' own Flux2 KV processor splits its reference tokens the same
+  way. Both calls can use the flash kernel. Self-test: outputs equal the masked version within 1e-5 and input
+  gradients within 1e-4, and every `mapiso` routing check passes on the split path. The logged `attn` gains
+  `kernel: split`. Training and test math are unchanged. The smoke is re-run to measure the new speed.
+- **Diagnostics (logged only).** Every 10 steps `train_log.jsonl` adds the pre-clip gradient norm (mean, max),
+  clipped steps, LoRA A / B norms and peak GPU memory. `<out>/log.html` is rewritten at each log line and reloads
+  every 30 s, so it can be opened from disk during the run (`bench/train_log_html.py`).
+- Batch stays effective 4 (1 × 4 accumulation), as C and as EasyControl (1 per GPU × 4 GPUs).

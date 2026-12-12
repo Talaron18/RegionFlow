@@ -341,6 +341,11 @@ def train(args):
                                   if torch.cuda.is_available() else None}) + "\n")
             window, gwin = [], []
             log.flush()
+            try:
+                import train_log_html  # noqa: PLC0415
+                train_log_html.write(out)                  # <out>/log.html, a live view (reloads every 30 s)
+            except Exception as e:                         # a page problem must never stop a 25 h run
+                print(f"log.html not written: {e}")
             print(f"step {step}/{args.steps} loss {tot:.4f} ({time.time() - t0:.0f}s)")
         if args.save_every and (step + 1) % args.save_every == 0 and step + 1 < args.steps:
             ck = out / f"ckpt_{step + 1}"

@@ -79,13 +79,47 @@ def build_mask(L, n, mode, device=None):
     return m[None, None]
 
 
+class SplitMask:
+    """Stands in for the boolean mask of mode "mapiso" when install(..., fast=True): the attention is computed as
+    two unmasked calls (rows before the map read every key; map rows read only map keys), which is the same
+    function as the masked call but keeps the flash kernel. diffusers' own Flux2 KV processor uses this split for
+    its reference tokens (transformer_flux2.py, `attn_txt_img` / `attn_ref`)."""
+
+    def __init__(self, n):
+        self.n = n
+
+
+_ORIG_DISPATCH = None
+
+
+def _patch_dispatch():
+    """Make transformer_flux2's dispatch_attention_fn understand SplitMask (any other mask: unchanged)."""
+    global _ORIG_DISPATCH
+    from diffusers.models.transformers import transformer_flux2 as tf  # noqa: PLC0415
+    if _ORIG_DISPATCH is not None:
+        return
+    import torch  # noqa: PLC0415
+    _ORIG_DISPATCH = orig = tf.dispatch_attention_fn
+
+    def dispatch(query, key, value, attn_mask=None, **kw):
+        if not isinstance(attn_mask, SplitMask):
+            return orig(query, key, value, attn_mask=attn_mask, **kw)
+        n, L = attn_mask.n, query.shape[1]                      # (B, L, H, D), sequence dim 1
+        a = orig(query[:, :L - n], key, value, attn_mask=None, **kw)
+        b = orig(query[:, L - n:], key[:, L - n:], value[:, L - n:], attn_mask=None, **kw)
+        return torch.cat([a, b], dim=1)
+    tf.dispatch_attention_fn = dispatch
+
+
 class _State:
-    def __init__(self, mode):
-        self.mode, self.n, self.cache = mode, None, {}
+    def __init__(self, mode, fast=False):
+        self.mode, self.n, self.cache, self.fast = mode, None, {}, fast
 
     def mask(self, L, device):
         if self.n is None:
             raise RuntimeError("single block ran before any double block set n")
+        if self.fast:
+            return SplitMask(self.n)
         k = (L, self.n, str(device))
         if k not in self.cache:
             self.cache = {k: build_mask(L, self.n, self.mode, device)}
@@ -124,7 +158,7 @@ class RoutedSingle:
                           image_rotary_emb)
 
 
-def install(transformer, mode, check_version=True):
+def install(transformer, mode, check_version=True, fast=None):
     """Replace every block's processor with the routed one. Refuses anything but the stock
     processors of the diffusers version this was read against."""
     import diffusers  # noqa: PLC0415
@@ -135,7 +169,12 @@ def install(transformer, mode, check_version=True):
     name, _ = _AttentionBackendRegistry.get_active_backend()
     if str(getattr(name, "value", name)) != "native":
         raise SystemExit(f"E3q needs the native (SDPA) attention backend for masks; active: {name}")
-    state = _State(mode)
+    fast = (mode == "mapiso") if fast is None else fast
+    if fast and mode != "mapiso":
+        raise SystemExit(f"E3q: the split (fast) path exists for mode mapiso only, not {mode}")
+    if fast:
+        _patch_dispatch()
+    state = _State(mode, fast)
     seen = []
     for blk in transformer.transformer_blocks:
         p = blk.attn.processor
@@ -149,8 +188,10 @@ def install(transformer, mode, check_version=True):
             raise SystemExit(f"E3q: unexpected single-block processor {type(p).__name__}")
         blk.attn.set_processor(RoutedSingle(p, state))
         seen.append("s")
-    return {"mode": mode, "double": seen.count("d"), "single": seen.count("s"),
-            "diffusers": diffusers.__version__}
+    out = {"mode": mode, "double": seen.count("d"), "single": seen.count("s"), "diffusers": diffusers.__version__}
+    if fast:
+        out["kernel"] = "split: two unmasked attention calls (same function as the mask)"
+    return out
 
 
 # ---------------------------------------------------------------- CPU self-test
@@ -298,6 +339,21 @@ def self_test():
             check(f"[txt {n_txt}] mapiso: {name} change never reaches the map tokens",
                   torch.allclose(a[:, 2 * n:], b[:, 2 * n:], atol=1e-6)
                   and torch.allclose(a0[:, 2 * n:], b0[:, 2 * n:], atol=1e-6))
+        # E1d fast path: mapiso as two unmasked calls == mapiso as a boolean mask (outputs and gradients)
+        slow = copy.deepcopy(base)
+        install(slow, "mapiso", fast=False)
+        o_fast, _ = _run(mods["mapiso"], x, txt, ii, ti)
+        o_slow, _ = _run(slow, x, txt, ii, ti)
+        check(f"[txt {n_txt}] mapiso split == mapiso mask (allclose 1e-5)", torch.allclose(o_fast, o_slow, atol=1e-5))
+        grads = []
+        for mm in (mods["mapiso"], slow):
+            xg = x.clone().requires_grad_(True)
+            mm(hidden_states=xg, encoder_hidden_states=txt, timestep=torch.tensor([0.5]), img_ids=ii,
+               txt_ids=ti, return_dict=False)[0].square().sum().backward()
+            grads.append(xg.grad)
+            mm.zero_grad(set_to_none=True)
+        check(f"[txt {n_txt}] mapiso split == mask: input gradients (allclose 1e-4)",
+              torch.allclose(grads[0], grads[1], atol=1e-4))
         # stock, for contrast: the map reaches the source in the very first block
         _, s0 = _run(base, x, txt, ii, ti, hook_first=True)
         _, s1 = _run(base, x2, txt, ii, ti, hook_first=True)
