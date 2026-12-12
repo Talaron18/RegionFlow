@@ -202,11 +202,15 @@ the reference identity, plus a third leg). Searched by the researcher subagent; 
 
 - **No paper found that studies source → reference identity blending in a DiT editor, or extra limbs in
   reference editing.**
-- **EasyControl** (arXiv 2503.07027, ICCV 2025; HTML verified). FLUX condition LoRA. Single-condition: condition
-  tokens cannot read the noise or the text (= our `iso`, arm Q2), denoising tokens read the condition. Multi-condition:
-  different condition blocks cannot read each other (= our `cut`, arm Q). **Trained with these masks.** Our Q2
-  broke the edit zero-shot on a model trained with full attention, so it shows the mask is off-distribution for
-  Klein, not that the routing cannot work. No accuracy ablation of the mask (only speed).
+- **EasyControl** (arXiv 2503.07027, ICCV 2025; §3.2 read by Claude, eqs. 8 and 10).
+  - Training (single condition, eq. 8): condition tokens cannot query the text or noise tokens (= our `iso`, arm Q2);
+    text and noise read the condition freely. **Trained with this mask.** Our Q2 broke the edit zero-shot on a
+    model trained with full attention: that shows the mask is off-distribution for Klein, not that this routing
+    cannot work.
+  - Inference with several conditions (eq. 10, "causal mutual attention"): different condition blocks cannot read
+    each other (= our `cut`, arm Q), added **at inference only, untrained**, because untrained cross-condition
+    interactions caused "interference" (their Fig. 5). Same move as our Q, same kind of small fix (E3q-n).
+  - Mask ablation is reported only for speed (KV cache), not accuracy.
 - **MuDI** (arXiv 2404.04243, NeurIPS 2024; snippet). Multi-subject identity mixing: SAM-mask augmentation in
   training plus masked-subject initial noise; about 2× fewer identity mixes in human eval.
 - **DreamO** (arXiv 2504.16915; snippet). Training-time "routing constraint": attention from each reference
