@@ -4408,7 +4408,9 @@ blue-only measure, which the pre-registration said misses grey paint.
     so a grey sleeve drawn over the map's grey region counts. This is a known false positive of the measure:
     legitimately grey clothing or objects placed off the map's arm.
   - Without those three, SX vs F is b 25, c 3. The other near-floor cases (e3_125, 130, 142, 154) are unchecked.
-- One visible SX halo is scored c: e3_081.
+- One visible SX halo is scored c: e3_081. User check (2026-12-12): it is a halo; the measure misses it.
+- User check (2026-12-12): the clear SX halos e3_063, 074, 119, 128, 152 and 169 are map grey. The "two halves
+  leak different map parts" reading stands, but as a post hoc observation checked by eye, not a ruled result.
 
 **What it suggests (post hoc, not ruled).** The two halves of QT's output cut leak different parts of the map:
 - **Map cannot read the output (MX) → the map's colour shapes are copied** (blue arm, red object), about as much
