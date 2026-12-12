@@ -157,7 +157,98 @@ def cmd_e3t():
     print("READING (E3t):", reading_t(ra, rb, noedit["N"], noedit["F"]))
 
 
+# ---------------------------------------------------------------- E3o (pre-registered, MODERN_BASE_EVAL "E3o")
+MASS_RATIO = 2.0       # b: the arm's blue mass on (map arm + grey) > 2x F's and > PAINT_FLOOR; c: the reverse
+
+
+def mass_bc(x, y):
+    """x, y: {case: (mass, share)}. b = x paints > MASS_RATIO times y's mass (and above the floor); c = reverse."""
+    ks = [k for k in x if k in y]
+    b = sum(x[k][0] > max(MASS_RATIO * y[k][0], PAINT_FLOOR) for k in ks)
+    c = sum(y[k][0] > max(MASS_RATIO * x[k][0], PAINT_FLOOR) for k in ks)
+    return b, c, len(ks)
+
+
+def reading_o(sx, mx, ctrl, noedit):
+    """sx, mx, ctrl = (b, c, n) for SX, MX, QT vs F (b: the arm has more blue paint);
+    noedit = {arm: count}. Returns (per-arm calls, reading)."""
+    if not beats(ctrl[0], ctrl[1]):
+        return {}, "VOID: the positive control QT vs F does not rise on this measure; nothing is read"
+    call = {}
+    for arm, (b, c, _) in (("SX", sx), ("MX", mx)):
+        if noedit[arm] - noedit["F"] >= NOEDIT_DELTA:
+            call[arm] = "inconclusive (broken without paint)"
+        elif beats(b, c):
+            call[arm] = "raises"
+        elif beats(c, b):
+            call[arm] = "lowers (note: this measure is weak on decreases)"
+        else:
+            call[arm] = "no detected rise"
+    up = [a for a in ("SX", "MX") if call[a] == "raises"]
+    if any(v.startswith("inconclusive") for v in call.values()) and len(up) < 2:
+        return call, "INCONCLUSIVE: an arm without a rise left R unedited; the line ends"
+    if up == ["SX", "MX"]:
+        return call, "PASS (both): either reference losing the output alone raises the paint"
+    if up == ["SX"]:
+        return call, "PASS (SX): the source's read of the output carries QT's rise; the map's does not"
+    if up == ["MX"]:
+        return call, "PASS (MX): the map's read of the output carries QT's rise; the source's does not"
+    return call, ("KILL: neither single read raises the paint; QT's rise needs both cut, or needs them together "
+                  "with the source <-> map cut. No further output-access splits")
+
+
+def cmd_e3o():
+    cases = json.loads((ROOT / "cases_n.json").read_text())["ids"]
+    colour = {c: json.loads((ROOT / "scenes_n" / c / "scene.json").read_text())["colour"] for c in cases}
+    arms = ("F", "QT", "N", "SX", "MX")
+    miss = [f"{c}_{a}" for c in cases for a in arms if not (ROOT / "out" / f"{c}_{a}.png").exists()]
+    if miss:
+        raise SystemExit(f"missing outputs: {miss[:4]} ... ({len(miss)})")
+    S = {a: {} for a in arms}
+    noedit = {a: 0 for a in arms}
+    for cid in cases:
+        R, A, O, G, _ = layout(cid, "scenes_n")
+        src = load(cid, "source", None, "scenes_n")
+        for a in arms:
+            img = load(cid, a, None, "scenes_n")
+            noedit[a] += np.abs(img - src).mean(-1)[R].mean() < NOEDIT_LEVEL
+            if colour[cid] not in BLUEF:
+                S[a][cid] = blue_share(img, R, A, G)
+    r = {a: mass_bc(S[a], S["F"]) for a in ("QT", "N", "SX", "MX")}
+    for a in arms:
+        painted = [v for v in S[a].values() if v[0] > PAINT_FLOOR]
+        print(f"{a:3s} median blue mass {np.median([v[0] for v in S[a].values()]) * 100:.2f}% of R; paints "
+              f"{len(painted):2d}/{len(S[a])}; median layout share "
+              f"{np.median([v[1] for v in painted]) if painted else float('nan'):.2f}; no-edit {noedit[a]}")
+    for a in ("QT", "N", "SX", "MX"):
+        b, c, n = r[a]
+        tag = " (positive control)" if a == "QT" else " (descriptive)" if a == "N" else ""
+        print(f"{a:3s} vs F, more paint: b={b} c={c} of {n} p={mcnemar_p(b, c):.4f}{tag}")
+    for a in ("SX", "MX"):
+        b, c, n = share_bc(S["F"], S[a])
+        print(f"{a:3s} layout share, F more on layout: b={b} c={c} pairs={n} (descriptive)")
+    call, text = reading_o(r["SX"], r["MX"], r["QT"], noedit)
+    print("CALLS:", call)
+    print("READING (E3o):", text)
+
+
 def self_test():
+    # E3o
+    ok, z = (22, 3, 58), {"F": 1, "SX": 1, "MX": 1}
+    assert reading_o((14, 2, 58), (3, 3, 58), ok, z)[1].startswith("PASS (SX)")
+    assert reading_o((3, 3, 58), (14, 2, 58), ok, z)[1].startswith("PASS (MX)")
+    assert reading_o((14, 2, 58), (12, 1, 58), ok, z)[1].startswith("PASS (both)")
+    k = reading_o((5, 2, 58), (1, 9, 58), ok, z)
+    assert k[1].startswith("KILL") and k[0]["MX"].startswith("lowers") and k[0]["SX"] == "no detected rise"
+    assert reading_o((8, 2, 58), (3, 3, 58), ok, z)[1].startswith("KILL")           # p(8, 2) = .11
+    assert reading_o((14, 2, 58), (3, 3, 58), (5, 3, 58), z)[1].startswith("VOID")
+    assert reading_o((3, 3, 58), (3, 3, 58), ok, {"F": 1, "SX": 13, "MX": 1})[1].startswith("INCONCLUSIVE")
+    assert reading_o((14, 2, 58), (3, 3, 58), ok, {"F": 1, "SX": 1, "MX": 12})[1].startswith("PASS (SX)")  # 11 more
+    assert reading_o((3, 3, 58), (12, 1, 58), ok, {"F": 1, "SX": 13, "MX": 1})[1].startswith("INCONCLUSIVE")
+    assert reading_o((12, 1, 58), (12, 1, 58), ok, {"F": 1, "SX": 1, "MX": 1})[1].startswith("PASS (both)")
+    x = {"a": (0.02, 0), "b": (0.004, 0), "c": (0.009, 0), "d": (0.0, 0)}
+    y = {"a": (0.009, 0), "b": (0.0, 0), "c": (0.0, 0), "d": (0.03, 0)}
+    assert mass_bc(x, y) == (2, 1, 4)      # a: .02 > .018; b: under the floor; c: .009 > .005; d: reverse
     assert reading_t((28, 6, 34), (20, 2, 26), 0, 0).startswith("A PASS") and "B PASS" in reading_t(
         (28, 6, 34), (20, 2, 26), 0, 0)
     assert "B KILL" in reading_t((28, 6, 34), (4, 3, 26), 0, 0)
@@ -191,12 +282,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--figure")
     ap.add_argument("--e3t", action="store_true", help="the pre-registered E3t rule on cases_n")
+    ap.add_argument("--e3o", action="store_true", help="the pre-registered E3o rule on cases_n")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     if a.self_test:
         return self_test()
     if a.e3t:
         return cmd_e3t()
+    if a.e3o:
+        return cmd_e3o()
     cases = json.loads((ROOT / "cases.json").read_text())["ids"]
     k4 = blind4_key()
     for cid in cases[:3]:                                # the panel crop is exact: blind4's F == out/F

@@ -4296,3 +4296,67 @@ What it means, with the E3q results (the ruled part is only the first bullet; th
 
 **This was the last text-access test** (pre-registered). No further arms on this line without a new request
 and a new kill criterion.
+
+## E3o — which reference's read of the output keeps the paint down? (rule written 2026-12-12, before any E3o image)
+
+**Override.** E3t closed the mask line. On 2026-12-12 the user asked for two more arms: "take either source or
+map's access to output out". This section allows the two renders below and nothing else.
+
+**Reading of the request.** "Access to output" = a reference *reading* the output (query = reference, key =
+output), as in the notation used for QT and QE. The other reading, where the output cannot read the source or
+the map (o→s / o→m), is a different experiment and is **not** what is rendered here.
+
+**Arms** (`bench/e3q_attn.py`, arm O's settings; each checked against the sitting-5 F records of exactly the 60
+`cases_n` ids, refused otherwise; refused on any other case set):
+- **SX** (`srcout`): only source → output is blocked.
+- **MX** (`mapout`): only map → output is blocked.
+- SX + MX + Q's cut = QT's cut, pairwise disjoint. 120 new images.
+
+**Question.** QT (both references cut from the output, plus the source ↔ map cut) raised the blue paint amount
+over F on both case sets. Which single read carries that rise? Q is a built-in control: the source ↔ map cut
+alone does not raise the amount on this measure (cases_n b 7, c 8; first 30 b 1, c 5). So "any cut adds paint"
+is already partly answered. No prior on which arm; both, one, or neither are all plausible.
+
+**Measure (automatic, frozen in `bench/e3q_paint_shape.py --e3o`, commit of this section).**
+- Blue mass per case = blueness on (map arm + map grey) as a fraction of R; cases with a blue object are left out
+  (58 of 60). Same blueness as E3t.
+- Paired vs F: b = the arm's mass > 2× F's and > 0.5% of R; c = the reverse.
+- Calibration, first 30 cases (27 usable): truth vs F b 0, c 11; QT vs F b 13, c 1; Q2 b 12, c 3; QE b 14, c 3;
+  Q b 1, c 5.
+- Disclosure: the ×2 ratio and the 0.5% floor were chosen with the cases_n F / Q / Q2 / QT / N numbers already in
+  view (QT b 22, c 3; N b 25, c 5; Q2 b 29, c 6; Q b 7, c 8). The F, QT and N renders are reused; SX and MX are new.
+- **What it cannot see.** Q's judged drop on these exact cases (paint 38 → 30, b 8, c 0) does not show here.
+  The measure rules on a *rise* only. A "no detected rise" or a "lowers" call is not evidence of no effect or of
+  a reduction. It is blue-only: red, grey and tinted paint and white slabs are missed. Edit-right is not measured;
+  that needs a blind sitting, which this test does not include.
+
+**Rule** (`reading_o`, self-tested). "Beats" = b − c ≥ 4 and exact McNemar p ≤ 0.05; two tests at .05, not
+corrected (stated, not hidden).
+0. Positive control: QT vs F must beat on this measure, or the result is VOID. It already does (22 / 3); this only
+   guards against changed files.
+1. Per arm: ≥ 12 more no-edit cases than F (mean |out − source| inside R < 8) → that arm is inconclusive. Else the
+   arm **raises** if it beats F; **lowers** if F beats it (reported, weak measure); otherwise **no detected rise**.
+2. Reading:
+   - SX raises, MX does not: **PASS (SX)**. The source's read of the output carries QT's rise.
+   - MX raises, SX does not: **PASS (MX)**. The map's read carries it.
+   - Both raise: **PASS (both)**. Either reference losing the output is enough.
+   - Neither raises: **KILL**. QT's rise needs both reads cut, or needs them with the source ↔ map cut.
+   - An inconclusive arm and fewer than two rises: **INCONCLUSIVE**.
+3. **Whatever the result, the line ends here.** No o→s / o→m arms, no further splits or diagnostics on
+   reference-output access without a new explicit request and a new kill criterion.
+
+**Looking.** Before any number is recorded, Claude views crops (map | F | QT | SX | MX) for all 60 cases and
+reports visible disagreement with the measure next to the result (it does not overrule the rule). Layout share
+vs F is printed as descriptive (E3t predicts it stays near F's while text access is open).
+
+**Commands** (GPU box, `/workspace`; F, QT and N for cases_n already in `runs/e3/out`):
+
+    python bench/e3q_attn.py --self-test && python bench/e3_editor.py --self-test
+    python bench/e3_editor.py --generate --arm SX --cases cases_n.json
+    python bench/e3_editor.py --generate --arm MX --cases cases_n.json
+    python bench/e3q_paint_shape.py --e3o | tee runs/e3/e3o_score.txt
+    git add -f runs/e3/out/*_SX.png runs/e3/out/*_MX.png runs/e3/e3o_score.txt runs/e3/generate.jsonl \
+      && git commit -m "E3o renders" && git push origin HEAD:claude/gallant-shannon-dar8t5
+
+Scope: one base model (Klein, zero-shot), one seed per case, the oracle map, a blue-only automatic measure that
+sees rises only. Nothing here bears on the LoRA, identity references, gpt-image or Qwen.

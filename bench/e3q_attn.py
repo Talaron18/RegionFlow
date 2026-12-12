@@ -25,6 +25,10 @@ E3t (MODERN_BASE_EVAL "E3t", written 2026-12-11 after the post hoc paint-shape n
           each other). Q2's six blocked cells minus isotext's four, so notext + isotext = iso, disjoint.
           The text still reaches the references in two hops (the output reads the text, the references
           read the output), so this removes direct text access only.
+E3o (MODERN_BASE_EVAL "E3o", written 2026-12-12 after the E3t result, before any E3o image):
+- "srcout" (arm SX): the source cannot read the output; everything else open.
+- "mapout" (arm MX): the map cannot read the output; everything else open.
+          srcout + mapout + cut = isotext, pairwise disjoint: QT's cut split into its three parts.
 The mask is indexed from the END of the sequence ([... text | out | src | map]), with the
 per-image token count n taken from the double-block image stream (3n tokens), so it is right for
 any text length (cond and uncond passes).
@@ -36,7 +40,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-MODES = ("open", "cut", "iso", "isotext", "refs", "notext")
+MODES = ("open", "cut", "iso", "isotext", "refs", "notext", "srcout", "mapout")
 # blocked (query group, key group) cells per mode; groups t = text, o = output, s = source, m = map
 BLOCKED = {
     "open": set(),
@@ -45,6 +49,8 @@ BLOCKED = {
     "isotext": {("s", "o"), ("s", "m"), ("m", "o"), ("m", "s")},
     "refs": {("s", "t"), ("s", "o"), ("m", "t"), ("m", "o")},
     "notext": {("s", "t"), ("m", "t")},
+    "srcout": {("s", "o")},
+    "mapout": {("m", "o")},
 }
 DIFFUSERS_READ = ("0.40.0", "0.43.0")   # versions whose source this was checked against (layout and processors)
 
@@ -211,6 +217,9 @@ def self_test():
           and BLOCKED["isotext"] & BLOCKED["refs"] == {("s", "o"), ("m", "o")})
     check("notext + isotext = iso, disjoint (Q2 = QT's cut + N's cut)",
           BLOCKED["notext"] | BLOCKED["isotext"] == BLOCKED["iso"] and not BLOCKED["notext"] & BLOCKED["isotext"])
+    check("srcout + mapout + cut = isotext, pairwise disjoint (QT's cut in three parts)",
+          BLOCKED["srcout"] | BLOCKED["mapout"] | BLOCKED["cut"] == BLOCKED["isotext"]
+          and not BLOCKED["srcout"] & BLOCKED["mapout"] and not (BLOCKED["srcout"] | BLOCKED["mapout"]) & BLOCKED["cut"])
     check("cut + refs = iso, disjoint", BLOCKED["cut"] | BLOCKED["refs"] == BLOCKED["iso"]
           and not BLOCKED["cut"] & BLOCKED["refs"])
 
@@ -220,7 +229,9 @@ def self_test():
               "iso": (True, True, False),      # no path at all
               "isotext": (True, True, True),   # two hops through the text
               "refs": (False, False, True),    # direct: source and map read each other
-              "notext": (False, False, True)}  # direct: only the text is cut
+              "notext": (False, False, True),  # direct: only the text is cut
+              "srcout": (False, False, True),  # direct: only source -> output is cut
+              "mapout": (False, False, True)}  # direct: only map -> output is cut
     for n_txt in (5, 9):                                      # cond / uncond text lengths differ
         x, txt, ii, ti, n = _inputs(n_txt)
         stock, _ = _run(base, x, txt, ii, ti)
@@ -253,7 +264,8 @@ def self_test():
         # E3t: a text change cannot reach the references in block 0 under notext / iso / refs (direct cut),
         # but does under open / isotext; under notext it still reaches them by the end (two hops via output)
         tx2 = txt + 3 * torch.randn_like(txt)
-        for mode, direct in (("open", True), ("isotext", True), ("notext", False), ("iso", False), ("refs", False)):
+        for mode, direct in (("open", True), ("isotext", True), ("notext", False), ("iso", False), ("refs", False),
+                             ("srcout", True), ("mapout", True)):
             a, a0 = _run(mods[mode], x, txt, ii, ti, hook_first=True)
             b, b0 = _run(mods[mode], x, tx2, ii, ti, hook_first=True)
             same = torch.allclose(a0[:, n:], b0[:, n:], atol=1e-6)
@@ -262,6 +274,17 @@ def self_test():
             if mode == "notext":
                 check(f"[txt {n_txt}] notext: text change reaches the references by the end (via the output)",
                       not torch.allclose(a[:, n:], b[:, n:], atol=1e-6))
+        # E3o: an output change cannot reach the cut reference in block 0, but does reach the other one
+        x4 = x.clone()
+        x4[:, :n] += 3 * torch.randn_like(x4[:, :n])        # perturb the output only
+        for mode, (src_cut, map_cut) in (("open", (False, False)), ("srcout", (True, False)),
+                                         ("mapout", (False, True)), ("isotext", (True, True))):
+            _, a0 = _run(mods[mode], x, txt, ii, ti, hook_first=True)
+            _, d0 = _run(mods[mode], x4, txt, ii, ti, hook_first=True)
+            for name, sl, cut in (("source", slice(n, 2 * n), src_cut), ("map", slice(2 * n, None), map_cut)):
+                same = torch.allclose(a0[:, sl], d0[:, sl], atol=1e-6)
+                check(f"[txt {n_txt}] {mode}: output change {'does NOT reach' if cut else 'reaches'} the {name} "
+                      f"in block 0", same == cut)
         # stock, for contrast: the map reaches the source in the very first block
         _, s0 = _run(base, x, txt, ii, ti, hook_first=True)
         _, s1 = _run(base, x2, txt, ii, ti, hook_first=True)

@@ -111,6 +111,10 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       flip). Crops of all 60 viewed: direction agrees, metric noisy both ways; N much closer to Q2 than to F (60/60). Direct text
       reads by the references decide whether map paint is a layout copy. Last text-access test. Result in
       MODERN_BASE_EVAL "E3t — result".
+- [ ] **E3o** (user request 2026-12-12; pre-registered, awaiting renders): SX (`srcout`, source cannot read
+      the output) and MX (`mapout`, map cannot read the output) vs F on cases_n; automatic blue paint mass (×2 vs
+      F), rises only; QT vs F positive control. Neither rises = KILL. Last test on reference-output access.
+      Rule and commands in MODERN_BASE_EVAL "E3o".
 - [x] **E4** coarse editor, text side, target given (2026-12-08; Claude judged, user checked half
       and set the rules): **passes** — Sonnet 67/70, Qwen3.8-27B 56/70 (at the line), Qwen2.5-VL-7B
       31/70 (fails); DeepSeek 63/70 (post hoc). Click-based placement subset dropped → E4j.

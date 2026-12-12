@@ -35,6 +35,9 @@ plus the GPU generation step. Order:
     # 6. E3t (MODERN_BASE_EVAL "E3t", user override): Q2, QT, N on cases_n; scored automatically
     python bench/e3_editor.py --generate --arm Q2 --cases cases_n.json   # then --arm QT, --arm N
     python bench/e3q_paint_shape.py --e3t
+    # 7. E3o (MODERN_BASE_EVAL "E3o", user request): SX, MX on cases_n; scored automatically
+    python bench/e3_editor.py --generate --arm SX --cases cases_n.json   # then --arm MX
+    python bench/e3q_paint_shape.py --e3o
     python bench/e3_editor.py --self-test
 
 Arms: P = LLM plan -> builder R + map -> E1b-zero inpaint; O = the rendered after arm through the
@@ -80,8 +83,10 @@ SITTING_CASES = {5: "cases_n.json"}           # every other sitting: cases.json
 PAINT_SITTINGS = (3, 4, 5)                    # E3q amendment 1: a separate true/false `paint` call on every panel
 ATTN_MODE = {"F": "open", "Q": "cut", "Q2": "iso",          # bench/e3q_attn.py; all through the same wrapper
              "QT": "isotext", "QE": "refs",                 # E3q2: Q2 with the text kept; refs read only refs
-             "N": "notext"}                                 # E3t: refs cannot read the text, all else open
+             "N": "notext",                                 # E3t: refs cannot read the text, all else open
+             "SX": "srcout", "MX": "mapout"}                # E3o: source / map cannot read the output, all else open
 E3T_ARMS, E3T_CASES = ("Q2", "QT", "N"), "cases_n.json"     # E3t (MODERN_BASE_EVAL "E3t"): new renders on the new cases
+E3O_ARMS = ("SX", "MX")                                     # E3o (MODERN_BASE_EVAL "E3o"): cases_n only, like N
 ATTN_ARMS = tuple(ATTN_MODE)
 STOCK_RERUN = "Os"                            # arm O re-generated with stock processors: reproduction check, not judged
 GEN_ARMS = ARMS + ("OL",) + ATTN_ARMS + (STOCK_RERUN,)
@@ -457,9 +462,9 @@ def cmd_generate(a):
             if not o or o[0] != s:
                 raise SystemExit(f"E3q arms must use arm O's logged settings: {o[0] if o else 'no O record'} vs {s}")
             s = dict(s, diffusers=diffusers.__version__, torch=torch.__version__)
-            e3t = a.arm in E3T_ARMS and a.cases == E3T_CASES
-            if a.arm == "N" and not e3t:
-                raise SystemExit(f"--arm N is pre-registered for --cases {E3T_CASES} only")
+            e3t = a.arm in E3T_ARMS + E3O_ARMS and a.cases == E3T_CASES
+            if a.arm in ("N",) + E3O_ARMS and not e3t:
+                raise SystemExit(f"--arm {a.arm} is pre-registered for --cases {E3T_CASES} only")
             check_vs_f(a.arm, s, read_jsonl(OUT / "generate.jsonl"), ids={c["id"] for c in cs} if e3t else None)
         pipe = E1.load_pipe(s["repo"], a.offload)
         if a.arm in ATTN_MODE:
@@ -1041,7 +1046,9 @@ def self_test():
             pass
     OUT = keep_out
     assert "little room" in rq({"Q": (3, 1)}, {"Q": (2, 2)}, {"Q": 0}, f=8)[2][0]
-    assert ATTN_MODE == {"F": "open", "Q": "cut", "Q2": "iso", "QT": "isotext", "QE": "refs", "N": "notext"}
+    assert ATTN_MODE == {"F": "open", "Q": "cut", "Q2": "iso", "QT": "isotext", "QE": "refs", "N": "notext",
+                         "SX": "srcout", "MX": "mapout"}
+    assert not set(E3O_ARMS) & {STOCK_RERUN, "O", "Os"} and set(E3O_ARMS) <= set(ORACLE_ARMS)
     assert set(ARMS3 + ARMS4 + ARMS5) <= set(ORACLE_ARMS) and set(ARMS3 + ARMS4 + ARMS5) <= set(GEN_ARMS)
     import e3q_attn  # noqa: PLC0415
     assert set(ATTN_MODE.values()) == set(e3q_attn.MODES)

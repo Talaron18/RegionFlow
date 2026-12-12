@@ -412,6 +412,11 @@ note (MODERN_BASE_EVAL "E3q2 — paint shape"). Rule in MODERN_BASE_EVAL "E3t":
   last text-access test.
 - The user renders Q2, QT and N (commands in the section); Claude views every crop before recording numbers.
 
+**E3o pre-registered 2026-12-12 (user request; reopens the closed mask line for two arms only).** SX: the source
+cannot read the output; MX: the map cannot read the output; everything else open, 60 cases_n, vs F. Which
+single read carries QT's paint rise? Automatic blue mass, rises only; neither rises = KILL. Whatever the result,
+the line ends. The user renders SX and MX (commands in MODERN_BASE_EVAL "E3o").
+
 **Next (2026-12-08, the user's plan, to be built in a new session): E4j — can an LLM / VLM move
 joints and bones?** Test it on renders, not real images: the skeleton comes from the renderer
 (standing in for the reversed detail flow + attribution graph), so no pose estimator is used.
