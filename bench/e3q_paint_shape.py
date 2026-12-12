@@ -232,7 +232,47 @@ def cmd_e3o():
     print("READING (E3o):", text)
 
 
+GREY_SAT = 14          # E3o post hoc (descriptive, written after viewing the E3o crops): flat grey / white
+
+
+def grey_mass(img, src, R, G):
+    """Flat grey or white (max - min channel < GREY_SAT) on the map's grey region where the source had colour,
+    as a fraction of R. Map grey paint (the R halo) is invisible to the blue measure."""
+    grey = (np.ptp(img, -1) < GREY_SAT) & (np.ptp(src, -1) >= GREY_SAT)
+    return grey[G].sum() / R.sum()
+
+
+def cmd_e3o_grey():
+    """Post hoc, not ruled (MODERN_BASE_EVAL "E3o — result"): b = arm > 2x F's grey mass and > 2 % of R."""
+    cases = json.loads((ROOT / "cases_n.json").read_text())["ids"]
+    arms = ("F", "Q", "QT", "N", "SX", "MX", "truth")
+    g = {a: {} for a in arms}
+    for cid in cases:
+        R, A, O, G, _ = layout(cid, "scenes_n")
+        src = load(cid, "source", None, "scenes_n")
+        for a in arms:
+            img = np.asarray(Image.open(ROOT / "scenes_n" / cid / "target.png").convert("RGB")).astype(float) \
+                if a == "truth" else load(cid, a, None, "scenes_n")
+            g[a][cid] = grey_mass(img, src, R, G)
+    for a in arms:
+        v = np.array(list(g[a].values()))
+        line = f"{a:5s} grey on map grey: median {np.median(v) * 100:.1f}% of R, > 5% in {(v > .05).sum()}/60"
+        if a != "F":
+            b = sum(g[a][k] > max(2 * g["F"][k], .02) for k in cases)
+            c = sum(g["F"][k] > max(2 * g[a][k], .02) for k in cases)
+            line += f"; vs F more grey b={b} c={c} p={mcnemar_p(b, c):.4f}"
+        print(line)
+
+
 def self_test():
+    src = np.zeros((4, 4, 3))
+    src[..., 0] = 200
+    img = src.copy()
+    img[:2] = 128
+    R = np.ones((4, 4), bool)
+    G = R.copy()
+    G[:, 2:] = False
+    assert abs(grey_mass(img, src, R, G) - 4 / 16) < 1e-9
     # E3o
     ok, z = (22, 3, 58), {"F": 1, "SX": 1, "MX": 1}
     assert reading_o((14, 2, 58), (3, 3, 58), ok, z)[1].startswith("PASS (SX)")
@@ -283,6 +323,7 @@ def main():
     ap.add_argument("--figure")
     ap.add_argument("--e3t", action="store_true", help="the pre-registered E3t rule on cases_n")
     ap.add_argument("--e3o", action="store_true", help="the pre-registered E3o rule on cases_n")
+    ap.add_argument("--e3o-grey", action="store_true", help="E3o post hoc grey-halo measure (descriptive)")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     if a.self_test:
@@ -291,6 +332,8 @@ def main():
         return cmd_e3t()
     if a.e3o:
         return cmd_e3o()
+    if a.e3o_grey:
+        return cmd_e3o_grey()
     cases = json.loads((ROOT / "cases.json").read_text())["ids"]
     k4 = blind4_key()
     for cid in cases[:3]:                                # the panel crop is exact: blind4's F == out/F

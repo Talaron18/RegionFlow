@@ -4360,3 +4360,69 @@ vs F is printed as descriptive (E3t predicts it stays near F's while text access
 
 Scope: one base model (Klein, zero-shot), one seed per case, the oracle map, a blue-only automatic measure that
 sees rises only. Nothing here bears on the LoRA, identity references, gpt-image or Qwen.
+
+## E3o — result (2026-12-12)
+
+**Provenance.** 120 renders (SX, MX on the 60 cases_n ids), pushed by the user in 793a952. Generation script sha
+8c554d1d7a31 = `bench/e3_editor.py` at 86d0cc8 (this pre-registration). One settings record (minus `attn`) across
+F, QT, N, SX and MX on cases_n. `--e3o` re-run here gives the same output as `runs/e3/e3o_score.txt`. All 60 crops
+(map | F | QT | SX | MX) viewed before this section was written.
+
+**Ruled result (`--e3o`).**
+
+| arm | median blue mass | paints | median layout share | no-edit | vs F, more blue paint |
+|---|---|---|---|---|---|
+| F | 0.87% | 31/58 | 0.59 | 1 | — |
+| QT (control) | 4.01% | 43/58 | 0.58 | 0 | b 22, c 3, p .0002 |
+| SX | 1.39% | 33/58 | 0.92 | 0 | b 10, c 6, p .45 — no detected rise |
+| MX | 3.01% | 43/58 | 0.63 | 4 | b 23, c 6, p .0023 — **raises** |
+
+**Reading (pre-registered): PASS (MX).** The map's read of the output carries QT's rise in *blue* paint.
+
+**The rule's second clause, "the source's does not", is contradicted by the images.** That clause rests on a
+blue-only measure, which the pre-registration said misses grey paint.
+- SX often paints the map's **grey halo**: flat grey, or a white glow, over the map's grey region.
+  - Clear in about 20 of 60 crops: e3_063, 066 (red-tinted), 070, 074, 075, 081, 082 (white), 089, 091, 100,
+    111, 117, 119, 128, 129, 132, 149, 152, 155, 169.
+  - F shows it in about 8.
+  - This is Claude's unblinded look at small crops.
+- MX paints blue arms and red objects in the map's shapes (e.g. e3_065, 075, 088, 092, 106, 124, 153, 169, 170).
+  It shows little extra grey.
+
+**Post hoc grey measure (descriptive, written after viewing; `--e3o-grey`).**
+- Grey mass = pixels with max − min channel < 14 on the map's grey region, where the source had colour, as a
+  fraction of R. b = the arm's mass > 2× F's and > 2% of R.
+
+| arm | median grey | > 5% of R | vs F, more grey |
+|---|---|---|---|
+| F | 2.1% | 19/60 | — |
+| truth | 0.9% | 6/60 | b 4, c 20 (truth less: the measure is not blind) |
+| Q | 2.1% | 15/60 | b 1, c 6 |
+| QT | 5.2% | 31/60 | b 18, c 6 |
+| N | 6.6% | 31/60 | b 28, c 11 |
+| **SX** | 5.6% | 32/60 | **b 28, c 3** |
+| **MX** | 2.4% | 18/60 | b 6, c 9 |
+
+- Noisy: some SX b cases show no visible grey at this size (e3_099, 122, 125, 130, 134, 142, 154).
+- One visible SX halo is scored c: e3_081.
+
+**What it suggests (post hoc, not ruled).** The two halves of QT's output cut leak different parts of the map:
+- **Map cannot read the output (MX) → the map's colour shapes are copied** (blue arm, red object), about as much
+  as QT.
+- **Source cannot read the output (SX) → the map's grey R region is copied** (halo). Blue is not.
+- QT, with both cut, shows both.
+- A guess at the route, not tested: the source still reads the map. Without the output to read, the source's
+  states lean on the map, and the output reads them back. Q, which cuts source ↔ map, has the least grey
+  (b 1, c 6).
+
+**Edits.**
+- SX edits look like F's.
+- MX has 4 no-edit cases (F 1), below the guard, plus visible misses: e3_063 and 089 (no object), e3_125 (flag
+  with no arm).
+
+**Scope.** One base model (Klein, zero-shot), one seed, the oracle map. The ruled measure is blue-only and
+rises-only. The grey measure is post hoc and noisy. Nothing about the LoRA, identity references, gpt-image or Qwen.
+
+**The line ends here (pre-registered).** No o→s / o→m arms and no further splits without a new explicit
+request and a new kill criterion. The natural next step is a trained mask: RELATED_WORK "Reference ↔ source
+blending", EasyControl. That is the user's call.
