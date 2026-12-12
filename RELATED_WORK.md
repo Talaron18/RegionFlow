@@ -193,3 +193,38 @@ about a joint.
 decomposes edits into atomic operations and reports action/spatial changes as the weak
 point (snippet only). No paper found that does re-pose-then-attach or that counts added
 versus moved limbs.
+
+## Reference ↔ source blending and attention routing — prior-art check (2026-12-12)
+
+Asked after the E3q / E3t mask arms, with the gpt-image-2 Tokai Teio trial in mind (source subject blended into
+the reference identity, plus a third leg). Searched by the researcher subagent; "verified" = abstract or HTML read,
+"snippet" = search result only.
+
+- **No paper found that studies source → reference identity blending in a DiT editor, or extra limbs in
+  reference editing.**
+- **EasyControl** (arXiv 2503.07027, ICCV 2025; §3.2 read by Claude, eqs. 8 and 10).
+  - Training (single condition, eq. 8): condition tokens cannot query the text or noise tokens (= our `iso`, arm Q2);
+    text and noise read the condition freely. **Trained with this mask.** Our Q2 broke the edit zero-shot on a
+    model trained with full attention: that shows the mask is off-distribution for Klein, not that this routing
+    cannot work.
+  - Inference with several conditions (eq. 10, "causal mutual attention"): different condition blocks cannot read
+    each other (= our `cut`, arm Q), added **at inference only, untrained**, because untrained cross-condition
+    interactions caused "interference" (their Fig. 5). Same move as our Q, same kind of small fix (E3q-n).
+  - Mask ablation is reported only for speed (KV cache), not accuracy.
+- **MuDI** (arXiv 2404.04243, NeurIPS 2024; snippet). Multi-subject identity mixing: SAM-mask augmentation in
+  training plus masked-subject initial noise; about 2× fewer identity mixes in human eval.
+- **DreamO** (arXiv 2504.16915; snippet). Training-time "routing constraint": attention from each reference
+  aligned to its subject region, for decoupling multiple conditions.
+- **MOSAIC** (arXiv 2509.01977; abstract). Correspondence attention loss (each reference attends to its target
+  region) and orthogonal attention subspaces per subject. No numbers on the abstract.
+- **Content leakage in style transfer** (closest to map "paint"): "Less is More" (arXiv 2502.07466; masks
+  elements of the style reference's features, tuning-free), CSGO (arXiv 2408.16766; separate modules + 210k-triplet
+  data). Nothing found on layout / segmentation-map colours leaking into outputs.
+- Snippet only, no leakage mechanism found: Photoswap 2305.18286, SwapAnything 2404.05717, InstantSwap 2412.01197,
+  MimicBrush 2406.07547 (picks the wrong reference region when many candidates), Insert Anything 2504.15009,
+  FLUX.1 Kontext 2506.15742 (sequence concat, RoPE offset; no mask ablation), OminiControl / OminiControl2.
+- Not checked: Qwen-Image-Edit, XVerse, ICEdit, diffusers' reference KV processors.
+
+Reading for the plan: published fixes either **train with a routing mask** (EasyControl) or **supervise where a
+reference's attention may land** (DreamO, MOSAIC), or change the training data / initial noise (MuDI, CSGO).
+None uses zero-shot masks the way E3q did.
