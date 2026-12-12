@@ -29,6 +29,10 @@ E3o (MODERN_BASE_EVAL "E3o", written 2026-12-12 after the E3t result, before any
 - "srcout" (arm SX): the source cannot read the output; everything else open.
 - "mapout" (arm MX): the map cannot read the output; everything else open.
           srcout + mapout + cut = isotext, pairwise disjoint: QT's cut split into its three parts.
+E1d (MODERN_BASE_EVAL "E1d", written 2026-12-12, before any E1d training): a TRAINED mask, not zero-shot.
+- "mapiso" (arm D): the map reads only the map (EasyControl eq. 8 for one condition: condition tokens do
+          not query text or noise); every other row is open, so the output and the source still read the
+          map. Used in training (bench/e1b_train.py --map-lora) and at test (bench/map_lora.py).
 The mask is indexed from the END of the sequence ([... text | out | src | map]), with the
 per-image token count n taken from the double-block image stream (3n tokens), so it is right for
 any text length (cond and uncond passes).
@@ -40,7 +44,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-MODES = ("open", "cut", "iso", "isotext", "refs", "notext", "srcout", "mapout")
+MODES = ("open", "cut", "iso", "isotext", "refs", "notext", "srcout", "mapout", "mapiso")
 # blocked (query group, key group) cells per mode; groups t = text, o = output, s = source, m = map
 BLOCKED = {
     "open": set(),
@@ -51,6 +55,7 @@ BLOCKED = {
     "notext": {("s", "t"), ("m", "t")},
     "srcout": {("s", "o")},
     "mapout": {("m", "o")},
+    "mapiso": {("m", "t"), ("m", "o"), ("m", "s")},
 }
 DIFFUSERS_READ = ("0.40.0", "0.43.0")   # versions whose source this was checked against (layout and processors)
 
@@ -231,7 +236,8 @@ def self_test():
               "refs": (False, False, True),    # direct: source and map read each other
               "notext": (False, False, True),  # direct: only the text is cut
               "srcout": (False, False, True),  # direct: only source -> output is cut
-              "mapout": (False, False, True)}  # direct: only map -> output is cut
+              "mapout": (False, False, True),  # direct: only map -> output is cut
+              "mapiso": (False, True, True)}   # source reads the map; the map reads only itself
     for n_txt in (5, 9):                                      # cond / uncond text lengths differ
         x, txt, ii, ti, n = _inputs(n_txt)
         stock, _ = _run(base, x, txt, ii, ti)
@@ -285,6 +291,13 @@ def self_test():
                 same = torch.allclose(a0[:, sl], d0[:, sl], atol=1e-6)
                 check(f"[txt {n_txt}] {mode}: output change {'does NOT reach' if cut else 'reaches'} the {name} "
                       f"in block 0", same == cut)
+        # E1d: under mapiso nothing outside the map ever reaches the map tokens (not even by the end)
+        for name, xx, tt in (("text", x, txt + 3 * torch.randn_like(txt)), ("output", x4, txt), ("source", x3, txt)):
+            a, a0 = _run(mods["mapiso"], x, txt, ii, ti, hook_first=True)
+            b, b0 = _run(mods["mapiso"], xx, tt, ii, ti, hook_first=True)
+            check(f"[txt {n_txt}] mapiso: {name} change never reaches the map tokens",
+                  torch.allclose(a[:, 2 * n:], b[:, 2 * n:], atol=1e-6)
+                  and torch.allclose(a0[:, 2 * n:], b0[:, 2 * n:], atol=1e-6))
         # stock, for contrast: the map reaches the source in the very first block
         _, s0 = _run(base, x, txt, ii, ti, hook_first=True)
         _, s1 = _run(base, x2, txt, ii, ti, hook_first=True)

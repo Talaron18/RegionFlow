@@ -243,6 +243,15 @@ def train(args):
         tr.enable_gradient_checkpointing()
     tr.add_adapter(LoraConfig(r=args.rank, lora_alpha=args.rank, init_lora_weights="gaussian",
                               target_modules=lora_targets(tr.config.num_single_layers)))
+    gated = bool(getattr(args, "map_lora", False))      # E1d (MODERN_BASE_EVAL "E1d"): arm D
+    from map_lora import MARKER, SPEC, apply, write_marker  # noqa: PLC0415
+    if (out / MARKER).exists() != gated and any(out.glob("ckpt_*")):
+        raise SystemExit(f"{out}: existing checkpoints were trained {'with' if not gated else 'without'} "
+                         f"--map-lora; use a new --out")
+    if gated:
+        map_info = apply(tr)
+        write_marker(out)
+        print(f"E1d gated map LoRA: {map_info['gate']}; attention {map_info['attn']}")
     params = [p for p in tr.parameters() if p.requires_grad]
     for p in params:
         p.data = p.data.float()                       # fp32 LoRA weights, bf16 base
@@ -254,7 +263,8 @@ def train(args):
     log = (out / "train_log.jsonl").open("a")
     meta = {"repo": args.repo, "rank": args.rank, "lr": args.lr, "steps": args.steps,
             "accum": args.accum, "r_weight": R_WEIGHT, "seed": SEED, "n_samples": len(index),
-            "lora_targets": "double: to_q/k/v/out.0; single: to_qkv_mlp_proj, attn.to_out"}
+            "lora_targets": "double: to_q/k/v/out.0; single: to_qkv_mlp_proj, attn.to_out",
+            "map_lora": dict(SPEC, **{k: v for k, v in map_info.items()}) if gated else None}
     (out / "train_config.json").write_text(json.dumps(meta, indent=1))
     first = torch.load(cd / "prompts" / f"{index[0]['prompt_key']}.pt")["emb"]
     if first.shape[-1] != tr.config.joint_attention_dim:
@@ -320,6 +330,8 @@ def train(args):
         if args.save_every and (step + 1) % args.save_every == 0 and step + 1 < args.steps:
             ck = out / f"ckpt_{step + 1}"
             Flux2KleinPipeline.save_lora_weights(ck, transformer_lora_layers=get_peft_model_state_dict(tr))
+            if gated:
+                write_marker(ck)
             torch.save({"step": step, "opt": opt.state_dict(), "py_rng": rng.getstate(),
                         "torch_rng": torch.get_rng_state()}, ck / "train_state.pt")
             print(f"checkpoint -> {ck} (diagnostic / resume only; the test uses the final LoRA)")
@@ -340,7 +352,10 @@ def sample(args):
     recs = [json.loads(l) for l in (d / "manifest.jsonl").read_text().splitlines() if l.strip()]
     recs = random.Random(SEED).sample([r for r in recs if r.get("ok")], args.n)
     pipe = Flux2KleinInpaintPipeline.from_pretrained(args.repo, torch_dtype=torch.bfloat16)
-    if args.lora:
+    from map_lora import is_gated, load_gated  # noqa: PLC0415
+    if is_gated(args.lora):                               # E1d: gate + mapiso mask, never the plain loader
+        load_gated(pipe, args.lora)
+    elif args.lora:
         pipe.load_lora_weights(args.lora)
     pipe.enable_model_cpu_offload() if args.offload else pipe.to(args.device)
     rows = []
@@ -486,6 +501,48 @@ def self_test():
         diff = max(float((final_a[k].float() - final_b[k].float()).abs().max()) for k in final_a)
         assert diff < 1e-5, f"resume does not reproduce the run (max diff {diff})"
         print(f"  checkpoint + resume reproduce the uninterrupted run (max diff {diff:.1e})")
+        # E1d: the same tiny run with --map-lora: marker + config written, mask and gate active in the
+        # trained model, base frozen, LoRA trained; a plain resume into that dir is refused
+        tiny_d = Flux2Transformer2DModel.from_config(tiny.config)
+        tiny_d.load_state_dict(before)
+        out_d = Path(td) / "lora_d"
+        args_d = argparse.Namespace(**{**vars(args), "transformer": tiny_d, "out": str(out_d), "map_lora": True,
+                                       "save_every": 1, "resume": False})
+        trd = train(args_d)
+        from map_lora import MARKER  # noqa: PLC0415
+        assert (out_d / MARKER).exists() and (out_d / "ckpt_1" / MARKER).exists()
+        assert json.loads((out_d / "train_config.json").read_text())["map_lora"]["mask"] == "mapiso"
+        assert type(trd.transformer_blocks[0].attn.processor).__name__ == "RoutedDouble"
+        assert all(torch.equal(before[k], v) for k, v in trd.state_dict().items() if k in before)
+        lb = [v for k, v in trd.state_dict().items() if "lora_B" in k]
+        assert any(float(v.abs().max()) > 0 for v in lb), "gated LoRA did not train"
+        trd.eval()
+        kw3 = dict(kw2)
+        with torch.no_grad():
+            ya = trd(timestep=torch.tensor([0.5]), return_dict=False, **kw3)[0]
+            kw3["encoder_hidden_states"] = kw3["encoder_hidden_states"] + 3 * torch.randn_like(
+                kw3["encoder_hidden_states"])
+            yb = trd(timestep=torch.tensor([0.5]), return_dict=False, **kw3)[0]
+        nt = kw3["hidden_states"].shape[1] // 3
+        assert torch.allclose(ya[:, 2 * nt:], yb[:, 2 * nt:], atol=1e-5), "text reached the map tokens"
+        assert not torch.allclose(ya[:, :nt], yb[:, :nt], atol=1e-4), "text no longer reaches the output"
+        offs = []
+        hk = [m.register_forward_hook(lambda m, a, o: offs.append(float(
+            (o - m.base_layer(a[0])).abs().amax(-1)[0][:-nt].max()))) for m in trd.modules()
+            if hasattr(m, "lora_A") and hasattr(m, "base_layer")]
+        with torch.no_grad():
+            trd(timestep=torch.tensor([0.5]), return_dict=False, **kw2)
+        for h in hk:
+            h.remove()
+        assert offs and max(offs) == 0.0, f"trained gated LoRA touches non-map tokens ({max(offs)})"
+        try:
+            tiny_e = Flux2Transformer2DModel.from_config(tiny.config)
+            tiny_e.load_state_dict(before)
+            train(argparse.Namespace(**{**vars(args_d), "transformer": tiny_e, "map_lora": False}))
+            raise AssertionError("plain training into a gated dir with checkpoints was not refused")
+        except SystemExit:
+            pass
+        print(f"  E1d --map-lora: {len(offs)} gated layers, delta 0 off the map, text blocked from the map")
         print(f"  tiny train: {len(lora)} LoRA tensors, base frozen, saved {len(sd)} keys")
     print("SELF-TEST OK")
 
@@ -512,6 +569,8 @@ def main():
                     help="--train: also save LoRA + optimiser state every N steps (ckpt_<step>/); "
                          "diagnostic / resume only, the test uses the final LoRA")
     ap.add_argument("--resume", action="store_true", help="--train: continue from the last ckpt_*")
+    ap.add_argument("--map-lora", action="store_true",
+                    help="--train: E1d arm D, LoRA delta on the map tokens only + mapiso attention mask")
     ap.add_argument("--n", type=int, default=8, help="--sample: validation pairs")
     ap.add_argument("--offload", action="store_true")
     ap.add_argument("--no-grad-ckpt", dest="grad_ckpt", action="store_false")

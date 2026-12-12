@@ -4432,3 +4432,113 @@ rises-only. The grey measure is post hoc and noisy. Nothing about the LoRA, iden
 **The line ends here (pre-registered).** No o→s / o→m arms and no further splits without a new explicit
 request and a new kill criterion. The natural next step is a trained mask: RELATED_WORK "Reference ↔ source
 blending", EasyControl. That is the user's call.
+
+## E1d — a LoRA on the map tokens only, trained with the map isolated (rule written 2026-12-12, before any E1d training)
+
+**Override.** E1b trained (2026-12-05) ended KILL and closed the image side; the demo uses E1b-zero. On 2026-12-12,
+after the E3 mask series and the EasyControl reading (RELATED_WORK "Reference ↔ source blending"), the user asked
+to pre-register a trained map-token LoRA with a kill criterion. This section reopens the image side for this one
+run, arm D, and nothing else.
+
+**Why this arm (the failure it targets).** E1b's LoRA already fixed paint on the 30 real cases: map colour C 3/30
+vs A 9 and B 20. It was killed because its objects came out in the render look: 18 of C's 22 edit-right panels were
+`degraded`, clean C 4 vs A 13. The LoRA was trained on renders and touched every token, so the output tokens
+learned the render look. EasyControl's claim is that a LoRA on the **condition tokens only** (text and noise
+projections untouched), trained with condition tokens unable to query the text or noise, injects the condition
+without disturbing the base model. The E3 series adds why the mask matters: zero-shot, the map's reads of the
+text and the output decide what of it leaks (E3t, E3o), and cutting them untrained breaks the edit (Q2, QE).
+Trained, the LoRA can learn to work without them.
+
+**Hypothesis.** D reads the map as layout (low paint, like C) while the output keeps the base model's look:
+more `clean` panels than C.
+
+**Arm D = E1b arm C with exactly two changes** (`bench/e1b_train.py --train --map-lora`, `bench/map_lora.py`):
+- (a) **Scope.** Every LoRA delta (E1b's target modules: to_q / to_k / to_v / to_out.0 in the double blocks;
+  to_qkv_mlp_proj and attn.to_out in the single blocks) is multiplied by a token gate: 1 on the map tokens, 0 on
+  text, output and source. Those tokens see the base weights exactly.
+- (b) **Mask** `mapiso` (`bench/e3q_attn.py`): the map reads only the map (m→t, m→o, m→s blocked). Every other row
+  is open, so the output and the source still read the map. Same mask in training and at test.
+- Everything else is C's: klein-base-4B (snapshot `a3b4f48…`), the same 2,042-pair E1b cache, rank 16, alpha 16,
+  3,000 steps, effective batch 4, AdamW 1e-4, the same crops and ×3 weight in R, gradient checkpointing, final
+  checkpoint only; at test 28 steps, guidance 4.0, strength 1.0, seed 0, the E1b-zero maps, the frozen prompt +
+  MAP_SUFFIX, the recipe R and windows.
+- **Confound, stated:** (a) and (b) change together. A PASS or SUPPORTED cannot say which one did it. Separating
+  them would take a second ~25 h run; not planned.
+- Not changed: the source reference has no LoRA and its row is open (EasyControl's multi-condition block between
+  conditions would be a third change).
+
+**Load path (the trap).** `pipe.load_lora_weights` alone applies a LoRA to every token. A gated LoRA dir carries
+`map_lora.json`. `--followup map_gated` refuses a dir without it and loads only through `map_lora.load_gated`
+(gate + mask). `map_lora` (arm C) refuses a dir with it. The gate and mask are logged with every image.
+
+**CPU checks (pass; tiny random Flux2, diffusers 0.43, peft 0.22).**
+- `python bench/map_lora.py --self-test`:
+  - B = 0 → the model equals base exactly;
+  - at every wrapped layer (both block types) the LoRA delta is exactly 0 off the map tokens and nonzero on them;
+  - an ungated LoRA touches every token;
+  - save → load into a fresh transformer → `apply` reproduces the trained model.
+- `python bench/e1b_train.py --self-test`: a 2-step `--map-lora` run trains the LoRA and keeps the base frozen.
+  - It writes the marker into the run and its checkpoints and installs the routed processors.
+  - In the trained model, text never reaches the map tokens but still reaches the output, and the delta is 0 off
+    the map.
+  - Plain training into a gated dir with checkpoints is refused.
+- `python bench/e3q_attn.py --self-test`: `mapiso` blocks exactly its three cells. Text, output and source changes
+  never reach the map tokens, and the map still reaches the source and the output.
+- Not tested here: `pipe.load_lora_weights` on the real pipeline (the test uses `load_lora_into_transformer`, which
+  it calls). The GPU smoke must print `gated map LoRA … 60 LoRA layers` (Klein-4B: 5 double × 4 + 20 single × 2)
+  and `attention {'mode': 'mapiso', …}`.
+
+**Smoke, then training.**
+- Smoke: 5 cached samples, 5 steps, 2 validation pairs (as E1b's smoke). Report peak GPU memory and seconds per step.
+  - E1b took 12.7 GB and ~30 s per step on the flash path; the masked kernel may be slower or heavier.
+  - If a step takes > 45 s (1.5×), the full run is ≥ 38 h. The user decides whether to start it.
+  - Memory fallback, fixed now: as E1b's (768² crops, then rank 8 + 512²). Any fallback is recorded.
+- Training sanity (E1b's rule, 8 validation pairs through the gated load path): map colours in ≥ 4/8, or R
+  unchanged in ≥ 4/8 → training failed, a bug to fix, not an E1d result.
+- Intermediate checkpoints: diagnostic and resume only (E1b's rule).
+
+**Test (frozen).** One blind sitting, 90 panels: A (E1b-zero), C (E1b LoRA) and D on the 30 E1 real cases,
+shuffled with a new seed (`SHUFFLE_SEED + 6`), new panel ids.
+- A and C are re-judged beside D, which controls rater drift (about ±2 cases, E1b).
+- The 30 cases have never been used to tune anything, so reusing them is fine.
+- Rubric: E1b's verdicts and limb labels. The map's flat colours inside R are `residue`, never `degraded`, and are
+  noted "map colour". Every edited person is checked for a kept old arm before `clean`.
+- `clean` = edit-right and verdict `clean`.
+- Blinding limit: D's base look may be recognisable against C's render look. The rater does not know which is which.
+
+**Rule** (`e1d_reading`, self-tested; one-sided sign test, as in E1b; "beats" = b − c ≥ 4 and p ≤ 0.05).
+1. **PASS:** D meets E1b's bar, edit-right ≥ 24/30 and within-R failure ≤ 7/30 → the image side reopens with D.
+2. **Paint guard:** D's map colour ≥ A's → **KILL**. The gate or the mask let the paint back.
+3. **SUPPORTED, not enough:** D beats C on `clean` (b = D clean & C not), and D's within-R failures ≤ C's + 3 →
+   the routing keeps the base look without losing the layout reading. Any next step is pre-registered first.
+4. **Otherwise KILL:** a map-only LoRA with a trained mask does not fix the render look. The image side stays
+   closed. No further routing or LoRA variants without a new request and a new kill criterion.
+- Reported, not ruled: D vs A on within-R failure; per-domain counts (photo / painting / illustration).
+- **Power:** 30 pairs. Beating C on `clean` needs about b 5 c 0, b 7 c 1 or b 8 c 2; b 6 c 1 does not (p .0625).
+  C has 4 clean in E1b, so D needs ~10 or more clean.
+
+**Expected.** If the gate keeps the output tokens on base weights, D's objects should look like the base model's
+(B's objects, minus B's map failures), near A's 13 clean. If the map tokens alone cannot carry the layout
+(EasyControl trains 100k steps per condition, E1d 3,000), D may fall back towards B: paint up, caught by the
+guard.
+
+**Commands** (GPU box; the E1b cache and validation set are reused; paths as in E1b / E3r):
+
+    python bench/map_lora.py --self-test && python bench/e1b_train.py --self-test && python bench/e3q_attn.py --self-test
+    # smoke: report peak GPU and s/step before the full run
+    python bench/e1b_train.py --train --map-lora --cache-dir <E1b cache dir> --repo <base-4B snapshot> \
+        --out /data/lora/e1d_smoke --steps 5
+    python bench/e1b_train.py --sample <E1b val dataset dir> --repo <base-4B snapshot> \
+        --lora /data/lora/e1d_smoke --n 2 --out /data/lora/e1d_smoke/val_sheet.png
+    # full run (~25 h at E1b's speed), then the 8-pair sanity sheet (push it for Claude to view)
+    python bench/e1b_train.py --train --map-lora --cache-dir <E1b cache dir> --repo <base-4B snapshot> \
+        --out /data/lora/e1d --save-every 500
+    python bench/e1b_train.py --sample <E1b val dataset dir> --repo <base-4B snapshot> \
+        --lora /data/lora/e1d --out /data/lora/e1d/val_sheet.png
+    # arm D on the 30 real cases (A = runs/e1/out_map, C = runs/e1/out_map_lora already exist), sitting, score
+    python bench/e1_inpaint.py --generate --followup map_gated --lora /data/lora/e1d --repo-base <base-4B snapshot>
+    python bench/e1_inpaint.py --panels --followup e1d
+    python bench/e1_inpaint.py --score --followup e1d    # after the checked ledger
+
+Scope: one base model (klein-base-4B), one seed, 30 real cases, judged by Claude and checked by the user; the
+training data are E1b's renders. Nothing here bears on identity references, gpt-image or Qwen.

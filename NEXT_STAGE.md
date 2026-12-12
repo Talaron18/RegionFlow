@@ -412,6 +412,11 @@ note (MODERN_BASE_EVAL "E3q2 — paint shape"). Rule in MODERN_BASE_EVAL "E3t":
   last text-access test.
 - The user renders Q2, QT and N (commands in the section); Claude views every crop before recording numbers.
 
+**E1d pre-registered 2026-12-12 (user request; reopens the image side for one run).** E1b's LoRA, gated to the
+map tokens and trained with the map isolated (`mapiso`), against E1b's C on `clean` (C's failure was the render
+look). One ~25 h training run on the user's GPU after a smoke (peak memory, s/step); then a 90-panel blind sitting
+A / C / D. Rule and commands in MODERN_BASE_EVAL "E1d".
+
 **E3o done 2026-12-12: PASS (MX); SX leaks the grey halo instead (post hoc). Line closed; MODERN_BASE_EVAL "E3o — result".** Was: **E3o pre-registered 2026-12-12 (user request; reopens the closed mask line for two arms only).** SX: the source
 cannot read the output; MX: the map cannot read the output; everything else open, 60 cases_n, vs F. Which
 single read carries QT's paint rise? Automatic blue mass, rises only; neither rises = KILL. Whatever the result,

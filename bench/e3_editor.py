@@ -1051,7 +1051,7 @@ def self_test():
     assert not set(E3O_ARMS) & {STOCK_RERUN, "O", "Os"} and set(E3O_ARMS) <= set(ORACLE_ARMS)
     assert set(ARMS3 + ARMS4 + ARMS5) <= set(ORACLE_ARMS) and set(ARMS3 + ARMS4 + ARMS5) <= set(GEN_ARMS)
     import e3q_attn  # noqa: PLC0415
-    assert set(ATTN_MODE.values()) == set(e3q_attn.MODES)
+    assert set(ATTN_MODE.values()) == set(e3q_attn.MODES) - {"mapiso"}   # mapiso: E1d training only
     # E3q2 reading table: broken > less paint > more paint > no change
     r2 = lambda rb, eb, br, t=9, f=17, ag=27: reading_q2(rb, eb, br, t, f, ag)     # noqa: E731
     z = {"QT": (2, 2), "QE": (2, 2)}
