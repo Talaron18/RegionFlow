@@ -4503,7 +4503,8 @@ shuffled with a new seed (`SHUFFLE_SEED + 6`), new panel ids.
 - The 30 cases have never been used to tune anything, so reusing them is fine.
 - Rubric: E1b's verdicts and limb labels. The map's flat colours inside R are `residue`, never `degraded`, and are
   noted "map colour". Every edited person is checked for a kept old arm before `clean`.
-- `clean` = edit-right and verdict `clean`.
+- `clean` = edit-right, verdict `clean`, and no within-R failure (`e1d_clean`): a kept old arm (limb `added` /
+  `shared`) is not clean even under verdict `clean`.
 - Blinding limit: D's base look may be recognisable against C's render look. The rater does not know which is which.
 
 **Rule** (`e1d_reading`, self-tested; one-sided sign test, as in E1b; "beats" = b − c ≥ 4 and p ≤ 0.05).
@@ -4514,7 +4515,8 @@ shuffled with a new seed (`SHUFFLE_SEED + 6`), new panel ids.
 4. **Otherwise KILL:** a map-only LoRA with a trained mask does not fix the render look. The image side stays
    closed. No further routing or LoRA variants without a new request and a new kill criterion.
 - Reported, not ruled: D vs A on within-R failure; per-domain counts (photo / painting / illustration).
-- **Power:** 30 pairs. Beating C on `clean` needs about b 5 c 0, b 7 c 1 or b 8 c 2; b 6 c 1 does not (p .0625).
+- **Power:** 30 pairs. Beating C on `clean` needs about b 5 c 0, b 7 c 1 or b 9 c 2; b 6 c 1 (p .0625) and b 8 c 2
+  (p .055) do not.
   C has 4 clean in E1b, so D needs ~10 or more clean.
 
 **Expected.** If the gate keeps the output tokens on base weights, D's objects should look like the base model's
@@ -4535,7 +4537,9 @@ guard.
         --out /data/lora/e1d --save-every 500
     python bench/e1b_train.py --sample <E1b val dataset dir> --repo <base-4B snapshot> \
         --lora /data/lora/e1d --out /data/lora/e1d/val_sheet.png
-    # arm D on the 30 real cases (A = runs/e1/out_map, C = runs/e1/out_map_lora already exist), sitting, score
+    # arm D on the 30 real cases (A = runs/e1/out_map, C = runs/e1/out_map_lora from E1b, on the GPU box), sitting, score
+    # if C's 30 images are gone: regenerate them first with E1b's command (logged settings must match E1b's C record):
+    #   python bench/e1_inpaint.py --generate --followup map_lora --lora /data/lora/e1b --repo-base <base-4B snapshot>
     python bench/e1_inpaint.py --generate --followup map_gated --lora /data/lora/e1d --repo-base <base-4B snapshot>
     python bench/e1_inpaint.py --panels --followup e1d
     python bench/e1_inpaint.py --score --followup e1d    # after the checked ledger

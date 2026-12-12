@@ -775,6 +775,13 @@ def panels_e1d(args):
           f"do not open key.json")
 
 
+def e1d_clean(verdict, limb):
+    """E1d's primary outcome: edit-right, verdict clean, and no within-R failure (a kept old arm, limb
+    added / shared, is not clean even when the verdict says clean)."""
+    o = g_outcome(verdict, limb)
+    return o["ok"] and not o["within_r_fail"] and verdict == "clean"
+
+
 def e1d_reading(er_d, wr_d, wr_c, b_clean, c_clean, colour_d, colour_a):
     """E1d rule (MODERN_BASE_EVAL "E1d", fixed before any E1d training). Paired counts are D vs C on `clean`."""
     beats = lambda b, c: b - c >= 4 and sign_p(b, c) <= 0.05      # noqa: E731
@@ -799,7 +806,7 @@ def score_e1d(args):
     for k in key:
         e = led[k["panel"]]
         o = g_outcome(e["verdict"], e["limb"])
-        res[k["arm"]][k["id"]] = dict(o, verdict=e["verdict"], clean=o["ok"] and e["verdict"] == "clean",
+        res[k["arm"]][k["id"]] = dict(o, verdict=e["verdict"], clean=e1d_clean(e["verdict"], e["limb"]),
                                       copied="map colour" in e.get("notes", "").lower())
     ids = [c["id"] for c in load_cases()]
     tot = {a: {f: sum(res[a][i][f] for i in ids) for f in ("ok", "within_r_fail", "clean", "copied")}
@@ -1230,6 +1237,10 @@ def self_test():
     assert e1d_reading(22, 9, 8, 6, 1, 3, 9).startswith("KILL")                # p(6, 1) = .0625
     assert e1d_reading(22, 9, 8, 5, 0, 3, 9).startswith("SUPPORTED")           # p(5, 0) = .031
     assert e1d_reading(22, 9, 8, 7, 1, 3, 9).startswith("SUPPORTED")           # p(7, 1) = .035
+    assert e1d_reading(22, 9, 8, 8, 2, 3, 9).startswith("KILL")                # p(8, 2) = .055
+    assert e1d_reading(22, 9, 8, 9, 2, 3, 9).startswith("SUPPORTED")           # p(9, 2) = .033
+    assert e1d_clean("clean", "moved") and not e1d_clean("clean", "added") and not e1d_clean("clean", "shared")
+    assert not e1d_clean("degraded", "moved") and not e1d_clean("residue", "moved")
     gi = grey_inside(src, R)
     assert (gi[R] == 128).all() and (gi[~R] == src[~R]).all()
     assert g_outcome("wrong_owner", "moved")["within_r_fail"] and not outcome("wrong_owner", "moved")["within_r_fail"]
