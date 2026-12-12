@@ -4564,3 +4564,9 @@ training data are E1b's renders. Nothing here bears on identity references, gpt-
 - **Go/no-go on the re-run smoke (20 steps, set before it runs):** ≤45 s/step (from the step-10 → step-19 window)
   → launch the full 3,000 steps. Above 45 s → don't launch; first read `peak_gpu_gb` against the card's VRAM (spill into
   shared memory would explain a slowdown better than the kernel). The logged `attn.kernel` must read `split`.
+- **Re-run smoke, 20 steps (user, `tmp/lora/e1d_smoke2/`), result: GO.** The log shows `attn.kernel: split`, diffusers 0.40.0
+  and 60 gated layers. Speed: **31.3 s/step** over steps 10 → 19 ((623.5 − 341.5) / 9), 31.1 over steps 0 → 10. That is
+  under the 45 s rule and matches E1b's ~30 s, so the 72 s came from the masked kernel. Peak GPU 12.7 GB, steady.
+  Grad norm before clipping 0.02–0.07, nothing clipped. LoRA B norm 0.31 → 1.46 → 2.00, so the LoRA learns. A drifts
+  slightly (151.68 → 151.70). Mean loss 0.18 / 0.136 / 0.178, which is noise at 20 steps. The full run (3,000 steps)
+  should take ~26 h. No sample sheet was made for this smoke; the 5-step smoke had already tested sampling.
