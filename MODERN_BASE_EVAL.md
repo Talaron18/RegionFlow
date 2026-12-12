@@ -4230,3 +4230,60 @@ the measure is automatic, and the user may spot-check.
 
 Scope: one base model (Klein, zero-shot), one seed per case, the oracle map, a crude colour score (tinted paint
 only partly caught). Nothing here bears on the LoRA, identity references, gpt-image or Qwen.
+
+## E3t — result (2026-12-12)
+
+The user rendered Q2, QT and N on the 60 new cases and pushed them (1773d92). Provenance:
+- the generation script hash (f63b864892f6) is that of the pre-registration commit 6cc333b;
+- F, Q, Q2, QT and N on these cases share one logged settings record (klein-4B, 4 steps, guidance 1.0, seed 0,
+  diffusers 0.40.0);
+- `bench/e3q_paint_shape.py --e3t`, re-run here, matches `runs/e3/e3t_score.txt`.
+
+| arm | blue paint (cases) | median blue layout share | off-layout paint (descr.) | no-edit |
+|---|---|---|---|---|
+| F  | 31/58 | 0.59 | 1.84% of R | 1 |
+| Q2 | 44/58 | 0.33 | 6.71% | 0 |
+| QT | 43/58 | 0.58 | 4.05% | 0 |
+| N  | 40/58 | 0.29 | 7.10% | 0 |
+
+- **A, QT vs Q2:** b = 20, c = 6, 35 pairs, p = 0.0094.
+- **B, F vs N:** b = 16, c = 5, 27 pairs, p = 0.027.
+
+**Reading (pre-registered rule): A PASS, B PASS.** Direct text access keeps the references' map paint in the
+layout's shape. That holds with the output path cut (QT vs Q2), and also with the output and source ↔ map open
+(F vs N). Text reaching the references only through the output is not enough.
+
+**Margins are thin.**
+- A survives one discordant case flipping (19/7, p = .029) but not two (18/8, p = .076).
+- B fails with a single flip (15/6, p = .078) or one more c case (16/6, p = .053).
+
+**Looking** (done before recording; crops map | F | Q2 | QT | N, all 60 cases). The images agree with the
+direction, and the metric's discordant cases lean against the hypothesis rather than for it:
+- A's six c cases (e3_063, 075, 102, 142, 152, 156): QT is either nearly clean, with blue just over the 0.5%
+  floor (063, 142, 156), or a layout copy carried in red and grey that the blue-only share cannot see (075,
+  152). 102 is ambiguous. None shows QT unstructured next to a structured Q2.
+- B's five c cases (e3_102, 103, 107, 113, 142): F is nearly clean (142, 107) or both arms are unstructured
+  (102, 103, 113).
+- Missed by design, in the hypothesis's favour: white slabs in Q2 / N (e3_085, 097, 122, 127, 138, 171), tinted
+  paint (e3_084), and QT's red object silhouettes (e3_076, 097, 127, 169).
+
+**Descriptive (not ruled): N is nearly Q2.** Mean |a − b| inside R:
+- N vs Q2: 20.3 (57% of R within 12 levels);
+- N vs F: 58.9;
+- N is closer to Q2 than to F in 60/60 cases, and closer to Q2 than to QT in 60/60.
+
+They share hallucinations (lettering in e3_089 and e3_156, the same white slabs). Cutting only the references'
+text reads moves the image almost all the way to Q2. Q2's further cuts (output, source ↔ map) add about 20
+levels. The old-case relations reproduce on the new cases: F vs Q 8.8 (9.3), F vs QT 34.0 (34.2), Q2 vs QT 56.7
+(54.2).
+
+What it means, with the E3q results:
+- The references' direct reads of the **text** decide whether map paint is a layout copy or unstructured colour
+  plus hallucination.
+- Their reads of the **output** mostly set how much paint there is (E3q2: QT more than F).
+- **Source ↔ map** carries a small share (E3q-n).
+- Scope: one base model (Klein, zero-shot), one seed, the oracle map, a blue-only automatic share with thin
+  margins. Nothing about the LoRA, identity references, gpt-image or Qwen.
+
+**This was the last text-access test** (pre-registered). No further arms on this line without a new request
+and a new kill criterion.

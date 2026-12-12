@@ -404,7 +404,7 @@ b=8 c=0 p=.0078; see MODERN_BASE_EVAL "E3q-n — result"). Pre-registered readin
 carries a small share of the paint. No more mask variants (this also closes the one-direction split). Whether
 to use the Q cut anywhere is the user's call; any new arm needs an explicit override and a new kill criterion.
 
-**Next: E3t (user override, 2026-12-11).** The user asked for a text-access test after the post hoc paint-shape
+**E3t done 2026-12-12: A PASS, B PASS (thin margins; MODERN_BASE_EVAL "E3t — result"). Line closed.** Was: The user asked for a text-access test after the post hoc paint-shape
 note (MODERN_BASE_EVAL "E3q2 — paint shape"). Rule in MODERN_BASE_EVAL "E3t":
 - On the 60 new cases: QT vs Q2 (held-out replication, primary), then F vs N (refs cannot read the text, all
   else open), read only if the replication passes.

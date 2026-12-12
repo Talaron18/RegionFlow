@@ -42,13 +42,8 @@
  {
   "panel": "s5_0005",
   "verdict": "residue",
-<<<<<<< Updated upstream
   "limb": "added",
   "notes": "3 arms, blue/red map patch at the hip",
-=======
-  "limb": "moved",
-  "notes": "3 arms",
->>>>>>> Stashed changes
   "instruction": "The person on the right holds a closed green book in their left hand, with the arm bent in front of the chest.",
   "paint": true,
   "user": "limb moved -> added"
