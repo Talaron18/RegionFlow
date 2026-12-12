@@ -1,0 +1,23 @@
+{
+ "repo": "/data/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d",
+ "rank": 16,
+ "lr": 0.0001,
+ "steps": 20,
+ "accum": 4,
+ "r_weight": 3.0,
+ "seed": 20261203,
+ "n_samples": 2042,
+ "lora_targets": "double: to_q/k/v/out.0; single: to_qkv_mlp_proj, attn.to_out",
+ "map_lora": {
+  "gate": "map tokens only, 60 LoRA layers",
+  "mask": "mapiso",
+  "version": 1,
+  "attn": {
+   "mode": "mapiso",
+   "double": 5,
+   "single": 20,
+   "diffusers": "0.40.0",
+   "kernel": "split: two unmasked attention calls (same function as the mask)"
+  }
+ }
+}
