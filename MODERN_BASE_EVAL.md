@@ -4404,6 +4404,10 @@ blue-only measure, which the pre-registration said misses grey paint.
 | **MX** | 2.4% | 18/60 | b 6, c 9 |
 
 - Noisy: some SX b cases show no visible grey at this size (e3_099, 122, 125, 130, 134, 142, 154).
+  - User check (2026-12-12): e3_099, 122 and 134 are **not paint**. The person's clothes are grey in the source,
+    so a grey sleeve drawn over the map's grey region counts. This is a known false positive of the measure:
+    legitimately grey clothing or objects placed off the map's arm.
+  - Without those three, SX vs F is b 25, c 3. The other near-floor cases (e3_125, 130, 142, 154) are unchecked.
 - One visible SX halo is scored c: e3_081.
 
 **What it suggests (post hoc, not ruled).** The two halves of QT's output cut leak different parts of the map:
