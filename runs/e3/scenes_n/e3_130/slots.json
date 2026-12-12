@@ -1,0 +1,183 @@
+{
+ "objects": {
+  "char_1.body": {
+   "1": "char_1.foot_L",
+   "2": "char_1.foot_R",
+   "3": "char_1.forearm_L",
+   "4": "char_1.forearm_R",
+   "5": "char_1.hand_L",
+   "6": "char_1.hand_R",
+   "7": "char_1.head",
+   "8": "char_1.shin_L",
+   "9": "char_1.shin_R",
+   "10": "char_1.thigh_L",
+   "11": "char_1.thigh_R",
+   "12": "char_1.torso",
+   "13": "char_1.upper_arm_L",
+   "14": "char_1.upper_arm_R"
+  },
+  "char_1.bob01": {
+   "1": "char_1.bob01.head",
+   "2": "char_1.bob01.torso"
+  },
+  "char_1.eyebrow005": {
+   "1": "char_1.eyebrow005.head"
+  },
+  "char_1.eyelashes01": {
+   "1": "char_1.eyelashes01.head"
+  },
+  "char_1.high-poly": {
+   "1": "char_1.high-poly.head"
+  },
+  "char_1.outfit": {
+   "1": "char_1.outfit.foot_L",
+   "2": "char_1.outfit.foot_R",
+   "3": "char_1.outfit.forearm_L",
+   "4": "char_1.outfit.forearm_R",
+   "5": "char_1.outfit.hand_L",
+   "6": "char_1.outfit.hand_R",
+   "7": "char_1.outfit.head",
+   "8": "char_1.outfit.shin_L",
+   "9": "char_1.outfit.shin_R",
+   "10": "char_1.outfit.thigh_L",
+   "11": "char_1.outfit.thigh_R",
+   "12": "char_1.outfit.torso",
+   "13": "char_1.outfit.upper_arm_L",
+   "14": "char_1.outfit.upper_arm_R"
+  },
+  "char_1.shoes": {
+   "1": "char_1.shoes.foot_L",
+   "2": "char_1.shoes.foot_R",
+   "3": "char_1.shoes.shin_L",
+   "4": "char_1.shoes.shin_R"
+  },
+  "char_2.body": {
+   "1": "char_2.foot_L",
+   "2": "char_2.foot_R",
+   "3": "char_2.forearm_L",
+   "4": "char_2.forearm_R",
+   "5": "char_2.hand_L",
+   "6": "char_2.hand_R",
+   "7": "char_2.head",
+   "8": "char_2.shin_L",
+   "9": "char_2.shin_R",
+   "10": "char_2.thigh_L",
+   "11": "char_2.thigh_R",
+   "12": "char_2.torso",
+   "13": "char_2.upper_arm_L",
+   "14": "char_2.upper_arm_R"
+  },
+  "char_2.bob02": {
+   "1": "char_2.bob02.head"
+  },
+  "char_2.eyebrow007": {
+   "1": "char_2.eyebrow007.head"
+  },
+  "char_2.eyelashes04": {
+   "1": "char_2.eyelashes04.head"
+  },
+  "char_2.high-poly": {
+   "1": "char_2.high-poly.head"
+  },
+  "char_2.outfit": {
+   "1": "char_2.outfit.foot_L",
+   "2": "char_2.outfit.foot_R",
+   "3": "char_2.outfit.forearm_L",
+   "4": "char_2.outfit.forearm_R",
+   "5": "char_2.outfit.hand_L",
+   "6": "char_2.outfit.hand_R",
+   "7": "char_2.outfit.head",
+   "8": "char_2.outfit.shin_L",
+   "9": "char_2.outfit.shin_R",
+   "10": "char_2.outfit.thigh_L",
+   "11": "char_2.outfit.thigh_R",
+   "12": "char_2.outfit.torso",
+   "13": "char_2.outfit.upper_arm_L",
+   "14": "char_2.outfit.upper_arm_R"
+  },
+  "char_2.shoes": {
+   "1": "char_2.shoes.foot_L",
+   "2": "char_2.shoes.foot_R",
+   "3": "char_2.shoes.shin_L",
+   "4": "char_2.shoes.shin_R"
+  },
+  "char_3.body": {
+   "1": "char_3.foot_L",
+   "2": "char_3.foot_R",
+   "3": "char_3.forearm_L",
+   "4": "char_3.forearm_R",
+   "5": "char_3.hand_L",
+   "6": "char_3.hand_R",
+   "7": "char_3.head",
+   "8": "char_3.shin_L",
+   "9": "char_3.shin_R",
+   "10": "char_3.thigh_L",
+   "11": "char_3.thigh_R",
+   "12": "char_3.torso",
+   "13": "char_3.upper_arm_L",
+   "14": "char_3.upper_arm_R"
+  },
+  "char_3.eyebrow005": {
+   "1": "char_3.eyebrow005.head"
+  },
+  "char_3.eyelashes03": {
+   "1": "char_3.eyelashes03.head"
+  },
+  "char_3.low-poly": {
+   "1": "char_3.low-poly.head"
+  },
+  "char_3.outfit": {
+   "1": "char_3.outfit.foot_L",
+   "2": "char_3.outfit.foot_R",
+   "3": "char_3.outfit.forearm_L",
+   "4": "char_3.outfit.forearm_R",
+   "5": "char_3.outfit.hand_L",
+   "6": "char_3.outfit.hand_R",
+   "7": "char_3.outfit.head",
+   "8": "char_3.outfit.shin_L",
+   "9": "char_3.outfit.shin_R",
+   "10": "char_3.outfit.thigh_L",
+   "11": "char_3.outfit.thigh_R",
+   "12": "char_3.outfit.torso",
+   "13": "char_3.outfit.upper_arm_L",
+   "14": "char_3.outfit.upper_arm_R"
+  },
+  "char_3.shoes": {
+   "1": "char_3.shoes.foot_L",
+   "2": "char_3.shoes.foot_R",
+   "3": "char_3.shoes.shin_L",
+   "4": "char_3.shoes.shin_R"
+  },
+  "char_3.short04": {
+   "1": "char_3.short04.head"
+  },
+  "obj_1.string": {
+   "0": "obj_1.string"
+  },
+  "obj_1.balloon": {
+   "0": "obj_1.balloon"
+  }
+ },
+ "prop_root": "obj_1.root",
+ "prop_parts": [
+  [
+   "obj_1.string",
+   "string"
+  ],
+  [
+   "obj_1.balloon",
+   "balloon"
+  ]
+ ],
+ "rigs": {
+  "p3": "char_1.rig",
+  "p2": "char_2.rig",
+  "p1": "char_3.rig"
+ },
+ "insts": {
+  "p3": "char_1",
+  "p2": "char_2",
+  "p1": "char_3"
+ },
+ "camera": "cam"
+}
