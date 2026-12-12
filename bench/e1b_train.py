@@ -272,6 +272,7 @@ def train(args):
                          f"joint_attention_dim {tr.config.joint_attention_dim}: wrong text encoder?")
     t0 = time.time()
     window = []                                    # step losses since the last log line
+    gwin = []                                      # pre-clip gradient norms since the last log line
     start = 0
     if getattr(args, "resume", False):
         ck = sorted(out.glob("ckpt_*"), key=lambda p: int(p.name.split("_")[1]))
@@ -312,19 +313,33 @@ def train(args):
             loss = weighted_mse(pred, target.to(dev), s["w_tokens"].to(dev)) / args.accum
             loss.backward()
             tot += float(loss.detach())
-        torch.nn.utils.clip_grad_norm_(params, 1.0)
+        gnorm = float(torch.nn.utils.clip_grad_norm_(params, 1.0))   # pre-clip norm (diagnostic only)
         opt.step()
         if step == 0:
             mem = torch.cuda.max_memory_allocated() / 2**30 if torch.cuda.is_available() else 0
             print(f"step 0: {kw['hidden_states'].shape[1]} image tokens, peak GPU {mem:.1f} GB")
+            log.write(json.dumps({"step": 0, "image_tokens": kw["hidden_states"].shape[1],
+                                  "peak_gpu_gb": round(mem, 2)}) + "\n")
         window.append(tot)
+        gwin.append(gnorm)
         if step % 10 == 0 or step == args.steps - 1:
             # "loss" = this step; "loss_mean" = mean over the steps since the last line (the
             # per-step loss swings with the random noise level σ; the mean is what to plot)
+            # diagnostics (do not change training): gradient norm before clipping, share of steps clipped,
+            # LoRA weight norm (A and B), GPU memory high-water mark
+            with torch.no_grad():
+                na = sum(float(p.float().pow(2).sum()) for n_, p in tr.named_parameters() if "lora_A" in n_) ** .5
+                nb = sum(float(p.float().pow(2).sum()) for n_, p in tr.named_parameters() if "lora_B" in n_) ** .5
             log.write(json.dumps({"step": step, "loss": tot, "loss_mean": sum(window) / len(window),
                                   "n": len(window), "steps_total": args.steps,
-                                  "sec": round(time.time() - t0, 1)}) + "\n")
-            window = []
+                                  "sec": round(time.time() - t0, 1),
+                                  "grad_norm_mean": round(sum(gwin) / len(gwin), 5),
+                                  "grad_norm_max": round(max(gwin), 5),
+                                  "clipped": sum(g > 1.0 for g in gwin), "lora_A_norm": round(na, 4),
+                                  "lora_B_norm": round(nb, 4),
+                                  "peak_gpu_gb": round(torch.cuda.max_memory_allocated() / 2**30, 2)
+                                  if torch.cuda.is_available() else None}) + "\n")
+            window, gwin = [], []
             log.flush()
             print(f"step {step}/{args.steps} loss {tot:.4f} ({time.time() - t0:.0f}s)")
         if args.save_every and (step + 1) % args.save_every == 0 and step + 1 < args.steps:
