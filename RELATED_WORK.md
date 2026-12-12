@@ -210,7 +210,12 @@ the reference identity, plus a third leg). Searched by the researcher subagent; 
   - Inference with several conditions (eq. 10, "causal mutual attention"): different condition blocks cannot read
     each other (= our `cut`, arm Q), added **at inference only, untrained**, because untrained cross-condition
     interactions caused "interference" (their Fig. 5). Same move as our Q, same kind of small fix (E3q-n).
-  - Mask ablation is reported only for speed (KV cache), not accuracy.
+  - Mask ablation is reported only for speed (KV cache), not accuracy. Removing CMA (Fig. 5, full PDF read
+    2026-12-12) is shown on two qualitative examples only (pose changes, the moon moves). Limitations (§H, Fig. 7):
+    conflicting conditions give "overlapping layers", i.e. blending.
+  - The LoRA sits on the **condition tokens only** (Condition Injection LoRA: text and noise projections
+    untouched), FLUX.1-dev, 100k steps per condition. Task: text-to-image with canny / depth / pose / face; no
+    source image, no inpainting, no region, no leakage measure.
 - **MuDI** (arXiv 2404.04243, NeurIPS 2024; snippet). Multi-subject identity mixing: SAM-mask augmentation in
   training plus masked-subject initial noise; about 2× fewer identity mixes in human eval.
 - **DreamO** (arXiv 2504.16915; snippet). Training-time "routing constraint": attention from each reference
