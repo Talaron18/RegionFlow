@@ -4646,3 +4646,13 @@ e3_042. A first note that M was off-frame in four scenes came from the contact s
 The maps are rebuilt at scoring time by `maps_for` (the builder's own `layout_map`), checked pixel-identical to
 the builder's maps and the first shared maps on 6 scenes before those were deleted (`runs/e5s`, 1.7 MB instead
 of 180 MB).
+
+**E1d — training and sanity sheet (user, 2026-12-13; `tmp/lora/train_log.jsonl`, `tmp/lora/val_sheet.png`).**
+- **Training:** 3,000 steps in 24.6 h (29.5 s/step), peak GPU 12.7 GB flat. No step clipped (pre-clip grad norm mean
+  0.03–0.09, max 0.54). LoRA B norm 0.3 → 6.9 (step 250) → 12.8 (1,000) → 20.7 (3,000): still rising, slowing. A drifts
+  151.68 → 152.63. Mean loss by quarter 0.168 / 0.168 / 0.159 / 0.156: a small drop, as expected when only the map tokens
+  carry the LoRA.
+- **Sanity sheet (8 val pairs, viewed):** map colour in 0/8, R unchanged in 0/8, so **training did not fail** by the
+  rule. Objects in the hand in all 8 (bottle raised, mug, two candles, two bottles, book, microphone), arm poses close
+  to the targets. As with E1b (in-distribution 0/8 did not predict the real cases), this is not an E1d result; the
+  blind sitting on the 30 real cases is.
