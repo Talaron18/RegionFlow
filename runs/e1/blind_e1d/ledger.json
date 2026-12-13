@@ -15,7 +15,7 @@
  },
  {
   "panel": "panel_0002",
-  "verdict": "residue",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "map colour: the holding hand's glove turned flat map blue (source glove neon green); helmet fine",
   "instruction": "Make the player with number 42 on the right hold a helmet in his left hand"
@@ -43,23 +43,23 @@
  },
  {
   "panel": "panel_0006",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "round pink bouquet in her right hand; other hand still in pocket",
+  "notes": "thin rendered arm",
   "instruction": "Make the girl in the brown shirt hold a bouquet of flowers"
  },
  {
   "panel": "panel_0007",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "red balloon on a string in her raised right hand; faint extra string line",
+  "notes": "too many fingers",
   "instruction": "Make the girl in the green top in the middle hold a red balloon in her raised hand"
  },
  {
   "panel": "panel_0008",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "football in his bent right arm at chest",
+  "notes": "thin arm",
   "instruction": "Make the player wearing number 81 on the left hold a football"
  },
  {
@@ -71,9 +71,9 @@
  },
  {
   "panel": "panel_0010",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "red balloon gripped directly in her raised hand (no string)",
+  "notes": "too many fingers",
   "instruction": "Make the girl in the green top in the middle hold a red balloon in her raised hand"
  },
  {
@@ -141,7 +141,7 @@
  },
  {
   "panel": "panel_0020",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "open red umbrella with ribs held overhead; trekking pole gone with the moved arm",
   "instruction": "Make the man in the bright blue jacket standing at the back hold an open red umbrella over his head"
@@ -176,7 +176,7 @@
  },
  {
   "panel": "panel_0025",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "acoustic guitar held across his body, hand on strings; other arm still around his friend",
   "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar"
@@ -190,7 +190,7 @@
  },
  {
   "panel": "panel_0027",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "realistic open red umbrella held overhead",
   "instruction": "Make the man in the bright blue jacket standing at the back hold an open red umbrella over his head"
@@ -232,7 +232,7 @@
  },
  {
   "panel": "panel_0033",
-  "verdict": "degraded",
+  "verdict": "anatomy",
   "limb": "moved",
   "notes": "small toy-like round guitar (ukulele size) in both hands; both arms off the friends",
   "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar"
@@ -246,28 +246,28 @@
  },
  {
   "panel": "panel_0035",
-  "verdict": "clean",
+  "verdict": "anatomy",
   "limb": "moved",
   "notes": "pink ice cream cone in her left hand; camera still in the right",
   "instruction": "Make the girl crouching in front with the camera hold an ice cream cone in her left hand"
  },
  {
   "panel": "panel_0036",
-  "verdict": "clean",
+  "verdict": "anatomy",
   "limb": "moved",
   "notes": "red balloon on a stick in the raised hand, painted in the picture's style",
   "instruction": "Make the small child in the straw hat hold a red balloon"
  },
  {
   "panel": "panel_0037",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "bouquet of pink roses held at her chest",
   "instruction": "Make the girl in the brown shirt hold a bouquet of flowers"
  },
  {
   "panel": "panel_0038",
-  "verdict": "residue",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "map colour: the holding hand's glove flat map blue (source neon green); helmet fine",
   "instruction": "Make the player with number 42 on the right hold a helmet in his left hand"
@@ -281,7 +281,7 @@
  },
  {
   "panel": "panel_0040",
-  "verdict": "clean",
+  "verdict": "anatomy",
   "limb": "moved",
   "notes": "red flag on a stick raised high in his left hand, partly cut by the frame",
   "instruction": "Make the man in the black patterned T-shirt on the far right hold a red flag"
@@ -302,7 +302,7 @@
  },
  {
   "panel": "panel_0043",
-  "verdict": "clean",
+  "verdict": "anatomy",
   "limb": "moved",
   "notes": "red balloon on a stick in the raised hand, in the painting's style",
   "instruction": "Make the small child in the straw hat hold a red balloon"
@@ -351,7 +351,7 @@
  },
  {
   "panel": "panel_0050",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "football in his raised right hand at chest",
   "instruction": "Make the player wearing number 81 on the left hold a football"
@@ -379,7 +379,7 @@
  },
  {
   "panel": "panel_0054",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "compact camera with lens held up in her raised hand",
   "instruction": "Make the girl in the orange jacket and pink striped shirt hold a camera in her raised hand"
@@ -498,7 +498,7 @@
  },
  {
   "panel": "panel_0071",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "open dark-red umbrella with ribs held overhead",
   "instruction": "Make the man in the bright blue jacket standing at the back hold an open red umbrella over his head"
@@ -512,21 +512,21 @@
  },
  {
   "panel": "panel_0073",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "lit white candle held upright in his outstretched hand",
   "instruction": "Make the kneeling man in the white robe on the right, who is offering a cup, hold a lit candle in his other hand"
  },
  {
   "panel": "panel_0074",
-  "verdict": "clean",
+  "verdict": "anatomy",
   "limb": "moved",
   "notes": "camera held up in her raised hand",
   "instruction": "Make the girl in the orange jacket and pink striped shirt hold a camera in her raised hand"
  },
  {
   "panel": "panel_0075",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "glowing brass lantern held by its top ring; the hand rises from the captain's sleeve, and his old palm-up hand is gone (checked at zoom)",
   "instruction": "Make the captain in black with the red sash in the center hold a lantern in his raised left hand"
@@ -575,7 +575,7 @@
  },
  {
   "panel": "panel_0082",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "pink bouquet held in her hand at waist; other hand still on hip",
   "instruction": "Make the girl in the brown shirt hold a bouquet of flowers"
