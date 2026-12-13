@@ -4670,7 +4670,7 @@ The sitting:
   - clean → anatomy 5;
   - degraded → anatomy 1;
   - residue → degraded 2.
-- **The review's timing is not recorded.** `key.json` was in the repo the whole time, so it is not known whether the review came before or after the per-arm counts were seen.
+- **The review came before unblinding** (user, 2026-12-13: "before seeing the scores"). `key.json` was in the repo, but was not used for the review.
 - Twenty of the changes are stricter on render quality ("thin rendered arm", "too many fingers").
 - The two residue → degraded changes are the blue-glove helmet panels 0002 (C) and 0038 (D). They match the first pass's call on 0084: a textured glove is not flat paint.
   - Their notes still say "map colour", so C's and D's count of 2 each includes one degraded panel.
@@ -4712,6 +4712,130 @@ What the numbers say, as observations (none of this was ruled):
 - **Both arms gain on anatomy failures, not on paint.** In A, within-R failures were mostly residue (7). In C and D they are anatomy (5 each) and no_object (2 and 4).
 
 Consequences:
-- E1-family map/inpaint LoRAs on rendered pairs end here. No E1e will be pre-registered.
+- E1-family map/inpaint LoRA variants (scope, gate, mask) on rendered pairs end here.
 - This does not decide the separate render-look route (a throwaway domain-adapter LoRA), which was not tested here. It is left to the user.
 - E5s runs unchanged. It scores A, C and D for **map reading** by the model's own loss, not for render quality, so this result neither changes its rule nor predicts it.
+
+## E1r — a throwaway render-look adapter (rule written 2026-12-13, before any E1r training)
+
+**Request.** After the E1d KILL, the user asked (2026-12-13) to pre-register the domain-adapter LoRA.
+- E1d's rule 4 closed further LoRA variants "without a new request and a new kill criterion". This is the new request, and the rule below is the new kill criterion.
+- It reopens the image side for this one run, arm E, and nothing else.
+
+**Why this arm (the failure it targets).**
+- E1b's C and E1d's D both remove the paint (map colour 2/30 vs the base's 8/30).
+- But the objects they draw come out flat or thin (clean 3–4/30 vs 12/30).
+- E1d showed that keeping the LoRA off the output tokens does not help.
+- The remaining explanation is the training targets themselves: every target is a render, so any edit LoRA learns to draw new content in the render look.
+- AnimateDiff's domain adapter (Guo et al. 2023, §4.1) is aimed at exactly this:
+  1. train a LoRA on the training frames as plain images, so it absorbs their look;
+  2. train the motion module with that LoRA loaded;
+  3. drop it at inference.
+  Here the edit LoRA takes the motion module's place.
+
+**Hypothesis.** With the render look already supplied by the adapter during training, the edit LoRA learns the edit (the map read as layout) but not the look. With the adapter dropped at test, E keeps C's low paint and draws objects in the base look: more `clean` than C.
+
+**Stage 1: the adapter** (`bench/e1b_train.py --train --t2i`, `bench/render_adapter.py`).
+- **Data:** the 2,042 target crops of the E1b cache (`e1b_v2d`, the crops C trained on), as plain text-to-image denoising.
+  - Only the noisy target tokens and the text are given: no source or map tokens.
+  - Every token has weight 1, with no ×3 inside R, because the look is everywhere.
+- **Text:** the cached prompt embeddings (the generator template + MAP_SUFFIX).
+  - The map sentence names an image that is absent in stage 1.
+  - It is kept so the adapter learns the look under the exact text it will run with in stage 2, and so no new cache is needed.
+  - The template already ends in "3D render". The adapter is meant to learn *this renderer's* look, not the word.
+- **LoRA:** C's target modules, rank 16, alpha 16, AdamW 1e-4, effective batch 4, C's seed.
+  - **1,000 steps**, about two passes over the crops. AnimateDiff's adapter is likewise small and short.
+  - The run writes `render_adapter.json`. Every edit-LoRA loader refuses a dir that has it.
+- **Positive control, before stage 2** (`--adapter-sheet`, blind).
+  - 8 validation prompts, crop and seed as `--sample`, text-to-image. Each prompt is run through the base alone and through base + adapter.
+  - The two images sit beside the real render target, in a random order per row. The key goes in `<sheet>.key.json`.
+  - The rater labels each of the 16 tiles `render` (looks like the E1b renders: the generator's figures, flat Blender shading) or `other`, then runs `--adapter-score`.
+  - **Rule:** the adapter is `render` in ≥ 5/8 and the base in ≤ 2/8 → ADAPTER OK, stage 2 starts.
+  - **Otherwise ADAPTER FAILED.** This is not an E1r result. Fixed now: one retry, the same run at 3,000 steps, checked on a new sheet.
+  - If the retry also fails, E1r stops as "the adapter could not be made", and nothing is said about the hypothesis.
+
+**Stage 2: arm E** (`--train --adapter <stage-1 dir>`).
+- **Arm E = E1b arm C with exactly one change:** the stage-1 adapter is loaded as a second PEFT adapter (`render`), active in every forward and frozen. Only the edit LoRA (`default`) trains and is saved.
+- Everything else is C's:
+  - klein-base-4B (snapshot `a3b4f48…`), the same cache and crops, ×3 in R;
+  - rank 16, 3,000 steps, effective batch 4, AdamW 1e-4, seed `SEED`;
+  - every token ungated, flash attention, no mask, final checkpoint only.
+- The adapter consumes no random numbers, so sample order and noise draws are C's.
+- The dir carries `e1r.json` with the adapter's path and weight hash. Its LoRA loads only through `--followup map_lora_r`; arm C's path (`map_lora`) refuses it, and it refuses C's.
+- **At test, the edit LoRA alone, with the adapter never loaded.** Otherwise E1b's C settings apply:
+  - 28 steps, guidance 4.0, strength 1.0, seed 0;
+  - the E1b-zero maps, the frozen prompt + MAP_SUFFIX, recipe R and windows.
+  - The `e1r.json` contents and the LoRA hash are logged with every image.
+- **Not D.** D ≈ C on every column, and building on D would add the gate/mask confound and the split kernel. With C as the base, E vs C tests the adapter alone.
+- **Known risk:** the edit LoRA may co-adapt with the adapter, so dropping it at test breaks the edit. Edit-right and the PASS bar catch that.
+
+**Smoke, sanity, cost.**
+- **Stage-2 smoke, 20 steps.** Go if ≤ 45 s/step (E1d's rule). The log must show `E1r: render-look adapter … loaded frozen`.
+- **Stage-2 sanity:** E1b's rule on 8 validation pairs, E alone, with no adapter. Map colours in ≥ 4/8, or R unchanged in ≥ 4/8 → training failed: a bug to fix, not a result.
+- **Cost:**
+  - stage 1: about 2–3 h (one third of C's tokens per step);
+  - stage 2: about 26 h (C's speed; the adapter's extra matmuls are small);
+  - then one 90-panel sitting.
+- The stage-1 sheet costs 16 text-to-image runs.
+
+**Test (frozen).** One blind sitting, 90 panels: A (E1b-zero), C (E1b LoRA) and E on the 30 E1 real cases.
+- Shuffled with `SHUFFLE_SEED + 7`, with new panel ids.
+- A and C are re-judged beside E.
+- **Rubric:** E1d's, with the E1d review's standard written in.
+  - `degraded` includes: a thin or flat rendered arm; extra or fused fingers; a card-flat or plate-flat object; plastic or untextured render shading on the new parts.
+  - The first pass applies these. Map flat colour inside R stays `residue` with "map colour" in the notes. A textured recolour is not map colour.
+- `clean` as in E1d (`e1d_clean`).
+- **Order:** Claude's blind first pass, then the user's review, both before `--score`. The reviewed ledger is primary; the first-pass reading is reported beside it.
+- Blinding limit: if E draws in the base look, E may be recognisable against C. The rater does not know which is which.
+
+**Rule** (`e1r_reading`, the same function as `e1d_reading` with E in D's place; self-tested to agree with it on every case of E1d's test).
+1. **PASS:** E has edit-right ≥ 24/30 and within-R failure ≤ 7/30 → the image side reopens with E.
+2. **Paint guard:** E's map colour ≥ A's → **KILL**. Dropping the adapter let the paint back.
+3. **SUPPORTED, not enough:** E beats C on `clean` (b − c ≥ 4, one-sided sign p ≤ .05), and E's within-R failures ≤ C's + 3. Any next step is pre-registered first.
+4. **Otherwise KILL:** a render-look adapter does not separate the look from the edit.
+   - This ends the adapter/LoRA variants on rendered targets.
+   - The one image-side route left is route 3: real images as targets, with sources built in reverse (Paint-by-Example / ObjectDrop-style data). It needs its own pre-registration.
+- Reported, not ruled: E vs A on within-R failure; the first-pass reading; per-domain counts.
+- **Power:** as E1d's. C had 4 clean in E1d's reviewed sitting, so E needs about 10 or more. A difference of b 5 c 0, b 7 c 1 or b 9 c 2 is enough; b 6 c 1 and b 8 c 2 are not.
+
+**Expected.**
+- If the look really sits in the targets, E's objects look like A's (≈ 12 clean) with C's low paint.
+- If the look comes instead from the task itself (drawing new content into a render-look source crop), E ≈ C, and the rule reads KILL.
+
+**CPU checks (pass; tiny random Flux2, diffusers 0.43, peft 0.22).** `python bench/e1b_train.py --self-test` adds:
+- The text-to-image inputs are the target tokens alone, at time-coordinate 0, with weight 1.
+- A 2-step `--t2i` run trains, writes its marker (with its checkpoints) and saves 16 keys.
+- A 2-step `--adapter` run:
+  - the adapter's parameters keep `requires_grad` False and exactly the stage-1 values;
+  - both adapters are active in the training forward, and the output differs with and without the adapter;
+  - only the edit LoRA is saved: no `render` keys, and its weights differ from the adapter's;
+  - `e1r.json` holds the adapter's hash, also in the checkpoints.
+- Mixed runs (`--t2i` + `--adapter`, `--map-lora` + `--adapter`) are refused, and so is a plain run into an E1r dir.
+- The adapter loaders refuse the wrong kinds of dir.
+- `adapter_reading` gives the 5/8 and 2/8 boundaries.
+- `python bench/e1_inpaint.py --self-test`: `e1r_reading` agrees with `e1d_reading`. The E1d scorer, refactored into `score_three`, prints exactly its recorded output.
+- Not tested here: diffusers 0.40 (the user's box) with two PEFT adapters, and the text-to-image pipeline. The stage-1 sheet and the stage-2 smoke log check them.
+
+**Commands** (user's GPU machine, paths as in E1d):
+
+    python bench/e1b_train.py --self-test && python bench/e1_inpaint.py --self-test
+    # stage 1: the adapter (~2-3 h), then the blind positive-control sheet
+    python bench/e1b_train.py --train --t2i --cache-dir F:/regionflow-data/cache/e1b_v2d --repo F:/regionflow-data/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d \
+        --out F:/regionflow-data/lora/e1r_adapter --save-every 500
+    python bench/e1b_train.py --adapter-sheet F:/regionflow-data/datasets/e1b_v2d_val --repo F:/regionflow-data/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d \
+        --lora F:/regionflow-data/lora/e1r_adapter --out F:/regionflow-data/lora/e1r_adapter/adapter_sheet.png
+    # push adapter_sheet.png + .ledger.json (not .key.json) for the blind labels; after labelling, with the key back:
+    python bench/e1b_train.py --adapter-score F:/regionflow-data/lora/e1r_adapter/adapter_sheet.png
+    # stage 2 (only after ADAPTER OK): smoke, then the full run (~26 h), then the 8-pair sanity sheet
+    python bench/e1b_train.py --train --adapter F:/regionflow-data/lora/e1r_adapter --cache-dir F:/regionflow-data/cache/e1b_v2d --repo F:/regionflow-data/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d \
+        --out F:/regionflow-data/lora/e1r_smoke --steps 20
+    python bench/e1b_train.py --train --adapter F:/regionflow-data/lora/e1r_adapter --cache-dir F:/regionflow-data/cache/e1b_v2d --repo F:/regionflow-data/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d \
+        --out F:/regionflow-data/lora/e1r --save-every 500
+    python bench/e1b_train.py --sample F:/regionflow-data/datasets/e1b_v2d_val --repo F:/regionflow-data/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d \
+        --lora F:/regionflow-data/lora/e1r --out F:/regionflow-data/lora/e1r/val_sheet.png
+    # arm E on the 30 real cases (A, C outputs as in E1d), sitting, score
+    python bench/e1_inpaint.py --generate --followup map_lora_r --lora F:/regionflow-data/lora/e1r --repo-base F:/regionflow-data/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d
+    python bench/e1_inpaint.py --panels --followup e1r
+    python bench/e1_inpaint.py --score --followup e1r    # after the checked ledger
+
+Scope: one base model, one seed, 30 real cases, judged by Claude and checked by the user. The training data are E1b's renders. Nothing here bears on E5s, identity references, gpt-image or Qwen.

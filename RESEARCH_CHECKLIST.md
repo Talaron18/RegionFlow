@@ -120,6 +120,12 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       map tokens + `mapiso` mask (map reads only the map), trained and tested that way (EasyControl recipe).
       Blind sitting A / C / D on the 30 real cases. PASS = E1b's bar; SUPPORTED = D beats C on `clean` with
       within-R ≤ C + 3; paint guard (D's map colour ≥ A's) = KILL; else KILL. Rule in MODERN_BASE_EVAL "E1d".
+- [ ] **E1r** (user request 2026-12-13; pre-registered, not trained): a throwaway render-look adapter (AnimateDiff's
+      domain adapter). Stage 1: a LoRA on E1b's target crops as text-to-image (1,000 steps). Blind positive control:
+      the adapter must look like the renders in ≥ 5/8 and the base in ≤ 2/8, else ADAPTER FAILED, with one retry at 3,000.
+      Stage 2: arm E = C trained with the adapter frozen, which is dropped at test. Rule = E1d's with E for D: PASS 24/7;
+      paint guard vs A; SUPPORTED = E beats C on clean, within-R ≤ C + 3; else KILL, leaving only route 3 (real targets
+      built in reverse). MODERN_BASE_EVAL "E1r".
 - [x] **E4** coarse editor, text side, target given (2026-12-08; Claude judged, user checked half
       and set the rules): **passes** — Sonnet 67/70, Qwen3.8-27B 56/70 (at the line), Qwen2.5-VL-7B
       31/70 (fails); DeepSeek 63/70 (post hoc). Click-based placement subset dropped → E4j.

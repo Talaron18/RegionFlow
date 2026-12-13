@@ -34,6 +34,10 @@ rules fixed there before any E1 image). Steps, in order:
     python bench/e1_inpaint.py --generate --followup map_gated --lora <E1d LoRA dir>
     python bench/e1_inpaint.py --panels --followup e1d          # runs/e1/blind_e1d, 90 panels (A, C, D)
     python bench/e1_inpaint.py --score --followup e1d
+    # E1r (render-look adapter): arm E = C trained with the adapter frozen, adapter dropped at test
+    python bench/e1_inpaint.py --generate --followup map_lora_r --lora <E1r edit LoRA dir>
+    python bench/e1_inpaint.py --panels --followup e1r          # runs/e1/blind_e1r, 90 panels (A, C, E)
+    python bench/e1_inpaint.py --score --followup e1r
     # E1w (MODERN_BASE_EVAL.md "E1w"): generate wide (target's inst region | recipe R, same
     # map as E1b-zero), keep narrow (recipe R); then a 60-panel sitting with arm A re-judged
     python bench/e1_inpaint.py --generate --followup wide
@@ -492,16 +496,25 @@ def generate(args):
         return generate_wide(args, s, regions, prompts, cases)
     if fu in ("outline", "greymap"):
         return generate_e1m(args, s, regions, prompts, cases, fu)
-    if fu in ("map_base", "map_lora", "map_gated"):   # E1b arms B / C, E1d arm D: base model settings
+    if fu in ("map_base", "map_lora", "map_gated", "map_lora_r"):   # E1b B / C, E1d D, E1r E: base settings
         s = dict(s, repo=args.repo_base, steps=E1B_STEPS, guidance=E1B_GUIDANCE,
-                 lora=args.lora if fu in ("map_lora", "map_gated") else None)
-        if fu in ("map_lora", "map_gated") and not args.lora:
+                 lora=args.lora if fu in ("map_lora", "map_gated", "map_lora_r") else None)
+        if fu in ("map_lora", "map_gated", "map_lora_r") and not args.lora:
             raise SystemExit(f"--followup {fu} needs --lora <dir>")
     from map_lora import is_gated, load_gated  # noqa: PLC0415
     if fu == "map_gated" and not is_gated(s.get("lora")):
         raise SystemExit("--followup map_gated (E1d arm D) needs a gated map LoRA dir (bench/map_lora.py MARKER)")
     if fu != "map_gated" and is_gated(s.get("lora")):
         raise SystemExit(f"{s['lora']} is a gated map LoRA: only --followup map_gated may load it")
+    import render_adapter as ra  # noqa: PLC0415
+    ra.refuse_adapter(s.get("lora"), f"--followup {fu}")
+    if fu == "map_lora_r" and not ra.is_e1r(s.get("lora")):
+        raise SystemExit(f"--followup map_lora_r (E1r arm E) needs an E1r edit LoRA dir ({ra.E1R_MARKER})")
+    if fu != "map_lora_r" and ra.is_e1r(s.get("lora")):
+        raise SystemExit(f"{s['lora']} is an E1r edit LoRA: only --followup map_lora_r may load it")
+    if fu == "map_lora_r":                       # E1r: the edit LoRA alone; the adapter it trained with is logged
+        s = dict(s, e1r=json.loads((Path(s["lora"]) / ra.E1R_MARKER).read_text()),
+                 lora_sha=ra.weights_sha(s["lora"]))
     pipe = load_pipe(s["repo"], args.offload)
     if fu == "map_gated":                         # E1d: gate + mapiso mask; logged with every image
         s = dict(s, **load_gated(pipe, s["lora"]))
@@ -528,7 +541,7 @@ def generate(args):
                 continue
             R = np.asarray(Image.open(OUT / "regions" / f"{stem(c)}_{a}.png")) >= 128
             prompt, ref_map = prompt_for(prompts, c["id"], a), None
-            if fu in ("map", "map_base", "map_lora", "map_gated"):
+            if fu in ("map", "map_base", "map_lora", "map_gated", "map_lora_r"):
                 ref_map = layout_map(src, R, load_inputs(c)[1])
                 prompt += MAP_SUFFIX
                 Image.fromarray(ref_map).save(out / f"{stem(c)}_map.png")
@@ -747,16 +760,20 @@ E1D_WITHIN_MARGIN = 3        # D's within-R failures may exceed C's by at most 3
 
 def panels_e1d(args):
     """E1d sitting: arms A (E1b-zero) and C (E1b LoRA), both re-judged, and D (gated map LoRA): 90 panels."""
+    panels_three(E1D_ARMS, SHUFFLE_SEED + 6, "blind_e1d")
+
+
+def panels_three(arms, seed, dname, extra=""):
     from PIL import Image  # noqa: PLC0415
     from attach_audit import panel  # noqa: PLC0415
     cases = {c["id"]: c for c in load_cases()}
     items = [(cid, arm, OUT / sub / f"{stem(c)}_recipe.png") for cid, c in cases.items()
-             for arm, sub in E1D_ARMS]
+             for arm, sub in arms]
     miss = [str(p) for _, _, p in items if not p.exists()]
     if miss:
         raise SystemExit(f"missing outputs: {miss[:3]} ... ({len(miss)})")
-    random.Random(SHUFFLE_SEED + 6).shuffle(items)
-    d = OUT / "blind_e1d"
+    random.Random(seed).shuffle(items)
+    d = OUT / dname
     d.mkdir(parents=True, exist_ok=True)
     if (d / "ledger.json").exists():
         raise SystemExit(f"{d}/ledger.json exists; not overwriting a sitting")
@@ -772,7 +789,7 @@ def panels_e1d(args):
     (d / "key.json").write_text(json.dumps(key, indent=1))
     print(f"{len(items)} panels -> {d}; E1b rubric; the map's flat colours visible inside R = `residue` (never "
           f"`degraded`) and write 'map colour' in notes; check every edited person for a kept old arm; "
-          f"do not open key.json")
+          f"{extra}do not open key.json")
 
 
 def e1d_clean(verdict, limb):
@@ -797,12 +814,46 @@ def e1d_reading(er_d, wr_d, wr_c, b_clean, c_clean, colour_d, colour_a):
 
 
 def score_e1d(args):
-    d = OUT / "blind_e1d"
+    score_three(E1D_ARMS, "blind_e1d", "D", e1d_reading)
+
+
+E1R_ARMS = (("A", "out_map"), ("C", "out_map_lora"), ("E", "out_map_lora_r"))
+E1R_DEGRADED = ("thin or flat rendered arm, extra or fused fingers, card-flat or plate-flat object, plastic / "
+                "untextured render shading on the new parts")
+
+
+def panels_e1r(args):
+    """E1r sitting: A and C re-judged beside E (C trained with the render-look adapter, adapter dropped): 90 panels."""
+    panels_three(E1R_ARMS, SHUFFLE_SEED + 7, "blind_e1r",
+                 extra=f"`degraded` includes {E1R_DEGRADED} (the E1d review's standard); ")
+
+
+def e1r_reading(er_e, wr_e, wr_c, b_clean, c_clean, colour_e, colour_a):
+    """E1r rule (MODERN_BASE_EVAL "E1r", fixed before any E1r training): E1d's rule with E in D's place."""
+    beats = lambda b, c: b - c >= 4 and sign_p(b, c) <= 0.05      # noqa: E731
+    if er_e >= PASS_EDIT_RIGHT and wr_e <= PASS_WITHIN_R:
+        return "PASS: E meets E1b's bar -> the image side reopens with arm E"
+    if colour_e >= colour_a:
+        return (f"KILL (paint guard): E shows map colour in {colour_e}/30, not below A's {colour_a}; dropping the "
+                f"adapter let the paint back")
+    if beats(b_clean, c_clean) and wr_e <= wr_c + E1D_WITHIN_MARGIN:
+        return ("SUPPORTED, not enough: the adapter took the render look (more clean than C) without losing the "
+                "layout reading; any next step is pre-registered first")
+    return ("KILL: a render-look adapter does not separate the look from the edit; the image side stays closed "
+            "except route 3 (real targets built in reverse), which needs its own pre-registration")
+
+
+def score_e1r(args):
+    score_three(E1R_ARMS, "blind_e1r", "E", e1r_reading)
+
+
+def score_three(arms, dname, new, reading_fn):
+    d = OUT / dname
     led = {e["panel"]: e for e in json.loads((d / "ledger.json").read_text())}
     key = json.loads((d / "key.json").read_text())
     if any(led[k["panel"]]["verdict"] not in VERDICTS or led[k["panel"]]["limb"] not in LIMBS for k in key):
         raise SystemExit("some panels lack a valid verdict / limb")
-    res = {a: {} for a, _ in E1D_ARMS}
+    res = {a: {} for a, _ in arms}
     for k in key:
         e = led[k["panel"]]
         o = g_outcome(e["verdict"], e["limb"])
@@ -810,22 +861,22 @@ def score_e1d(args):
                                       copied="map colour" in e.get("notes", "").lower())
     ids = [c["id"] for c in load_cases()]
     tot = {a: {f: sum(res[a][i][f] for i in ids) for f in ("ok", "within_r_fail", "clean", "copied")}
-           for a, _ in E1D_ARMS}
-    for a, _ in E1D_ARMS:
+           for a, _ in arms}
+    for a, _ in arms:
         t = tot[a]
         print(f"arm {a}: edit-right {t['ok']}/30, within-R fail {t['within_r_fail']}/30, clean {t['clean']}/30, "
               f"map colour {t['copied']}/30, {dict(Counter(res[a][i]['verdict'] for i in ids))}")
-    D, C, A = res["D"], res["C"], res["A"]
+    D, C, A = res[new], res["C"], res["A"]
     b = sum(D[i]["clean"] and not C[i]["clean"] for i in ids)
     c = sum(C[i]["clean"] and not D[i]["clean"] for i in ids)
-    print(f"D vs C on clean: b={b}, c={c}, one-sided sign p={sign_p(b, c):.3f} (primary)")
-    print(f"within-R failures D {tot['D']['within_r_fail']} vs C {tot['C']['within_r_fail']} "
-          f"(D may be at most C + {E1D_WITHIN_MARGIN})")
+    print(f"{new} vs C on clean: b={b}, c={c}, one-sided sign p={sign_p(b, c):.3f} (primary)")
+    print(f"within-R failures {new} {tot[new]['within_r_fail']} vs C {tot['C']['within_r_fail']} "
+          f"({new} may be at most C + {E1D_WITHIN_MARGIN})")
     ba = sum(not D[i]["within_r_fail"] and A[i]["within_r_fail"] for i in ids)
     ca = sum(D[i]["within_r_fail"] and not A[i]["within_r_fail"] for i in ids)
-    print(f"D vs A on within-R (reported): b={ba}, c={ca}, one-sided sign p={sign_p(ba, ca):.3f}")
-    print("reading:", e1d_reading(tot["D"]["ok"], tot["D"]["within_r_fail"], tot["C"]["within_r_fail"], b, c,
-                                  tot["D"]["copied"], tot["A"]["copied"]))
+    print(f"{new} vs A on within-R (reported): b={ba}, c={ca}, one-sided sign p={sign_p(ba, ca):.3f}")
+    print("reading:", reading_fn(tot[new]["ok"], tot[new]["within_r_fail"], tot["C"]["within_r_fail"], b, c,
+                                 tot[new]["copied"], tot["A"]["copied"]))
 
 
 FIT_LABELS = ("ok", "size", "style", "pose", "join", "na")
@@ -1239,6 +1290,10 @@ def self_test():
     assert e1d_reading(22, 9, 8, 7, 1, 3, 9).startswith("SUPPORTED")           # p(7, 1) = .035
     assert e1d_reading(22, 9, 8, 8, 2, 3, 9).startswith("KILL")                # p(8, 2) = .055
     assert e1d_reading(22, 9, 8, 9, 2, 3, 9).startswith("SUPPORTED")           # p(9, 2) = .033
+    for args_ in [(24, 7, 8, 0, 0, 2, 9), (22, 9, 8, 10, 1, 3, 9), (22, 12, 8, 10, 1, 3, 9), (22, 9, 8, 10, 1, 9, 9),
+                  (22, 9, 8, 6, 1, 3, 9), (22, 9, 8, 7, 1, 3, 9), (22, 9, 8, 8, 2, 3, 9)]:
+        assert e1r_reading(*args_).split(":")[0] == e1d_reading(*args_).split(":")[0], args_   # same rule
+    assert e1r_reading(20, 10, 9, 1, 2, 2, 8).startswith("KILL: a render-look adapter")
     assert e1d_clean("clean", "moved") and not e1d_clean("clean", "added") and not e1d_clean("clean", "shared")
     assert not e1d_clean("degraded", "moved") and not e1d_clean("residue", "moved")
     gi = grey_inside(src, R)
@@ -1300,7 +1355,7 @@ def main():
     ap.add_argument("--repo-base", default="black-forest-labs/FLUX.2-klein-base-4B")
     ap.add_argument("--lora", default=None, help="LoRA dir for --followup map_lora")
     ap.add_argument("--followup", choices=("greyref", "map", "map_base", "map_lora", "e1b", "wide",
-                                                       "outline", "greymap", "e1m", "map_gated", "e1d"),
+                                                       "outline", "greymap", "e1m", "map_gated", "e1d", "map_lora_r", "e1r"),
                     help="E1g greyref / E1b-zero map / E1b arms map_base (B), map_lora (C) / e1b "
                          "sitting / E1m arms outline (O), greymap (G) / e1m sitting")
     a = ap.parse_args()
@@ -1319,9 +1374,9 @@ def main():
     elif a.generate:
         generate(a)
     elif a.panels:
-        {"e1b": panels_e1b, "wide": panels_wide, "e1m": panels_e1m, "e1d": panels_e1d}.get(a.followup, panels_followup)(a) if a.followup else panels(a)
+        {"e1b": panels_e1b, "wide": panels_wide, "e1m": panels_e1m, "e1d": panels_e1d, "e1r": panels_e1r}.get(a.followup, panels_followup)(a) if a.followup else panels(a)
     elif a.score:
-        {"e1b": score_e1b, "wide": score_wide, "e1m": score_e1m, "e1d": score_e1d}.get(a.followup, score_followup)(a) if a.followup else score(a)
+        {"e1b": score_e1b, "wide": score_wide, "e1m": score_e1m, "e1d": score_e1d, "e1r": score_e1r}.get(a.followup, score_followup)(a) if a.followup else score(a)
     else:
         ap.print_help()
 

@@ -241,16 +241,37 @@ def train(args):
     tr.to(dev)
     if args.grad_ckpt:
         tr.enable_gradient_checkpointing()
+    gated = bool(getattr(args, "map_lora", False))      # E1d (MODERN_BASE_EVAL "E1d"): arm D
+    t2i = bool(getattr(args, "t2i", False))             # E1r stage 1: the render-look adapter
+    adapter = getattr(args, "adapter", None)            # E1r stage 2: arm E, trained with that adapter frozen
+    if gated + t2i + bool(adapter) > 1:
+        raise SystemExit("--map-lora, --t2i and --adapter are separate runs; give at most one")
+    import render_adapter as ra  # noqa: PLC0415
+    from map_lora import MARKER, SPEC, apply, write_marker  # noqa: PLC0415
+    kind = "map-lora" if gated else "t2i" if t2i else "adapter" if adapter else "plain"
+    found = ("map-lora" if (out / MARKER).exists() else "t2i" if ra.is_adapter(out)
+             else "adapter" if ra.is_e1r(out) else "plain")
+    if found != kind and any(out.glob("ckpt_*")):
+        raise SystemExit(f"{out}: existing checkpoints come from a {found} run, this is a {kind} run; use a new --out")
+    adapter_sha = ra.load_frozen(tr, adapter) if adapter else None
     tr.add_adapter(LoraConfig(r=args.rank, lora_alpha=args.rank, init_lora_weights="gaussian",
                               target_modules=lora_targets(tr.config.num_single_layers)))
-    gated = bool(getattr(args, "map_lora", False))      # E1d (MODERN_BASE_EVAL "E1d"): arm D
-    from map_lora import MARKER, SPEC, apply, write_marker  # noqa: PLC0415
-    if (out / MARKER).exists() != gated and any(out.glob("ckpt_*")):
-        raise SystemExit(f"{out}: existing checkpoints were trained {'with' if not gated else 'without'} "
-                         f"--map-lora; use a new --out")
+    if adapter:
+        tr.set_adapters([ra.ADAPTER_NAME, ra.EDIT_NAME])
+        n_frozen = ra.freeze_adapter(tr)
+        print(f"E1r: render-look adapter {adapter} (sha {adapter_sha}) loaded frozen ({n_frozen} tensors) and active; "
+              f"only the edit LoRA trains and is saved")
+
+    def mark(d):                                        # the run's kind travels with every saved LoRA
+        if gated:
+            write_marker(d)
+        elif t2i:
+            ra.write_adapter_marker(d, {"steps": args.steps, "rank": args.rank})
+        elif adapter:
+            ra.write_e1r_marker(d, adapter, adapter_sha)
     if gated:
         map_info = apply(tr)
-        write_marker(out)
+        mark(out)
         print(f"E1d gated map LoRA: {map_info['gate']}; attention {map_info['attn']}")
     params = [p for p in tr.parameters() if p.requires_grad]
     for p in params:
@@ -264,7 +285,8 @@ def train(args):
     meta = {"repo": args.repo, "rank": args.rank, "lr": args.lr, "steps": args.steps,
             "accum": args.accum, "r_weight": R_WEIGHT, "seed": SEED, "n_samples": len(index),
             "lora_targets": "double: to_q/k/v/out.0; single: to_qkv_mlp_proj, attn.to_out",
-            "map_lora": dict(SPEC, **{k: v for k, v in map_info.items()}) if gated else None}
+            "map_lora": dict(SPEC, **{k: v for k, v in map_info.items()}) if gated else None,
+            "t2i_adapter": t2i, "adapter": str(adapter) if adapter else None, "adapter_sha": adapter_sha}
     (out / "train_config.json").write_text(json.dumps(meta, indent=1))
     first = torch.load(cd / "prompts" / f"{index[0]['prompt_key']}.pt")["emb"]
     if first.shape[-1] != tr.config.joint_attention_dim:
@@ -304,13 +326,17 @@ def train(args):
             sigma = float(sig_grid[k])
             timestep = torch.tensor([float(t_grid[k])], device=dev)
             noise = torch.randn_like(s["target"][None].float()).to(torch.bfloat16)
-            kw, target, n_t = build_inputs(s, prompts[item["prompt_key"]], sigma, noise)
+            if t2i:                                    # stage 1: the target crop alone, every token weighted 1
+                kw, target, n_t, w_tok = ra.t2i_inputs(s, prompts[item["prompt_key"]], sigma, noise)
+            else:
+                kw, target, n_t = build_inputs(s, prompts[item["prompt_key"]], sigma, noise)
+                w_tok = s["w_tokens"]
             kw = {key: (v.to(dev, torch.bfloat16) if torch.is_tensor(v) and v.is_floating_point()
                         else v.to(dev) if torch.is_tensor(v) else v) for key, v in kw.items()}
             kw["img_ids"], kw["txt_ids"] = kw["img_ids"].long(), kw["txt_ids"].long()
             with torch.autocast(device_type="cuda" if "cuda" in dev else "cpu", dtype=torch.bfloat16):
                 pred = tr(timestep=timestep / 1000, return_dict=False, **kw)[0][:, :n_t]
-            loss = weighted_mse(pred, target.to(dev), s["w_tokens"].to(dev)) / args.accum
+            loss = weighted_mse(pred, target.to(dev), w_tok.to(dev)) / args.accum
             loss.backward()
             tot += float(loss.detach())
         gnorm = float(torch.nn.utils.clip_grad_norm_(params, 1.0))   # pre-clip norm (diagnostic only)
@@ -349,13 +375,15 @@ def train(args):
             print(f"step {step}/{args.steps} loss {tot:.4f} ({time.time() - t0:.0f}s)")
         if args.save_every and (step + 1) % args.save_every == 0 and step + 1 < args.steps:
             ck = out / f"ckpt_{step + 1}"
-            Flux2KleinPipeline.save_lora_weights(ck, transformer_lora_layers=get_peft_model_state_dict(tr))
-            if gated:
-                write_marker(ck)
+            Flux2KleinPipeline.save_lora_weights(ck, transformer_lora_layers=get_peft_model_state_dict(
+                tr, adapter_name=ra.EDIT_NAME))
+            mark(ck)
             torch.save({"step": step, "opt": opt.state_dict(), "py_rng": rng.getstate(),
                         "torch_rng": torch.get_rng_state()}, ck / "train_state.pt")
             print(f"checkpoint -> {ck} (diagnostic / resume only; the test uses the final LoRA)")
-    Flux2KleinPipeline.save_lora_weights(out, transformer_lora_layers=get_peft_model_state_dict(tr))
+    Flux2KleinPipeline.save_lora_weights(out, transformer_lora_layers=get_peft_model_state_dict(
+        tr, adapter_name=ra.EDIT_NAME))           # the edit LoRA only, never the render adapter
+    mark(out)
     print(f"LoRA -> {out} (final step only, as pre-registered)")
     return tr
 
@@ -373,6 +401,8 @@ def sample(args):
     recs = random.Random(SEED).sample([r for r in recs if r.get("ok")], args.n)
     pipe = Flux2KleinInpaintPipeline.from_pretrained(args.repo, torch_dtype=torch.bfloat16)
     from map_lora import is_gated, load_gated  # noqa: PLC0415
+    from render_adapter import refuse_adapter  # noqa: PLC0415
+    refuse_adapter(args.lora, "--sample (the adapter's check is --adapter-sheet)")
     if is_gated(args.lora):                               # E1d: gate + mapiso mask, never the plain loader
         load_gated(pipe, args.lora)
     elif args.lora:
@@ -563,6 +593,79 @@ def self_test():
         except SystemExit:
             pass
         print(f"  E1d --map-lora: {len(offs)} gated layers, delta 0 off the map, text blocked from the map")
+        # E1r: stage 1 (--t2i) trains a render-look adapter on the target crop alone; stage 2 (--adapter) is
+        # arm C's run with it loaded frozen and active; only the edit LoRA trains and is saved
+        import render_adapter as ra  # noqa: PLC0415
+        h, w = 4, 6                                           # (h was reused as a hook handle above)
+        kt, tt, nt1, wt = ra.t2i_inputs(s, torch.load(cd / "prompts" / "pk.pt")["emb"], 0.5,
+                                        torch.randn(1, 128, h, w).bfloat16())
+        assert kt["hidden_states"].shape == (1, h * w, 128) and nt1 == h * w and wt.tolist() == [1.0] * (h * w)
+        assert kt["img_ids"][0, :, 0].eq(0).all(), "t2i tokens must sit at time-coordinate 0"
+        tiny_t = Flux2Transformer2DModel.from_config(tiny.config)
+        tiny_t.load_state_dict(before)
+        out_t = Path(td) / "adapter"
+        train(argparse.Namespace(**{**vars(args), "transformer": tiny_t, "out": str(out_t), "t2i": True,
+                                    "save_every": 1, "resume": False}))
+        assert ra.is_adapter(out_t) and ra.is_adapter(out_t / "ckpt_1") and not ra.is_e1r(out_t)
+        sd_t = Flux2KleinPipeline.lora_state_dict(str(out_t))
+        sd_t = sd_t[0] if isinstance(sd_t, tuple) else sd_t
+        assert len(sd_t) == len(sd) and any(float(v.abs().max()) > 0 for k, v in sd_t.items() if "lora_B" in k)
+        tiny_e = Flux2Transformer2DModel.from_config(tiny.config)
+        tiny_e.load_state_dict(before)
+        out_e = Path(td) / "lora_e"
+        tre = train(argparse.Namespace(**{**vars(args), "transformer": tiny_e, "out": str(out_e),
+                                          "adapter": str(out_t), "save_every": 1, "resume": False}))
+        rp = {k: v for k, v in tre.named_parameters() if f".{ra.ADAPTER_NAME}." in k}
+        assert rp and not any(v.requires_grad for v in rp.values()), "render adapter is trainable"
+        loaded = {k.removeprefix("transformer."): v for k, v in sd_t.items()}
+        for k, v in rp.items():                               # still exactly the stage-1 weights
+            k0 = k.replace(f".{ra.ADAPTER_NAME}.", ".")
+            assert k0 in loaded and torch.allclose(v.float(), loaded[k0].float()), f"adapter moved: {k}"
+        assert set(tre.active_adapters()) == {ra.ADAPTER_NAME, ra.EDIT_NAME}, tre.active_adapters()
+        sd_e = Flux2KleinPipeline.lora_state_dict(str(out_e))
+        sd_e = sd_e[0] if isinstance(sd_e, tuple) else sd_e
+        assert len(sd_e) == len(sd) and not any(ra.ADAPTER_NAME in k for k in sd_e), "adapter keys saved"
+        diff_e = max(float((sd_e[k].float() - sd_t[k].float()).abs().max()) for k in sd_e)
+        assert diff_e > 0, "saved the adapter instead of the edit LoRA"
+        mk = json.loads((out_e / ra.E1R_MARKER).read_text())
+        assert mk["adapter_sha"] == ra.weights_sha(out_t) and ra.is_e1r(out_e / "ckpt_1")
+        tre.eval()
+        with torch.no_grad():
+            y_both = tre(timestep=torch.tensor([0.5]), return_dict=False, **kw2)[0]
+            tre.set_adapters([ra.EDIT_NAME])
+            y_edit = tre(timestep=torch.tensor([0.5]), return_dict=False, **kw2)[0]
+        assert not torch.allclose(y_both, y_edit), "the adapter does not change the training forward"
+        for bad in ({"t2i": True, "adapter": str(out_t)}, {"map_lora": True, "adapter": str(out_t)}):
+            try:
+                train(argparse.Namespace(**{**vars(args), "transformer": tiny_d, "out": str(Path(td) / "x"), **bad}))
+                raise AssertionError(f"mixed run {bad} not refused")
+            except SystemExit:
+                pass
+        try:                                                  # plain run into the E1r dir (has ckpts)
+            train(argparse.Namespace(**{**vars(args), "transformer": tiny_d, "out": str(out_e), "save_every": 0}))
+            raise AssertionError("plain run into an E1r dir not refused")
+        except SystemExit:
+            pass
+        for fn in (lambda: ra.refuse_adapter(out_t, "x"), lambda: ra.load_frozen(tiny_d, out_e)):
+            try:
+                fn()
+                raise AssertionError("adapter guard did not refuse")
+            except SystemExit:
+                pass
+        ra.refuse_adapter(out_e, "x")                          # an edit LoRA passes
+        key = [{"row": i, "tile1": "adapter" if i % 2 else "base", "tile2": "base" if i % 2 else "adapter"}
+               for i in range(8)]
+        lab = [{"row": i, "tile1": "render" if i % 2 else "other", "tile2": "other"} for i in range(8)]
+        assert ra.adapter_reading(lab, key)[0] == {"adapter": 4, "base": 0}
+        assert ra.adapter_reading(lab, key)[1].startswith("ADAPTER FAILED")
+        lab[0]["tile2"] = "render"                             # row 0: tile2 is the adapter
+        assert ra.adapter_reading(lab, key)[1].startswith("ADAPTER OK")
+        for i in (2, 4, 6):
+            lab[i]["tile1"] = "render"                          # base rows look rendered too
+        assert ra.adapter_reading(lab, key) == ({"adapter": 5, "base": 3}, ra.adapter_reading(lab, key)[1])
+        assert ra.adapter_reading(lab, key)[1].startswith("ADAPTER FAILED")
+        print(f"  E1r: t2i adapter trained ({len(sd_t)} keys); stage 2 keeps it frozen ({len(rp)} tensors), "
+              f"saves only the edit LoRA, logs sha {mk['adapter_sha']}")
         print(f"  tiny train: {len(lora)} LoRA tensors, base frozen, saved {len(sd)} keys")
     print("SELF-TEST OK")
 
@@ -578,7 +681,7 @@ def main():
     ap.add_argument("--repo", default="black-forest-labs/FLUX.2-klein-base-4B")
     ap.add_argument("--out")
     ap.add_argument("--lora")
-    ap.add_argument("--steps", type=int, default=STEPS)
+    ap.add_argument("--steps", type=int, default=None, help=f"default {STEPS}; with --t2i 1000")
     ap.add_argument("--rank", type=int, default=RANK)
     ap.add_argument("--lr", type=float, default=LR)
     ap.add_argument("--accum", type=int, default=ACCUM)
@@ -591,11 +694,20 @@ def main():
     ap.add_argument("--resume", action="store_true", help="--train: continue from the last ckpt_*")
     ap.add_argument("--map-lora", action="store_true",
                     help="--train: E1d arm D, LoRA delta on the map tokens only + mapiso attention mask")
+    ap.add_argument("--t2i", action="store_true",
+                    help="--train: E1r stage 1, the render-look adapter (target crops as text-to-image)")
+    ap.add_argument("--adapter", help="--train: E1r stage 2 (arm E), arm C's run with this stage-1 adapter frozen")
+    ap.add_argument("--adapter-sheet", metavar="VAL_DATASET_DIR",
+                    help="E1r stage-1 check: base vs base + adapter (--lora), blind sheet -> --out")
+    ap.add_argument("--adapter-score", metavar="SHEET_PNG", help="E1r stage-1 check: read the labelled ledger")
     ap.add_argument("--n", type=int, default=8, help="--sample: validation pairs")
     ap.add_argument("--offload", action="store_true")
     ap.add_argument("--no-grad-ckpt", dest="grad_ckpt", action="store_false")
     a = ap.parse_args()
     a.transformer = a.scheduler = None
+    if a.steps is None:
+        import render_adapter  # noqa: PLC0415
+        a.steps = render_adapter.ADAPTER_STEPS if a.t2i else STEPS
     if a.self_test:
         self_test()
     elif a.cache:
@@ -604,6 +716,12 @@ def main():
         train(a)
     elif a.sample:
         sample(a)
+    elif a.adapter_sheet:
+        import render_adapter  # noqa: PLC0415
+        render_adapter.adapter_sheet(a)
+    elif a.adapter_score:
+        import render_adapter  # noqa: PLC0415
+        render_adapter.adapter_score(a)
     else:
         ap.print_help()
 
