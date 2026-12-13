@@ -4656,3 +4656,52 @@ of 180 MB).
   rule. Objects in the hand in all 8 (bottle raised, mug, two candles, two bottles, book, microphone), arm poses close
   to the targets. As with E1b (in-distribution 0/8 did not predict the real cases), this is not an E1d result; the
   blind sitting on the 30 real cases is.
+
+## E1d — result (sitting scored 2026-12-13)
+
+**Reading: KILL** under the pre-registered rule. A LoRA that only writes to the map tokens, trained and tested with
+the map isolated (`mapiso`), does not fix the render look. The image side stays closed.
+
+The sitting:
+- 90 panels: arms A (base), C (E1b LoRA) and D (E1d), on the 30 E1 real cases, shuffled with SHUFFLE_SEED+6.
+- First pass: blind, by Claude, without opening `key.json` (7dde67c).
+- Review: the user, also before unblinding (9cea206). The user changed 22 verdicts, all stricter on render quality ("thin rendered arm", "too many fingers"):
+  - clean → degraded 14;
+  - clean → anatomy 5;
+  - degraded → anatomy 1;
+  - residue → degraded 2.
+- Scored with `python bench/e1_inpaint.py --score --followup e1d`. Re-run here, it gives the same output.
+
+| arm | edit-right | within-R fail | clean | degraded | map colour |
+|---|---|---|---|---|---|
+| A base | 17/30 | 13/30 | 12 | 5 | 8 |
+| C E1b LoRA | 21/30 | 9/30 | 4 | 17 | 2 |
+| D E1d | 20/30 | 10/30 | 3 | 17 | 2 |
+
+Against the rule:
+- **PASS:** needs edit-right ≥ 24 and within-R ≤ 7. D has 20 and 10, so it fails.
+- **Paint guard:** D's map colour (2) is below A's (8), so the guard does not fire.
+- **SUPPORTED:** needs D to beat C on clean. b = 1, c = 2, one-sided sign p = .875, so not met. D's within-R (10) is within C + 3.
+- **Reported only:** D vs A on within-R, b = 10, c = 7, p = .315.
+
+**The result does not depend on the review.** On the first-pass ledger alone:
+- D: edit-right 22/30, within-R 8/30, clean 11, map colour 2.
+- C: 22, 8, 11, 2.
+- A: 18, 12, 16, 8.
+- D vs C on clean: b = 3, c = 3.
+
+Both ledgers read KILL. In both, D cannot be told apart from C.
+
+What the numbers say, as observations (none of this was ruled):
+- **Both LoRAs move the paint into the render.**
+  - Map colour falls from 8 to 2, and residue from 7 to 0, in C and in D.
+  - Clean falls from 12 to 3–4, and degraded rises from 5 to 17.
+  - The LoRA stops the flat map colours, but the object it draws in their place looks flat or thin.
+- **Gating the LoRA to the map tokens and isolating the map changed nothing measurable compared with E1b.**
+  - D and C match within one or two panels on every column.
+  - So the render-look problem is not caused by the LoRA writing to the output or source tokens, nor by the map attending to the image.
+- **Both arms gain on anatomy failures, not on paint.** In A, within-R failures were mostly residue (7). In C and D they are anatomy (5 each) and no_object (2 and 4).
+
+Consequences:
+- E1-family LoRAs on rendered pairs end here. No E1e will be pre-registered.
+- E5s runs unchanged. It scores A, C and D for **map reading** by the model's own loss, not for render quality, so this result neither changes its rule nor predicts it.

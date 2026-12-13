@@ -450,7 +450,7 @@ note (MODERN_BASE_EVAL "E3q2 — paint shape"). Rule in MODERN_BASE_EVAL "E3t":
   last text-access test.
 - The user renders Q2, QT and N (commands in the section); Claude views every crop before recording numbers.
 
-**E1d pre-registered 2026-12-12 (user request; reopens the image side for one run).** E1b's LoRA, gated to the
+**E1d: KILL (scored 2026-12-13).** D ≈ C on every column: the paint is gone (map colour 2/30 vs base 8/30), but the objects render flat or thin (clean 3/30 vs base 12/30). The image side stays closed; E5s is unaffected. Pre-registered 2026-12-12 (user request; reopens the image side for one run): E1b's LoRA, gated to the
 map tokens and trained with the map isolated (`mapiso`), against E1b's C on `clean` (C's failure was the render
 look). One ~25 h training run on the user's GPU after a smoke (peak memory, s/step); then a 90-panel blind sitting
 A / C / D. Rule and commands in MODERN_BASE_EVAL "E1d".
