@@ -4570,3 +4570,66 @@ training data are E1b's renders. Nothing here bears on identity references, gpt-
   Grad norm before clipping 0.02–0.07, nothing clipped. LoRA B norm 0.31 → 1.46 → 2.00, so the LoRA learns. A drifts
   slightly (151.68 → 151.70). Mean loss 0.18 / 0.136 / 0.178, which is noise at 20 steps. The full run (3,000 steps)
   should take ~26 h. No sample sheet was made for this smoke; the 5-step smoke had already tested sampling.
+
+## E5s — can the detail model's own loss pick the true map? (rule written before any candidate was scored, 2026-12-13)
+
+**Question (NEXT_STAGE §3.3a, route S).** Parsing by search instead of by a trained parser: for candidate graphs
+G_1..G_K, compute the detail model's denoising loss on the image given map(G_k), and take the lowest. This is the
+"diffusion classifier" idea (Li et al. 2023) with maps as the classes. It needs no new model, but only works if the
+loss depends on the map. It is also the gate before any bridge flow (route B): a bridge built from the same
+weights would start with the same dependence on the map.
+
+**Scenes.** The 30 E3 test scenes (`runs/e3/cases.json`), held out from the e1b_v2d training renders (different
+generator, version and seeds). There is no judging, so their earlier use in sittings does not matter here.
+Target = the rendered after image (`target.png`), the truth.
+
+**Candidates** (`bench/e5s.py --build`, E3's map builder `e3_map.build_one`, Blender, built in the cloud
+container and committed in `runs/e5s/`). The named person's named arm, with the scene's own object in every
+candidate:
+- **T** — the truth, from the rendered after-joints through the same builder as every other candidate (not the
+  generator's `map.png`). Builder check: arm and object IoU against the rendered after-masks, reported per scene.
+- **M** — the person's other arm, the true elbow and wrist offsets from the shoulder mirrored.
+- **U / W** — the true arm swung ±40° about the shoulder around the body's left-right axis.
+- **P** — another person (nearest by image x), the same arm and offsets.
+
+**Primary measure.** Group S = {T, M, U, W} (K = 4, chance 1/4), scored on **shared** maps. The union of the
+four R regions is grey in every candidate, and each candidate's own object (red) and arm (blue) are drawn on
+top. Candidates then differ only in where the arm and object are, not in how much source shows. The cost: a grey
+area larger than in training, which is the same for every candidate. Fixed per scene:
+- **Crop:** the union at the test's scale (`share_crop(union, 0.06, Random(0))`), model area 1024².
+- **Scored tokens:** every token touching the union, unweighted.
+- **Loss:** the training loss (velocity ε − x0 via `e1b_train.build_inputs`), prompt = scene prompt + the map
+  sentence.
+- **Draws:** 8 per scene, σ at scheduler indices (j + 0.5)·N/8, ε seeded by (scene, j). Identical for every
+  candidate and every model. No σ band is selected afterwards.
+- **Top-1:** T has the strictly lowest mean loss over the 8 draws (ties count against T).
+
+**Models.** A = klein-base-4B with no LoRA, open attention (the E1b-zero input). C = the E1b LoRA, open attention
+(as tested in E1b). D = the E1d gated LoRA with `mapiso` (via `load_gated`).
+
+**Rule.**
+- Per model: **USABLE** if top-1 ≥ 18/30 and one-sided binomial p ≤ .05 against 1/4. **ABOVE-CHANCE** if only the
+  binomial holds (≥ 13/30). Otherwise **AT-CHANCE**.
+- **ROUTE S SURVIVES** if C or D is USABLE.
+- **KILL** if neither C nor D is above chance: route S is closed, and no bridge flow is trained on this evidence.
+- **WEAK** otherwise: route S is not usable as is, and the bridge stays unstarted.
+- **Learned map reading** is claimed only if C or D beats A (sign test on the discordant scenes, p ≤ .05). If A
+  is also USABLE, the signal needs no training, which is good for route S but is not evidence for the LoRAs.
+
+**Reported, not part of the verdict.** Pairwise T vs each of M, U, W. Group P (T vs another person, its own
+shared union). The **own**-map variant (each candidate's own R, so R location is part of the signal), top-1 on
+group S.
+
+**Interpretation limits.** Renders only, from the training generator's world, so this is a necessary condition,
+not a parse of real images. The scene's source image is given as the reference, so this is the *checking* case
+(which G' explains the after image, given the before image). A parser from a single image would have no before
+image. Candidates are perturbations of the truth, not proposals from an LLM or route O.
+
+**Commands** (GPU box, after E1d's own sitting outputs are generated; each run is about 30 × (4 + 2) × 8 × 2
+≈ 2,900 forward passes):
+
+    python bench/e5s.py --self-test
+    python bench/e5s.py --score --model A --repo <klein-base-4B snapshot>
+    python bench/e5s.py --score --model C --repo <snapshot> --lora F:/regionflow-data/lora/e1b
+    python bench/e5s.py --score --model D --repo <snapshot> --lora F:/regionflow-data/lora/e1d
+    python bench/e5s.py --report

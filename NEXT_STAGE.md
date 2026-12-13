@@ -149,6 +149,43 @@ as generates, which pulls against §3's division of labour, and the demo's objec
 does not need it. It is kept as later work (E5), not cut. When it is taken up, it is shown
 first on renders (where G is ground truth); a general real-image parser is later still.
 
+#### 3.3a Three routes to `image → G` (added 2026-12-13, user discussion)
+
+| route | what parses | training | first test |
+|---|---|---|---|
+| **O** off-the-shelf | 3D human-mesh estimator + segmenter + VLM labels and ownership; the mesh is re-posed by the existing builder | none | parsed R vs hand-drawn R on the 30 E1 real cases (not yet pre-registered) |
+| **S** search with the detail model | candidate graphs (from an LLM, route O, or perturbations) ranked by the detail model's own denoising loss on the image given map(G_k); keep the lowest | none beyond the map-reading LoRA | **E5s** (pre-registered 2026-12-13) |
+| **B** bridge flow | one flow between (map ⊕ appearance code) and image; forward generates, backward parses | a new flow, end to end | only after E5s passes |
+
+**Route S** follows "diffusion classifier" (Li et al. 2023): a conditional model's denoising error, compared across
+conditions, works as a classifier with no extra training. Here the conditions are maps. It proposes nothing on its
+own, so it acts as a checker on candidates from elsewhere (LLM, route O). It only works if the loss depends on the
+map. The base model mostly paints the map rather than reading it (E1b-zero), so the test is on the map-reading LoRAs
+C (E1b) and D (E1d), with the base (A) as control. Cost: K candidates × draws × forward passes per image, so
+for now a test, not a per-edit tool.
+
+**Route B** — the user's formula (2026-12-13): Result = x_σ − σ·(Source − Result) is the rectified-flow
+path x_σ = (1 − σ)·Result + σ·Source rearranged. With Source = noise it is klein's own training; with
+Source = an image it is a bridge (I²SB, DDBM, latent bridge matching). One equation then covers generation and
+editing. It also gives reversibility, which noise as the start does not: if the start end is a map, running
+the ODE backward from an image lands on a map. What this project already learned about it:
+- **Gate A** (`transport/pairflow.py`, `docs/archive/STATUS_REVIEW.md`, `STAGE1_REPORT.md`) trained exactly the
+  image → image bridge (z_src → z_tgt, "noise never enters", SD3, rank-16 LoRA): **negative, blurry**. Causes:
+  (1) one source has many valid results, and an MSE-trained deterministic bridge regresses to their mean; a little
+  noise at the start (Direction A, σ₀ > 0) did not fix it alone; (2) starting from a clean image bypasses the
+  pretrained noise → image prior, so a LoRA cannot turn klein into a bridge.
+- **The map version has the same averaging problem in the forward direction.** One map fits many images, so a
+  deterministic map → image flow blurs. The usual fix is to start from (map, z) with z an appearance code or
+  noise. The backward run then returns (map, z), and the map is read off. Training pairs fix the map part, so this
+  split is supervised, and the non-identifiability of unsupervised latents (Locatello et al. 2019) does not apply.
+- **Trade-off to measure:** more noise in z gives sharper generation, but the backward run returns the map less
+  exactly. Flow matching also keeps the end distributions, not each pairing (paths must not cross), and the ODE
+  solver only approximately reverses.
+- **Cost:** a new flow trained end to end, not a LoRA, which is Gate A's second lesson.
+- **Order:** E5s first. If klein + a map LoRA cannot tell the true map from a swung arm by its own loss, a bridge
+  built from the same weights starts from the same weakness. If E5s passes, a small bridge on renders, scored both
+  ways (map recovery vs the true G; generation sharp vs blur), each with a kill criterion fixed before training.
+
 ### 3.4 Lessons from the puppet test: move geometry, never move pixels
 
 The user's Bunny Puppet (2026-11-26): one illustration cut into 13 rigid jointed parts. Small
@@ -257,6 +294,7 @@ E5, so E0 waits on E1's result.
 | E3 real images | 10–20 arm-T cases with hand-made G' | beats the baselines **given the same hand-drawn R** — klein crop-box cropped to R's bbox and pasted back inside R; Qwen plain (it takes no mask) pasted back inside R — on owner + anatomy + identity, blind-judged by the user; against instruction-only klein crop-box / Qwen plain it is reported as an **upper bound** (oracle structure), not a win | synthetic gains vanish on real → renders premise fails, part-graph idea does not |
 | E4 coarse editor | LLM writes graph ops for the 70 arm-T instructions | ops correct on most, rules catch the rest; **and** where it moves joints, the new joint positions land within a set distance of a hand-placed reference on a small subset (LLMs are weakest at 2D placement) | — |
 | E5 reversibility (later; outside the demo, §3.3) | parse(render(G)) ≈ G on renders; then the full loop | — | — |
+| **E5s** search parse (2026-12-13, §3.3a route S) | on 30 E3 renders, does the detail model's own loss rank the true map first among 4 (truth, other arm, arm swung ±40°)? A / C / D | C or D top-1 ≥ 18/30 (binomial p ≤ .05 vs 1/4) | neither C nor D above chance → route S closed, no bridge training on this evidence |
 
 **E1 details fixed before the first E1 image is generated** — written 2026-12-01: `MODERN_BASE_EVAL.md`, "E1 — region + zero-shot inpaint" (30 hold cases, four region arms, pass ≥ 24/30 edit-right with ≤ 7/30 within-R failures; E1b if ≥ 15/30). Original spec (in a dated section of
 `MODERN_BASE_EVAL.md`): n (which aimed attach cases); the pass threshold on the within-R score,

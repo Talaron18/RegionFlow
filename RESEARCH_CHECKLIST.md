@@ -132,6 +132,10 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       Revision r1 (IK format) for the 27B: 13/30 off, 11/30 on (15 hit the token cap) → local
       27B not enough; demo uses an API model for this step. DeepSeek not re-run (stays partial).
 - [ ] **E5** reversibility (later, outside the demo).
+- [ ] **E5s** (user request 2026-12-13; pre-registered): route S of NEXT_STAGE §3.3a — does a model's own denoising
+      loss pick the true map among 4 candidates (truth, other arm, arm swung ±40°), on the 30 E3 renders? Models A (base),
+      C (E1b), D (E1d). USABLE = top-1 ≥ 18/30 with p ≤ .05 vs 1/4; KILL = neither C nor D above chance (≥ 13/30).
+      Gate before any bridge flow (route B). Rule in MODERN_BASE_EVAL "E5s"; harness `bench/e5s.py`.
 
 ## Open checks and debts
 - [ ] Redo the VLM-box arm with the corner format parsed correctly (only if the BrushEdit
