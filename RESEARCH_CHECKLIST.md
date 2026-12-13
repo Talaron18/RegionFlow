@@ -116,7 +116,7 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       viewed: SX instead paints the map's grey halo (post hoc grey measure b=28 c=3; truth below F, 4/20). So the
       rule's "source's does not" is wrong for grey: the two halves of QT's output cut leak different map parts.
       Line ends. Result in MODERN_BASE_EVAL "E3o — result".
-- [x] **E1d — KILL** (scored 2026-12-13: D edit-right 20/30, within-R 10/30, clean 3 vs C 4, sign p=.875; map colour A 8 → C 2 / D 2, but clean A 12 → 3–4; same reading on the first-pass ledger; MODERN_BASE_EVAL "E1d — result"). Was: arm D = E1b's LoRA gated to the
+- [x] **E1d — KILL** (scored 2026-12-13: D ≈ C on every column; D edit-right 20/30 (22 on the first-pass ledger) < 24; D vs C on clean p=.875 (b=c=3 first pass); map colour A 8 → C/D 2; clean A 12 → C/D 3–4 (first pass 16 → 11); MODERN_BASE_EVAL "E1d — result"). Was: arm D = E1b's LoRA gated to the
       map tokens + `mapiso` mask (map reads only the map), trained and tested that way (EasyControl recipe).
       Blind sitting A / C / D on the 30 real cases. PASS = E1b's bar; SUPPORTED = D beats C on `clean` with
       within-R ≤ C + 3; paint guard (D's map colour ≥ A's) = KILL; else KILL. Rule in MODERN_BASE_EVAL "E1d".

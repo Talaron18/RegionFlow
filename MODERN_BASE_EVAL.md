@@ -4665,11 +4665,17 @@ the map isolated (`mapiso`), does not fix the render look. The image side stays 
 The sitting:
 - 90 panels: arms A (base), C (E1b LoRA) and D (E1d), on the 30 E1 real cases, shuffled with SHUFFLE_SEED+6.
 - First pass: blind, by Claude, without opening `key.json` (7dde67c).
-- Review: the user, also before unblinding (9cea206). The user changed 22 verdicts, all stricter on render quality ("thin rendered arm", "too many fingers"):
+- Review: the user (9cea206). The user changed 22 verdicts:
   - clean → degraded 14;
   - clean → anatomy 5;
   - degraded → anatomy 1;
   - residue → degraded 2.
+- **The review's timing is not recorded.** `key.json` was in the repo the whole time, so it is not known whether the review came before or after the per-arm counts were seen.
+- Twenty of the changes are stricter on render quality ("thin rendered arm", "too many fingers").
+- The two residue → degraded changes are the blue-glove helmet panels 0002 (C) and 0038 (D). They match the first pass's call on 0084: a textured glove is not flat paint.
+  - Their notes still say "map colour", so C's and D's count of 2 each includes one degraded panel.
+  - The guard does not fire either way (≤ 2 vs 8).
+- By arm, the review touched A 4 times, C 8 times and D 10 times.
 - Scored with `python bench/e1_inpaint.py --score --followup e1d`. Re-run here, it gives the same output.
 
 | arm | edit-right | within-R fail | clean | degraded | map colour |
@@ -4694,14 +4700,18 @@ Both ledgers read KILL. In both, D cannot be told apart from C.
 
 What the numbers say, as observations (none of this was ruled):
 - **Both LoRAs move the paint into the render.**
-  - Map colour falls from 8 to 2, and residue from 7 to 0, in C and in D.
-  - Clean falls from 12 to 3–4, and degraded rises from 5 to 17.
+  - Map colour falls from 8 to 2 in C and in D.
+  - Residue falls from 7 to 0 in C and D on the final ledger, and from 7 to 1 on the first pass.
+  - Clean falls from 12 to 3–4 on the final ledger (16 to 11 on the first pass).
+  - Degraded rises from 5 to 17 (first pass: 2 to 11).
   - The LoRA stops the flat map colours, but the object it draws in their place looks flat or thin.
-- **Gating the LoRA to the map tokens and isolating the map changed nothing measurable compared with E1b.**
+- **At n = 30, gating the LoRA to the map tokens and isolating the map made no detectable difference compared with E1b.**
   - D and C match within one or two panels on every column.
-  - So the render-look problem is not caused by the LoRA writing to the output or source tokens, nor by the map attending to the image.
+  - There are only 3 discordant pairs on clean (6 on the first pass), so this does not rule out a small effect.
+  - It also says nothing about the mechanism: a map-only LoRA still reaches the output through attention.
 - **Both arms gain on anatomy failures, not on paint.** In A, within-R failures were mostly residue (7). In C and D they are anatomy (5 each) and no_object (2 and 4).
 
 Consequences:
-- E1-family LoRAs on rendered pairs end here. No E1e will be pre-registered.
+- E1-family map/inpaint LoRAs on rendered pairs end here. No E1e will be pre-registered.
+- This does not decide the separate render-look route (a throwaway domain-adapter LoRA), which was not tested here. It is left to the user.
 - E5s runs unchanged. It scores A, C and D for **map reading** by the model's own loss, not for render quality, so this result neither changes its rule nor predicts it.
