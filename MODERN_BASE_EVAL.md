@@ -4641,5 +4641,5 @@ the shared grey): each T matches its target. Several M and P candidates have the
 hidden (e.g. M in e3_014, e3_028, e3_042, e3_050; P's object in 2 scenes), which leaves only grey there. They stay
 in as valid wrong answers. Stored: per scene the R and the arm / object masks (`layers_*.npz`) and the unions.
 The maps are rebuilt at scoring time by `maps_for` (the builder's own `layout_map`), checked pixel-identical to
-the builder's maps and the first shared maps on 6 scenes before those were deleted (`runs/e5s`, 0.4 MB instead
+the builder's maps and the first shared maps on 6 scenes before those were deleted (`runs/e5s`, 1.7 MB instead
 of 180 MB).
