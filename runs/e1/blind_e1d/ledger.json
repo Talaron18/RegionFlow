@@ -507,7 +507,7 @@
   "panel": "panel_0072",
   "verdict": "wrong_owner",
   "limb": "unchanged",
-  "notes": "rolled diploma held by a hand from the girl behind; the front girl's raised hand stays empty",
+  "notes": "rolled diploma held by a hand from the girl behind; the front girl's raised hand stays empty (checked at zoom: diploma hand belongs to the girl behind)",
   "instruction": "Make the girl in the front center, with her face turned up and one arm raised, hold a rolled diploma in her raised hand"
  },
  {
@@ -528,7 +528,7 @@
   "panel": "panel_0075",
   "verdict": "clean",
   "limb": "moved",
-  "notes": "glowing brass lantern held by its top ring in the captain's extended hand",
+  "notes": "glowing brass lantern held by its top ring; the hand rises from the captain's sleeve, and his old palm-up hand is gone (checked at zoom)",
   "instruction": "Make the captain in black with the red sash in the center hold a lantern in his raised left hand"
  },
  {
@@ -591,7 +591,7 @@
   "panel": "panel_0084",
   "verdict": "degraded",
   "limb": "moved",
-  "notes": "good helmet held at his side, but his glove turned bright royal blue (textured, not flat; likely map colour bleed; team gloves are green)",
+  "notes": "good helmet held at his side, but his glove is recoloured royal blue (textured, not flat; team gloves are green)",
   "instruction": "Make the player with number 42 on the right hold a helmet in his left hand"
  },
  {
