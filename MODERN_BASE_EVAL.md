@@ -4749,8 +4749,9 @@ Consequences:
 - **Positive control, before stage 2** (`--adapter-sheet`, blind).
   - 8 validation prompts, crop and seed as `--sample`, text-to-image. Each prompt is run through the base alone and through base + adapter.
   - The two images sit beside the real render target, in a random order per row. The key goes in `<sheet>.key.json`.
-  - The rater labels each of the 16 tiles `render` (looks like the E1b renders: the generator's figures, flat Blender shading) or `other`, then runs `--adapter-score`.
-  - **Rule:** the adapter is `render` in ≥ 5/8 and the base in ≤ 2/8 → ADAPTER OK, stage 2 starts.
+  - For each row, the rater writes which tile's look is closer to the render target (the generator's figures, flat Blender shading): `closer: tile1 / tile2`. Then `--adapter-score` reads it.
+  - **Rule (paired):** the adapter's tile is picked in ≥ 7/8 rows (one-sided sign p = .035) → ADAPTER OK, stage 2 starts.
+  - The prompts end in "3D render", so the base may already look somewhat rendered. The paired form asks whether the adapter moves the image *toward this renderer*, which a rendered-looking base cannot fail.
   - **Otherwise ADAPTER FAILED.** This is not an E1r result. Fixed now: one retry, the same run at 3,000 steps, checked on a new sheet.
   - If the retry also fails, E1r stops as "the adapter could not be made", and nothing is said about the hypothesis.
 
@@ -4760,7 +4761,8 @@ Consequences:
   - klein-base-4B (snapshot `a3b4f48…`), the same cache and crops, ×3 in R;
   - rank 16, 3,000 steps, effective batch 4, AdamW 1e-4, seed `SEED`;
   - every token ungated, flash attention, no mask, final checkpoint only.
-- The adapter consumes no random numbers, so sample order and noise draws are C's.
+- Loading the adapter builds and initialises layers, which uses the torch RNG. The run saves the torch RNG state (CPU and CUDA) before loading the adapter and restores it after. So the edit LoRA's initial weights, every noise draw and the sample order are C's.
+  - Self-test: an adapter whose B is 0 leaves the 2-step edit run bit-identical to a plain run (max diff 0). Without the restore the diff is 1.26.
 - The dir carries `e1r.json` with the adapter's path and weight hash. Its LoRA loads only through `--followup map_lora_r`; arm C's path (`map_lora`) refuses it, and it refuses C's.
 - **At test, the edit LoRA alone, with the adapter never loaded.** Otherwise E1b's C settings apply:
   - 28 steps, guidance 4.0, strength 1.0, seed 0;
@@ -4768,6 +4770,11 @@ Consequences:
   - The `e1r.json` contents and the LoRA hash are logged with every image.
 - **Not D.** D ≈ C on every column, and building on D would add the gate/mask confound and the split kernel. With C as the base, E vs C tests the adapter alone.
 - **Known risk:** the edit LoRA may co-adapt with the adapter, so dropping it at test breaks the edit. Edit-right and the PASS bar catch that.
+
+**Amended 2026-12-13, before any stage-1 image or training step** (advisor review of the first draft, 0104579):
+- **Resume:** the kind marker is now written into `--out` at the start of a run. Before, a crashed `--t2i` or `--adapter` run could not be resumed.
+- **RNG:** the torch RNG is restored after the adapter is loaded. Before, E's init and noise would have differed from C's, adding a second change.
+- **Positive control:** now paired (≥ 7/8 rows). Before, it labelled each tile separately (adapter `render` ≥ 5/8, base ≤ 2/8), and a base that looked rendered because of the prompt word would have failed the control for reasons the adapter cannot affect.
 
 **Smoke, sanity, cost.**
 - **Stage-2 smoke, 20 steps.** Go if ≤ 45 s/step (E1d's rule). The log must show `E1r: render-look adapter … loaded frozen`.
@@ -4812,7 +4819,9 @@ Consequences:
   - `e1r.json` holds the adapter's hash, also in the checkpoints.
 - Mixed runs (`--t2i` + `--adapter`, `--map-lora` + `--adapter`) are refused, and so is a plain run into an E1r dir.
 - The adapter loaders refuse the wrong kinds of dir.
-- `adapter_reading` gives the 5/8 and 2/8 boundaries.
+- `adapter_reading`: 7/8 passes and 6/8 fails.
+- A zero adapter leaves the edit run exact (the "one change" check above).
+- `--resume` works for both stages. Every run writes its kind marker into `--out` before any checkpoint, and a resumed stage-2 run reproduces the uninterrupted one.
 - `python bench/e1_inpaint.py --self-test`: `e1r_reading` agrees with `e1d_reading`. The E1d scorer, refactored into `score_three`, prints exactly its recorded output.
 - Not tested here: diffusers 0.40 (the user's box) with two PEFT adapters, and the text-to-image pipeline. The stage-1 sheet and the stage-2 smoke log check them.
 
@@ -4824,7 +4833,7 @@ Consequences:
         --out F:/regionflow-data/lora/e1r_adapter --save-every 500
     python bench/e1b_train.py --adapter-sheet F:/regionflow-data/datasets/e1b_v2d_val --repo F:/regionflow-data/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d \
         --lora F:/regionflow-data/lora/e1r_adapter --out F:/regionflow-data/lora/e1r_adapter/adapter_sheet.png
-    # push adapter_sheet.png + .ledger.json (not .key.json) for the blind labels; after labelling, with the key back:
+    # push adapter_sheet.png + .ledger.json (not .key.json) for the blind choices; after they are filled in:
     python bench/e1b_train.py --adapter-score F:/regionflow-data/lora/e1r_adapter/adapter_sheet.png
     # stage 2 (only after ADAPTER OK): smoke, then the full run (~26 h), then the 8-pair sanity sheet
     python bench/e1b_train.py --train --adapter F:/regionflow-data/lora/e1r_adapter --cache-dir F:/regionflow-data/cache/e1b_v2d --repo F:/regionflow-data/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d \

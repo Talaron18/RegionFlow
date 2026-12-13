@@ -122,7 +122,7 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       within-R ≤ C + 3; paint guard (D's map colour ≥ A's) = KILL; else KILL. Rule in MODERN_BASE_EVAL "E1d".
 - [ ] **E1r** (user request 2026-12-13; pre-registered, not trained): a throwaway render-look adapter (AnimateDiff's
       domain adapter). Stage 1: a LoRA on E1b's target crops as text-to-image (1,000 steps). Blind positive control:
-      the adapter must look like the renders in ≥ 5/8 and the base in ≤ 2/8, else ADAPTER FAILED, with one retry at 3,000.
+      the adapter's tile is closer to the render target than the base's in ≥ 7/8 paired rows, else ADAPTER FAILED, with one retry at 3,000.
       Stage 2: arm E = C trained with the adapter frozen, which is dropped at test. Rule = E1d's with E for D: PASS 24/7;
       paint guard vs A; SUPPORTED = E beats C on clean, within-R ≤ C + 3; else KILL, leaving only route 3 (real targets
       built in reverse). MODERN_BASE_EVAL "E1r".

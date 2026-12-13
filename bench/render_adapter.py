@@ -107,9 +107,9 @@ def freeze_adapter(transformer):
 # ------------------------------------------------------------------ stage-1 check (positive control) ---
 def adapter_sheet(args):
     """Blind positive control: for 8 validation crops, the same prompt and seed through the base model alone and
-    through base + adapter (text-to-image), in a per-row random order, beside the real target crop. The rater
-    labels each generated tile `render` (looks like the E1b renders: the generator's figures, flat Blender
-    shading) or `other` in <out>.ledger.json; the order is in <out>.key.json."""
+    through base + adapter (text-to-image), in a per-row random order, beside the real target crop. Per row the
+    rater writes which tile's look is closer to the target (the generator's figures, flat Blender shading):
+    `closer`: tile1 / tile2 in <out>.ledger.json; the order is in <out>.key.json."""
     import numpy as np  # noqa: PLC0415
     import torch  # noqa: PLC0415
     from diffusers import Flux2KleinPipeline  # noqa: PLC0415
@@ -149,7 +149,7 @@ def adapter_sheet(args):
         pair = (a, b) if flip else (b, a)
         key.append({"row": i, "id": r["id"], "tile1": "adapter" if flip else "base",
                     "tile2": "base" if flip else "adapter"})
-        ledger.append({"row": i, "tile1": None, "tile2": None})
+        ledger.append({"row": i, "closer": None})
         hh = 256
         tiles = [t.resize((max(1, int(t.width * hh / t.height)), hh)) for t in (tgt, *pair)]
         row = Image.new("RGB", (sum(t.width for t in tiles) + 18, hh + 14), "white")
@@ -167,28 +167,29 @@ def adapter_sheet(args):
     sheet.save(out)
     Path(f"{out}.ledger.json").write_text(json.dumps(ledger, indent=1))
     Path(f"{out}.key.json").write_text(json.dumps({"adapter_sha": weights_sha(args.lora), "rows": key}, indent=1))
-    print(f"-> {out}; label each tile `render` / `other` in {out}.ledger.json, then --adapter-score {out}. "
+    print(f"-> {out}; per row write closer: tile1 / tile2 in {out}.ledger.json, then --adapter-score {out}. "
           f"Do not open {out}.key.json first.")
 
 
-def adapter_reading(ledger, key, need_adapter=5, max_base=2):
-    """E1r stage-1 rule: the adapter carries the render look in >= 5/8 tiles and the base in <= 2/8."""
+def adapter_reading(ledger, key, need=7):
+    """E1r stage-1 rule (paired, amended 2026-12-13 before any stage-1 image): per row the rater picks the tile whose
+    look is closer to the render target; ADAPTER OK = the adapter's tile picked in >= 7/8 rows (one-sided sign
+    p = .035). A base that already looks rendered (the prompts end in "3D render") does not fail the control."""
     lab = {e["row"]: e for e in ledger}
-    cnt = {"adapter": 0, "base": 0}
+    n = 0
     for k in key:
-        for t in ("tile1", "tile2"):
-            v = lab[k["row"]][t]
-            if v not in ("render", "other"):
-                raise SystemExit(f"row {k['row']} {t}: label must be render / other, got {v!r}")
-            cnt[k[t]] += v == "render"
-    ok = cnt["adapter"] >= need_adapter and cnt["base"] <= max_base
-    return cnt, ("ADAPTER OK: stage 2 may start" if ok else
-                 "ADAPTER FAILED: it does not carry the render look; stop (an adapter failure, not an E1r result)")
+        v = lab[k["row"]].get("closer")
+        if v not in ("tile1", "tile2"):
+            raise SystemExit(f"row {k['row']}: `closer` must be tile1 / tile2, got {v!r}")
+        n += k[v] == "adapter"
+    ok = n >= need
+    return n, ("ADAPTER OK: stage 2 may start" if ok else
+               "ADAPTER FAILED: it does not carry the render look; stop (an adapter failure, not an E1r result)")
 
 
 def adapter_score(args):
     p = args.adapter_score
     ledger = json.loads(Path(f"{p}.ledger.json").read_text())
     key = json.loads(Path(f"{p}.key.json").read_text())["rows"]
-    cnt, reading = adapter_reading(ledger, key)
-    print(f"render look: adapter {cnt['adapter']}/{len(key)}, base {cnt['base']}/{len(key)} -> {reading}")
+    n, reading = adapter_reading(ledger, key)
+    print(f"adapter's tile closer to the render target in {n}/{len(key)} rows -> {reading}")

@@ -253,7 +253,14 @@ def train(args):
              else "adapter" if ra.is_e1r(out) else "plain")
     if found != kind and any(out.glob("ckpt_*")):
         raise SystemExit(f"{out}: existing checkpoints come from a {found} run, this is a {kind} run; use a new --out")
-    adapter_sha = ra.load_frozen(tr, adapter) if adapter else None
+    adapter_sha = None
+    if adapter:          # loading builds and inits the adapter's layers: keep the torch RNG where C's run has it, so
+        cpu_rng = torch.get_rng_state()     # the edit LoRA's init and every noise draw match C's (one change only)
+        cuda_rng = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
+        adapter_sha = ra.load_frozen(tr, adapter)
+        torch.set_rng_state(cpu_rng)
+        if cuda_rng is not None:
+            torch.cuda.set_rng_state_all(cuda_rng)
     tr.add_adapter(LoraConfig(r=args.rank, lora_alpha=args.rank, init_lora_weights="gaussian",
                               target_modules=lora_targets(tr.config.num_single_layers)))
     if adapter:
@@ -271,8 +278,8 @@ def train(args):
             ra.write_e1r_marker(d, adapter, adapter_sha)
     if gated:
         map_info = apply(tr)
-        mark(out)
         print(f"E1d gated map LoRA: {map_info['gate']}; attention {map_info['attn']}")
+    mark(out)                                           # before any checkpoint, so --resume finds the run's kind
     params = [p for p in tr.parameters() if p.requires_grad]
     for p in params:
         p.data = p.data.float()                       # fp32 LoRA weights, bf16 base
@@ -655,15 +662,44 @@ def self_test():
         ra.refuse_adapter(out_e, "x")                          # an edit LoRA passes
         key = [{"row": i, "tile1": "adapter" if i % 2 else "base", "tile2": "base" if i % 2 else "adapter"}
                for i in range(8)]
-        lab = [{"row": i, "tile1": "render" if i % 2 else "other", "tile2": "other"} for i in range(8)]
-        assert ra.adapter_reading(lab, key)[0] == {"adapter": 4, "base": 0}
-        assert ra.adapter_reading(lab, key)[1].startswith("ADAPTER FAILED")
-        lab[0]["tile2"] = "render"                             # row 0: tile2 is the adapter
-        assert ra.adapter_reading(lab, key)[1].startswith("ADAPTER OK")
-        for i in (2, 4, 6):
-            lab[i]["tile1"] = "render"                          # base rows look rendered too
-        assert ra.adapter_reading(lab, key) == ({"adapter": 5, "base": 3}, ra.adapter_reading(lab, key)[1])
-        assert ra.adapter_reading(lab, key)[1].startswith("ADAPTER FAILED")
+        lab = [{"row": i, "closer": "tile1" if i % 2 else "tile2"} for i in range(8)]   # adapter every row
+        assert ra.adapter_reading(lab, key) == (8, ra.adapter_reading(lab, key)[1])
+        lab[0]["closer"] = "tile1"
+        assert ra.adapter_reading(lab, key)[0] == 7 and ra.adapter_reading(lab, key)[1].startswith("ADAPTER OK")
+        lab[1]["closer"] = "tile2"
+        assert ra.adapter_reading(lab, key)[0] == 6 and ra.adapter_reading(lab, key)[1].startswith("ADAPTER FAILED")
+        from e1_inpaint import sign_p  # noqa: PLC0415
+        assert sign_p(7, 1) <= 0.05 < sign_p(6, 2)
+        # one change only: an adapter with B = 0 must leave the edit LoRA exactly as a plain run's (same init,
+        # same noise, same samples), so E vs C differs by the adapter's weights and nothing else
+        out_z = Path(td) / "adapter_zero"
+        Flux2KleinPipeline.save_lora_weights(out_z, transformer_lora_layers={
+            k.removeprefix("transformer."): (torch.zeros_like(v) if "lora_B" in k else v) for k, v in sd_t.items()})
+        (out_z / "train_config.json").write_text((out_t / "train_config.json").read_text())
+        ra.write_adapter_marker(out_z, {"steps": 0, "rank": 4})
+        tiny_z = Flux2Transformer2DModel.from_config(tiny.config)
+        tiny_z.load_state_dict(before)
+        out_ez = Path(td) / "lora_ez"
+        train(argparse.Namespace(**{**vars(args), "transformer": tiny_z, "out": str(out_ez),
+                                    "adapter": str(out_z), "save_every": 0, "resume": False}))
+        sd_z = Flux2KleinPipeline.lora_state_dict(str(out_ez))
+        sd_z = sd_z[0] if isinstance(sd_z, tuple) else sd_z
+        dz = max(float((sd_z[k].float() - final_a[k].float()).abs().max()) for k in final_a)
+        assert set(sd_z) == set(final_a) and dz == 0.0, f"a zero adapter changes the edit run (max diff {dz})"
+        # resume of an E1r stage-2 run from its checkpoint reproduces the uninterrupted one
+        tiny_r = Flux2Transformer2DModel.from_config(tiny.config)
+        tiny_r.load_state_dict(before)
+        train(argparse.Namespace(**{**vars(args), "transformer": tiny_r, "out": str(out_e),
+                                    "adapter": str(out_t), "save_every": 0, "resume": True}))
+        sd_er = Flux2KleinPipeline.lora_state_dict(str(out_e))
+        sd_er = sd_er[0] if isinstance(sd_er, tuple) else sd_er
+        dr = max(float((sd_er[k].float() - sd_e[k].float()).abs().max()) for k in sd_e)
+        assert dr < 1e-5, f"E1r resume does not reproduce the run (max diff {dr})"
+        tiny_r2 = Flux2Transformer2DModel.from_config(tiny.config)       # and a stage-1 resume is accepted
+        tiny_r2.load_state_dict(before)
+        train(argparse.Namespace(**{**vars(args), "transformer": tiny_r2, "out": str(out_t), "t2i": True,
+                                    "save_every": 0, "resume": True}))
+        print(f"  E1r: a zero adapter leaves the edit run exact (diff {dz}); stage-2 resume diff {dr:.1e}")
         print(f"  E1r: t2i adapter trained ({len(sd_t)} keys); stage 2 keeps it frozen ({len(rp)} tensors), "
               f"saves only the edit LoRA, logs sha {mk['adapter_sha']}")
         print(f"  tiny train: {len(lora)} LoRA tensors, base frozen, saved {len(sd)} keys")
