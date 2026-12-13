@@ -365,7 +365,7 @@ def self_test():
         assert cs["M"][1] != side and cs["P"][0] != tp
         assert np.allclose(cs["T"][2], P["joints_after"][f"elbow_{side}"])
     # reading rule
-    assert binom_tail(0, 30, 0.25) == 1.0 and abs(binom_tail(13, 30, 0.25) - 0.0216) < 0.002
+    assert abs(binom_tail(0, 30, 0.25) - 1.0) < 1e-12 and abs(binom_tail(13, 30, 0.25) - 0.0216) < 0.002
     assert binom_tail(12, 30, 0.25) > ALPHA >= binom_tail(13, 30, 0.25)   # above chance from 13/30
     v, st, _ = reading({"A": [False] * 30, "C": [True] * 18 + [False] * 12, "D": [False] * 30}, 30)
     assert v == "ROUTE S SURVIVES" and st["C"] == "USABLE" and st["D"] == "AT-CHANCE"
