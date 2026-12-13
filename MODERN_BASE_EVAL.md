@@ -4579,8 +4579,9 @@ G_1..G_K, compute the detail model's denoising loss on the image given map(G_k),
 loss depends on the map. It is also the gate before any bridge flow (route B): a bridge built from the same
 weights would start with the same dependence on the map.
 
-**Scenes.** The 30 E3 test scenes (`runs/e3/cases.json`), held out from the e1b_v2d training renders (different
-generator, version and seeds). There is no judging, so their earlier use in sittings does not matter here.
+**Scenes.** The 30 E3 test scenes (`runs/e3/cases.json`). Same world as the e1b_v2d training renders: E3 wraps
+`e1b_gen` at the same version (`e1b_gen_version` 2026-12-03d, same assets). Different seed (E3 20261209;
+`e1b_gen`'s default 20261202), so different scenes, though not a different domain. There is no judging, so their earlier use in sittings does not matter here.
 Target = the rendered after image (`target.png`), the truth.
 
 **Candidates** (`bench/e5s.py --build`, E3's map builder `e3_map.build_one`, Blender, built in the cloud
@@ -4637,9 +4638,11 @@ image. Candidates are perturbations of the truth, not proposals from an LLM or r
 **E5s candidates built (2026-12-13, before any scoring).** `python bench/e5s.py --build` in the cloud container
 (Blender 5.2.2 bpy). 30 scenes × 5 candidates, 9.5 min. Builder check: truth arm and object IoU against the
 rendered after-masks = 1.0 on all 30. Every candidate was viewed (contact sheets: target | T | M | U | W | P on
-the shared grey): each T matches its target. Several M and P candidates have the arm or object off-frame or
-hidden (e.g. M in e3_014, e3_028, e3_042, e3_050; P's object in 2 scenes), which leaves only grey there. They stay
-in as valid wrong answers. Stored: per scene the R and the arm / object masks (`layers_*.npz`) and the unions.
+the shared grey): each T matches its target. Inside the crops the scorer uses (`share_crop(union, 0.06,
+Random(0))` per group), every group-S candidate shows its arm (≥ 200 px) and its object (≥ 50 px), so no candidate
+is told apart by "colour vs none". Only group P (reported only) has P's object outside the crop, in e3_028 and
+e3_042. A first note that M was off-frame in four scenes came from the contact sheet's tighter crop
+(T ∪ P), not from the candidates, and was corrected before any scoring. Stored: per scene the R and the arm / object masks (`layers_*.npz`) and the unions.
 The maps are rebuilt at scoring time by `maps_for` (the builder's own `layout_map`), checked pixel-identical to
 the builder's maps and the first shared maps on 6 scenes before those were deleted (`runs/e5s`, 1.7 MB instead
 of 180 MB).
