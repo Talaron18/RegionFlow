@@ -4633,3 +4633,13 @@ image. Candidates are perturbations of the truth, not proposals from an LLM or r
     python bench/e5s.py --score --model C --repo <snapshot> --lora F:/regionflow-data/lora/e1b
     python bench/e5s.py --score --model D --repo <snapshot> --lora F:/regionflow-data/lora/e1d
     python bench/e5s.py --report
+
+**E5s candidates built (2026-12-13, before any scoring).** `python bench/e5s.py --build` in the cloud container
+(Blender 5.2.2 bpy). 30 scenes × 5 candidates, 9.5 min. Builder check: truth arm and object IoU against the
+rendered after-masks = 1.0 on all 30. Every candidate was viewed (contact sheets: target | T | M | U | W | P on
+the shared grey): each T matches its target. Several M and P candidates have the arm or object off-frame or
+hidden (e.g. M in e3_014, e3_028, e3_042, e3_050; P's object in 2 scenes), which leaves only grey there. They stay
+in as valid wrong answers. Stored: per scene the R and the arm / object masks (`layers_*.npz`) and the unions.
+The maps are rebuilt at scoring time by `maps_for` (the builder's own `layout_map`), checked pixel-identical to
+the builder's maps and the first shared maps on 6 scenes before those were deleted (`runs/e5s`, 0.4 MB instead
+of 180 MB).
