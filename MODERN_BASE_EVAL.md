@@ -4883,6 +4883,18 @@ Where the signal sits (post hoc; read from the jsonl on CPU, not part of the rul
   - So the LoRAs widen the margin about sevenfold. The top-1 rule cannot show this, because A is already near the ceiling.
   - This is descriptive only: the rule tested top-1, not margin.
 
+**A trivial baseline solves the same task (post hoc, 2026-12-14, CPU).**
+- Method:
+  - per scene, threshold |target − source| (summed over RGB, > 15, 30 or 60), inside the scorer's group-S crop;
+  - score each candidate by the IoU of its arm ∪ object mask (`layers_*.npz`) with that difference;
+  - take the highest.
+- Result: **top-1 30/30 at every threshold.**
+- So, given the before image, the true layout is the one that covers what changed, and no model is needed to find it.
+- E5s therefore shows only a **necessary condition**: the model's loss responds to the map in the right direction. It is not evidence that the model can parse.
+- **Own-map contrast** (reported, post hoc): A 13/30 vs C and D 30/30.
+  - "A needs no training" holds only under the shared-union design. With plain map(G_k), the grey area moves with the candidate, and the base is confused by it while the LoRAs are not.
+  - Any follow-up should use own maps as its primary measure, because own maps are what search would actually render.
+
 **What this does and does not show.**
 - It does show that on renders from the training generator's world, given the before image, the model's own loss ranks the true layout first among coarse alternatives:
   - the other arm;
@@ -4895,5 +4907,5 @@ Where the signal sits (post hoc; read from the jsonl on CPU, not part of the rul
 
 **Consequence (NEXT_STAGE §3.3a).**
 - Route S is not closed.
-- The bridge flow (route B) is no longer blocked by E5s. Like everything else, it needs its own pre-registration.
-- The next questions for S are the two limits above: no before image, and finer candidates. Each would be a new pre-registered test.
+- E5s does not justify the bridge flow (route B): the checking case is solvable by a pixel diff. The bridge stays unstarted until the single-image case is tested.
+- The next question for S is the single-image case, with own maps and finer candidates. It needs a design choice first: what goes in the source slot (nothing, grey, or the image itself). With the image itself, the model can copy it and the loss may stop depending on the map.
