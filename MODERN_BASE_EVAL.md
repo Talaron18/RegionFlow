@@ -4848,3 +4848,52 @@ Consequences:
     python bench/e1_inpaint.py --score --followup e1r    # after the checked ledger
 
 Scope: one base model, one seed, 30 real cases, judged by Claude and checked by the user. The training data are E1b's renders. Nothing here bears on E5s, identity references, gpt-image or Qwen.
+
+## E5s — result (scored by the user 2026-12-13/14, read 2026-12-14)
+
+**Reading: ROUTE S SURVIVES.**
+- The scores are in `runs/e5s/scores_{A,C,D}.jsonl` and the report in `e5s_report.txt` (edd0f1f).
+- Every meta file carries `script_sha` c1d25b4b65d2, which is `bench/e5s.py` at b2b772f (the self-test fix only).
+- D was loaded through `load_gated`: 60 gated layers, `mapiso`, split kernel, diffusers 0.40.0.
+
+| model | top-1 (T strictly lowest of T/M/U/W) | p vs 1/4 | verdict |
+|---|---|---|---|
+| A base | 28/30 | < .0001 | USABLE |
+| C E1b LoRA | 30/30 | < .0001 | USABLE |
+| D E1d gated | 30/30 | < .0001 | USABLE |
+
+- **Learned map reading: not claimed.** C vs A and D vs A are each 2 discordant scenes against 0 (sign p = .25).
+- A is USABLE, so by the rule the signal needs no training. That is good for route S but is not evidence for the LoRAs.
+
+Reported, not ruled:
+- **T vs each other candidate.** A: T beats M in 29/30, U in 28/30, W in 29/30. C and D: 30/30 for each.
+- **Group P (T vs another person).** A 29/30; C and D 30/30.
+- **Own-map variant** (each candidate's own R, so the grey area also differs). A drops to 13/30; C and D stay at 30/30.
+
+Where the signal sits (post hoc; read from the jsonl on CPU, not part of the rule):
+- **By noise level.** The truth wins mostly at high noise.
+  - Per draw, T is strictly lowest:
+    - at σ = .94 / .81 / .69 / .56: A 28 / 29 / 27 / 21, C 30 / 29 / 29 / 29, D 30 / 30 / 30 / 29;
+    - at σ ≤ .44: A 7–9, C 6–25, D 10–28.
+  - This is expected. At low noise the image itself decides the prediction and the map matters little.
+- **Dropping the highest σ** leaves top-1 at A 28, C 30, D 29.
+- **Using only σ ≤ .44:** A 8, C 14, D 20.
+- **Margin.** (Next-best mean loss − T's) / T's: median A 0.016, C 0.114, D 0.123.
+  - The base separates the truth by about 2%, the LoRAs by about 12%. A's minimum is negative (−0.003): its two misses are near-ties.
+  - So the LoRAs widen the margin about sevenfold. The top-1 rule cannot show this, because A is already near the ceiling.
+  - This is descriptive only: the rule tested top-1, not margin.
+
+**What this does and does not show.**
+- It does show that on renders from the training generator's world, given the before image, the model's own loss ranks the true layout first among coarse alternatives:
+  - the other arm;
+  - the arm swung ±40°;
+  - another person.
+- **The checking case only.** The source (before) image was given. A parser working from a single image has no before image, which is the case route S finally needs.
+- **Coarse candidates.** The alternatives are 40° swings or a different arm. How fine a difference the loss can resolve (for example ±10–20°) is untested.
+- **Renders, not real images.**
+- **The base already reads layout here.** The signal may partly be the base model's paint tendency (a flat-colour layout copied from the map matches the target's layout better), rather than semantic reading. For search, either works.
+
+**Consequence (NEXT_STAGE §3.3a).**
+- Route S is not closed.
+- The bridge flow (route B) is no longer blocked by E5s. Like everything else, it needs its own pre-registration.
+- The next questions for S are the two limits above: no before image, and finer candidates. Each would be a new pre-registered test.

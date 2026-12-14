@@ -154,7 +154,7 @@ first on renders (where G is ground truth); a general real-image parser is later
 | route | what parses | training | first test |
 |---|---|---|---|
 | **O** off-the-shelf | 3D human-mesh estimator + segmenter + VLM labels and ownership; the mesh is re-posed by the existing builder | none | parsed R vs hand-drawn R on the 30 E1 real cases (not yet pre-registered) |
-| **S** search with the detail model | candidate graphs (from an LLM, route O, or perturbations) ranked by the detail model's own denoising loss on the image given map(G_k); keep the lowest | none beyond the map-reading LoRA | **E5s** (pre-registered 2026-12-13) |
+| **S** search with the detail model | candidate graphs (from an LLM, route O, or perturbations) ranked by the detail model's own denoising loss on the image given map(G_k); keep the lowest | none beyond the map-reading LoRA | **E5s: SURVIVES** (2026-12-14: top-1 A 28, C 30, D 30 of 30; checking case only, with the before image) |
 | **B** bridge flow | one flow between (map ⊕ appearance code) and image; forward generates, backward parses | a new flow, end to end | only after E5s passes |
 
 **Route S** follows "diffusion classifier" (Li et al. 2023): a conditional model's denoising error, compared across
@@ -185,6 +185,11 @@ the ODE backward from an image lands on a map. What this project already learned
 - **Order:** E5s first. If klein + a map LoRA cannot tell the true map from a swung arm by its own loss, a bridge
   built from the same weights starts from the same weakness. If E5s passes, a small bridge on renders, scored both
   ways (map recovery vs the true G; generation sharp vs blur), each with a kill criterion fixed before training.
+- **E5s result (2026-12-14): route S survives** (MODERN_BASE_EVAL "E5s — result").
+  - All three models rank the true map first: base 28/30, LoRAs 30/30.
+  - The LoRAs widen the margin (about 12% vs 2%) but do not win more scenes.
+  - Untested: parsing without the before image, and candidates finer than ±40°.
+  - The bridge is unblocked, and still needs its own pre-registration.
 
 ### 3.4 Lessons from the puppet test: move geometry, never move pixels
 
