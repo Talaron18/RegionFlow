@@ -4909,3 +4909,16 @@ Where the signal sits (post hoc; read from the jsonl on CPU, not part of the rul
 - Route S is not closed.
 - E5s does not justify the bridge flow (route B): the checking case is solvable by a pixel diff. The bridge stays unstarted until the single-image case is tested.
 - The next question for S is the single-image case, with own maps and finer candidates. It needs a design choice first: what goes in the source slot (nothing, grey, or the image itself). With the image itself, the model can copy it and the loss may stop depending on the map.
+
+**E1r stage 1 — adapter trained and checked (user 2026-12-14; `tmp/lora/e1r_adapter/`, 3ca18de). Result: ADAPTER OK, stage 2 may start.**
+- **Training:** 1,000 steps in 2.5 h (8.9 s/step), peak GPU 9.4 GB.
+  - 4,140 image tokens at step 0. No step clipped (grad norm max 0.34).
+  - LoRA B norm 0.33 → 8.7 (step 500) → 12.3.
+  - Mean loss by quarter 0.487 / 0.474 / 0.463 / 0.471. This is plain text-to-image with no references, so it is far above the edit runs' ~0.16, and noisy.
+  - `train_config.json` lists `r_weight` 3.0 as a constant. `--t2i` weights every token 1.
+- **Positive control (paired, blind):**
+  - Claude picked the tile closer to the render target in each row before reading the user's ledger. The two agreed on 8/8 rows.
+  - With the key, the adapter's tile was picked in **8/8** rows (≥ 7 needed) → **ADAPTER OK**. The key records adapter sha 1a6518ec58d2c296.
+- **What the sheet shows** (viewed): every adapter tile draws the generator's own figures (logo T-shirts, jeans, full-body render people in rooms).
+  - Most base tiles instead draw a blue toy-like arm or a flat-colour diagram. They follow the map sentence ("the blue shape is where the arm goes") literally, with no map image present.
+  - So the control was easy: the base also differs from the render look in following MAP_SUFFIX. The adapter learned both the look and to ignore the sentence without a map, which stage 2 never asks of it.

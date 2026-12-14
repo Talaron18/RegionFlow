@@ -120,7 +120,7 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       map tokens + `mapiso` mask (map reads only the map), trained and tested that way (EasyControl recipe).
       Blind sitting A / C / D on the 30 real cases. PASS = E1b's bar; SUPPORTED = D beats C on `clean` with
       within-R ≤ C + 3; paint guard (D's map colour ≥ A's) = KILL; else KILL. Rule in MODERN_BASE_EVAL "E1d".
-- [ ] **E1r** (user request 2026-12-13; pre-registered, not trained): a throwaway render-look adapter (AnimateDiff's
+- [ ] **E1r** (user request 2026-12-13; pre-registered; stage 1 done 2026-12-14: ADAPTER OK 8/8, awaiting stage 2): a throwaway render-look adapter (AnimateDiff's
       domain adapter). Stage 1: a LoRA on E1b's target crops as text-to-image (1,000 steps). Blind positive control:
       the adapter's tile is closer to the render target than the base's in ≥ 7/8 paired rows, else ADAPTER FAILED, with one retry at 3,000.
       Stage 2: arm E = C trained with the adapter frozen, which is dropped at test. Rule = E1d's with E for D: PASS 24/7;
