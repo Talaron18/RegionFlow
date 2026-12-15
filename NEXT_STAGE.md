@@ -458,6 +458,71 @@ note (MODERN_BASE_EVAL "E3q2 — paint shape"). Rule in MODERN_BASE_EVAL "E3t":
 
 **E1r: KILL (scored 2026-12-15).** Arm E (C trained with a frozen render-look adapter, dropped at test) ties C: edit-right 20/30 each, within-R 10/30 each, clean 7 vs 5 (sign p .36). Its map colour is 4/30, under the base's 8/30, but objects still render flat or thin. The render-look route is closed. The only image-side route left is route 3, real targets with sources built in reverse, and it needs its own pre-registration (MODERN_BASE_EVAL "E1r — result").
 
+**E1q (pre-registered 2026-12-15, MODERN_BASE_EVAL "E1q"): run before route 3.** Inference only.
+- The 30 maps are redrawn to a written standard: arm silhouettes, real-size objects, and `old` covering whole moving arms.
+- The C LoRA runs with a VLM check-and-redraw loop (≤ 8 images per case; the checker is gated on the 180 already-judged outputs).
+- Arms C0 / Aq / Cq / Cv, 120 panels. PASS 24/7 on Cv. Both factors (maps, loop) are tested separately.
+- If E1q PASSes, route 3 is deferred for hold edits. If it reads SUPPORTED, the supported factor goes into route 3's test arms. If KILL, route 3 goes ahead as below.
+
+### Route 3 — real targets, sources built in reverse (written 2026-12-15; frozen as a pre-registration only after E1q is read)
+
+**Why.** Every image-side failure since E1b points the same way:
+- the LoRA learns the render look of its targets (thin or flat arms, plate-flat objects), and
+- neither gating (E1d) nor a dropped look adapter (E1r) separates that look from the edit.
+
+The fix that stays is to make the targets real images, so the look the model learns is the look we want.
+
+**Construction (data source a, first choice): reverse editing.**
+1. **Targets:** real photos in which a person holds an object in the hand.
+   - Start from COCO and Open Images. Their instance masks give the object for free, and COCO's keypoints give the wrists.
+   - Keep a photo when the held object is within 0.5 H of a wrist, and it is one of: umbrella, cup, wine glass, bottle, book, sports ball, cell phone, kite/flag-like, teddy bear, frisbee, handbag, …
+   - Person ≥ 15% of the image height. At most 2 per image. Never any E1 test image.
+2. **Masks on the target:**
+   - `obj` = the instance mask.
+   - `new` = the holding arm and hand. Use a human parser (e.g. Sapiens or SCHP) restricted to the arm whose wrist is nearest the object.
+3. **Source:** an editor removes the object and puts that arm at rest (hanging at the side, or the hand empty on the lap). Candidates, picked by the data gate:
+   - klein inpaint over R with "the arm hangs relaxed at the side, hand empty";
+   - an object-removal model followed by the same inpaint.
+
+   The editor's artifacts land in the source, never in the target. This is the point of building in reverse.
+4. **Labels:**
+   - `old` = the rest arm in the source, parsed by the same human parser.
+   - R = (`obj` ∪ `new` ∪ `old`), dilated as in §3.4.
+   - Map = `layout_map` from those layers.
+5. **Map gap:** test maps are hand-drawn and training maps are clean segmentations. Two mitigations, both part of the recipe:
+   - test maps are drawn to the E1q standard (silhouettes, real size), which is close to a segmentation;
+   - training maps get a random degradation 50% of the time: dilate or erode 1–3% of the diagonal, round the hand to a blob, and replace the arm with a stroke of its own width.
+6. **Domains:** these are photos only. Paintings and anime (12 of the 30 test cases) are out of domain. They are reported per domain. If photos pass and the others fail, a stylised-target set (e.g. WikiArt figures with held objects) is a separate step.
+
+**Data source b (fallback if a's data gate fails): video frame pairs** (VINCIE, arXiv 2506.10941; UniReal, arXiv 2412.07774).
+- Pick pairs of frames where a person goes from not holding to holding (pick-up or raise actions), from a static camera, with background SSIM ≥ 0.9 outside R after alignment.
+- Gains: natural pose changes with no editor.
+- Costs: camera and light drift, motion blur, few clean pairs, and licence checks for each dataset.
+
+**Gates and size.**
+- **Stage 0, the data gate:**
+  1. Build 50 pairs.
+  2. The user views them as source | map | target.
+  3. A pair passes when the source has no object, no leftover hand on the object, no extra arm, and a plausible rest arm.
+  4. Need ≥ 40/50. Otherwise fix the construction, or switch to source b. Nothing is trained on a failed gate.
+- **Size:** 3,000 pairs (E1b used 2,000 renders), plus 50 held-out validation pairs from disjoint images.
+- **Training:** C's recipe unchanged (klein-base-4B, LoRA rank 16, refs = [source, map], ×3 loss weight in R, 3,000 steps, final checkpoint only). About 26 h.
+- **Sanity:** as E1b: 8 validation pairs, map colours or unchanged R in ≥ 4/8 → a bug to fix.
+
+**Test (to freeze after E1q).** One blind sitting on the 30 E1 cases with the E1q-standard maps.
+- Arms: R3 (the new LoRA), C, and the E1q arm that was supported, if any. R3 also gets the E1q loop if the loop was supported.
+- PASS: R3 has edit-right ≥ 24/30 and within-R ≤ 7/30.
+- SUPPORTED: R3 beats C on `clean` (b − c ≥ 4, p ≤ .05) with within-R ≤ C + 3.
+- Paint guard against C0's map colour.
+- **KILL:** hold edits with a 4B klein LoRA are closed. The next question is a zero-shot evaluation of a larger open editor on the same 30 cases (Qwen-Image-Edit or BAGEL; Step1X-Edit as an alternative), pre-registered separately.
+
+**Cost.**
+- Data: about 3,000 edits plus parsing, ≈ 100 GPU-h at 2 min per edit (that can be halved by editing at 512 px).
+- Training: 26 h.
+- Plus one sitting.
+
+**Open choices for the user:** which human parser and which object-removal model are on disk, and whether the remaining domains (paintings, anime) are worth a stylised-target set.
+
 **E1d: KILL (scored 2026-12-13).** D ≈ C on every column, and D edit-right 20/30 (22 first pass) < 24. The paint is gone (map colour 2/30 vs base 8/30), but the objects render flat or thin (clean 3/30 vs base 12/30; first pass 11 vs 16). The map/inpaint-LoRA line ends here. A domain-adapter LoRA for the render look is pre-registered as **E1r** (2026-12-13, MODERN_BASE_EVAL "E1r"): a stage-1 adapter on the render targets as text-to-image, then C's run with it frozen; the adapter is dropped at test. E5s is unaffected. Pre-registered 2026-12-12 (user request; reopens the image side for one run): E1b's LoRA, gated to the
 map tokens and trained with the map isolated (`mapiso`), against E1b's C on `clean` (C's failure was the render
 look). One ~25 h training run on the user's GPU after a smoke (peak memory, s/step); then a 90-panel blind sitting

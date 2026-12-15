@@ -4999,3 +4999,103 @@ Where the signal sits (post hoc; read from the jsonl on CPU, not part of the rul
 - **Interpretation:** dropping a render-look adapter at test does not stop the edit LoRA from drawing objects the render way.
 
 **Consequence:** as pre-registered, the image side stays closed except route 3 (real targets with sources built in reverse). Route 3 needs its own pre-registration.
+
+## E1q — maps drawn to a standard, plus check-and-redraw (rule written 2026-12-15, before any E1q map or image)
+
+**Question.** Are the E1 failures partly the maps' fault, and does a draft-check-redraw loop fix the rest, with no new training? This is an inference-only test of the C LoRA (E1b) and the base.
+
+**Why (post hoc, from data already seen; motivation only, not evidence).**
+- *Gemini test (user, 2026-12-15).* Gemini, given only text, also kept the old arms on the alps6-guitar case: four arms, the same failure as our C and E. It fixed this after one corrective text turn.
+  - Pixel check: outside the edit, Gemini's first output equals the source at the WebP-recompression floor (mean |Δ| 0.84 vs floor 0.85 after a 3 px blur). The second output drifts on the faces (1.52).
+  - So its output is a full-frame redraw that copies unchanged content almost exactly. Errors accumulate across turns.
+- *The hand-drawn layers, all 30 overlays viewed.*
+  - `new` is a thin centre-line stroke with a dot for the hand: no arm silhouette, no hand shape.
+  - `old` often covers only the hand, not the whole arm that moves. Examples: alps6-guitar, where the arms on the friends' backs are outside R; yama1-umbrella, where the pointing hand stays; grad3-diploma.
+  - Several objects are drawn under real size: the guitar is ukulele-sized, and the mug, tea and ice cream are small. On the guitar case, A, C and E all drew a ukulele exactly in the red blob.
+  - Measured on the drawn layers: new-arm width / target height has median 0.05 (0.03–0.08).
+- *Public facts about Nano Banana* (researcher report; only snippets of Google's pages were reachable):
+  - It is native to the Gemini model.
+  - The Pro version always "thinks", and may draw up to two interim images before the final one.
+  - Nothing is published about how it keeps unchanged regions.
+
+**Map standard (fixed now; the user redraws all 30 `.ora` files to it into `runs/e1/layers_q/`, before any E1q image).**
+- **H** = the target's head height. For stylised figures (anime, big heads), use 1/7 of the figure's standing height instead.
+- **`obj`:** the whole silhouette at real size, including the part the hand covers. Approximate sizes, in H:
+
+  | object | size |
+  |---|---|
+  | umbrella canopy | width ≈ 4 |
+  | guitar | length ≈ 4.3 (body ≈ 2 wide) |
+  | trophy | height ≈ 2 |
+  | bouquet, basket | ≈ 1.5 |
+  | balloon, lantern, book (tall side), helmet, branch spray | ≈ 1.3 |
+  | flag cloth | ≈ 1.5–3 wide |
+  | football, soccer ball, candle, wine glass, microphone, diploma roll | ≈ 0.9–1.3 |
+  | ice cream, camera, mug | ≈ 0.5–0.8 |
+  | teacup | ≈ 0.4 |
+
+- **`new`:** the arm's silhouette, not a stroke: upper arm (if it moves), forearm and hand.
+  - Width at least that of the person's own other arm at the same part, sleeve included.
+  - The hand is a filled hand shape of palm length ≈ 0.75 H, overlapping the object where it grips.
+  - Both arms if the object is held in two hands.
+- **`old`:** every pixel of every arm or hand of the target that is not in its final pose, from the shoulder down. This includes arms across other people's shoulders or backs, a pointing hand, and a hand on a strap.
+  - `repose` becomes true wherever `old` is non-empty.
+- **`extra`:** as before (moving joints, cast shadows), plus any torso area whose outline changes.
+- **Check before freezing:**
+  1. Claude views overlay sheets of all 30 and lists deviations from this standard.
+  2. The user fixes them.
+  3. A one-line amendment records the sha256 of each `.ora` file.
+  4. Only then is any image generated.
+- **Leakage, stated:** the drawer has seen all earlier outputs on these 30 cases, so the redraw is not blind. That is why the held-out set below exists. `bench/attach_cases.json` has only 2 unused hold cases (one is the excluded airforce case), so the held-out set needs new photos.
+
+**Arms** (all FLUX.2-klein-base-4B, E1 crop-window inpaint, 28 steps, guidance 4.0; the C LoRA is the E1b checkpoint already used):
+- **C0:** C on the old maps. The existing `out_map_lora` images, re-judged in this sitting.
+- **Aq:** the base (A's E1b-zero setting) on the new maps, seed 0.
+- **Cq:** C on the new maps, seed 0.
+- **Cv:** C on the new maps with check-and-redraw. This is the primary arm. The steps:
+  1. **Round 0:** seeds 0–3. Seed 0's image is Cq's, reused.
+  2. **Checker:** a VLM sees the source crop, the output crop and the instruction, and answers in JSON:
+     - (a) the object is held in the target's hand;
+     - (b) no extra or leftover arm or hand on the target (if there is one, also its box);
+     - (c) the object is complete and of plausible real size;
+     - (d) no flat solid colour patches in the edited area.
+
+     Score = the number of good answers, 0–4.
+  3. If the best round-0 score is 4, stop.
+  4. **Round 1 (once):**
+     - If (b) failed on the best candidate and a box was given, add (box ∩ the target's VLM box, dilated as R) to `old`, rebuild R and the map, and run seeds 0–3 again.
+     - Otherwise run seeds 4–7 with the same map.
+  5. **Final pick:** the highest score over all candidates. Ties go to round 0 first, then the lowest seed.
+  6. At most 8 images per case. The log records every candidate's answers, the round and the pick.
+  - The sitting shows only the final image.
+- **Checker gate** (habit 1: score the metric on ground truth first). Before any Cv image, run the checker on the 180 already-judged outputs (E1d A/C/D and E1r A/C/E, reviewed ledgers) and compare with the reviewed verdicts:
+  - **Gate:**
+    - the panels it scores 4 must have an ok rate (edit-right and no within-R failure) at least 15 points above the overall ok rate;
+    - question (b) must flag at least 50% of the reviewed `anatomy` panels.
+  - **Gate fails:** Cv is not run, and "checker inadequate" is the result for that factor. One alternative VLM (the user's choice, e.g. a larger Qwen-VL) may be gated once on the same 180.
+  - The VLM and prompt are fixed after the gate. The 180 are the same 30 cases, which is a known optimism.
+- **Held-out H (reported, not ruled):** the user may add 8–10 new hold cases (new photos, not seen by any model), with layers drawn to the standard before any image.
+  - C0 cannot exist there, so C on stroke-style layers is drawn by the old habit as a reference. Cq and Cv run as on the 30.
+
+**Sitting.** One blind sitting of 120 panels: C0, Aq, Cq and Cv on the 30 cases.
+- Shuffled with `SHUFFLE_SEED + 11`, with new panel ids. `key.json` stays unopened until the reviewed ledger is pushed.
+- **Rubric:** E1r's, unchanged: `degraded` with the E1r additions; "map colour" in the notes for map paint; `wrong_owner` covers held by no one.
+- **Order:** Claude's blind first pass, then the user's review. The reviewed ledger is primary; the first pass is reported beside it.
+- **Blinding limit:** new-map arms draw bigger objects, so they may be told apart from C0.
+
+**Rule.**
+1. **PASS:** Cv has edit-right ≥ 24/30 and within-R ≤ 7/30.
+   - The image side reopens with an inference recipe (maps to the standard plus check-and-redraw) and no new training.
+   - If Cq alone also passes, the recipe is the maps alone.
+   - Route 3 is then deferred for hold edits.
+2. **Paint guard:** Cv's map colour > C0's + 3 → KILL of the loop. Picking by score let paint through.
+3. **SUPPORTED, not enough:**
+   - (maps) Cq beats C0 on ok (edit-right and no within-R failure): b − c ≥ 4, one-sided sign p ≤ .05;
+   - and/or (loop) Cv beats Cq on ok by the same test.
+   - Each supported factor is kept for route 3's test arms. Any next step is pre-registered first.
+4. **Otherwise KILL:** neither better maps nor checking moves the 30. Route 3 goes ahead as written in NEXT_STAGE.
+- **Reported:** Aq vs Cq on clean and ok; the first-pass reading; per-domain counts; the checker log (rounds, how often round 1 ran, score vs reviewed verdict); the held-out H counts.
+
+**Cost.** Cq and Aq: 60 images (≈ 2 min each, ≈ 2 h). Cv: at most 210 new images (≈ 7 h) plus ≤ 240 checker calls. The gate: 180 checker calls. Plus one 120-panel sitting, and the user's redraw of 30 layer files.
+
+**Not done yet.** Code (`--layers-dir`, the checker and gate, the Cv loop, the E1q panels and score), its CPU self-test, and the commands. These follow once the user accepts this rule.

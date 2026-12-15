@@ -120,6 +120,14 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       map tokens + `mapiso` mask (map reads only the map), trained and tested that way (EasyControl recipe).
       Blind sitting A / C / D on the 30 real cases. PASS = E1b's bar; SUPPORTED = D beats C on `clean` with
       within-R ≤ C + 3; paint guard (D's map colour ≥ A's) = KILL; else KILL. Rule in MODERN_BASE_EVAL "E1d".
+- [ ] **E1q** (pre-registered 2026-12-15; inference only; awaiting the user's redraw of 30 layer files to the
+      map standard, then code): maps redrawn to a written standard (arm silhouettes, real-size objects, `old` =
+      whole moving arms) + a VLM check-and-redraw loop on the C LoRA (≤ 8 images/case; checker gated on 180
+      judged outputs). Sitting C0 / Aq / Cq / Cv, 120 panels. PASS = Cv 24/7; SUPPORTED per factor (Cq vs C0,
+      Cv vs Cq, ok, b−c ≥ 4); else KILL → route 3. MODERN_BASE_EVAL "E1q".
+- [ ] **Route 3** (written 2026-12-15 in NEXT_STAGE; frozen only after E1q is read): real photo targets, sources
+      built in reverse (object removed, arm put at rest by an editor); maps from segmentation + degradation;
+      data gate 40/50 before training; C's recipe on 3,000 pairs; video frame pairs as the fallback source.
 - [x] **E1r** (user request 2026-12-13; stage 1 ADAPTER OK 8/8; stage 2 trained 2026-12-15; scored 2026-12-15: **KILL** — E ties C: edit-right 20 vs 20, within-R 10 vs 10, clean 7 vs 5 (p .36); paint guard clear, E map colour 4 vs A 8; first pass also KILL): a throwaway render-look adapter (AnimateDiff's
       domain adapter). Stage 1: a LoRA on E1b's target crops as text-to-image (1,000 steps). Blind positive control:
       the adapter's tile is closer to the render target than the base's in ≥ 7/8 paired rows, else ADAPTER FAILED, with one retry at 3,000.
