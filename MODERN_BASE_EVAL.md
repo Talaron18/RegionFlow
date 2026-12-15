@@ -4934,3 +4934,23 @@ Where the signal sits (post hoc; read from the jsonl on CPU, not part of the rul
 - **Sanity sheet (8 validation pairs, E alone, no adapter; viewed):** objects drawn in the hand in 8/8 (bottle raised, mug, two candles, two bottles, book raised, microphone). Map colour 0/8, R unchanged 0/8.
   - So training did not fail by E1b's rule.
   - As with E1b and E1d, an in-distribution sheet does not predict the real cases. The blind sitting does.
+
+**E1r sitting: blind first pass (Claude, 2026-12-15; `runs/e1/blind_e1r/`, panels pushed in c3c6cec).**
+- **Blindness:** `key.json` was pushed together with the panels. It was not opened during the first pass, and the scorer, which reads it, has not been run.
+- **Ledger:** 90/90 panels judged by the E1d rubric plus E1r's `degraded` additions. Every panel was viewed, with zoom crops where the call depended on detail.
+  - Verdicts: clean 37, degraded 25, residue 11, anatomy 7, no_object 5, wrong_owner 5.
+  - Limbs: moved 67, unchanged 14, added 8, removed 1.
+  - "map colour" appears in the notes of 13 panels: 11 residue and 2 no_object (0010, 0043). The paint guard counts the phrase in any note, whatever the verdict.
+- **Changed after the first look:**
+  - 0079 (diploma floating, held by no one) was first written `off_target`.
+  - 0062 (blossom sprig floating in her hair) was first written `no_object`.
+  - Both were moved to `wrong_owner`, following the rubric text "held by someone else or by no one".
+- **Review flags for the user:**
+  - Borderline owner/object calls: 0062 and 0079 (above).
+  - "map colour" judged by eye: 0004 (pale-green card, phrase absent), 0042 (pale white-blue card, phrase absent), 0043 (bright blue card, phrase present), and 0010 (royal-blue arm, phrase present).
+  - A pixel check against the map palette (red 220,30,30; blue 40,80,230) settles little:
+    - Requested red objects legitimately match the map red.
+    - Two panels come within ±12 of a map colour but are not written "map colour": 0070's flat red flag (+1,409 px within ±12 of map red) and the blue gloves in 0018 and 0064 (+477 and +629 px within ±12 of map blue).
+    - The gloves were scored `degraded` without the phrase under the textured-recolour rule.
+    - 0043's card is azure, not within ±12 of map blue.
+  - Earlier borderline calls: 0012 (thin smooth arm, `degraded`) and 0018 (glove recolour, `degraded`).

@@ -435,9 +435,9 @@
  },
  {
   "panel": "panel_0062",
-  "verdict": "no_object",
+  "verdict": "wrong_owner",
   "limb": "unchanged",
-  "notes": "no branch held; small pink blossoms float in her hair like an ornament, hand still at her face (borderline, flag for review)",
+  "notes": "small pink blossom sprig floats in her hair, held by no one; her hand stays at her face; no branch in hand",
   "instruction": "Make the girl with short brown hair in the center hold a cherry blossom branch in her right hand"
  },
  {
