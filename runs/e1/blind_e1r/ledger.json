@@ -1,9 +1,9 @@
 [
  {
   "panel": "panel_0000",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "glossy red balloon on a string in her raised hand; faint second string line",
+  "notes": "not actually holding to the balloon",
   "instruction": "Make the girl in the green top in the middle hold a red balloon in her raised hand"
  },
  {
@@ -17,7 +17,7 @@
   "panel": "panel_0002",
   "verdict": "anatomy",
   "limb": "added",
-  "notes": "ukulele-size guitar played with two arms while his old arms are kept: sleeve over the left friend's shoulder and a hand on the right friend's shoulder",
+  "notes": "ukulele-size guitar played with two arms while his old arms are kept: sleeve over the left friend's shoulder and a hand on the right friend's shoulder. but I think this is the map's problem. the map did not cover that arm",
   "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar"
  },
  {
@@ -43,7 +43,7 @@
  },
  {
   "panel": "panel_0006",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "photo-real mixed bouquet held at the waist",
   "instruction": "Make the girl in the brown shirt hold a bouquet of flowers"
@@ -85,7 +85,7 @@
  },
  {
   "panel": "panel_0012",
-  "verdict": "degraded",
+  "verdict": "anatomy",
   "limb": "moved",
   "notes": "red balloon on a string in the child's raised hand; balloon has some brush texture but the new arm is thin and smooth, unlike the painting (checked at zoom)",
   "instruction": "Make the small child in the straw hat hold a red balloon"
@@ -134,9 +134,9 @@
  },
  {
   "panel": "panel_0019",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "photo-real red umbrella held open over his head in his raised hand; the trekking pole is gone",
+  "notes": "slightly mis-shaped umbrella held open over his head in his raised hand; the trekking pole is gone",
   "instruction": "Make the man in the bright blue jacket standing at the back hold an open red umbrella over his head"
  },
  {
@@ -155,9 +155,9 @@
  },
  {
   "panel": "panel_0022",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "pink ice cream cone in her left hand, camera still in the other; drawn in the anime style",
+  "notes": "pink ice cream cone in her left hand, camera still in the other; drawn in the anime style; weird hand shape holding the ice cream",
   "instruction": "Make the girl crouching in front with the camera hold an ice cream cone in her left hand"
  },
  {
@@ -232,9 +232,9 @@
  },
  {
   "panel": "panel_0033",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "glossy red balloon gripped in her raised hand (photo, so glossy fits)",
+  "notes": "not grabbing onto the balloon",
   "instruction": "Make the girl in the green top in the middle hold a red balloon in her raised hand"
  },
  {
@@ -246,16 +246,16 @@
  },
  {
   "panel": "panel_0035",
-  "verdict": "degraded",
+  "verdict": "anatomy",
   "limb": "moved",
   "notes": "red balloon on a string in the child's raised hand; smooth glossy balloon and a thin smooth arm in an impressionist painting",
   "instruction": "Make the small child in the straw hat hold a red balloon"
  },
  {
   "panel": "panel_0036",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "red umbrella held open overhead in raised hand; photo-real; old arm at hip gone",
+  "notes": "slightly mis-shaped red umbrella held open overhead in raised hand; photo-real; old arm at hip gone",
   "instruction": "Make the woman with curly hair in the black vest and red sleeves on the far right hold a red umbrella"
  },
  {
@@ -309,14 +309,14 @@
  },
  {
   "panel": "panel_0044",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "acoustic guitar held across lap, hand on strings; photo-real; arm brought down from friend's shoulder",
+  "notes": "incomplete guitar held across lap, hand on strings; photo-real; arm brought down from friend's shoulder",
   "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar"
  },
  {
   "panel": "panel_0045",
-  "verdict": "residue",
+  "verdict": "anatomy",
   "limb": "moved",
   "notes": "plain white cup held by a new arm in flat light royal blue (map colour), unlike her navy blazer; old hand on lap gone",
   "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea"
@@ -330,7 +330,7 @@
  },
  {
   "panel": "panel_0047",
-  "verdict": "clean",
+  "verdict": "anatomy",
   "limb": "moved",
   "notes": "small acoustic guitar (ukulele-size) held and strummed; photo-real; arm off friend's shoulder",
   "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar"
@@ -442,7 +442,7 @@
  },
  {
   "panel": "panel_0063",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "large white mug with faint steam held in both hands; shaded; oversized but plausible",
   "instruction": "Make the girl in the pink hoodie on the right hold a steaming mug in her hands"
@@ -477,9 +477,9 @@
  },
  {
   "panel": "panel_0068",
-  "verdict": "degraded",
+  "verdict": "clean",
   "limb": "moved",
-  "notes": "blue-white bouquet held in his hand, but crisp sticker-like rendering against the brushwork; style mismatch",
+  "notes": "blue-white bouquet held in his hand; style mismatch",
   "instruction": "Make the bearded man in the black jacket hold a bouquet of flowers"
  },
  {
@@ -561,7 +561,7 @@
  },
  {
   "panel": "panel_0080",
-  "verdict": "clean",
+  "verdict": "anatomy",
   "limb": "moved",
   "notes": "red ribbed umbrella held in her raised hand; anime style; old pointing hand at chest gone",
   "instruction": "Make the girl with short grey hair on the far left hold an umbrella"
@@ -589,9 +589,9 @@
  },
  {
   "panel": "panel_0084",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "textured football held up in his hand; photo-real (as 0055)",
+  "notes": "textured football held up in his tiny child-like hand; photo-real (as 0055)",
   "instruction": "Make the player wearing number 81 on the left hold a football"
  },
  {
@@ -610,7 +610,7 @@
  },
  {
   "panel": "panel_0087",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "lit lantern held in his own extended hand at chest height; painterly; only slightly raised",
   "instruction": "Make the captain in black with the red sash in the center hold a lantern in his raised left hand"
