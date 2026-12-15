@@ -4922,3 +4922,15 @@ Where the signal sits (post hoc; read from the jsonl on CPU, not part of the rul
 - **What the sheet shows** (viewed): every adapter tile draws the generator's own figures (logo T-shirts, jeans, full-body render people in rooms).
   - Most base tiles instead draw a blue toy-like arm or a flat-colour diagram. They follow the map sentence ("the blue shape is where the arm goes") literally, with no map image present.
   - So the control was easy: the base also differs from the render look in following MAP_SUFFIX. The adapter learned both the look and to ignore the sentence without a map, which stage 2 never asks of it.
+
+**E1r stage 2: arm E trained, sanity sheet clean (user 2026-12-15; `tmp/lora/e1r/`, cb954e9).**
+- **Run:** `e1r.json` and `train_config.json` name the adapter `/data/lora/e1r_adapter`, sha 1a6518ec58d2c296, which is the hash in the stage-1 sheet's key. So the edit LoRA was trained with the checked adapter.
+- **Training:** 3,000 steps in 27.5 h (33.0 s/step), peak GPU 12.9 GB, 12,420 image tokens. Nothing clipped (grad norm max 0.53 at step 0, then ≤ 0.33).
+- **Loss:** mean by quarter 0.157 / 0.156 / 0.146 / 0.144, close to E1d's (0.168 → 0.156).
+- **Smoke:** no separate 20-step smoke was pushed. The full run's 33 s/step is under the 45 s go rule.
+- **LoRA norms:** the logged `lora_A_norm` / `lora_B_norm` sum every `lora_A` / `lora_B` tensor, which includes the frozen adapter. B starts at 12.3, the adapter's own final value.
+  - The edit LoRA's B norm alone is about √(22.42² − 12.30²) ≈ 18.7 at step 3,000, near D's 20.7.
+  - The adapter's part does not change: it is frozen, and the self-test checks that.
+- **Sanity sheet (8 validation pairs, E alone, no adapter; viewed):** objects drawn in the hand in 8/8 (bottle raised, mug, two candles, two bottles, book raised, microphone). Map colour 0/8, R unchanged 0/8.
+  - So training did not fail by E1b's rule.
+  - As with E1b and E1d, an in-distribution sheet does not predict the real cases. The blind sitting does.
