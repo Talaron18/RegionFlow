@@ -5068,12 +5068,23 @@ Where the signal sits (post hoc; read from the jsonl on CPU, not part of the rul
   5. **Final pick:** the highest score over all candidates. Ties go to round 0 first, then the lowest seed.
   6. At most 8 images per case. The log records every candidate's answers, the round and the pick.
   - The sitting shows only the final image.
-- **Checker gate** (habit 1: score the metric on ground truth first). Before any Cv image, run the checker on the 180 already-judged outputs (E1d A/C/D and E1r A/C/E, reviewed ledgers) and compare with the reviewed verdicts:
+- **Checker (frozen now).**
+  - Model: `Qwen/Qwen2.5-VL-7B-Instruct`, the `--vlm-repo` default already on disk. Greedy decoding.
+  - Input: the source crop and the output crop over the same window, in that order.
+  - Prompt, verbatim, with `{instruction}` filled in:
+
+    > Image 1 is the original. Image 2 is an edit of it. The requested edit was: "{instruction}". Answer about the person the edit names, in Image 2 only, as JSON with exactly these keys: {"held": true if that person holds the requested object in their own hand, else false; "extra_arm": true if that person has an extra, duplicated, detached or leftover arm or hand, else false; "extra_arm_box": [x0,y0,x1,y1] in Image 2 pixels around that arm if extra_arm is true, else null; "complete": true if the object is complete and of a plausible real-world size for that person, else false; "flat_patch": true if the edited area contains a flat, untextured patch of solid blue, red or grey, else false}. Output only the JSON.
+
+  - Score = `held` + (not `extra_arm`) + `complete` + (not `flat_patch`), from 0 to 4. Unparseable output scores 0.
+- **Checker gate** (habit 1: score the metric on ground truth first). Before any Cv image, run the checker on the 120 distinct outputs already judged in reviewed ledgers:
+  - A (`out_map`), C (`out_map_lora`), D (E1d) and E (E1r).
+  - A and C appear in both sittings. Their verdict is taken from the E1r reviewed ledger, which uses the later rubric.
   - **Gate:**
-    - the panels it scores 4 must have an ok rate (edit-right and no within-R failure) at least 15 points above the overall ok rate;
-    - question (b) must flag at least 50% of the reviewed `anatomy` panels.
-  - **Gate fails:** Cv is not run, and "checker inadequate" is the result for that factor. One alternative VLM (the user's choice, e.g. a larger Qwen-VL) may be gated once on the same 180.
-  - The VLM and prompt are fixed after the gate. The 180 are the same 30 cases, which is a known optimism.
+    - (i) the outputs it scores 4 have an ok rate (edit-right and no within-R failure) at least 15 points above the overall ok rate;
+    - (ii) `extra_arm` flags at least 50% of the reviewed `anatomy` outputs;
+    - (iii) `extra_arm` flags at most 25% of the outputs reviewed `clean`.
+  - **Gate fails:** Cv is not run, and "checker inadequate" is the result for that factor. One alternative VLM (the user's choice) may be gated once, on the same 120 with the same prompt.
+  - Neither the prompt nor the score changes after the gate. The 120 come from the same 30 cases, which is a known optimism.
 - **Held-out H (reported, not ruled):** the user may add 8–10 new hold cases (new photos, not seen by any model), with layers drawn to the standard before any image.
   - C0 cannot exist there, so C on stroke-style layers is drawn by the old habit as a reference. Cq and Cv run as on the 30.
 
@@ -5088,7 +5099,9 @@ Where the signal sits (post hoc; read from the jsonl on CPU, not part of the rul
    - The image side reopens with an inference recipe (maps to the standard plus check-and-redraw) and no new training.
    - If Cq alone also passes, the recipe is the maps alone.
    - Route 3 is then deferred for hold edits.
-2. **Paint guard:** Cv's map colour > C0's + 3 → KILL of the loop. Picking by score let paint through.
+2. **Paint guards, one per factor:**
+   - Cq's map colour > C0's + 3 → KILL of the maps factor. The larger red and blue areas let paint through.
+   - Cv's map colour > Cq's + 3 → KILL of the loop. Picking by score let paint through.
 3. **SUPPORTED, not enough:**
    - (maps) Cq beats C0 on ok (edit-right and no within-R failure): b − c ≥ 4, one-sided sign p ≤ .05;
    - and/or (loop) Cv beats Cq on ok by the same test.
@@ -5096,6 +5109,12 @@ Where the signal sits (post hoc; read from the jsonl on CPU, not part of the rul
 4. **Otherwise KILL:** neither better maps nor checking moves the 30. Route 3 goes ahead as written in NEXT_STAGE.
 - **Reported:** Aq vs Cq on clean and ok; the first-pass reading; per-domain counts; the checker log (rounds, how often round 1 ran, score vs reviewed verdict); the held-out H counts.
 
-**Cost.** Cq and Aq: 60 images (≈ 2 min each, ≈ 2 h). Cv: at most 210 new images (≈ 7 h) plus ≤ 240 checker calls. The gate: 180 checker calls. Plus one 120-panel sitting, and the user's redraw of 30 layer files.
+**Cost.** Cq and Aq: 60 images (≈ 2 min each, ≈ 2 h). Cv: at most 210 new images (≈ 7 h) plus ≤ 240 checker calls. The gate: 120 checker calls. Plus one 120-panel sitting, and the user's redraw of 30 layer files.
+
+**Amendment (2026-12-15, same day, before any E1q map, layer file or image).** These are advisor-found gaps:
+- the checker model and prompt are frozen above, rather than "fixed after the gate";
+- the gate covers 120 distinct images, not 180;
+- the paint guard is split per factor;
+- the gate's criterion (iii) caps false alarms on `clean`.
 
 **Not done yet.** Code (`--layers-dir`, the checker and gate, the Cv loop, the E1q panels and score), its CPU self-test, and the commands. These follow once the user accepts this rule.

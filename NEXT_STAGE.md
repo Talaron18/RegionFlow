@@ -460,7 +460,7 @@ note (MODERN_BASE_EVAL "E3q2 — paint shape"). Rule in MODERN_BASE_EVAL "E3t":
 
 **E1q (pre-registered 2026-12-15, MODERN_BASE_EVAL "E1q"): run before route 3.** Inference only.
 - The 30 maps are redrawn to a written standard: arm silhouettes, real-size objects, and `old` covering whole moving arms.
-- The C LoRA runs with a VLM check-and-redraw loop (≤ 8 images per case; the checker is gated on the 180 already-judged outputs).
+- The C LoRA runs with a VLM check-and-redraw loop (≤ 8 images per case; the checker is gated on the 120 already-judged outputs).
 - Arms C0 / Aq / Cq / Cv, 120 panels. PASS 24/7 on Cv. Both factors (maps, loop) are tested separately.
 - If E1q PASSes, route 3 is deferred for hold edits. If it reads SUPPORTED, the supported factor goes into route 3's test arms. If KILL, route 3 goes ahead as below.
 

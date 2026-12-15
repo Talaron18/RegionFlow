@@ -122,7 +122,7 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       within-R ≤ C + 3; paint guard (D's map colour ≥ A's) = KILL; else KILL. Rule in MODERN_BASE_EVAL "E1d".
 - [ ] **E1q** (pre-registered 2026-12-15; inference only; awaiting the user's redraw of 30 layer files to the
       map standard, then code): maps redrawn to a written standard (arm silhouettes, real-size objects, `old` =
-      whole moving arms) + a VLM check-and-redraw loop on the C LoRA (≤ 8 images/case; checker gated on 180
+      whole moving arms) + a VLM check-and-redraw loop on the C LoRA (≤ 8 images/case; checker gated on 120
       judged outputs). Sitting C0 / Aq / Cq / Cv, 120 panels. PASS = Cv 24/7; SUPPORTED per factor (Cq vs C0,
       Cv vs Cq, ok, b−c ≥ 4); else KILL → route 3. MODERN_BASE_EVAL "E1q".
 - [ ] **Route 3** (written 2026-12-15 in NEXT_STAGE; frozen only after E1q is read): real photo targets, sources
