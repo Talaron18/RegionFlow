@@ -4954,3 +4954,48 @@ Where the signal sits (post hoc; read from the jsonl on CPU, not part of the rul
     - The gloves were scored `degraded` without the phrase under the textured-recolour rule.
     - 0043's card is azure, not within ±12 of map blue.
   - Earlier borderline calls: 0012 (thin smooth arm, `degraded`) and 0018 (glove recolour, `degraded`).
+
+## E1r — result (sitting scored 2026-12-15)
+
+**Reading: KILL.** On the primary (reviewed) ledger, E ties C, and every route of the pre-registered rule fails.
+
+**Inputs**
+- Ledger: the user's review of Claude's blind first pass (`runs/e1/blind_e1r/ledger.json`, a310ad3). The review changed 17 panels.
+- Run log: `runs/e1/generate_map_lora_r.jsonl`. All 30 rows share one setting: LoRA `/data/lora/e1r` (sha d72b1ddf9a8d39fa) and E1r marker adapter sha 1a6518ec58d2c296. That adapter sha is the one the stage-1 positive control checked. Base settings are A's and C's (28 steps, guidance 4.0, seed 0).
+
+**Scores, primary (reviewed ledger)**
+
+| arm | edit-right | within-R fail | clean | degraded | anatomy | map colour |
+|---|---|---|---|---|---|---|
+| A base + map | 18/30 | 12/30 | 14 | 4 | 1 | 8 |
+| C E1b LoRA | 20/30 | 10/30 | 5 | 15 | 5 | 1 |
+| E E1r (adapter dropped) | 20/30 | 10/30 | 7 | 13 | 6 | 4 |
+
+**The rule, step by step**
+- **PASS:** E's edit-right is 20 < 24, so it fails.
+- **Paint guard:** E's map colour (4) is below A's (8), so it does not trigger.
+- **SUPPORTED:** needs E to beat C on `clean`. Result b=5, c=3 (b−c = 2 < 4), one-sided sign p = 0.363. Within-R is E 10 vs C 10.
+- **Outcome:** with no other route passing, the reading is KILL.
+
+**First pass, reported beside the primary**
+- Reading: also KILL.
+- A: 19 edit-right, 11 within-R fail, 17 clean, map colour 8.
+- C: 22, 8, 8, map colour 1.
+- E: 21, 9, 12, map colour 4.
+- E vs C on clean: b=8, c=4, p = 0.194.
+
+**How the review moved the arms** (counted after unblinding)
+- Verdict changes: E 9, C 4, A 3.
+- 8 of E's 9 changes went down. Most were `clean` → `degraded` (mis-shaped umbrellas, a balloon not gripped, an odd hand shape) or → `anatomy`. One went up: monet1-bouquet, `degraded` → `clean`.
+- So the first pass's edge for E on `clean` (12 vs 8) mostly came from flaws the review caught. The two readings agree on KILL.
+
+**What the arms show**
+- **The adapter moved the look a little:**
+  - E's map colour, 4/30, sits between C's 1 and A's 8.
+  - Its clean count, 7, is a little above C's 5.
+- **It did not remove the defects the adapter was meant to fix.** Thin or smooth arms, flat card or plate objects and recoloured gloves appear in C and E alike.
+- **Per-scene agreement:** E and C get the same verdict in 16 of 30 scenes.
+- **C reproduces across sittings:** C's numbers in E1d were 21/9 on the reviewed ledger, and 20/10 here.
+- **Interpretation:** dropping a render-look adapter at test does not stop the edit LoRA from drawing objects the render way.
+
+**Consequence:** as pre-registered, the image side stays closed except route 3 (real targets with sources built in reverse). Route 3 needs its own pre-registration.
