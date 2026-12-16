@@ -5469,3 +5469,44 @@ The rater was a fresh worker that saw the full scene beside each crop. A second 
 - The boy's old right hand, resting on the red-haired girl's far shoulder, was outside R_y. The `old` layer stopped where the arm passes behind her neck. A second `old` chain now covers the re-emerging forearm and hand: `bench/e1y_specs.json`, points (1205,560)→(1262,640). Rebuilt with `--build --only 5`: R 0.104 → 0.112 of the image, window (355,346,1414,1119). `--check` OK.
 - R_y and its window are shared by Cs and Cy, so both arms change equally. The blue and red layers are unchanged, so the legibility result stands. The rated kits are kept as they were rated.
 - Claude then audited all 30 R_y outlines on the source images for other uncovered parts of a moving arm. None were clear. grad3-diploma is uncertain: a hand outside R at the linked arms on image-right may be the neighbour's.
+
+## E1y-attn — where do the new pixels read from: prompt, map, or both? (written 2026-12-16, before any run)
+
+**Why.** The user asked for attention heat maps for three conditions: prompt only, map only, and map + prompt. E1x put 78% of failures on the map side, with F (followed too literally) at 29% and P (map paint) at 18%. The question is whether the model reads the map as a cell-by-cell pixel template or as a layout.
+
+**Probe.** `bench/e1y_attn.py`.
+- It wraps diffusers' `dispatch_attention_fn` (the method of `klein_grounding_probe.py`) and runs the real `e1_inpaint.inpaint` path: R_y, window, 28 steps, guidance 4, seed 0.
+- The stock output is unchanged; the self-test checks this bit for bit.
+
+**Conditions.**
+
+| condition | prompt | map | tokens |
+|---|---|---|---|
+| prompt | recipe prompt only | none | `[text\|out\|src]` |
+| map | `MAP_SUFFIX` alone, no instruction (`--map-text empty` gives `""`) | yes | `[text\|out\|src\|map]` |
+| both | the E1y setting | yes | `[text\|out\|src\|map]` |
+
+Text mass is split into instruction, suffix, chat template and pad. Text is padded to 512 with no mask, so pad tokens absorb mass.
+
+**Primary statistic.** Out tokens inside R, cond pass, averaged over heads, all blocks and all steps: the mass on the prompt (instruction + suffix) vs the mass on the map. Per-block and per-step curves are exploratory.
+
+**Secondary statistics.**
+- Map locality: the mass on the 3×3 map cells around a token's own cell, compared with the uniform 9/n.
+- Where the object noun's attention lands.
+- Which map cells R reads: blue, red or grey.
+
+**Positive control.** Out→source 3×3 locality must clearly exceed uniform in the summary. If it doesn't, the token indexing is wrong and none of the maps are read.
+
+**Readings (descriptive; no plan changes on this alone).**
+- In `both`, if R rows put several times more mass on the map than on the prompt, and the map mass is local (3×3 ≫ uniform), the map is being copied as a pixel template. That supports F/P being caused by the map, and favours coarser maps or anti-copy training (step 3).
+- If the prompt mass is at least the map mass and the object word lands outside the red region, the prompt overrides the map. That supports I (map ignored).
+
+**Sequencing.**
+- The default runs base-4B, which is not in the E1y sitting.
+- With the E1b LoRA and seed 0, the probe reproduces the Cs/Cy outputs exactly. So `--lora` runs only after Claude's blind first pass on `blind_e1y` and the user's review, so that the first pass stays blind.
+- Default cases: alps4-flag, byern-trophy, kon1-tea and rambrandt1-lantern, with construction maps. The probe writes only under `runs/e1/attn/`.
+
+    python bench/e1y_attn.py --run                       # base, constr maps, 4 cases, 3 conditions
+    python bench/e1y_attn.py --run --map stick           # same with the stick maps
+    python bench/e1y_attn.py --render runs/e1/attn/base_constr
+    python bench/e1y_attn.py --render runs/e1/attn/base_stick
