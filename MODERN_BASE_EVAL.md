@@ -5403,3 +5403,31 @@ One real drawing error turned up: on army-flag the arm is drawn on the soldier's
 - *Who* was marked by one standard: an appearance that contradicts the instruction is wrong, while position is read relative to the crop.
 
 **Decision for the user (not yet taken).** Either follow the registered rule (redraw the failing construction maps once, then re-rate), or amend the hand criterion. A redraw cannot fix a hand answer limited by the crop. Any re-rating uses a new worker, because a274a01a has now seen all 60 maps.
+
+### E1y — legibility re-rate with full scene (amendment, 2026-12-16, user's choice, before any re-rate answer)
+
+**Correction to the result above.** The army-flag map is *not* a drawing error. The soldier faces the camera, so the hand drawn on image-left is his own right, which matches the instruction. The first rater's "seen from behind" was a misreading of the tight crop. That is the same limitation that this re-rate addresses.
+
+**Re-rate kit.** Built with `python bench/e1y_maps.py --legibility --context` into `runs/e1/e1y_legibility_ctx/`:
+- the same 60 maps, in the same order, from the same seed (`key.json` is byte-identical);
+- each panel shows the unedited full scene with the edit window boxed in yellow, beside the map crop.
+
+**Rater.** A new fresh worker, not a274a01a. It sees only scratch copies of the 60 panels.
+
+**Marking rule.** Unchanged from above, with these clarifications:
+- *hand* is checked against the instruction on the six cases that name one:
+
+| case | hand |
+|---|---|
+| army | right |
+| kon2 | right |
+| rambrandt1 | left |
+| rambrandt2 | left |
+| spb1 | left |
+| yama3 | left |
+
+- On the other cases any named hand (not "?") is accepted, as in the first rating.
+- *who* is wrong when the stated appearance contradicts the instruction. Position is now read from the full scene.
+- Marking is done by a separate fresh worker. It sees each map id with its instruction, the answer and this rule, but not the drawing style and not the maps. That makes the marking blind to drawing style.
+
+**Gate unchanged:** construction ≥ 24/30 and construction − stick ≥ 6. If it fails, the pre-registered redraw follows, then E1y stops.

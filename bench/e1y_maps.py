@@ -13,6 +13,8 @@ old_y | extra | stick new | stick obj | new_y | obj_y, so the stick and the cons
     python bench/e1y_maps.py --build        # runs/e1/layers_y, runs/e1/regions_y(.json), previews
     python bench/e1y_maps.py --legibility   # runs/e1/e1y_legibility: 60 shuffled map crops + blank answer sheet
     python bench/e1y_maps.py --score-legibility
+    python bench/e1y_maps.py --legibility --context   # re-rate kit: full scene beside each crop
+    python bench/e1y_maps.py --score-legibility --context
     python bench/e1y_maps.py --self-test
     python bench/e1y_maps.py --check         # the built layers, through e1_inpaint.e1y_inputs
 """
@@ -34,6 +36,7 @@ OUT = Path("runs/e1")
 LAYERS_Y = OUT / "layers_y"
 REGIONS_Y = OUT / "regions_y"
 LEG_DIR = OUT / "e1y_legibility"
+LEG_CTX_DIR = OUT / "e1y_legibility_ctx"   # re-rate: full scene (window boxed) beside each map crop
 LEG_SEED = 20261217
 UNIT_N = 40          # polygon resolution for ellipses
 
@@ -406,8 +409,12 @@ def region_y(c):
 
 # ------------------------------------------------------------ legibility gate -----
 def legibility(args=None):
-    """60 map crops (30 stick + 30 construction), shuffled, numbered; blank answers.json for the user."""
-    from PIL import Image  # noqa: PLC0415
+    """60 map crops (30 stick + 30 construction), shuffled, numbered; blank answers.json for the rater.
+
+    With --context: each panel is [unedited full scene, window boxed in yellow | map crop], same order."""
+    from PIL import Image, ImageDraw  # noqa: PLC0415
+    ctx = bool(getattr(args, "context", False))
+    LEG_DIR = LEG_CTX_DIR if ctx else globals()["LEG_DIR"]
     from e1_inpaint import layout_map, load_cases, load_inputs  # noqa: PLC0415
     regions = json.loads((OUT / "regions_y.json").read_text())
     if (LEG_DIR / "answers.json").exists():
@@ -426,8 +433,18 @@ def legibility(args=None):
         mid = f"map_{n:02d}"
         im = Image.fromarray(m[y0:y1, x0:x1])
         k = 640 / max(im.size)                       # same viewing size for every map (small crops upscaled)
-        im.resize((round(im.size[0] * k), round(im.size[1] * k)), Image.NEAREST if k > 1 else Image.LANCZOS).save(
-            LEG_DIR / f"{mid}.png")
+        im = im.resize((round(im.size[0] * k), round(im.size[1] * k)), Image.NEAREST if k > 1 else Image.LANCZOS)
+        if ctx:
+            sc = Image.fromarray(src)
+            ImageDraw.Draw(sc).rectangle([x0, y0, x1 - 1, y1 - 1], outline=(255, 230, 0),
+                                         width=max(3, round(max(sc.size) / 250)))
+            ks = 640 / max(sc.size)
+            sc = sc.resize((round(sc.size[0] * ks), round(sc.size[1] * ks)), Image.LANCZOS)
+            panel = Image.new("RGB", (sc.size[0] + 20 + im.size[0], max(sc.size[1], im.size[1])), "white")
+            panel.paste(sc, (0, 0))
+            panel.paste(im, (sc.size[0] + 20, 0))
+            im = panel
+        im.save(LEG_DIR / f"{mid}.png")
         answers.append({"map": mid, "who": "", "hand": "", "object": ""})
         key.append({"map": mid, "id": c["id"], "kind": kind, "instruction": c["instruction"]})
     (LEG_DIR / "answers.json").write_text(json.dumps(answers, indent=1))
@@ -438,8 +455,9 @@ def legibility(args=None):
 
 def score_legibility(args=None):
     """After Claude has marked each answer `ok` true/false against the key (answers + key side by side)."""
-    marks = json.loads((LEG_DIR / "marks.json").read_text())
-    key = {k["map"]: k for k in json.loads((LEG_DIR / "key.json").read_text())}
+    d = LEG_CTX_DIR if getattr(args, "context", False) else LEG_DIR
+    marks = json.loads((d / "marks.json").read_text())
+    key = {k["map"]: k for k in json.loads((d / "key.json").read_text())}
     tot = {"stick": 0, "constr": 0}
     for m in marks:
         if m["ok"]:
@@ -505,7 +523,7 @@ def check_built():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    for f in ("build", "legibility", "score-legibility", "self-test", "check"):
+    for f in ("build", "legibility", "score-legibility", "self-test", "check", "context"):
         ap.add_argument(f"--{f}", action="store_true")
     ap.add_argument("--only", nargs="*")
     a = ap.parse_args()
