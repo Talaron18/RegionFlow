@@ -5118,3 +5118,45 @@ Where the signal sits (post hoc; read from the jsonl on CPU, not part of the rul
 - the gate's criterion (iii) caps false alarms on `clean`.
 
 **Not done yet.** Code (`--layers-dir`, the checker and gate, the Cv loop, the E1q panels and score), its CPU self-test, and the commands. These follow once the user accepts this rule.
+
+**E1q superseded (2026-12-16, the user, before any E1q map or image).** The hand redraw and the VLM checker loop are dropped. The user is not a painter, and VLMs miss errors in busy final images. The better-maps question moves to E1y: Claude draws the maps with code. See NEXT_STAGE "Draft level". Nothing from E1q was run.
+
+## E1x — why does the detail model fail? (categories fixed 2026-12-16, before any failure was classified)
+
+**Question.** For each reviewed failure, is the cause the map or the model? This decides whether better maps (E1y) or better training (route 3, draft-reading data) comes first.
+
+**Scope.**
+- The 120 distinct outputs with reviewed verdicts: A, C and E from the E1r reviewed ledger, and D from the E1d reviewed ledger.
+- Every output whose reviewed verdict is not `clean` is classified.
+- `clean` outputs are skipped.
+
+**Display.**
+- For each case, one sheet: source crop | map crop | the failed outputs, each with its reviewed verdict and limb.
+- The arm labels are hidden and the order is shuffled per case (seed 20261216), so the cause is judged without knowing the model.
+- Claude classifies first. The user reviews. The reviewed classification is primary.
+
+**Causes. Exactly one primary per output** (the cause whose fix would most likely turn the output clean), plus an optional secondary:
+- **M1 map wrong:** the map's content contradicts the instruction or the scene. Examples:
+  - `old` misses an arm or hand that has to move, and the output keeps it;
+  - the object is drawn at the wrong size or shape for its kind;
+  - the arm is too short to reach, or belongs to the wrong person.
+- **M2 map unclear:** a human cannot tell from the map what pose or object is meant (overlapping strokes, an object that cannot be identified).
+- **F followed too literally:** the map is roughly right, but the output copies its crude shape:
+  - a stroke-thin arm;
+  - a dot-sized or missing hand;
+  - an object cut to the blob's outline, or of the blob's wrong size.
+- **I map ignored:** the output does not follow a readable map (the object elsewhere or missing, the arm in another pose), with no paint.
+- **K model can't draw it:** the map is adequate and followed; the failure is in rendering (fingers, grip contact, texture, style mismatch, plastic or flat shading not traceable to the map's shape).
+- **P map paint:** the map's flat colours are copied into the output.
+- **G region or composite:** R is too small, so the object is cut at R's edge, or a seam or blend artifact.
+
+**Report.**
+- Counts per cause, overall and per verdict.
+- Map-side share = M1 + M2 + F.
+- Model-side share = I + K + P.
+- Region = G.
+
+**Reading (fixed now; descriptive, so no kill rule, but the decision it drives is fixed):**
+- Map-side ≥ 50% of failures → E1y (Claude-drawn construction maps) runs before any new training.
+- Model-side ≥ 50% → E1y is still run as a cheap check, and draft-reading training / route 3 is prioritised.
+- F alone ≥ 25% → the "trained to trace" diagnosis is supported, and step 3 of the draft-level plan (training on coarser-than-target maps) gets priority.

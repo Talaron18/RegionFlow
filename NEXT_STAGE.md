@@ -458,7 +458,38 @@ note (MODERN_BASE_EVAL "E3q2 — paint shape"). Rule in MODERN_BASE_EVAL "E3t":
 
 **E1r: KILL (scored 2026-12-15).** Arm E (C trained with a frozen render-look adapter, dropped at test) ties C: edit-right 20/30 each, within-R 10/30 each, clean 7 vs 5 (sign p .36). Its map colour is 4/30, under the base's 8/30, but objects still render flat or thin. The render-look route is closed. The only image-side route left is route 3, real targets with sources built in reverse, and it needs its own pre-registration (MODERN_BASE_EVAL "E1r — result").
 
-**E1q (pre-registered 2026-12-15, MODERN_BASE_EVAL "E1q"): run before route 3.** Inference only.
+### Draft level: hand over at construction, not at gesture (user + Claude, 2026-12-16)
+
+**Diagnosis.**
+- *Your SVG test:* an LLM writing SVG drafted thumbnails, gesture and construction well (steps 1–3), and produced garbage at rough sketch and line art (step 4). LLMs plan structure well and cannot draw.
+- *Our maps are at the gesture level:* a stroke for an arm, a dot for a hand, a blob for the object. The detail model is asked to jump from gesture straight to the final render.
+- *The detail model traces what it is given:*
+  - E1m: outline maps were copied as thin lines.
+  - E1r/E1d: thin arms, ukulele-sized guitars, objects the exact shape of the blob.
+  - E1b trained on maps that are the target's exact silhouette, so the C LoRA learned "map shape = final shape".
+- *Review:* drafts are what a model can review, not finished images. Busy final images hide errors from VLMs and from Claude's own blind pass (the user changed 17 of 90 verdicts, mostly to `degraded`/`anatomy`).
+- *A good draft looks like the storyboard the user shared (2026-12-16):*
+  - a pencil sketch with the pose, the hands' action and the object's size and shape readable at a glance;
+  - per-panel notes ("the small finger pushes the piston");
+  - no colour, no texture.
+
+**Plan, in order (each step pre-registered before it runs):**
+1. **Failure causes (E1x).** Classify every reviewed non-clean output of E1d and E1r by cause, with categories fixed before looking. CPU only; Claude first, then the user's review. This says how much of the failure is the map's fault and how much the model's.
+2. **Better-shaped maps, same format (replaces E1q's hand redraw and checker loop).**
+   - Claude draws the 30 maps with code, as construction drafts in C's filled-map format: tapered upper arm and forearm at real width, a hand shape with fingers gripping, the object silhouette at real size, and `old` covering every arm that moves.
+   - Zero-shot C and the base, compared with the stick maps.
+   - This answers "does a better map fix the degraded results?" The format stays filled because the base traces lines (E1m).
+   - Because Claude drafts them with a fixed tool, this is also a first test of "can an LLM/VLM make the draft".
+3. **Train the detail model to read drafts, not trace them.**
+   - Render E1b-style data where the map is deliberately coarser than the target: capsules and ellipsoids from the 3D skeleton, or storyboard-like line sketches from Blender Freestyle.
+   - The model then has to flesh out the volume instead of copying the silhouette.
+4. **The LLM drafting interface.**
+   - The LLM outputs construction parameters: keypoints, limb widths, a hand type and orientation, an object type with real size, and a note.
+   - Fixed code renders the draft. A VLM reviews the draft over the source (a simple picture), not the final image.
+5. **Route 3** (real targets) follows, if steps 1–2 say the model, not the map, is the limit.
+6. **The bridge flow stays parked.** It doesn't beat conditioning for creating new content inside R, and our pipeline is already a "bridge" outside R. Its only remaining value is reversibility (parsing), which a VLM plus segmentation may cover more cheaply.
+
+**E1q (pre-registered 2026-12-15, MODERN_BASE_EVAL "E1q"; superseded 2026-12-16 by the draft-level plan above: the hand redraw and the checker loop are dropped, and Claude draws the maps):** Inference only.
 - The 30 maps are redrawn to a written standard: arm silhouettes, real-size objects, and `old` covering whole moving arms.
 - The C LoRA runs with a VLM check-and-redraw loop (≤ 8 images per case; the checker is gated on the 120 already-judged outputs).
 - Arms C0 / Aq / Cq / Cv, 120 panels. PASS 24/7 on Cv. Both factors (maps, loop) are tested separately.
