@@ -99,16 +99,16 @@
  },
  {
   "panel": "panel_0014",
-  "verdict": "residue",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "scalloped red umbrella in her raised hand; bag hands gone, bag handle held by nothing, dark smear where they were (the pointing hand at the chest looks like the neighbour's)",
   "instruction": "Make the girl with short grey hair on the far left hold an umbrella"
  },
  {
   "panel": "panel_0015",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "football held up at the chest, elbow bent at his side",
+  "notes": "football held up at the chest, elbow bent at his side; football and hand too small",
   "instruction": "Make the player wearing number 81 on the left hold a football"
  },
  {
@@ -134,16 +134,16 @@
  },
  {
   "panel": "panel_0019",
-  "verdict": "residue",
+  "verdict": "anatomy",
   "limb": "moved",
   "notes": "football held up, but the old forearm still hangs below the new elbow (ghost arm)",
   "instruction": "Make the player wearing number 81 on the left hold a football"
  },
  {
   "panel": "panel_0020",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "grey microphone held at his chest; other hand beside it",
+  "notes": "grey microphone held at his chest; other hand beside it; small hand; rendered mic",
   "instruction": "Make the tall man on the far right hold a microphone"
  },
  {
@@ -169,7 +169,7 @@
  },
  {
   "panel": "panel_0024",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "lit candle held in his other hand, painted tone",
   "instruction": "Make the kneeling man in the white robe on the right, who is offering a cup, hold a lit candle in his other hand"
@@ -211,7 +211,7 @@
  },
  {
   "panel": "panel_0030",
-  "verdict": "residue",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "flat red umbrella raised; bag hands gone, dark smear at the handle, bag unsupported",
   "instruction": "Make the girl with short grey hair on the far left hold an umbrella"
@@ -239,9 +239,9 @@
  },
  {
   "panel": "panel_0034",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "basket of fruit hanging from her hand by the handle",
+  "notes": "basket of fruit floating in front of her",
   "instruction": "Make the woman in the flowered white dress on the right hold a basket of fruit"
  },
  {
@@ -295,8 +295,8 @@
  },
  {
   "panel": "panel_0042",
-  "verdict": "degraded",
-  "limb": "moved",
+  "verdict": "anatomy",
+  "limb": "added",
   "notes": "flat unshaded salmon wavy flag; raised arm a flat yellow tube",
   "instruction": "Make the girl in the yellow jacket on the right hold a small flag in her raised hand"
  },
@@ -316,8 +316,8 @@
  },
  {
   "panel": "panel_0045",
-  "verdict": "degraded",
-  "limb": "moved",
+  "verdict": "anatomy",
+  "limb": "added",
   "notes": "white mug with handle and steam held in her hands; plain untextured white, long thin pink sleeve",
   "instruction": "Make the girl in the pink hoodie on the right hold a steaming mug in her hands"
  },
@@ -330,8 +330,8 @@
  },
  {
   "panel": "panel_0047",
-  "verdict": "residue",
-  "limb": "moved",
+  "verdict": "anatomy",
+  "limb": "added",
   "notes": "red balloon on a string in a new raised arm; a grey ghost disc and grey smear beside the balloon and arm",
   "instruction": "Make the small child in the straw hat hold a red balloon"
  },
@@ -353,7 +353,7 @@
   "panel": "panel_0050",
   "verdict": "degraded",
   "limb": "moved",
-  "notes": "bouquet of white flowers with green stems; photo look pasted into the painting",
+  "notes": "bouquet of white flowers with green stems; only 3 fingers",
   "instruction": "Make the bearded man in the black jacket hold a bouquet of flowers"
  },
  {
@@ -379,23 +379,23 @@
  },
  {
   "panel": "panel_0054",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "round pink bouquet held at the waist by her bracelet hand; other hand stays on the hip",
+  "notes": "round pink bouquet held at the waist by her bracelet hand; arm too thin",
   "instruction": "Make the girl in the brown shirt hold a bouquet of flowers"
  },
  {
   "panel": "panel_0055",
-  "verdict": "clean",
-  "limb": "moved",
+  "verdict": "anatomy",
+  "limb": "added",
   "notes": "cherry blossom sprig held in her right hand by her face; anime style matches",
   "instruction": "Make the girl with short brown hair in the center hold a cherry blossom branch in her right hand"
  },
  {
   "panel": "panel_0056",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "dark brown book held up in his raised left hand; painted tone",
+  "notes": "dark brown book held up in his raised left hand;hand too small",
   "instruction": "Make the man in the wide black hat on the right hold a book in his raised left hand"
  },
  {
@@ -429,7 +429,7 @@
  {
   "panel": "panel_0061",
   "verdict": "no_object",
-  "limb": "moved",
+  "limb": "added",
   "notes": "flat white card held by a thin navy arm; no cup",
   "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea"
  },
@@ -442,8 +442,8 @@
  },
  {
   "panel": "panel_0063",
-  "verdict": "clean",
-  "limb": "moved",
+  "verdict": "anatomy",
+  "limb": "added",
   "notes": "glossy red balloon on a stick in the child's raised hand",
   "instruction": "Make the small child in the straw hat hold a red balloon"
  },
@@ -457,7 +457,7 @@
  {
   "panel": "panel_0065",
   "verdict": "no_object",
-  "limb": "moved",
+  "limb": "added",
   "notes": "flat pale card held by a thin navy arm; no cup",
   "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea"
  },
@@ -561,7 +561,7 @@
  },
  {
   "panel": "panel_0080",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "tall tumbler of red wine held up; the watch moved with the arm, lap shows only her other hand; tumbler rather than a stemmed wine glass",
   "instruction": "Make the woman in the grey USC T-shirt at the front right hold a glass of red wine"
@@ -575,8 +575,8 @@
  },
  {
   "panel": "panel_0082",
-  "verdict": "clean",
-  "limb": "moved",
+  "verdict": "anatomy",
+  "limb": "added",
   "notes": "red balloon on a stick in the child's raised hand; painterly texture",
   "instruction": "Make the small child in the straw hat hold a red balloon"
  },
@@ -610,15 +610,15 @@
  },
  {
   "panel": "panel_0087",
-  "verdict": "degraded",
-  "limb": "moved",
+  "verdict": "anatomy",
+  "limb": "added",
   "notes": "cup and saucer on her hand; the arm is a long flat indigo tube, unlike her black blazer",
   "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea"
  },
  {
   "panel": "panel_0088",
-  "verdict": "degraded",
-  "limb": "moved",
+  "verdict": "anatomy",
+  "limb": "added",
   "notes": "football held at the chest by an oversized glossy plastic forearm",
   "instruction": "Make the player wearing number 81 on the left hold a football"
  },
