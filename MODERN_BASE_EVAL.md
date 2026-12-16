@@ -5522,7 +5522,7 @@ Text mass is split into instruction, suffix, chat template and pad. Text is padd
 | E1 vlm box | 5/29 |
 | qwen plain (whole image, no mask) | 19/70 |
 | fresh crop-box | 4/71 |
-| E3 sittings (layout edits, whole-figure R) | 6/~600 |
+| E3 sittings (5 sittings, all arms) | 5/620 |
 | E1 recipe (tight arm R + exact paste-back) | **0/30** |
 | every map sitting (E1b, E1d, E1m, E1r, map, wide: 480 panels; verdict available) | **0/480** |
 
