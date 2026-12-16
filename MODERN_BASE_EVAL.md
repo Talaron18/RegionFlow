@@ -5510,3 +5510,23 @@ Text mass is split into instruction, suffix, chat template and pad. Text is padd
     python bench/e1y_attn.py --run --map stick           # same with the stick maps
     python bench/e1y_attn.py --render runs/e1/attn/base_constr
     python bench/e1y_attn.py --render runs/e1/attn/base_stick
+
+## Identity failures across all judged sittings (2026-12-16, user's question; from the ledgers + keys)
+
+1333 judged panels were read. `identity` means the referent's face or body changed beyond the edit, or merged with someone. It is 4th or 5th in "first that applies", so these counts are lower bounds.
+
+| where R is | identity verdicts |
+|---|---|
+| E1 instance mask (whole person) | 9/30 |
+| E1 bbox | 15/30 |
+| E1 vlm box | 5/29 |
+| qwen plain (whole image, no mask) | 19/70 |
+| fresh crop-box | 4/71 |
+| E3 sittings (layout edits, whole-figure R) | 6/~600 |
+| E1 recipe (tight arm R + exact paste-back) | **0/30** |
+| every map sitting (E1b, E1d, E1m, E1r, map, wide: 480 panels; verdict available) | **0/480** |
+
+**Reading.**
+- Klein does change identity when it is allowed to repaint the person. A tight region plus `composite_exact` prevents this by construction, because the face is rarely inside R.
+- The notes in the map sittings mostly say "face kept". The only near-identity problems there are seams: hair smeared where R meets the source (yama4), and a branch placed on the hair (kon2).
+- **Consequence for the next design:** whatever is *drawn* (for example, a whole figure), the *repainted* region must stay tight.
