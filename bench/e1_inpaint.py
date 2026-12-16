@@ -621,6 +621,36 @@ def panels_e1y(args):
                  extra=f"`degraded` includes {E1R_DEGRADED} (the E1d review's standard); ")
 
 
+def repanel_e1y(args):
+    """Rebuild the 3 blind_e1y panels of ONE case (--case) in place, from the current outputs, without
+    reshuffling or touching the ledger (E1y alps6: its Cs/Cy outputs predated the R fix). Refuses unless the
+    last Cs and Cy log rows for that case carry the case's current R_y window. Prints panel ids only."""
+    from PIL import Image  # noqa: PLC0415
+    from attach_audit import panel  # noqa: PLC0415
+    c = {c["id"]: c for c in load_cases()}.get(args.case)
+    if c is None:
+        raise SystemExit(f"--case: unknown id {args.case!r}")
+    src = np.asarray(Image.open(c["image"]).convert("RGB"))
+    for fu in ("e1y_stick", "e1y_constr"):
+        _, win, _ = e1y_inputs(c, fu, src)
+        rows = [json.loads(ln) for ln in (OUT / f"generate_{fu}.jsonl").read_text().splitlines() if ln.strip()]
+        rows = [r for r in rows if r["id"] == c["id"]]
+        if not rows or tuple(rows[-1]["window"]) != tuple(win):
+            raise SystemExit(f"{c['id']} {fu}: last generate log row window "
+                             f"{rows[-1]['window'] if rows else None} != current R_y window {list(win)}; "
+                             f"delete out_{fu}/{stem(c)}_* and regenerate first")
+    d = OUT / "blind_e1y"
+    key = json.loads((d / "key.json").read_text())
+    subs = dict(E1Y_ARMS)
+    done = []
+    for k in key:
+        if k["id"] == c["id"]:
+            panel(Image.open(c["image"]), Image.open(OUT / subs[k["arm"]] / f"{stem(c)}_recipe.png"),
+                  c["target"], c["instruction"]).save(d / f"{k['panel']}.png")
+            done.append(k["panel"])
+    print(f"rebuilt {sorted(done)} (ledger untouched; rate these blind)")
+
+
 def e1y_reading(er_y, wr_y, wr_s, b_clean, c_clean, colour_y, colour_s):
     """E1y rule (MODERN_BASE_EVAL "E1y", fixed before any map was drawn). Paired counts are Cy vs Cs on clean."""
     beats = lambda b, c: b - c >= 4 and sign_p(b, c) <= 0.05      # noqa: E731
@@ -1455,7 +1485,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     for f in ("vlm", "regions", "smoke", "freeze-settings", "generate", "panels", "score",
-              "self-test"):
+              "self-test", "repanel"):
         ap.add_argument(f"--{f}", action="store_true")
     ap.add_argument("--vlm-repo", default="Qwen/Qwen2.5-VL-7B-Instruct")
     ap.add_argument("--repo", default="black-forest-labs/FLUX.2-klein-4B")
@@ -1467,6 +1497,7 @@ def main():
     ap.add_argument("--offload", action="store_true")
     ap.add_argument("--repo-base", default="black-forest-labs/FLUX.2-klein-base-4B")
     ap.add_argument("--lora", default=None, help="LoRA dir for --followup map_lora")
+    ap.add_argument("--case", default=None, help="case id for --repanel (E1y)")
     ap.add_argument("--followup", choices=("greyref", "map", "map_base", "map_lora", "e1b", "wide",
                                                        "outline", "greymap", "e1m", "map_gated", "e1d", "map_lora_r", "e1r",
                                                        "e1y_stick", "e1y_constr", "e1y"),
@@ -1487,6 +1518,8 @@ def main():
         freeze_settings(a)
     elif a.generate:
         generate(a)
+    elif a.repanel:
+        repanel_e1y(a)
     elif a.panels:
         {"e1b": panels_e1b, "wide": panels_wide, "e1m": panels_e1m, "e1d": panels_e1d, "e1r": panels_e1r,
          "e1y": panels_e1y}.get(a.followup, panels_followup)(a) if a.followup else panels(a)
