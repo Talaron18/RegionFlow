@@ -5466,6 +5466,6 @@ The rater was a fresh worker that saw the full scene beside each crop. A second 
 **rambrandt2-book.** The rater named the right hand for both drawing styles, but the map is correct. Tulp faces the viewer, so the arm drawn from image-right is his own left, which matches the instruction. The rater misread it. The maps were left unchanged after the gate.
 
 **alps6-guitar R fix (2026-12-16, user-spotted, before generation).**
-- The boy's old right hand, resting on the red-haired girl's far shoulder, was outside R_y. The `old` layer stopped where the arm passes behind her neck. A second `old` chain now covers the re-emerging forearm and hand: `bench/e1y_specs.json`, points (1205,560)→(1262,640).
+- The boy's old right hand, resting on the red-haired girl's far shoulder, was outside R_y. The `old` layer stopped where the arm passes behind her neck. A second `old` chain now covers the re-emerging forearm and hand: `bench/e1y_specs.json`, points (1205,560)→(1262,640). Rebuilt with `--build --only 5`: R 0.104 → 0.112 of the image, window (355,346,1414,1119). `--check` OK.
 - R_y and its window are shared by Cs and Cy, so both arms change equally. The blue and red layers are unchanged, so the legibility result stands. The rated kits are kept as they were rated.
 - Claude then audited all 30 R_y outlines on the source images for other uncovered parts of a moving arm. None were clear. grad3-diploma is uncertain: a hand outside R at the linked arms on image-right may be the neighbour's.
