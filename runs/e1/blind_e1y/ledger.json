@@ -36,9 +36,9 @@
  },
  {
   "panel": "panel_0005",
-  "verdict": null,
-  "limb": null,
-  "notes": "PENDING: two of these three panels are byte-identical to the old-window out_e1y alps6 outputs (repaint region did not reach the shoulder hand); not rated until regenerated",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "full-size acoustic guitar played with two hands (strumming hand crosses from his right shoulder) while his right sleeve is still around the left friend's shoulder",
   "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar"
  },
  {
@@ -281,9 +281,9 @@
  },
  {
   "panel": "panel_0040",
-  "verdict": null,
-  "limb": null,
-  "notes": "PENDING: two of these three panels are byte-identical to the old-window out_e1y alps6 outputs (repaint region did not reach the shoulder hand); not rated until regenerated",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "ukulele-size guitar held at the lap with two hands while his right sleeve stays around the left friend's shoulder",
   "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar"
  },
  {
@@ -358,9 +358,9 @@
  },
  {
   "panel": "panel_0051",
-  "verdict": null,
-  "limb": null,
-  "notes": "PENDING: two of these three panels are byte-identical to the old-window out_e1y alps6 outputs (repaint region did not reach the shoulder hand); not rated until regenerated",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "small guitar played with two hands, neck to the right, while his right sleeve stays around the left friend's shoulder",
   "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar"
  },
  {
