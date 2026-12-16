@@ -120,11 +120,13 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       map tokens + `mapiso` mask (map reads only the map), trained and tested that way (EasyControl recipe).
       Blind sitting A / C / D on the 30 real cases. PASS = E1b's bar; SUPPORTED = D beats C on `clean` with
       within-R ≤ C + 3; paint guard (D's map colour ≥ A's) = KILL; else KILL. Rule in MODERN_BASE_EVAL "E1d".
-- [ ] **E1q** (pre-registered 2026-12-15; inference only; awaiting the user's redraw of 30 layer files to the
+- [ ] ~~**E1q**~~ (superseded 2026-12-16 by E1x → E1y; pre-registered 2026-12-15; inference only; awaiting the user's redraw of 30 layer files to the
       map standard, then code): maps redrawn to a written standard (arm silhouettes, real-size objects, `old` =
       whole moving arms) + a VLM check-and-redraw loop on the C LoRA (≤ 8 images/case; checker gated on 120
       judged outputs). Sitting C0 / Aq / Cq / Cv, 120 panels. PASS = Cv 24/7; SUPPORTED per factor (Cq vs C0,
       Cv vs Cq, ok, b−c ≥ 4); else KILL → route 3. MODERN_BASE_EVAL "E1q".
+- [x] **E1x** (2026-12-16; failure causes of the 91 non-clean outputs; Claude first pass, user review pending): map-side 70/91 (77%) — M1 30, F 25, M2 15; model-side 21 (P 16, K 3, I 2). Base fails by paint, trained arms by tracing. Reading: E1y before training; F 27% ≥ 25% supports coarser-map training. MODERN_BASE_EVAL "E1x".
+- [ ] **E1y** (next; pre-register first): Claude draws the 30 construction maps in code (real-width tapered arms, hands, real object silhouettes, `old` = whole moving arm); zero-shot C and A, compared with the stick maps.
 - [ ] **Route 3** (written 2026-12-15 in NEXT_STAGE; frozen only after E1q is read): real photo targets, sources
       built in reverse (object removed, arm put at rest by an editor); maps from segmentation + degradation;
       data gate 40/50 before training; C's recipe on 3,000 pairs; video frame pairs as the fallback source.

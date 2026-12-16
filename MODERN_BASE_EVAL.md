@@ -5160,3 +5160,55 @@ Where the signal sits (post hoc; read from the jsonl on CPU, not part of the rul
 - Map-side ≥ 50% of failures → E1y (Claude-drawn construction maps) runs before any new training.
 - Model-side ≥ 50% → E1y is still run as a cheap check, and draft-reading training / route 3 is prioritised.
 - F alone ≥ 25% → the "trained to trace" diagnosis is supported, and step 3 of the draft-level plan (training on coarser-than-target maps) gets priority.
+
+### E1x — result (Claude's first pass, 2026-12-16; waiting for the user's review)
+
+All 91 non-clean outputs were classified on the hidden-arm sheets. The arms were unmasked only after the last line was written. Ledger: `runs/e1/e1x_causes.json`, one row per output with case, arm, reviewed verdict, primary and secondary cause, and a note.
+
+**Primary cause, all 91**
+
+| cause | n |
+|---|---|
+| M1 map wrong | 30 |
+| F followed too literally | 25 |
+| M2 map unclear | 15 |
+| P map paint | 16 |
+| K model can't draw it | 3 |
+| I map ignored | 2 |
+| G region | 0 |
+
+- **Map-side (M1+M2+F): 70/91 = 77%.**
+- Model-side (I+K+P): 21/91 = 23%.
+- F as the primary cause: 25/91 = 27%. F as primary or secondary: 58/91.
+
+**By verdict (primary)**
+- degraded 49: F 25, M1 12, P 5, M2 4, K 3
+- anatomy 17: M1 11, M2 6. Nearly every case is an `old` layer that covers only the hands, so the original arm stays and a third arm appears; the rest are arm strokes that do not reach a shoulder.
+- no_object 9: M1 7, P 1, I 1. A cup, mug or trophy drawn as a rectangle comes out as a blank card.
+- residue 10: P 10
+- wrong_owner 6: M2 5, I 1. A floating hand, or an arm stub with no body.
+
+**By arm (map-side / model-side)**
+
+| arm | map-side | model-side | of which P |
+|---|---|---|---|
+| A (base) | 4 | 12 | 9 |
+| C | 23 | 2 | 2 |
+| D | 25 | 2 | 2 |
+| E | 18 | 5 | 3 |
+
+The base model fails mostly by pasting map colours. The trained arms almost never do; they fail by drawing what the map says. That is the "trained to trace" pattern.
+
+**Recurring map faults** (from the notes):
+1. `old` covers only the hand: guitar, grad3, yama1, icecream.
+2. Objects drawn as plain rectangles, ellipses or a disc on a stick, so the output is that shape: a mug as a card, a trophy as a board, a ball as an egg, a branch as a lollipop, a book as a box, a flag as a flat panel.
+3. The arm is a thin stroke, or only a dot for the hand, with no shoulder.
+4. Overlapping arm and object strokes whose meaning cannot be read: mic, lantern, davinci candle.
+
+**Reading (pre-registered rule):**
+- Map-side 77% ≥ 50% → **E1y (Claude-drawn construction maps) runs before any new training.**
+- F 27% ≥ 25% → the trained-to-trace diagnosis is supported. Step 3 of the draft-level plan (training on coarser-than-target maps) gets priority after E1y.
+
+**Caveats:**
+- One rater. The line between M1 (the shape is wrong for the object) and F (the shape is fine but copied literally) is soft, so their split is less certain than the map/model split.
+- K is probably undercounted, because a map fault was always preferred when one was visible.
