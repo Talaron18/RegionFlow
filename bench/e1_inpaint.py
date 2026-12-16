@@ -496,6 +496,8 @@ def generate(args):
         return generate_wide(args, s, regions, prompts, cases)
     if fu in ("outline", "greymap"):
         return generate_e1m(args, s, regions, prompts, cases, fu)
+    if fu in E1Y_FOLLOWUPS:
+        return generate_e1y(args, s, prompts, cases, fu)
     if fu in ("map_base", "map_lora", "map_gated", "map_lora_r"):   # E1b B / C, E1d D, E1r E: base settings
         s = dict(s, repo=args.repo_base, steps=E1B_STEPS, guidance=E1B_GUIDANCE,
                  lora=args.lora if fu in ("map_lora", "map_gated", "map_lora_r") else None)
@@ -552,6 +554,117 @@ def generate(args):
                                   "script_sha": me}) + "\n")
             log.flush()
             print(f"  {stem(c)} {a}: done")
+
+
+E1Y_FOLLOWUPS = ("e1y_stick", "e1y_constr")
+E1Y_ARMS = (("C0", "out_map_lora"), ("Cs", "out_e1y_stick"), ("Cy", "out_e1y_constr"))
+
+
+def e1y_inputs(c, fu, src):
+    """(R_y, window, layers) for E1y arm Cs (the user's stick new/obj) or Cy (Claude's construction new/obj).
+    Both share R_y and its window (bench/e1y_maps.py --build); outside R_y the output equals the source."""
+    from e1y_maps import construction_layers, region_y  # noqa: PLC0415
+    reg = json.loads((OUT / "regions_y.json").read_text())[c["id"]]
+    R = region_y(c)
+    win = tuple(reg["window"])
+    x0, y0, x1, y1 = win
+    if (R & ~box_mask(win, R.shape)).any():
+        raise SystemExit(f"{c['id']}: R_y reaches outside its window {win}")
+    if fu == "e1y_stick":
+        L = load_inputs(c)[1]
+        z = np.zeros(R.shape, bool)
+        lay = {"obj": L.get("obj", z), "new": L.get("new", z)}
+    else:
+        lay = construction_layers(c)
+    return R, win, lay
+
+
+def generate_e1y(args, s, prompts, cases, fu):
+    """E1y arms Cs / Cy: base-4B + the E1b LoRA (a plain map LoRA, not gated, not E1r), E1b's settings, the
+    shared R_y, MAP_SUFFIX unchanged (MODERN_BASE_EVAL "E1y")."""
+    from PIL import Image  # noqa: PLC0415
+    import render_adapter as ra  # noqa: PLC0415
+    from map_lora import is_gated  # noqa: PLC0415
+    if not args.lora:
+        raise SystemExit(f"--followup {fu} needs --lora <E1b LoRA dir>")
+    if is_gated(args.lora) or ra.is_e1r(args.lora):
+        raise SystemExit(f"{args.lora} is a gated or E1r LoRA: E1y uses the E1b map LoRA (arm C)")
+    ra.refuse_adapter(args.lora, f"--followup {fu}")
+    s = dict(s, repo=args.repo_base, steps=E1B_STEPS, guidance=E1B_GUIDANCE, lora=args.lora)
+    pipe = load_pipe(s["repo"], args.offload)
+    pipe.load_lora_weights(s["lora"])
+    out = OUT / f"out_{fu}"
+    out.mkdir(parents=True, exist_ok=True)
+    log = (OUT / f"generate_{fu}.jsonl").open("a")
+    me = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
+    for c in cases:
+        p = out / f"{stem(c)}_recipe.png"
+        if p.exists():
+            continue
+        src = np.asarray(Image.open(c["image"]).convert("RGB"))
+        R, win, lay = e1y_inputs(c, fu, src)
+        ref_map = layout_map(src, R, lay)
+        Image.fromarray(ref_map).save(out / f"{stem(c)}_map.png")
+        img = inpaint(pipe, src, R, win, prompt_for(prompts, c["id"], "recipe") + MAP_SUFFIX, s["steps"],
+                      s["guidance"], ref_map=ref_map)
+        Image.fromarray(img).save(p)
+        log.write(json.dumps({"id": c["id"], "arm": "recipe", "followup": fu, "settings": s, "window": win,
+                              "script_sha": me}) + "\n")
+        log.flush()
+        print(f"  {stem(c)} {fu}: done")
+
+
+def panels_e1y(args):
+    """E1y sitting: C0 (E1b LoRA, stick map, original R; re-judged), Cs (stick map, R_y), Cy (construction map,
+    R_y): 90 panels."""
+    panels_three(E1Y_ARMS, SHUFFLE_SEED + 8, "blind_e1y",
+                 extra=f"`degraded` includes {E1R_DEGRADED} (the E1d review's standard); ")
+
+
+def e1y_reading(er_y, wr_y, wr_s, b_clean, c_clean, colour_y, colour_s):
+    """E1y rule (MODERN_BASE_EVAL "E1y", fixed before any map was drawn). Paired counts are Cy vs Cs on clean."""
+    beats = lambda b, c: b - c >= 4 and sign_p(b, c) <= 0.05      # noqa: E731
+    if er_y >= PASS_EDIT_RIGHT and wr_y <= PASS_WITHIN_R:
+        return "PASS: Cy meets E1b's bar -> construction-level maps become the drafting standard; the image side reopens"
+    if colour_y > colour_s:
+        return f"KILL (paint guard): Cy shows map colour in {colour_y}/30, more than Cs's {colour_s}"
+    if beats(b_clean, c_clean) and wr_y <= wr_s + E1D_WITHIN_MARGIN:
+        return "SUPPORTED: better-shaped maps help C at zero shot; adopt the standard, then step 3 (draft-reading training)"
+    return "KILL: map shape alone does not fix C at zero shot -> step 3 (draft-reading training), then route 3"
+
+
+def score_e1y(args):
+    """Cy vs Cs is primary; C0 is reported (old/region fix: Cs vs C0 on within-R / anatomy)."""
+    d = OUT / "blind_e1y"
+    led = {e["panel"]: e for e in json.loads((d / "ledger.json").read_text())}
+    key = json.loads((d / "key.json").read_text())
+    if any(led[k["panel"]]["verdict"] not in VERDICTS or led[k["panel"]]["limb"] not in LIMBS for k in key):
+        raise SystemExit("some panels lack a valid verdict / limb")
+    res = {a: {} for a, _ in E1Y_ARMS}
+    for k in key:
+        e = led[k["panel"]]
+        o = g_outcome(e["verdict"], e["limb"])
+        res[k["arm"]][k["id"]] = dict(o, verdict=e["verdict"], clean=e1d_clean(e["verdict"], e["limb"]),
+                                      copied="map colour" in e.get("notes", "").lower())
+    ids = [c["id"] for c in load_cases()]
+    tot = {a: {f: sum(res[a][i][f] for i in ids) for f in ("ok", "within_r_fail", "clean", "copied")}
+           for a, _ in E1Y_ARMS}
+    for a, _ in E1Y_ARMS:
+        t = tot[a]
+        print(f"arm {a}: edit-right {t['ok']}/30, within-R fail {t['within_r_fail']}/30, clean {t['clean']}/30, "
+              f"map colour {t['copied']}/30, {dict(Counter(res[a][i]['verdict'] for i in ids))}")
+    Y, S, C0 = res["Cy"], res["Cs"], res["C0"]
+    b = sum(Y[i]["clean"] and not S[i]["clean"] for i in ids)
+    c = sum(S[i]["clean"] and not Y[i]["clean"] for i in ids)
+    print(f"Cy vs Cs on clean: b={b}, c={c}, one-sided sign p={sign_p(b, c):.3f} (primary)")
+    for v in ("degraded", "no_object", "anatomy"):
+        print(f"  {v}: C0 {sum(C0[i]['verdict'] == v for i in ids)}, Cs {sum(S[i]['verdict'] == v for i in ids)}, "
+              f"Cy {sum(Y[i]['verdict'] == v for i in ids)}")
+    bs = sum(not S[i]["within_r_fail"] and C0[i]["within_r_fail"] for i in ids)
+    cs = sum(S[i]["within_r_fail"] and not C0[i]["within_r_fail"] for i in ids)
+    print(f"Cs vs C0 on within-R (reported; R differs): b={bs}, c={cs}, one-sided sign p={sign_p(bs, cs):.3f}")
+    print("reading:", e1y_reading(tot["Cy"]["ok"], tot["Cy"]["within_r_fail"], tot["Cs"]["within_r_fail"], b, c,
+                                  tot["Cy"]["copied"], tot["Cs"]["copied"]))
 
 
 def wide_masks(R_recipe: np.ndarray, R_inst: np.ndarray):
@@ -1355,7 +1468,8 @@ def main():
     ap.add_argument("--repo-base", default="black-forest-labs/FLUX.2-klein-base-4B")
     ap.add_argument("--lora", default=None, help="LoRA dir for --followup map_lora")
     ap.add_argument("--followup", choices=("greyref", "map", "map_base", "map_lora", "e1b", "wide",
-                                                       "outline", "greymap", "e1m", "map_gated", "e1d", "map_lora_r", "e1r"),
+                                                       "outline", "greymap", "e1m", "map_gated", "e1d", "map_lora_r", "e1r",
+                                                       "e1y_stick", "e1y_constr", "e1y"),
                     help="E1g greyref / E1b-zero map / E1b arms map_base (B), map_lora (C) / e1b "
                          "sitting / E1m arms outline (O), greymap (G) / e1m sitting")
     a = ap.parse_args()
@@ -1374,9 +1488,11 @@ def main():
     elif a.generate:
         generate(a)
     elif a.panels:
-        {"e1b": panels_e1b, "wide": panels_wide, "e1m": panels_e1m, "e1d": panels_e1d, "e1r": panels_e1r}.get(a.followup, panels_followup)(a) if a.followup else panels(a)
+        {"e1b": panels_e1b, "wide": panels_wide, "e1m": panels_e1m, "e1d": panels_e1d, "e1r": panels_e1r,
+         "e1y": panels_e1y}.get(a.followup, panels_followup)(a) if a.followup else panels(a)
     elif a.score:
-        {"e1b": score_e1b, "wide": score_wide, "e1m": score_e1m, "e1d": score_e1d, "e1r": score_e1r}.get(a.followup, score_followup)(a) if a.followup else score(a)
+        {"e1b": score_e1b, "wide": score_wide, "e1m": score_e1m, "e1d": score_e1d, "e1r": score_e1r,
+         "e1y": score_e1y}.get(a.followup, score_followup)(a) if a.followup else score(a)
     else:
         ap.print_help()
 

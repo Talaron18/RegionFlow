@@ -5304,3 +5304,17 @@ The reviewed classification is primary:
     python bench/e1_inpaint.py --generate --followup e1y_constr --lora /data/lora/e1b
     python bench/e1_inpaint.py --panels --followup e1y      # runs/e1/blind_e1y, 90 panels
     python bench/e1_inpaint.py --score --followup e1y
+
+### E1y — maps drawn (amendment, 2026-12-16, before any generation)
+
+- The specs are in `bench/e1y_specs.json`: 30 cases, each with an old-arm chain, a posed arm with a hand, and an object kind, position, size and angle. The drawing code is `bench/e1y_maps.py`.
+- To rebuild: `python bench/e1y_maps.py --build`. This writes `runs/e1/layers_y/`, `runs/e1/regions_y/` and `runs/e1/regions_y.json`. Then `--check` asserts the following:
+  - Cs and Cy share R_y and the window.
+  - The shapes lie inside R_y.
+  - The palette is exact.
+  - The maps equal the source outside R.
+- The legibility kit is in `runs/e1/e1y_legibility/`: 60 shuffled crops (seed 20261217).
+  - The user fills `answers.json` (who / which hand / what object). They do not open `key.json`.
+  - Claude then writes `marks.json` (ok per map), and `python bench/e1y_maps.py --score-legibility` applies the gate.
+- The side-by-side previews (source | stick | construction) are not committed until the rating is done, because seeing the pairs would bias the stick ratings.
+- No rule, threshold or condition changed from the pre-registration above.

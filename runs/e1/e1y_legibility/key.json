@@ -1,0 +1,362 @@
+[
+ {
+  "map": "map_00",
+  "id": "T-army-flag",
+  "kind": "constr",
+  "instruction": "Make the soldier marching in front in the center hold a small American flag in his right hand"
+ },
+ {
+  "map": "map_01",
+  "id": "T-yama4-flag",
+  "kind": "stick",
+  "instruction": "Make the girl in the yellow jacket on the right hold a small flag in her raised hand"
+ },
+ {
+  "map": "map_02",
+  "id": "T-apls1-umbrella",
+  "kind": "stick",
+  "instruction": "Make the woman with curly hair in the black vest and red sleeves on the far right hold a red umbrella"
+ },
+ {
+  "map": "map_03",
+  "id": "T-yama3-icecream",
+  "kind": "stick",
+  "instruction": "Make the girl crouching in front with the camera hold an ice cream cone in her left hand"
+ },
+ {
+  "map": "map_04",
+  "id": "T-hsm1-balloon",
+  "kind": "stick",
+  "instruction": "Make the girl in the green top in the middle hold a red balloon in her raised hand"
+ },
+ {
+  "map": "map_05",
+  "id": "T-spb3-football",
+  "kind": "stick",
+  "instruction": "Make the player wearing number 81 on the left hold a football"
+ },
+ {
+  "map": "map_06",
+  "id": "T-monet1-bouquet",
+  "kind": "constr",
+  "instruction": "Make the bearded man in the black jacket hold a bouquet of flowers"
+ },
+ {
+  "map": "map_07",
+  "id": "T-rambrandt2-book",
+  "kind": "constr",
+  "instruction": "Make the man in the wide black hat on the right hold a book in his raised left hand"
+ },
+ {
+  "map": "map_08",
+  "id": "T-alps6-guitar",
+  "kind": "stick",
+  "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar"
+ },
+ {
+  "map": "map_09",
+  "id": "T-tsurugidake-flag",
+  "kind": "constr",
+  "instruction": "Make the man in the bright green jacket on the right hold a red flag"
+ },
+ {
+  "map": "map_10",
+  "id": "T-botticelli-basket",
+  "kind": "stick",
+  "instruction": "Make the woman in the flowered white dress on the right hold a basket of fruit"
+ },
+ {
+  "map": "map_11",
+  "id": "T-grad1-diploma",
+  "kind": "constr",
+  "instruction": "Make the girl in the front center, with her face turned up and one arm raised, hold a rolled diploma in her raised hand"
+ },
+ {
+  "map": "map_12",
+  "id": "T-kon1-tea",
+  "kind": "constr",
+  "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea"
+ },
+ {
+  "map": "map_13",
+  "id": "T-alps5-mug",
+  "kind": "stick",
+  "instruction": "Make the girl in the pink hoodie on the right hold a steaming mug in her hands"
+ },
+ {
+  "map": "map_14",
+  "id": "T-rambrandt2-book",
+  "kind": "stick",
+  "instruction": "Make the man in the wide black hat on the right hold a book in his raised left hand"
+ },
+ {
+  "map": "map_15",
+  "id": "T-alps6-guitar",
+  "kind": "constr",
+  "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar"
+ },
+ {
+  "map": "map_16",
+  "id": "T-davinci1-candle",
+  "kind": "stick",
+  "instruction": "Make the kneeling man in the white robe on the right, who is offering a cup, hold a lit candle in his other hand"
+ },
+ {
+  "map": "map_17",
+  "id": "T-spb1-helmet",
+  "kind": "constr",
+  "instruction": "Make the player with number 42 on the right hold a helmet in his left hand"
+ },
+ {
+  "map": "map_18",
+  "id": "T-kon2-branch",
+  "kind": "constr",
+  "instruction": "Make the girl with short brown hair in the center hold a cherry blossom branch in her right hand"
+ },
+ {
+  "map": "map_19",
+  "id": "T-yama5-camera",
+  "kind": "stick",
+  "instruction": "Make the girl in the orange jacket and pink striped shirt hold a camera in her raised hand"
+ },
+ {
+  "map": "map_20",
+  "id": "T-nasdaq-mic",
+  "kind": "constr",
+  "instruction": "Make the tall man on the far right hold a microphone"
+ },
+ {
+  "map": "map_21",
+  "id": "T-byern-trophy",
+  "kind": "stick",
+  "instruction": "Make the player with number 9 in the center of the front row hold a trophy"
+ },
+ {
+  "map": "map_22",
+  "id": "T-nasdaq-mic",
+  "kind": "stick",
+  "instruction": "Make the tall man on the far right hold a microphone"
+ },
+ {
+  "map": "map_23",
+  "id": "T-tsurugi-umbrella",
+  "kind": "constr",
+  "instruction": "Make the man in the bright blue jacket standing at the back hold an open red umbrella over his head"
+ },
+ {
+  "map": "map_24",
+  "id": "T-yama1-umbrella",
+  "kind": "stick",
+  "instruction": "Make the girl with short grey hair on the far left hold an umbrella"
+ },
+ {
+  "map": "map_25",
+  "id": "T-yama3-icecream",
+  "kind": "constr",
+  "instruction": "Make the girl crouching in front with the camera hold an ice cream cone in her left hand"
+ },
+ {
+  "map": "map_26",
+  "id": "T-nemzeti-flag",
+  "kind": "constr",
+  "instruction": "Make the officer in the white uniform on the far left hold a red flag"
+ },
+ {
+  "map": "map_27",
+  "id": "T-davinci1-candle",
+  "kind": "constr",
+  "instruction": "Make the kneeling man in the white robe on the right, who is offering a cup, hold a lit candle in his other hand"
+ },
+ {
+  "map": "map_28",
+  "id": "T-rambrandt1-lantern",
+  "kind": "constr",
+  "instruction": "Make the captain in black with the red sash in the center hold a lantern in his raised left hand"
+ },
+ {
+  "map": "map_29",
+  "id": "T-nemzeti-flag",
+  "kind": "stick",
+  "instruction": "Make the officer in the white uniform on the far left hold a red flag"
+ },
+ {
+  "map": "map_30",
+  "id": "T-yama5-camera",
+  "kind": "constr",
+  "instruction": "Make the girl in the orange jacket and pink striped shirt hold a camera in her raised hand"
+ },
+ {
+  "map": "map_31",
+  "id": "T-monet2-balloon",
+  "kind": "stick",
+  "instruction": "Make the small child in the straw hat hold a red balloon"
+ },
+ {
+  "map": "map_32",
+  "id": "T-army-flag",
+  "kind": "stick",
+  "instruction": "Make the soldier marching in front in the center hold a small American flag in his right hand"
+ },
+ {
+  "map": "map_33",
+  "id": "T-yama1-umbrella",
+  "kind": "constr",
+  "instruction": "Make the girl with short grey hair on the far left hold an umbrella"
+ },
+ {
+  "map": "map_34",
+  "id": "T-byern1-ball",
+  "kind": "stick",
+  "instruction": "Make the player with number 9 on the right hold a football under his arm"
+ },
+ {
+  "map": "map_35",
+  "id": "T-tsurugi-umbrella",
+  "kind": "stick",
+  "instruction": "Make the man in the bright blue jacket standing at the back hold an open red umbrella over his head"
+ },
+ {
+  "map": "map_36",
+  "id": "T-spb1-helmet",
+  "kind": "stick",
+  "instruction": "Make the player with number 42 on the right hold a helmet in his left hand"
+ },
+ {
+  "map": "map_37",
+  "id": "T-rambrandt1-lantern",
+  "kind": "stick",
+  "instruction": "Make the captain in black with the red sash in the center hold a lantern in his raised left hand"
+ },
+ {
+  "map": "map_38",
+  "id": "T-alps5-mug",
+  "kind": "constr",
+  "instruction": "Make the girl in the pink hoodie on the right hold a steaming mug in her hands"
+ },
+ {
+  "map": "map_39",
+  "id": "T-byern-trophy",
+  "kind": "constr",
+  "instruction": "Make the player with number 9 in the center of the front row hold a trophy"
+ },
+ {
+  "map": "map_40",
+  "id": "T-yama4-flag",
+  "kind": "constr",
+  "instruction": "Make the girl in the yellow jacket on the right hold a small flag in her raised hand"
+ },
+ {
+  "map": "map_41",
+  "id": "T-byern1-ball",
+  "kind": "constr",
+  "instruction": "Make the player with number 9 on the right hold a football under his arm"
+ },
+ {
+  "map": "map_42",
+  "id": "T-kon1-tea",
+  "kind": "stick",
+  "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea"
+ },
+ {
+  "map": "map_43",
+  "id": "T-tsurugidake-flag",
+  "kind": "stick",
+  "instruction": "Make the man in the bright green jacket on the right hold a red flag"
+ },
+ {
+  "map": "map_44",
+  "id": "T-monet2-balloon",
+  "kind": "constr",
+  "instruction": "Make the small child in the straw hat hold a red balloon"
+ },
+ {
+  "map": "map_45",
+  "id": "T-spb3-football",
+  "kind": "constr",
+  "instruction": "Make the player wearing number 81 on the left hold a football"
+ },
+ {
+  "map": "map_46",
+  "id": "T-hsm1-balloon",
+  "kind": "constr",
+  "instruction": "Make the girl in the green top in the middle hold a red balloon in her raised hand"
+ },
+ {
+  "map": "map_47",
+  "id": "T-alps4-flag",
+  "kind": "stick",
+  "instruction": "Make the man in the black patterned T-shirt on the far right hold a red flag"
+ },
+ {
+  "map": "map_48",
+  "id": "T-monet1-bouquet",
+  "kind": "stick",
+  "instruction": "Make the bearded man in the black jacket hold a bouquet of flowers"
+ },
+ {
+  "map": "map_49",
+  "id": "T-grad3-diploma",
+  "kind": "stick",
+  "instruction": "Make the man in the front row wearing a purple stole hold a rolled diploma above his head"
+ },
+ {
+  "map": "map_50",
+  "id": "T-alps3-wine",
+  "kind": "stick",
+  "instruction": "Make the woman in the grey USC T-shirt at the front right hold a glass of red wine"
+ },
+ {
+  "map": "map_51",
+  "id": "T-botticelli-basket",
+  "kind": "constr",
+  "instruction": "Make the woman in the flowered white dress on the right hold a basket of fruit"
+ },
+ {
+  "map": "map_52",
+  "id": "T-apls1-umbrella",
+  "kind": "constr",
+  "instruction": "Make the woman with curly hair in the black vest and red sleeves on the far right hold a red umbrella"
+ },
+ {
+  "map": "map_53",
+  "id": "T-hsm2-bouquet",
+  "kind": "stick",
+  "instruction": "Make the girl in the brown shirt hold a bouquet of flowers"
+ },
+ {
+  "map": "map_54",
+  "id": "T-grad1-diploma",
+  "kind": "stick",
+  "instruction": "Make the girl in the front center, with her face turned up and one arm raised, hold a rolled diploma in her raised hand"
+ },
+ {
+  "map": "map_55",
+  "id": "T-alps3-wine",
+  "kind": "constr",
+  "instruction": "Make the woman in the grey USC T-shirt at the front right hold a glass of red wine"
+ },
+ {
+  "map": "map_56",
+  "id": "T-hsm2-bouquet",
+  "kind": "constr",
+  "instruction": "Make the girl in the brown shirt hold a bouquet of flowers"
+ },
+ {
+  "map": "map_57",
+  "id": "T-grad3-diploma",
+  "kind": "constr",
+  "instruction": "Make the man in the front row wearing a purple stole hold a rolled diploma above his head"
+ },
+ {
+  "map": "map_58",
+  "id": "T-kon2-branch",
+  "kind": "stick",
+  "instruction": "Make the girl with short brown hair in the center hold a cherry blossom branch in her right hand"
+ },
+ {
+  "map": "map_59",
+  "id": "T-alps4-flag",
+  "kind": "constr",
+  "instruction": "Make the man in the black patterned T-shirt on the far right hold a red flag"
+ }
+]
