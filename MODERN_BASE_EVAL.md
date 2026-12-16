@@ -5371,3 +5371,35 @@ The rater is now a fresh worker subagent:
 **Caveat.** The rater is the same model family as the drawer, and it is not a human. A pass shows that the maps are legible to a fresh model reader, which is the reader that matters for a VLM-drafted pipeline.
 
 Marking rule and gate unchanged.
+
+### E1y — legibility result (2026-12-16): gate FAIL as registered
+
+The rater was a fresh blind worker. Its answers are in `runs/e1/e1y_legibility/answers_worker.json` and the marks in `marks.json`.
+
+| part right | construction | stick |
+|---|---|---|
+| who | 25/30 | 25/30 |
+| hand | 12/30 | 12/30 |
+| object | **29/30** | **16/30** |
+| all three (gate) | **10/30** | **5/30** |
+
+**Gate:** construction must reach ≥ 24 and Cy − Cs must be ≥ 6. Construction scored 10 and the margin is 5, so the gate **FAILS**.
+
+**Object, split by which map of a pair came first.**
+- Construction seen first: 11/12 right. Stick seen first: 10/18.
+- Construction seen second: 18/18. Stick seen second: 6/12.
+
+So the object advantage does not come from memory.
+
+**Reading.** The failure comes from *hand*. The worker answered "?" on 34 of the 60 maps, and the two styles scored the same, 12 vs 12. A tight crop of a person seen from behind, or only partly visible, often cannot show which of the person's own hands is holding the object. This looks like a flaw in how legibility was measured, not evidence about the drawings. *Who* is the same for both styles because it is a property of the case.
+
+The one place where the drawings do differ is *object*, by +13, and that is what E1y was built to test.
+
+One real drawing error turned up: on army-flag the arm is drawn on the soldier's own left, but the instruction says right hand. This is an M1 (map wrong), and it is fixed in any redraw.
+
+**Marking caveats.**
+- Marking was **not blind** to the drawing style, as had been pre-registered. Claude marked from a list sorted by case, and the stick-map wrong answers are recognisable.
+- Where the instruction names no hand, a named hand was accepted without checking it against the drawn side.
+- *Who* was marked by one standard: an appearance that contradicts the instruction is wrong, while position is read relative to the crop.
+
+**Decision for the user (not yet taken).** Either follow the registered rule (redraw the failing construction maps once, then re-rate), or amend the hand criterion. A redraw cannot fix a hand answer limited by the crop. Any re-rating uses a new worker, because a274a01a has now seen all 60 maps.

@@ -127,7 +127,7 @@
  },
  {
   "map": "map_18",
-  "who": true,
+  "who": false,
   "hand": false,
   "object": true,
   "ok": false
@@ -169,10 +169,10 @@
  },
  {
   "map": "map_24",
-  "who": true,
+  "who": false,
   "hand": true,
   "object": true,
-  "ok": true
+  "ok": false
  },
  {
   "map": "map_25",
@@ -218,7 +218,7 @@
  },
  {
   "map": "map_31",
-  "who": true,
+  "who": false,
   "hand": false,
   "object": true,
   "ok": false
@@ -226,16 +226,16 @@
  {
   "map": "map_32",
   "who": true,
-  "hand": true,
+  "hand": false,
   "object": false,
   "ok": false
  },
  {
   "map": "map_33",
-  "who": true,
+  "who": false,
   "hand": true,
   "object": true,
-  "ok": true
+  "ok": false
  },
  {
   "map": "map_34",
@@ -309,7 +309,7 @@
  },
  {
   "map": "map_44",
-  "who": true,
+  "who": false,
   "hand": false,
   "object": true,
   "ok": false
@@ -407,7 +407,7 @@
  },
  {
   "map": "map_58",
-  "who": true,
+  "who": false,
   "hand": false,
   "object": false,
   "ok": false
