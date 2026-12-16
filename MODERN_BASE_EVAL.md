@@ -3576,6 +3576,8 @@ the scored result; `ledger.json` is unchanged. With them, and with the two sitti
   not used as evidence.
 - The plan side (Sonnet + builder) is not the bottleneck on renders.
 
+**Review files.** These are the blind sheets as classified, in `runs/e1/e1x/sheets/`; the arm is hidden. `runs/e1/e1x/review.jsonl` holds case, label, cause and note, and has no arm. Edit `primary`/`secondary` there. `runs/e1/e1x/key.json` is the label→arm key; don't open it until the review is done.
+
 **Caveats:**
 - In-domain: the LoRA was trained on renders from the same generator and assets. This does not
   reopen the photo KILL.
@@ -5207,7 +5209,7 @@ The base model fails mostly by pasting map colours. The trained arms almost neve
 
 **Reading (pre-registered rule):**
 - Map-side 77% ≥ 50% → **E1y (Claude-drawn construction maps) runs before any new training.**
-- F 27% ≥ 25% → the trained-to-trace diagnosis is supported. Step 3 of the draft-level plan (training on coarser-than-target maps) gets priority after E1y.
+- F 27% (25/91) ≥ 25% → the trained-to-trace diagnosis is supported, **provisionally**. Moving 3 rows from F to M1 would put it under the line. The 58/91 "primary or secondary" count is descriptive only, not the pre-registered statistic. Step 3 of the draft-level plan (training on coarser-than-target maps) gets priority after E1y.
 
 **Caveats:**
 - One rater. The line between M1 (the shape is wrong for the object) and F (the shape is fine but copied literally) is soft, so their split is less certain than the map/model split.
