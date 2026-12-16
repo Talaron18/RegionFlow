@@ -5214,3 +5214,23 @@ The base model fails mostly by pasting map colours. The trained arms almost neve
 **Caveats:**
 - One rater. The line between M1 (the shape is wrong for the object) and F (the shape is fine but copied literally) is soft, so their split is less certain than the map/model split.
 - K is probably undercounted, because a map fault was always preferred when one was visible.
+
+### E1x — reviewed (user, 2026-12-16): readings confirmed
+
+The user changed one cause. tsurugi-umbrella c went from K to F, with K as secondary: "the arm follows the thickness, length and shape of the map". Five notes were also edited, with no change of cause:
+- alps4-flag a and b: "huge arm".
+- alps4-flag c: "perfect arm".
+- hsm2-bouquet a: "fingers slightly long; others fine".
+- hsm2-bouquet c: "generally fine".
+
+The reviewed classification is primary:
+- M1 30, F 26, M2 15, P 16, K 2, I 2.
+- **Map-side 71/91 = 78%. Model-side 20/91.**
+- F = 26/91 = 29%.
+- By arm, map-side vs model-side: A 4 vs 12, C 23 vs 2, D 25 vs 2, E 19 vs 4.
+
+**Readings (pre-registered):**
+- E1y runs before any training.
+- The trained-to-trace diagnosis is supported, so coarser-map training gets priority after E1y.
+- The F reading still holds if both hsm2-bouquet outputs the user calls near-fine are dropped: 24/89 = 27%.
+- The ledger `runs/e1/e1x_causes.json` now carries the reviewed causes. `first_primary` keeps Claude's first pass.
