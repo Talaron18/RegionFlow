@@ -1,11 +1,11 @@
 {"case": "T-tsurugi-umbrella", "label": "a", "primary": "F", "secondary": null, "note": "canopy is the map's flat half-dome, untextured"}
 {"case": "T-tsurugi-umbrella", "label": "b", "primary": "F", "secondary": null, "note": "canopy copies the flat map dome shape, dark flat fill"}
-{"case": "T-tsurugi-umbrella", "label": "c", "primary": "K", "secondary": null, "note": "textured umbrella with ribs; minor mis-shape, map read correctly"}
+{"case": "T-tsurugi-umbrella", "label": "c", "primary": "F", "secondary": "K", "note": "textured umbrella with ribs; minor mis-shape, map read correctly; arm follow the thickness, length and shape of the map, making the arm to look bit awkward as well"}
 {"case": "T-alps3-wine", "label": "a", "primary": "P", "secondary": "M1", "note": "clip-art glass and cartoon fist on a flat blue patch filling the grey area"}
 {"case": "T-alps3-wine", "label": "b", "primary": "M1", "secondary": "F", "note": "map draws the glass as a plain rectangle; output is that rectangle as a blue card"}
-{"case": "T-alps4-flag", "label": "a", "primary": "F", "secondary": "M2", "note": "flag is the map's flat rectangle, pale flat fill; arm thin like the stick"}
-{"case": "T-alps4-flag", "label": "b", "primary": "F", "secondary": "M2", "note": "flag cloth exactly the rectangle, little drape; thin arm"}
-{"case": "T-alps4-flag", "label": "c", "primary": "F", "secondary": "M2", "note": "flat red rectangle copied from map; stick-thin arm"}
+{"case": "T-alps4-flag", "label": "a", "primary": "F", "secondary": "M2", "note": "flag is the map's flat rectangle, pale flat fill; huge arm"}
+{"case": "T-alps4-flag", "label": "b", "primary": "F", "secondary": "M2", "note": "flag cloth exactly the rectangle, little drape; huge"}
+{"case": "T-alps4-flag", "label": "c", "primary": "F", "secondary": "M2", "note": "flat red rectangle copied from map; perfect arm"}
 {"case": "T-alps5-mug", "label": "a", "primary": "M1", "secondary": "F", "note": "mug drawn as tall handle-less rectangle; output is a flat white card in that shape"}
 {"case": "T-alps5-mug", "label": "b", "primary": "M1", "secondary": "F", "note": "same: white card filling the rectangle, hand wraps it"}
 {"case": "T-alps5-mug", "label": "c", "primary": "M1", "secondary": "F", "note": "real mug but giant, sized to the oversized rectangle"}
@@ -34,9 +34,9 @@
 {"case": "T-hsm1-balloon", "label": "a", "primary": "M1", "secondary": null, "note": "map: hand blob on the balloon body, no string; output grips the balloon skin"}
 {"case": "T-hsm1-balloon", "label": "b", "primary": "M1", "secondary": null, "note": "hand grips the balloon body, stray string bits"}
 {"case": "T-hsm1-balloon", "label": "c", "primary": "M1", "secondary": null, "note": "hand grips the balloon body, knot misplaced"}
-{"case": "T-hsm2-bouquet", "label": "a", "primary": "F", "secondary": "M1", "note": "bouquet is a ball of flowers filling the circle; stems splay oddly"}
+{"case": "T-hsm2-bouquet", "label": "a", "primary": "F", "secondary": "M1", "note": "fingers are slightly long; others fine"}
 {"case": "T-hsm2-bouquet", "label": "b", "primary": "K", "secondary": null, "note": "plausible bouquet; stems/hand awkward"}
-{"case": "T-hsm2-bouquet", "label": "c", "primary": "F", "secondary": "M1", "note": "round flower ball copied from circle"}
+{"case": "T-hsm2-bouquet", "label": "c", "primary": "F", "secondary": "M1", "note": "generally fine"}
 {"case": "T-nasdaq-mic", "label": "a", "primary": "P", "secondary": "M2", "note": "blue trapezoid patch left where the red map shape was; map mic is an unreadable trapezoid"}
 {"case": "T-nasdaq-mic", "label": "b", "primary": "M2", "secondary": "F", "note": "trapezoid becomes a black board behind the mic"}
 {"case": "T-nasdaq-mic", "label": "c", "primary": "P", "secondary": "M2", "note": "blue ellipse (hands blob) pasted as paint"}
