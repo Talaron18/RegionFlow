@@ -60,6 +60,9 @@ NOUN = {"umbrella": "umbrella", "wineglass": "glass", "flag": "flag", "mug": "mu
         "candle": "candle", "lantern": "lantern", "book": "book"}
 LIMB_WORDS = ("hand", "hands", "arm", "arms")
 OUT_ROOT = Path("runs/e1/attn")
+# 0.40.0 vs 0.43.0 (diffed 2026-12-16): transformer_flux2.py differs only in type hints; the klein inpaint
+# pipeline only in device handling (get_module_execution_device). Call order, layout, padding: identical.
+DIFFUSERS_READ = ("0.40.0", "0.43.0")
 T_PAD = 512
 PATCH = 16
 
@@ -288,8 +291,8 @@ def run(args):
     from flux2_klein_model import model_size  # noqa: PLC0415
     from klein_grounding_probe import pool_mask  # noqa: PLC0415
     import diffusers  # noqa: PLC0415
-    if diffusers.__version__ not in ("0.43.0",):
-        raise SystemExit(f"E1y-attn was read against diffusers 0.43.0; this is {diffusers.__version__}")
+    if diffusers.__version__ not in DIFFUSERS_READ:
+        raise SystemExit(f"E1y-attn was read against diffusers {DIFFUSERS_READ}; this is {diffusers.__version__}")
     specs = json.loads(Path("bench/e1y_specs.json").read_text())
     prompts = json.loads((E.OUT / "prompts.json").read_text())
     cases = {c["id"]: c for c in E.load_cases()}
