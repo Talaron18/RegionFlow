@@ -5234,3 +5234,73 @@ The reviewed classification is primary:
 - The trained-to-trace diagnosis is supported, so coarser-map training gets priority after E1y.
 - The F reading still holds if both hsm2-bouquet outputs the user calls near-fine are dropped: 24/89 = 27%.
 - The ledger `runs/e1/e1x_causes.json` now carries the reviewed causes. `first_primary` keeps Claude's first pass.
+
+## E1y — maps drawn to a storyboard standard by Claude (pre-registered 2026-12-16, before any map is drawn)
+
+**Question.** E1x found that 78% of failures come from the maps. If the maps are drawn the way a storyboard draws a scene, does the trained map LoRA C give clean edits more often, at zero shot and with the region held fixed? A storyboard-standard map is simple, but readable on its own: a posed arm with real width that starts at a shoulder, a hand, the object's real silhouette at real scale, a clear front/behind order, and the old pose removed.
+
+**What Claude changes, and what it keeps.**
+- Kept from the user's layers (`runs/e1/layers/*.ora`, which are not modified):
+  - the person;
+  - the hand target (the end of the `new` stroke);
+  - the object's placement (the `obj` centroid);
+  - the `extra` layer.
+- Changed by Claude:
+  1. **`old`** covers the whole arm that has to move, from shoulder to hand. This is the E1x anatomy fix.
+  2. **`new`** becomes a posed arm: shoulder, elbow and wrist read off the source; upper arm and forearm as tapered shapes, sized to the person; a hand shape that grips the object.
+  3. **`obj`** becomes the silhouette of its kind (umbrella, flag on a pole, mug with a handle, guitar, and so on), sized against the person's head or hand.
+- Each case's construction is stored as a JSON spec, `bench/e1y_specs.json`, and rasterized to `runs/e1/layers_y/`. Filled palette only: no outlines, because E1m showed the base model traces them.
+
+**One region per case, shared by both new conditions.**
+- R_y = disk_dilate(old_y | extra | new_stick | obj_stick | new_y | obj_y, d), with the same d as before.
+- The crop window is recomputed from R_y, and the generator checks that R_y lies inside it.
+- Stick and construction maps use the same R_y and the same window, so the only difference between them is the paint inside R.
+
+**Conditions** (base-4B with the E1b LoRA, from `runs/e1/generate_map_lora.jsonl`: `/data/lora/e1b`, 28 steps, guidance 4.0, seed 0, `MAP_SUFFIX` unchanged):
+
+| condition | map | R |
+|---|---|---|
+| **C0** | the user's stick map (existing `out_map_lora` outputs, re-judged) | the original recipe R |
+| **Cs** | the user's stick `new`/`obj` | R_y (with the whole-arm `old`) |
+| **Cy** | Claude's construction `new`/`obj` | the same R_y |
+
+- Cs vs C0 measures the `old`/region fix. This comparison is reported only, because the region changes too.
+- **Cy vs Cs** measures map shape alone. **This is the primary comparison.**
+
+**Legibility gate (before any generation).**
+- The rater is the user. Claude drew the maps, so Claude can't rate them.
+- 60 map crops: 30 stick and 30 construction, shuffled together (seed 20261217). No prompt and no source image beyond what the map itself shows.
+- For each map the user writes three things:
+  1. who: which person;
+  2. which hand;
+  3. what object.
+- A map counts as legible when all three match the instruction.
+- Stick maps are scored too. That is the manipulation check.
+- Gate:
+  - Cy legible ≥ 24/30, **and** Cy − Cs ≥ 6.
+  - Construction maps that fail may be redrawn **once**, and only those are re-rated.
+  - If the gate still fails, E1y stops without generating: Claude's drawing is not at storyboard level. That result is recorded.
+
+**Sitting.**
+- 90 blind panels (C0, Cs, Cy), shuffled with seed 20261209, in `runs/e1/blind_e1y`.
+- E1r's rubric and its `degraded` standard. "map colour" in notes for flat map paint.
+- Claude does a blind first pass. The user's review is primary.
+- All 30 cases, including army-flag.
+
+**Rule (fixed now). Paired counts are Cy vs Cs on `clean`, as in E1d/E1r:**
+1. **PASS:** Cy edit-right ≥ 24 and within-R ≤ 7 (E1b's bar). Construction-level maps become the standard for the drafting interface, and the image side reopens on them.
+2. **KILL (paint guard):** Cy's map-colour count > Cs's. Detailed shapes invite more copying.
+3. **SUPPORTED:** Cy beats Cs on clean (b − c ≥ 4, one-sided sign p ≤ .05) and Cy's within-R ≤ Cs's + 3. Better-shaped maps help. Adopt the standard, then step 3 (draft-reading training) to close the rest.
+4. **Else KILL:** map shape alone does not fix C at zero shot. Go to step 3, then route 3.
+
+**Expected pattern, written down now:**
+- Shape should reduce `degraded` and `no_object` (Cy vs Cs).
+- The `old` fix should reduce `anatomy` (Cs and Cy vs C0).
+- Flat, untextured objects may persist even with good silhouettes, because C was trained to trace map shapes. If they do, that points to step 3. It does not count against the maps.
+
+**Commands (GPU; for the user to run, once the legibility gate passes):**
+
+    python bench/e1_inpaint.py --generate --followup e1y_stick --lora /data/lora/e1b
+    python bench/e1_inpaint.py --generate --followup e1y_constr --lora /data/lora/e1b
+    python bench/e1_inpaint.py --panels --followup e1y      # runs/e1/blind_e1y, 90 panels
+    python bench/e1_inpaint.py --score --followup e1y
