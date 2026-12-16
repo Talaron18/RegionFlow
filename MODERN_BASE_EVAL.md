@@ -5530,3 +5530,41 @@ Text mass is split into instruction, suffix, chat template and pad. Text is padd
 - Klein does change identity when it is allowed to repaint the person. A tight region plus `composite_exact` prevents this by construction, because the face is rarely inside R.
 - The notes in the map sittings mostly say "face kept". The only near-identity problems there are seams: hair smeared where R meets the source (yama4), and a branch placed on the hair (kon2).
 - **Consequence for the next design:** whatever is *drawn* (for example, a whole figure), the *repainted* region must stay tight.
+
+## E1y-attn — result, base model (2026-12-16; user's run, diffusers 0.40.0; 4 cases × 3 conditions × {constr, stick})
+
+`runs/e1/attn/base_{constr,stick}/`: panels, `summary.json`. Only the base model was run; it is not in the E1y sitting. Attention is not causation, and with 4 cases this is descriptive.
+
+**Positive control passes.** Out→source 3×3 locality is 0.044, against a uniform 0.0034 (13×). The indexing is right.
+
+**Primary.** R rows, cond pass, all blocks and steps:
+
+| condition | instr | suffix | template | pad | out | src | map | map 3×3 |
+|---|---|---|---|---|---|---|---|---|
+| prompt | .023 | — | .088 | .263 | .530 | .096 | — | — |
+| map | — | .029 | .084 | .263 | .493 | .074 | .057 | .024 |
+| both (constr) | .017 | .023 | .089 | .245 | .508 | .089 | .029 | .007 |
+| both (stick) | .017 | .023 | .089 | .244 | .510 | .092 | .025 | .004 |
+
+In `both`, the prompt (.040) and the map (.029) get similar small shares. Most attention goes to the output's own tokens (≈50%) and to text padding (≈25%, an attention sink). Adding the prompt halves the map share and cuts map locality 3–5×.
+
+**By map colour** (both, constr, mean of 4 cases):
+
+| cells | instr+suffix | map | map 3×3 | src | object word | hand/arm word |
+|---|---|---|---|---|---|---|
+| red (object) | .049 | .027 | .005 | .051 | **.004** | .001 |
+| blue (arm) | .043 | .036 | .011 | .061 | .001 | .001 |
+| grey | .037 | .027 | .006 | .102 | .001 | .001 |
+
+**Readings.**
+1. **The object is anchored by the prompt and by the map.** The object noun's attention lands on the red shape (4× grey, in every case). In the panels the object is rendered as a real object in all 4 cases.
+2. **The arm is anchored by the map only.**
+   - The hand/arm word does not localise: it is flat at about .001 over every colour.
+   - Where the arm cells keep reading the map locally once the prompt is added, the arm comes out painted blue. In rambrandt1, blue cells go from map .063 to .056 and 3×3 from .029 to .026, so the prompt changes almost nothing there, and the arm is flat blue; alps4 keeps a blue hand stub.
+   - Where the arm cells' map reading drops, the arm is rendered (kon1: a real sleeve).
+   - This is a candidate mechanism for the base model's arm paint (E1x P): no text token claims the arm region.
+3. **With the map alone, the base model pastes the map**, flat colours included, in all 4 cases. The map is read along the shape edges.
+4. **Grey is sometimes kept as grey** even with the prompt: kon1 and byern-trophy show leftover grey or blue areas around the rendered parts.
+5. **Stick vs construction:** the patterns are similar. Construction maps are read slightly more (.029 vs .025) and more locally (.007 vs .004).
+
+**Next, already registered:** the `--lora /data/lora/e1b` run, after the E1y blind pass and review. Does training make the arm cells stop copying the map, or give the arm a text anchor?
