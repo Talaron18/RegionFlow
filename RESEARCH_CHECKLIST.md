@@ -127,6 +127,7 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
       Cv vs Cq, ok, b−c ≥ 4); else KILL → route 3. MODERN_BASE_EVAL "E1q".
 - [x] **E1x** (2026-12-16; failure causes of the 91 non-clean outputs; user-reviewed 2026-12-16): map-side 71/91 (78%) — M1 30, F 26, M2 15; model-side 20 (P 16, K 2, I 2). Base fails by paint, trained arms by tracing. Reading: E1y before training; F 29% ≥ 25% supports coarser-map training. MODERN_BASE_EVAL "E1x".
 - [x] **E1y** (scored 2026-12-16, user-reviewed ledger): **KILL**. Cy 17/30 edit-right, 13 within-R, clean 2 vs Cs 1 (b=2, c=1, p=.50); map colour Cy 2 vs Cs 7 (paint guard not hit). First pass also KILL. Cy's new failure: anatomy 11 vs Cs 6, the old arm restored from the source tokens. Next per rule: step 3 (draft-reading training), then route 3. MODERN_BASE_EVAL "E1y — result".
+- [ ] ~~**E1z**~~ (dropped 2026-12-16 by the user before any figure map: clean-based rule unreachable at clean 1–3/30; joints not the dominant failure). MODERN_BASE_EVAL "E1z — dropped".
 - [ ] **Route 3** (written 2026-12-15 in NEXT_STAGE; frozen only after E1q is read): real photo targets, sources
       built in reverse (object removed, arm put at rest by an editor); maps from segmentation + degradation;
       data gate 40/50 before training; C's recipe on 3,000 pairs; video frame pairs as the fallback source.

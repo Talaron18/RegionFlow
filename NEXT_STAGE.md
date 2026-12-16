@@ -492,7 +492,7 @@ note (MODERN_BASE_EVAL "E3q2 — paint shape"). Rule in MODERN_BASE_EVAL "E3t":
 - Construction maps fixed the missing objects and most of the map paint.
 - Clean stays at 1–3/30 in every arm, and kept old arms rose (anatomy: Cy 11 vs Cs 6).
 - So the map is not the limit; the model is (the look, and old arms). Step 3 is next.
-- **Open, the user's call:** E1z (whole figure in the map) was pre-registered on clean b − c ≥ 4, which can hardly pass at this floor. Keep it as is, amend its outcome before drawing, or drop it.
+- **E1z dropped (the user, 2026-12-16)** before any figure map was drawn: its clean-based rule could hardly pass at clean 1–3/30, and joint placement is not the dominant failure.
 - **Pending:** the E1b attention run on the Cy anatomy cases, to test whether the old arm is copied from the source tokens.
 6. **The bridge flow stays parked.** It doesn't beat conditioning for creating new content inside R, and our pipeline is already a "bridge" outside R. Its only remaining value is reversibility (parsing), which a VLM plus segmentation may cover more cheaply.
 

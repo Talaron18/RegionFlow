@@ -5717,3 +5717,10 @@ In `both`, the prompt (.040) and the map (.029) get similar small shares. Most a
 - **E1z (whole figure in the map) needs a decision before any maps are drawn.** Its rule tests clean (b − c ≥ 4). With every arm at clean 1–3/30, it can hardly pass. Its target (joint placement) is also not the failure that dominates here: the old arm restored from the source, and the render look.
 - **What the data points at (hypothesis).** If the E1b attention run shows old_y cells copying the source, step 3 training should teach "the old arm goes away" while the source still shows it, for example with pairs whose source shows the old pose and whose target does not.
   - Removing the old arm from the source at inference was already tried as E1m G (base model, all of R greyed): it pasted more map, and third arms stayed. A retry with E1b and `old_y` only would be a new arm, and needs its own pre-registration and a reason to expect a different result.
+
+### E1z — dropped (2026-12-16, the user), before any figure map was drawn or any pose was read
+
+- **Why.** After E1y, every arm sits at clean 1–3/30. E1z's SUPPORTED routes need b − c ≥ 4 on clean, so they could hardly pass.
+- **Its target is not the main failure.** E1z addresses joint placement. The failures that dominate E1y are the render look and kept old arms.
+- **Nothing was generated or judged.**
+- **Kept for later use.** `bench/e1z_pose.py` (ViTPose keypoints) is kept and unused; it may serve step 3's data or the drafting interface.
