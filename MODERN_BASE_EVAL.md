@@ -5431,3 +5431,30 @@ One real drawing error turned up: on army-flag the arm is drawn on the soldier's
 - Marking is done by a separate fresh worker. It sees each map id with its instruction, the answer and this rule, but not the drawing style and not the maps. That makes the marking blind to drawing style.
 
 **Gate unchanged:** construction ≥ 24/30 and construction − stick ≥ 6. If it fails, the pre-registered redraw follows, then E1y stops.
+
+### E1y — legibility re-rate result (2026-12-16): gate PASS
+
+The rater was a fresh worker that saw the full scene beside each crop. A second fresh worker marked the answers blind to drawing style. Files: `runs/e1/e1y_legibility_ctx/answers_worker.json` and `marks.json`.
+
+| part right | construction | stick |
+|---|---|---|
+| who | 29 | 29 |
+| hand | 29 | 29 |
+| object | **28** | **15** |
+| all three (gate) | **26/30** | **14/30** |
+
+**Gate:** construction 26 ≥ 24 and margin 12 ≥ 6, so the gate **PASSES**.
+
+**Presentation order.** Construction scored 10/12 when its map came first in the pair and 16/18 when second. Stick scored 9/18 first and 5/12 second. The margin does not come from order.
+
+**With the full scene shown, hand became readable for both drawing styles:** 12 → 29 of 30 for each. This confirms that the first FAIL came from the crop.
+
+**Construction failures:**
+- rambrandt2-book: answered right hand, but the instruction says left.
+- yama3-icecream: read as "microphone".
+- rambrandt1-lantern: read as "bottle".
+- hsm1-balloon: the rater named a man. Its stick map of the same case passed on who, so this one is rater noise.
+
+**Stick object misreads:** 15 of 30. The rectangles were read as book, sign board or banner. The ellipses were read as ball or balloon.
+
+**Next:** generate Cs and Cy as registered.
