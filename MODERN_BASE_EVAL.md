@@ -5613,3 +5613,46 @@ In `both`, the prompt (.040) and the map (.029) get similar small shares. Most a
 4. **NULL:** neither, so the whole-figure guide is not worth its cost, and step 3 (coarser-map training) comes next.
 
 **Sequencing.** E1y's blind pass comes first: the alps6 regeneration, then `blind_e1y`. E1z maps use only the sources, so drawing them does not touch the E1y outputs.
+
+## E1y-attn — result, trained LoRAs E1d and E1r (2026-12-16; user's runs, diffusers 0.40.0; 4 cases, construction maps)
+
+`runs/e1/attn/e1{d,r}_constr/`. Neither LoRA is in the E1y sitting (its arms use E1b), so these outputs do not unblind `blind_e1y`. E1d has no `prompt` row: its gate acts on map tokens only, and with no map it is the base model (bca599d). E1r is the edit LoRA trained with the render adapter, run with the adapter dropped, as in its sitting. Descriptive; 4 cases; attention is not causation.
+
+**Positive control passes:** out→source 3×3 is .070–.109 against a uniform .0034.
+
+**Primary** (R rows, cond pass, all blocks and steps):
+
+| model | condition | instr | suffix | pad | out | src | map | map 3×3 |
+|---|---|---|---|---|---|---|---|---|
+| base | both | .017 | .023 | .245 | .508 | .089 | .029 | .007 |
+| E1d | both | .017 | .020 | .219 | .457 | .123 | .082 | .014 |
+| E1r | both | .017 | .021 | .233 | .468 | .148 | .028 | .010 |
+| base | map | — | .029 | .263 | .493 | .074 | .057 | .024 |
+| E1d | map | — | .027 | .230 | .435 | .149 | .081 | .013 |
+| E1r | map | — | .030 | .245 | .462 | .151 | .034 | .013 |
+| base | prompt | .023 | — | .263 | .530 | .096 | — | — |
+| E1r | prompt | .019 | — | .250 | .453 | .192 | — | — |
+
+**By map colour, `both`** (range over the 4 cases; per case: `python bench/e1y_attn_colour.py`):
+
+| cells | model | map | src | object word | limb word |
+|---|---|---|---|---|---|
+| red | base | .023–.032 | .024–.072 | .003–.007 | .0005–.003 |
+| red | E1d | .090–.111 | .031–.043 | .004–.009 | ≤.001 |
+| red | E1r | .032–.051 | .037–.047 | .009–.010 | ≤.001 |
+| blue | base | .022–.056 | .023–.116 | ≤.0014 | .0007–.0017 |
+| blue | E1d | .082–.094 | .080–.130 | ≤.001 | **.002–.004** |
+| blue | E1r | .028–.041 | .051–.140 | ≤.001 | **.003–.004** |
+| grey | base | .020–.047 | .028–.152 | ≤.0013 | ≤.0014 |
+| grey | E1d | .075–.082 | .118–.162 | ≤.001 | ≤.001 |
+| grey | E1r | .021–.028 | .166–.194 | ≤.001 | ≤.001 |
+
+**Readings.**
+1. **Training gives the arm a text anchor.** In the base model the limb word was flat (blue ≈ grey). In both LoRAs it lands on the blue cells, 2–6× grey, in all 4 cases (base 0.5–1.7×). This holds for E1d too, whose text and output tokens use base weights: the change reaches them through what the trained map tokens carry. In the `both` outputs neither LoRA leaves blue paint (base: rambrandt1 flat blue arm, alps4 blue stub). This answers the question the base result left open, for these two LoRAs; whether E1b does the same waits for the E1y blind pass.
+2. **Grey is learned as "fill from the source".** Grey cells read the source 1–6× more than in the base (E1r .17–.19; the largest change is kon1, where the base grey read .03). No leftover grey in any LoRA output (base: kon1, byern-trophy).
+3. **E1d reads the map 3× more, but less selectively**: map share ≈.08 on every colour, grey included, and the "looks at MAP" heat covers the whole image. E1r reads the map at the base level but more locally (3×3/map .36 vs base .24; E1d .17).
+4. **Map without the instruction.** The base pasted everything. E1r still pastes: flat blue arms and red objects (kon1, byern-trophy, rambrandt1; alps4 a flat red flag). E1d pastes only the object (flat red cup, lantern, trophy; alps4's flag came out blue) and renders the arm as an arm (kon1, alps4) or leaves it dark (rambrandt1). So in E1d the blue → arm reading is in the map tokens; the red → object reading still needs the word.
+5. **E1r with no map** draws the object where the instruction says (alps4 small flag, byern-trophy a held trophy, kon1 a cup with a new sleeve; rambrandt1 unchanged), reading the source twice as much as the base (.19 vs .10).
+6. **Not a quality result.** The `both` outputs show the known E1d/E1r look (rambrandt1 arm missing in both; E1r kon1 sleeve flat with an outline). These do not change the E1d or E1r KILL readings, which were scored on 30 cases blind.
+
+**For the plan.** The arm-paint mechanism found in the base (no word claims the arm) is fixed by any of the trained LoRAs, including the map-token-only one. What the LoRAs did not fix is the look (E1d, E1r KILL), so the attention side and the look side are separate problems. The E1b run remains held until after the E1y blind pass and review.
