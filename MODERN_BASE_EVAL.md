@@ -5568,3 +5568,48 @@ In `both`, the prompt (.040) and the map (.029) get similar small shares. Most a
 5. **Stick vs construction:** the patterns are similar. Construction maps are read slightly more (.029 vs .025) and more locally (.007 vs .004).
 
 **Next, already registered:** the `--lora /data/lora/e1b` run, after the E1y blind pass and review. Does training make the arm cells stop copying the map, or give the arm a text anchor?
+
+## E1z — whole figure in the map, repaint only the arm (pre-registered 2026-12-16, before any figure is drawn)
+
+**Why.**
+- The user: Claude cannot place joints or limb widths by eye (joints too high or low, limbs too thick or thin). Drawing the whole figure keeps them consistent.
+- The identity table above shows the repainted region must stay tight. So the figure is drawn in the *map* outside R as a pose guide, and only R is repainted; the composite discards the guide.
+
+**Step 1: measured joints (user's machine; huggingface weights are blocked in the cloud container).**
+- `python bench/e1z_pose.py` runs ViTPose on each case's person box. It writes `runs/e1/pose/keypoints.json` and overlay sheets.
+- Limb widths come from the Sa2VA person masks (`runs/fresh/attach_masks`) if present, otherwise from body proportions (logged).
+- Claude checks all 30 overlays before using any keypoint. A case whose arm joints are wrong is flagged and keeps Claude's hand-placed joints, logged per case.
+
+**Arms.** All use the E1b LoRA (arm C) with E1y's settings.
+
+| arm | map content outside R | arm inside R | R | prompt suffix |
+|---|---|---|---|---|
+| Cy′ | source (as E1y) | E1y construction arm | R_z | MAP_SUFFIX + figure sentence |
+| Cf | whole-figure guide | E1y construction arm | R_z | same |
+| Cz | whole-figure guide | arm re-placed from the measured shoulder and bone lengths; angles follow the E1y intent; widths measured | R_z | same |
+
+- **R_z** = R_y ∪ disk_dilate(Cz's new arm | object, d), shared by all three arms, with the window recomputed.
+- **Cy′ is regenerated**, so the suffix sentence and R_z are not confounds.
+- **Readings:** Cf − Cy′ is the effect of the figure context. Cz − Cf is the effect of measured joints.
+
+**Figure style (default; the user may change it before any map is drawn).**
+- A yellow (240,200,0) outline mannequin: head, torso, all limbs, the moving arm in its *new* pose. Outline width about 0.6% of the image diagonal.
+- It is drawn over the source outside R. Inside R, only grey, blue and red appear, exactly as in E1y.
+- Why an outline: the base attention run showed map-only reads concentrate on shape edges and paste flat colour. A filled mannequin next to R is the higher paint risk.
+- Figure sentence appended to the suffix: " The yellow outline outside the grey area shows the person's whole body pose; it is a guide only, do not draw it."
+
+**Checks before generation (CPU).**
+- `check_built` variant: the map equals the source outside R ∪ figure; the composite equals the source outside R_z.
+- The figure never enters R.
+- Cy′ and Cf have identical in-R map content.
+- No legibility gate: the in-R content of Cy′ and Cf is the E1y construction map, which passed. Cz's in-R arm changes, so the same blind worker legibility protocol runs on Cz vs Cf as a diagnostic only.
+
+**Sitting.** `blind_e1z`: 90 panels (Cy′, Cf, Cz), shuffle seed SHUFFLE_SEED+9, E1y rubric plus a new note tag "figure colour" (yellow inside R).
+
+**Rule (fixed now).**
+1. **KILL (paint guard):** figure colour inside R in more than 3 of 30 Cf or Cz outputs.
+2. **SUPPORTED (figure):** Cf vs Cy′ on clean, b − c ≥ 4 and sign-test p ≤ .05, and Cf within-R ≤ Cy′ within-R + 3.
+3. **SUPPORTED (joints):** the same rule, Cz vs Cf.
+4. **NULL:** neither, so the whole-figure guide is not worth its cost, and step 3 (coarser-map training) comes next.
+
+**Sequencing.** E1y's blind pass comes first: the alps6 regeneration, then `blind_e1y`. E1z maps use only the sources, so drawing them does not touch the E1y outputs.

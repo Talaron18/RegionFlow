@@ -34,7 +34,9 @@ Per-block / per-step curves are exploratory.
 
     python bench/e1y_attn.py --self-test                       # CPU, tiny random transformer
     python bench/e1y_attn.py --run                             # GPU: base-4B, 4 default cases, constr maps
-    python bench/e1y_attn.py --run --lora /data/lora/e1b       # AFTER the E1y blind sitting and review only
+    python bench/e1y_attn.py --run --lora <dir>/e1d            # gated (arm D): safe now (not in the E1y sitting)
+    python bench/e1y_attn.py --run --lora <dir>/e1r            # E1r (arm E): safe now
+    python bench/e1y_attn.py --run --lora <dir>/e1b            # arm C: AFTER the E1y blind sitting and review only
     python bench/e1y_attn.py --render runs/e1/attn/base_constr # panels + summary (CPU)
 """
 from __future__ import annotations
@@ -283,6 +285,20 @@ def text_layout(pipe, core, suffix, nouns):
     return prompt, {"instr": instr, "suffix": suf, "template": template, "pad": pad}, words
 
 
+def lora_kind(lora):
+    """base / e1b (arm C) / e1d (gated, arm D) / e1r (arm E), from the markers generation checks."""
+    if not lora:
+        return "base"
+    import render_adapter as ra  # noqa: PLC0415
+    from map_lora import is_gated  # noqa: PLC0415
+    ra.refuse_adapter(lora, "e1y_attn")
+    if is_gated(lora):
+        return "e1d"
+    if ra.is_e1r(lora):
+        return "e1r"
+    return "e1b"
+
+
 def run(args):
     import torch  # noqa: PLC0415
     from PIL import Image  # noqa: PLC0415
@@ -298,17 +314,22 @@ def run(args):
     cases = {c["id"]: c for c in E.load_cases()}
     ids = args.cases or list(DEFAULT_CASES)
     fu = "e1y_constr" if args.map == "constr" else "e1y_stick"
-    tag = ("lora" if args.lora else "base") + "_" + args.map + ("_maptextempty" if args.map_text == "empty" else "")
+    kind = lora_kind(args.lora)
+    tag = kind + "_" + args.map + ("_maptextempty" if args.map_text == "empty" else "")
     root = Path(args.out or OUT_ROOT / tag)
     root.mkdir(parents=True, exist_ok=True)
     pipe = E.load_pipe(args.repo_base, args.offload)
-    if args.lora:
+    gate_info = None
+    if kind == "e1d":                         # as e1_inpaint --followup map_gated: gate + mapiso routing. The
+        from map_lora import load_gated  # noqa: PLC0415     routing only limits what MAP rows read; out and
+        gate_info = load_gated(pipe, args.lora)              # text rows (all that is recorded) read every key
+    elif args.lora:                           # e1b (arm C) and e1r (arm E): plain LoRA load, as generation does
         pipe.load_lora_weights(args.lora)
     cfg = E1B_G > 1 and not getattr(pipe.config, "is_distilled", False)
     rec = Recorder()
     rec.install()
     hook = rec.hook_passes(pipe.transformer, cfg, len(pipe.transformer.transformer_blocks))
-    meta = {"lora": args.lora, "map": args.map, "map_text": args.map_text, "steps": E1B_S, "guidance": E1B_G,
+    meta = {"lora": args.lora, "kind": kind, "gate": gate_info, "map": args.map, "map_text": args.map_text, "steps": E1B_S, "guidance": E1B_G,
             "seed": E.SEED, "cfg": cfg, "diffusers": diffusers.__version__, "cases": ids, "conds": list(CONDS)}
     (root / "meta.json").write_text(json.dumps(meta, indent=1))
     try:
@@ -424,8 +445,9 @@ def heat_tile(grid_vals, gh, gw, size, vmax, base=None, rmask=None):
     return Image.fromarray(hm)
 
 
-COLS = (("input", "input"), ("output", "output"), ("prompt", "out→prompt words"), ("map", "out→map"),
-        ("src", "out→source"), ("object", "out→object word"), ("read_map", "R reads map cells"))
+COLS = (("input", "INPUT (map, or source)"), ("output", "OUTPUT"), ("prompt", "looks at: PROMPT words"),
+        ("map", "looks at: MAP"), ("src", "looks at: SOURCE photo"), ("object", "looks at: OBJECT word"),
+        ("read_map", "MAP cells the region reads"))
 
 
 def render(root):
@@ -456,8 +478,13 @@ def render(root):
         for key in ("prompt", "map", "src", "object", "read_map"):
             pool = [v[key] for v, _, _ in vals.values() if v[key] is not None]
             vmax[key] = float(np.percentile(np.concatenate(pool), 99)) if pool else 1.0
-        panel = Image.new("RGB", (len(COLS) * (tw + 6) + 70, len(CONDS) * (th + 6) + 40), "white")
+        panel = Image.new("RGB", (len(COLS) * (tw + 6) + 70, len(CONDS) * (th + 6) + 64), "white")
         dr = ImageDraw.Draw(panel)
+        bar = colorize(np.linspace(0, 1, 200)[None].repeat(10, 0), 1.0)
+        panel.paste(Image.fromarray(bar), (70, len(CONDS) * (th + 6) + 40))
+        dr.text((276, len(CONDS) * (th + 6) + 38), "dark = little attention ... bright = a lot (one scale per column, "
+                "shared by the 3 rows; top 1% saturates). Green line = repaint region R. See runs/e1/attn/README.md",
+                fill="black")
         for j, (_, title) in enumerate(COLS):
             dr.text((70 + j * (tw + 6), 4), title, fill="black")
         for i, c in enumerate(CONDS):
@@ -585,6 +612,40 @@ def self_test():
         rec.active = False
         hook.remove()
         rec.remove()
+    # 3b. on top of the E1d routing (mapiso, split kernel), as for a gated LoRA: output unchanged, and the
+    #     out rows (unrestricted under mapiso) recorded exactly as brute force
+    import e3q_attn  # noqa: PLC0415
+    model = _tiny()
+    e3q_attn.install(model, "mapiso", check_version=False)
+    routed_ref, _ = _run(model, x, txt, img_ids, txt_ids)
+    rec = Recorder(chunk=4)
+    rec.install()
+    seen = {}
+    orig_stats = rec.stats
+
+    def spy(q_, k_):
+        seen.setdefault("qk", (q_.detach().clone(), k_.detach().clone()))
+        return orig_stats(q_, k_)
+    rec.stats = spy
+    hook = rec.hook_passes(model, cfg=False, n_double=len(model.transformer_blocks))
+    try:
+        rec.configure(5, n, 3, 3, 4, {"instr": [1, 2], "suffix": [], "template": [0], "pad": [3, 4]},
+                      {"object": [2]}, np.ones(n, bool), steps=1)
+        rec.active = True
+        got, _ = _run(model, x, txt, img_ids, txt_ids)
+        rec.active = False
+        assert torch.equal(got, routed_ref), "recording changed the routed (mapiso) output"
+        q_, k_ = seen["qk"]
+        bm, _, _, _ = _brute(q_, k_, rec.lay, rec.nb)
+        assert np.allclose(orig_stats(q_, k_)["mass"], bm, atol=1e-5), "out rows under mapiso"
+    finally:
+        rec.active = False
+        hook.remove()
+        rec.remove()
+        if e3q_attn._ORIG_DISPATCH is not None:                 # undo the split-kernel patch for later tests
+            from diffusers.models.transformers import transformer_flux2 as tf  # noqa: PLC0415
+            tf.dispatch_attention_fn = e3q_attn._ORIG_DISPATCH
+            e3q_attn._ORIG_DISPATCH = None
     # 4. word / span helpers
     text = "<user>his hand holding a red flag</user>"
     offs = [(0, 6), (6, 9), (9, 14), (14, 22), (22, 24), (24, 28), (28, 33), (33, 40)]
