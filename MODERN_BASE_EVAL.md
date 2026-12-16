@@ -5358,3 +5358,16 @@ Claude marks each answer `ok` only if all three parts are right. No partial cred
 There is also a second bias. The user drew the stick maps and has seen every instruction during the E1x review, which inflates the stick score. The two biases point in opposite directions.
 
 The gate rule is unchanged. A result within about 2 of either threshold is to be read with this caveat in mind.
+
+### E1y — legibility rater changed (amendment, 2026-12-16, before any answer exists)
+
+The user had already seen every map and every case instruction, so a rating by the user would measure memory, not legibility.
+
+The rater is now a fresh worker subagent:
+- no conversation context;
+- it is given only a scratch copy of the 60 map PNGs and the rating instructions;
+- it is told not to read the repository, `key.json`, specs or instructions.
+
+**Caveat.** The rater is the same model family as the drawer, and it is not a human. A pass shows that the maps are legible to a fresh model reader, which is the reader that matters for a VLM-drafted pipeline.
+
+Marking rule and gate unchanged.
