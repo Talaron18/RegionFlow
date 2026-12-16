@@ -5458,3 +5458,9 @@ The rater was a fresh worker that saw the full scene beside each crop. A second 
 **Stick object misreads:** 15 of 30. The rectangles were read as book, sign board or banner. The ellipses were read as ball or balloon.
 
 **Next:** generate Cs and Cy as registered.
+
+**Pre-generation checks (2026-12-16).**
+- For all 60 case × condition pairs, the map that generation builds through `e1y_inputs` is pixel-identical to the map that was rated.
+- A CPU dry run with a stubbed pipeline, writing to a scratch root, ran the following path end to end: `--generate --followup e1y_stick`, then `e1y_constr`, then `--panels --followup e1y`. It produced 90 panels, 30 each for C0/Cs/Cy, across 30 cases.
+
+**rambrandt2-book.** The rater named the right hand for both drawing styles, but the map is correct. Tulp faces the viewer, so the arm drawn from image-right is his own left, which matches the instruction. The rater misread it. The maps were left unchanged after the gate.
