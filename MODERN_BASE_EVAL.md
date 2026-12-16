@@ -5318,3 +5318,43 @@ The reviewed classification is primary:
   - Claude then writes `marks.json` (ok per map), and `python bench/e1y_maps.py --score-legibility` applies the gate.
 - The side-by-side previews (source | stick | construction) are not committed until the rating is done, because seeing the pairs would bias the stick ratings.
 - No rule, threshold or condition changed from the pre-registration above.
+
+### E1y — legibility marking rule (amendment, 2026-12-16, before any answer exists)
+
+Claude marks each answer `ok` only if all three parts are right. No partial credit.
+
+- **who.** The answer singles out the instructed person by any means: position ("front centre", "right girl"), clothing, or description. It fails if it names a different person or nobody.
+- **which hand.** The answer gives the subject's own left or right, not the side of the image. It is right if it matches the instruction, or, where the instruction says only "raised hand" or similar, the hand the drawn arm belongs to. For two-handed objects (guitar, trophy), "both" is also right.
+- **object.** Accepted synonyms per kind:
+
+| kind | accepted |
+|---|---|
+| flag | flag, banner, pennant |
+| umbrella | umbrella, parasol |
+| wine glass | wine glass, glass, goblet |
+| mug | mug, cup |
+| teacup | teacup, cup |
+| guitar | guitar, ukulele |
+| ball / football | ball, football, soccer ball, rugby ball |
+| helmet | helmet |
+| trophy | trophy, cup |
+| diploma | scroll, diploma, rolled paper, baton |
+| balloon | balloon |
+| bouquet | bouquet, flowers |
+| branch | branch, flowers, twig |
+| mic | microphone, mic |
+| candle | candle |
+| lantern | lantern, lamp |
+| book | book |
+| camera | camera |
+| ice cream | ice cream, cone |
+| basket | basket |
+
+  Anything else is wrong. "Blob", "something" and "don't know" are wrong.
+- **Blind marking.** Claude marks from a view showing only map id, case id and instruction against the answer. The stick/construction column is removed.
+
+**Order caveat.** Each scene appears twice, and the second map of a pair can be answered from memory. With seed 20261217, 18 of the 30 pairs show the stick map first. That order favours the construction map.
+
+There is also a second bias. The user drew the stick maps and has seen every instruction during the E1x review, which inflates the stick score. The two biases point in opposite directions.
+
+The gate rule is unchanged. A result within about 2 of either threshold is to be read with this caveat in mind.
