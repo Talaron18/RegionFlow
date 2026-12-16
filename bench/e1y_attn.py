@@ -329,8 +329,11 @@ def run(args):
     rec = Recorder()
     rec.install()
     hook = rec.hook_passes(pipe.transformer, cfg, len(pipe.transformer.transformer_blocks))
+    # the gated LoRA (E1d) acts on map tokens only and its hook requires [out | src | map]: with no map it IS
+    # the base model, so `prompt` is skipped for it (base_*/ has that row)
+    conds = tuple(c_ for c_ in CONDS if not (kind == "e1d" and c_ == "prompt"))
     meta = {"lora": args.lora, "kind": kind, "gate": gate_info, "map": args.map, "map_text": args.map_text, "steps": E1B_S, "guidance": E1B_G,
-            "seed": E.SEED, "cfg": cfg, "diffusers": diffusers.__version__, "cases": ids, "conds": list(CONDS)}
+            "seed": E.SEED, "cfg": cfg, "diffusers": diffusers.__version__, "cases": ids, "conds": list(conds)}
     (root / "meta.json").write_text(json.dumps(meta, indent=1))
     try:
         for cid in ids:
@@ -349,7 +352,7 @@ def run(args):
             Image.fromarray(src[y0:y1, x0:x1]).save(d / "source.png")
             Image.fromarray(ref[y0:y1, x0:x1]).save(d / "map.png")
             Image.fromarray((R[y0:y1, x0:x1] * 255).astype(np.uint8)).save(d / "R.png")
-            for cond in CONDS:
+            for cond in conds:
                 if (d / f"{cond}.npz").exists():
                     continue
                 suffix = "" if cond == "prompt" else (E.MAP_SUFFIX if args.map_text == "suffix" else "")
