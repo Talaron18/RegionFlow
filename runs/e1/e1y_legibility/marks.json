@@ -1,0 +1,422 @@
+[
+ {
+  "map": "map_00",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_01",
+  "who": true,
+  "hand": true,
+  "object": true,
+  "ok": true
+ },
+ {
+  "map": "map_02",
+  "who": true,
+  "hand": true,
+  "object": true,
+  "ok": true
+ },
+ {
+  "map": "map_03",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_04",
+  "who": false,
+  "hand": true,
+  "object": false,
+  "ok": false
+ },
+ {
+  "map": "map_05",
+  "who": true,
+  "hand": true,
+  "object": true,
+  "ok": true
+ },
+ {
+  "map": "map_06",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_07",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_08",
+  "who": true,
+  "hand": true,
+  "object": false,
+  "ok": false
+ },
+ {
+  "map": "map_09",
+  "who": true,
+  "hand": true,
+  "object": true,
+  "ok": true
+ },
+ {
+  "map": "map_10",
+  "who": true,
+  "hand": true,
+  "object": false,
+  "ok": false
+ },
+ {
+  "map": "map_11",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_12",
+  "who": true,
+  "hand": true,
+  "object": true,
+  "ok": true
+ },
+ {
+  "map": "map_13",
+  "who": true,
+  "hand": true,
+  "object": false,
+  "ok": false
+ },
+ {
+  "map": "map_14",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_15",
+  "who": true,
+  "hand": true,
+  "object": true,
+  "ok": true
+ },
+ {
+  "map": "map_16",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_17",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_18",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_19",
+  "who": true,
+  "hand": false,
+  "object": false,
+  "ok": false
+ },
+ {
+  "map": "map_20",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_21",
+  "who": true,
+  "hand": true,
+  "object": false,
+  "ok": false
+ },
+ {
+  "map": "map_22",
+  "who": true,
+  "hand": false,
+  "object": false,
+  "ok": false
+ },
+ {
+  "map": "map_23",
+  "who": false,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_24",
+  "who": true,
+  "hand": true,
+  "object": true,
+  "ok": true
+ },
+ {
+  "map": "map_25",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_26",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_27",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_28",
+  "who": true,
+  "hand": false,
+  "object": false,
+  "ok": false
+ },
+ {
+  "map": "map_29",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_30",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_31",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_32",
+  "who": true,
+  "hand": true,
+  "object": false,
+  "ok": false
+ },
+ {
+  "map": "map_33",
+  "who": true,
+  "hand": true,
+  "object": true,
+  "ok": true
+ },
+ {
+  "map": "map_34",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_35",
+  "who": false,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_36",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_37",
+  "who": true,
+  "hand": false,
+  "object": false,
+  "ok": false
+ },
+ {
+  "map": "map_38",
+  "who": true,
+  "hand": true,
+  "object": true,
+  "ok": true
+ },
+ {
+  "map": "map_39",
+  "who": true,
+  "hand": true,
+  "object": true,
+  "ok": true
+ },
+ {
+  "map": "map_40",
+  "who": true,
+  "hand": true,
+  "object": true,
+  "ok": true
+ },
+ {
+  "map": "map_41",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_42",
+  "who": true,
+  "hand": true,
+  "object": false,
+  "ok": false
+ },
+ {
+  "map": "map_43",
+  "who": true,
+  "hand": true,
+  "object": true,
+  "ok": true
+ },
+ {
+  "map": "map_44",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_45",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_46",
+  "who": false,
+  "hand": true,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_47",
+  "who": true,
+  "hand": true,
+  "object": true,
+  "ok": true
+ },
+ {
+  "map": "map_48",
+  "who": true,
+  "hand": false,
+  "object": false,
+  "ok": false
+ },
+ {
+  "map": "map_49",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_50",
+  "who": true,
+  "hand": false,
+  "object": false,
+  "ok": false
+ },
+ {
+  "map": "map_51",
+  "who": true,
+  "hand": true,
+  "object": true,
+  "ok": true
+ },
+ {
+  "map": "map_52",
+  "who": true,
+  "hand": true,
+  "object": true,
+  "ok": true
+ },
+ {
+  "map": "map_53",
+  "who": true,
+  "hand": false,
+  "object": false,
+  "ok": false
+ },
+ {
+  "map": "map_54",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_55",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_56",
+  "who": true,
+  "hand": true,
+  "object": true,
+  "ok": true
+ },
+ {
+  "map": "map_57",
+  "who": true,
+  "hand": false,
+  "object": true,
+  "ok": false
+ },
+ {
+  "map": "map_58",
+  "who": true,
+  "hand": false,
+  "object": false,
+  "ok": false
+ },
+ {
+  "map": "map_59",
+  "who": true,
+  "hand": true,
+  "object": true,
+  "ok": true
+ }
+]
