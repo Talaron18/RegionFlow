@@ -487,6 +487,13 @@ note (MODERN_BASE_EVAL "E3q2 — paint shape"). Rule in MODERN_BASE_EVAL "E3t":
    - The LLM outputs construction parameters: keypoints, limb widths, a hand type and orientation, an object type with real size, and a note.
    - Fixed code renders the draft. A VLM reviews the draft over the source (a simple picture), not the final image.
 5. **Route 3** (real targets) follows, if steps 1–2 say the model, not the map, is the limit.
+
+**Status after E1y (2026-12-16): step 2 is done, reading KILL.**
+- Construction maps fixed the missing objects and most of the map paint.
+- Clean stays at 1–3/30 in every arm, and kept old arms rose (anatomy: Cy 11 vs Cs 6).
+- So the map is not the limit; the model is (the look, and old arms). Step 3 is next.
+- **Open, the user's call:** E1z (whole figure in the map) was pre-registered on clean b − c ≥ 4, which can hardly pass at this floor. Keep it as is, amend its outcome before drawing, or drop it.
+- **Pending:** the E1b attention run on the Cy anatomy cases, to test whether the old arm is copied from the source tokens.
 6. **The bridge flow stays parked.** It doesn't beat conditioning for creating new content inside R, and our pipeline is already a "bridge" outside R. Its only remaining value is reversibility (parsing), which a VLM plus segmentation may cover more cheaply.
 
 **E1q (pre-registered 2026-12-15, MODERN_BASE_EVAL "E1q"; superseded 2026-12-16 by the draft-level plan above: the hand redraw and the checker loop are dropped, and Claude draws the maps):** Inference only.

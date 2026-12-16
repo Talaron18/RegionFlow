@@ -5702,15 +5702,18 @@ In `both`, the prompt (.040) and the map (.029) get similar small shares. Most a
 - Within-R failures go up: C0 10 → Cs 15 (b=2, c=7).
 - With Cy, anatomy rises to 11/30, almost all `added`: the old arm or hand is still there next to the new one (alps3, yama3, grad3, kon1, rambrandt1, alps6, …).
 
-**Why the old arm survives (CPU check, after unblinding).**
-- Measure: inside `old_y ∩ R`, the share of pixels where the output is within 45 (RGB sum) of the source.
-- Cy cases judged `anatomy`: 0.63 (n=11). Cy's other cases: 0.35 (n=15). In 4 anatomy cases it is ≥ 0.8 (grad3 .92, kon1 .93, rambrandt1 .85, alps6 .84), which is a near-copy.
-- Cs shows the same split: 0.72 vs 0.43.
-- So the repainted region does contain the old arm's location, and the model **redraws the old arm from the source tokens**.
-- This matches the E1d/E1r attention result: the trained LoRAs read grey cells as "fill from the source" (src mass 1–6× base). The source image given to the model still shows the old arm, so grey over the old arm restores it.
-- Erasing the old arm takes more than painting it grey in the map. The source tokens themselves carry it.
+**Why the old arm survives: a hypothesis, not a finding** (CPU check after unblinding; amended the same day after review).
+- **Measure.** Inside `old_y ∩ R`, the share of pixels where the output is within 45 (RGB sum) of the source. This is a new metric, and the threshold has not been checked against ground truth.
+- **Split.** Cy cases judged `anatomy`: 0.63 (n=11). Cy's other cases: 0.35 (n=15). Cs: 0.72 vs 0.43.
+  - This split mostly restates the verdict. A visible old arm *looks like* the source whether it was copied from the source tokens or redrawn from context.
+- **The real evidence is 4 near-pixel copies** (≥ 0.8): grad3 .92, kon1 .93, rambrandt1 .85, alps6 .84. A pixel match is hard to get from a prior. So in those 4, the old arm was most likely copied from the source tokens.
+- **Evidence against a general mechanism.** E1m arm G (base model, all of R greyed in the image given to the model) still produced third arms in the same cases as A (alps4, yama1, Rembrandt lantern). That log concluded "the third arm is not caused by the old arm in the reference".
+  - Differences now: E1b LoRA instead of base, and `old_y` covers the whole moving arm.
+- **The E1d/E1r attention result does not apply directly.** There, grey cells read the source more. But every E1y arm used **E1b**, whose attention run is the next probe.
+  - Test: in Cy anatomy cases, do the grey cells over `old_y` read the source cell beneath them (src 3×3) more than in non-anatomy cases?
 
 **Consequences.**
 - E1y is closed. The drafting standard does not become construction-level maps on this evidence, though their object and paint gains are noted.
 - **E1z (whole figure in the map) needs a decision before any maps are drawn.** Its rule tests clean (b − c ≥ 4). With every arm at clean 1–3/30, it can hardly pass. Its target (joint placement) is also not the failure that dominates here: the old arm restored from the source, and the render look.
-- **What the data points at.** Step 3 training should teach "the old arm goes away" with the source's old arm present, for example pairs where the source shows the old pose and the target does not. The candidate cheap test is to remove the old arm from the **source** tokens at inference (replace the old_y pixels in the source image given to the model, not only in the map). This is a new arm and needs its own pre-registration.
+- **What the data points at (hypothesis).** If the E1b attention run shows old_y cells copying the source, step 3 training should teach "the old arm goes away" while the source still shows it, for example with pairs whose source shows the old pose and whose target does not.
+  - Removing the old arm from the source at inference was already tried as E1m G (base model, all of R greyed): it pasted more map, and third arms stayed. A retry with E1b and `old_y` only would be a new arm, and needs its own pre-registration and a reason to expect a different result.
