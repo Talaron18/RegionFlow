@@ -5664,3 +5664,53 @@ In `both`, the prompt (.040) and the map (.029) get similar small shares. Most a
 - **Fix:** `--repanel --case <id>` rebuilds one case's three panels in place, from the key, without reshuffling or touching the ledger. It refuses unless the last Cs and Cy log rows carry the current R_y window (today it refuses for alps6, as it should). The three panels are then rated blind, and the user reviews all 90.
 - No score yet: `--score` needs all 90, and the user's review is primary.
 - **alps6 rated (2026-12-16, after the user's regeneration and `--repanel`).** Both generate logs now end with an alps6 row with window (355,346,1414,1119). Two of the three panels repaint the corrected R beyond the old window and match the new outputs. All three are `anatomy added`: two hands on the guitar while his right sleeve stays around the left friend's shoulder. **Blinding note:** the push changed only panels 0005 and 0051, so 0040 is identifiable as C0 from the diff stat. It was rated by the same standard as the other two and gets the same verdict, but this is recorded. The first pass is complete (90/90).
+
+## E1y — result (scored 2026-12-16; `--score --followup e1y`)
+
+**Reading: KILL** under the pre-registered rule. Map shape alone does not fix C at zero shot. Per the rule: step 3 (draft-reading training), then route 3.
+
+**Inputs.**
+- Ledger: the user's review (27f3186) of Claude's blind first pass (dc7b33b + c1defda).
+- The review changed 20 verdicts plus 2 limb labels. By arm (counted after unblinding): Cy 10, Cs 6, C0 4.
+- Most changes are stricter on quality: hands too small, arm too thin, three fingers, basket floating. Seven are new `anatomy added` calls: alps5, kon1, kon2, monet2 ×2, spb3, yama4.
+
+**Scores, primary (reviewed ledger).**
+
+| arm | edit-right | within-R fail | clean | degraded | anatomy | no_object | residue | map colour |
+|---|---|---|---|---|---|---|---|---|
+| C0 (stick, original R) | 20/30 | 10/30 | 3 | 17 | 5 | 2 | 1 | 2 |
+| Cs (stick, R_y) | 15/30 | 15/30 | 1 | 14 | 6 | 4 | 4 | 7 |
+| Cy (construction, R_y) | 17/30 | 13/30 | 2 | 15 | 11 | 0 | 1 | 2 |
+
+**The rule, step by step.**
+1. **PASS:** fails. Cy edit-right is 17 < 24.
+2. **Paint guard:** not hit. Cy map colour 2 ≤ Cs 7.
+3. **SUPPORTED:** fails. Cy vs Cs on clean: b=2, c=1, one-sided sign p = 0.50.
+4. **Else KILL.**
+
+**Claude's first pass, beside the primary:** also KILL.
+- Cy: 21 edit-right, 9 within-R fail, clean 6.
+- Cs: 15, 15, clean 4.
+- Cy vs Cs on clean: b=6, c=4, p = 0.38.
+
+**What the construction maps did change (Cy vs Cs; descriptive).**
+- **Object recognisable every time.** no_object 0 vs 4.
+- **Less flat paint.** map colour 2 vs 7, and residue 1 vs 4. The stick maps' blue discs and rectangles (kon2, yama5, rambrandt2, army) are gone.
+- **No clean edits came out of either.** Clean stays at 1–3/30 in every arm. Degraded is 14–17 in every arm: flat flags, umbrellas, mugs, thin arms, small hands. The look problem that killed E1b, E1d and E1r is unchanged by better maps.
+
+**The old-arm fix backfired (Cs vs C0, reported only because R differs).**
+- Within-R failures go up: C0 10 → Cs 15 (b=2, c=7).
+- With Cy, anatomy rises to 11/30, almost all `added`: the old arm or hand is still there next to the new one (alps3, yama3, grad3, kon1, rambrandt1, alps6, …).
+
+**Why the old arm survives (CPU check, after unblinding).**
+- Measure: inside `old_y ∩ R`, the share of pixels where the output is within 45 (RGB sum) of the source.
+- Cy cases judged `anatomy`: 0.63 (n=11). Cy's other cases: 0.35 (n=15). In 4 anatomy cases it is ≥ 0.8 (grad3 .92, kon1 .93, rambrandt1 .85, alps6 .84), which is a near-copy.
+- Cs shows the same split: 0.72 vs 0.43.
+- So the repainted region does contain the old arm's location, and the model **redraws the old arm from the source tokens**.
+- This matches the E1d/E1r attention result: the trained LoRAs read grey cells as "fill from the source" (src mass 1–6× base). The source image given to the model still shows the old arm, so grey over the old arm restores it.
+- Erasing the old arm takes more than painting it grey in the map. The source tokens themselves carry it.
+
+**Consequences.**
+- E1y is closed. The drafting standard does not become construction-level maps on this evidence, though their object and paint gains are noted.
+- **E1z (whole figure in the map) needs a decision before any maps are drawn.** Its rule tests clean (b − c ≥ 4). With every arm at clean 1–3/30, it can hardly pass. Its target (joint placement) is also not the failure that dominates here: the old arm restored from the source, and the render look.
+- **What the data points at.** Step 3 training should teach "the old arm goes away" with the source's old arm present, for example pairs where the source shows the old pose and the target does not. The candidate cheap test is to remove the old arm from the **source** tokens at inference (replace the old_y pixels in the source image given to the model, not only in the map). This is a new arm and needs its own pre-registration.
