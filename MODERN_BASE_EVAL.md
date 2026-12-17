@@ -5724,3 +5724,64 @@ In `both`, the prompt (.040) and the map (.029) get similar small shares. Most a
 - **Its target is not the main failure.** E1z addresses joint placement. The failures that dominate E1y are the render look and kept old arms.
 - **Nothing was generated or judged.**
 - **Kept for later use.** `bench/e1z_pose.py` (ViTPose keypoints) is kept and unused; it may serve step 3's data or the drafting interface.
+
+### E1y-attn — E1b, and the user's three claims (2026-12-17)
+
+**Run.** The E1b LoRA with construction maps on 5 Cy anatomy cases: alps3, grad3, kon1, rambrandt1, yama3 (`runs/e1/attn/e1b_constr`, pushed by the user).
+- Each attention run's `both_out.png` matches the crop of its rated E1y output (checked by eye, not bit-compared: the rated file is the full pasted image).
+- The R grid used in the attention run matches the E1y region (99–100% of cells).
+- `runs/e1/attn/compare.html` now has all 5 runs. Cases overlap only partly: E1b shares kon1 and rambrandt1 with the other runs.
+- Numbers come from `bench/e1y_attn_claims.py` (claims 1–3) and an inline CPU check (old arm). Cond pass, mean over all steps.
+
+**The user's claims** (2026-12-17, after reading the comparison page):
+- The model should read the source outside R more, to preserve other information.
+- The map should give the position, but it dictates shape, thickness, position and size.
+- The grey part of the map does not attract the model: R should read less of the source under it, and rarely does.
+
+**Claim 1: R reads mostly the source inside R.** Confirmed as a description. Locality explains it.
+- Share of R rows' source attention that lands inside R: 0.78–0.80 for base, 0.83–0.85 for every LoRA, against an R area share of about 0.48.
+- The share is flat across the three step thirds: the model never lets go of the old content during denoising.
+- **Locality null.** Each case was fitted so its own-3×3 share matches the observed one.
+  - 3×3 plus uniform gives 0.70–0.78; a Gaussian kernel gives 0.85–0.95.
+  - The observed 0.81–0.88 sits between the two. So "R reads its own position" fully explains the number. These records cannot show a preference for the old content beyond locality.
+- **Source mass.** Every LoRA roughly doubles the source mass on R rows (base 0.09 → 0.15).
+
+**Claim 2: the map draws attention by its shape.** Confirmed per area. Raw mass is small.
+- Map attention per unit area (share / area share):
+  - red and blue cells: base 1.8–2.5, E1b 2.9–3.2, E1r 2.7–3.1, E1d 1.9–2.0;
+  - grey: 1.0–1.2;
+  - the photo outside R in the map: 0.5–0.9.
+- Grey is read at exactly its area rate: neither avoided nor sought out. E1b and E1r training sharpened the pull of the coloured shape; E1d did not.
+- **Raw mass does not "dominate".** On R rows: map 0.03–0.08, source 0.09–0.15, own output (self) about 0.45–0.5.
+  - The map's control of shape in the outputs comes from little attention mass. Influence per unit of attention is not something this probe measures.
+- **The map is read outside R too.** Out-of-R rows read the map about as much as R rows: 0.035–0.10.
+  - Adding the map lowers their source mass: base 0.136 → 0.115, E1b 0.212 → 0.193.
+
+**Claim 3 and the pre-stated E1b test: the old arm.**
+- Measure: for R cells over `old_y` versus the other R cells, the own-3×3 share of source attention, and the source mass.
+- The pre-stated contrast (anatomy cases against non-anatomy cases) cannot be run: this run holds anatomy cases only.
+- Substitute, descriptive only (n = 5): the near-copy cases from the old-arm metric against the other two.
+
+E1b, `both`, old-arm cells against other R cells:
+
+| case | near-copy | own-3×3 share | source mass |
+|---|---|---|---|
+| grad3 | .92 | .61 vs .54 | .175 vs .146 |
+| kon1 | .93 | .62 vs .49 | .171 vs .126 |
+| rambrandt1 | .85 | .61 vs .54 | .199 vs .165 |
+| alps3 | not a copy | .47 vs .51 | .136 vs .149 |
+| yama3 | not a copy | .51 vs .48 | .150 vs .150 |
+
+- **The map causes the gap.** With no map (`prompt`), the near-copy cases show no gap or the reverse (kon1 .45 vs .57). With the construction map, old-arm cells lean on the source beneath them.
+  - So the grey over the old arm does not tell the model to leave it; it does the opposite in these cases. This matches the user's third claim.
+- **Not specific to E1b.**
+  - The base model shows the same old-over-other gap in `both` (alps4 .60/.53, byern .54/.41, rambrandt1 .55/.48).
+  - E1r shows it too (byern, kon1, rambrandt1).
+  - Those runs have no measured copy. So the gap is a property of the grey-over-old layout, and whether it turns into a copy depends on more than this.
+- **Reading.** The copy hypothesis is consistent with the data, but at n = 3 against 2 it stays a hypothesis.
+  - E1m G (base model, R greyed in the source image) remains evidence against it as the whole story.
+
+**What would test claims 1 and 3 directly.** These have not been pre-registered.
+- An inference-time key mask: drop the source keys inside R (or inside `old_y`) for R queries, so R can only read the source around it.
+  - This differs from E1m G. Greying keeps the keys, which carry grey plus position; a mask removes them.
+- Claim 2 (map = position, not shape) is a data choice for step 3: pair coarse maps (blob or box) with real-shape targets, so shape has to come from the prior.
