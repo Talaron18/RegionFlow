@@ -5797,3 +5797,66 @@ E1b, `both`, old-arm cells against other R cells:
 - An inference-time key mask: drop the source keys inside R (or inside `old_y`) for R queries, so R can only read the source around it.
   - This differs from E1m G. Greying keeps the keys, which carry grey plus position; a mask removes them.
 - Claim 2 (map = position, not shape) is a data choice for step 3: pair coarse maps (blob or box) with real-shape targets, so shape has to come from the prior.
+
+### E1k — isolate the old arm's source tokens (pre-registered 2026-12-17, the user's request, before any image)
+
+**Question.** Are kept old arms copied from the source tokens under them? Second question: does cutting the source inside R help or hurt (the user's claims 1 and 3, "E1y-attn — E1b")?
+
+**Intervention** (`bench/e1k_isolate.py`, inference only, E1b LoRA).
+- A chosen set of source token cells is cut off. Every row except those source tokens themselves gets False on their keys:
+  - in every double and single block;
+  - in the cond and the uncond pass.
+- No other token can read them, by any number of hops, so their content is removed in effect. The rest of the source, the map and the text stay readable.
+- **Not E1m G.** G greyed R's pixels in the source image, so the keys stayed and carried grey plus position. Here the keys are gone.
+- **Not the narrow version.** Blocking the keys only for output rows inside R leaks: every other row reads them, and R reads those rows. The self-test shows this: the narrow mask lets a change reach the output (max 4–7e-3 on the tiny model), and the isolation does not (0.0).
+
+**Arms.** 30 cases, 90 panels. Everything else is exactly E1y's Cy: E1b LoRA, construction map, R_y, window, MAP_SUFFIX, E1b settings, seed 0.
+
+| arm | isolated source cells |
+|---|---|
+| O | none: the same processors and masked-attention kernel, everything readable. This is the control, so kernel differences cancel. |
+| Xo | cells touching `old_y` (any overlap, `pool_mask > 0`, so the arm's edge cells cannot leak): median 6% of the window, 16% of R's cells |
+| XR | cells touching R_y (any overlap): median 50% of the window |
+
+- 4 cases have no `old_y`: army, hsm1, nasdaq, spb1. There Xo is O; it is generated, and should come out identical (a tie).
+- **Kernel check, reported only.** Mean absolute difference inside R between O and E1y's Cy outputs (same inputs, masked against stock kernel).
+
+**Rating.** A fresh blind sitting, `blind_e1k`, with E1y's rubric and standard; `degraded` includes E1R_DEGRADED. The E1y verdicts are not reused.
+
+**Primary outcome, per case: `kept`** = verdict `anatomy`, or limb `added` / `shared`. Clean is not used: it sits at 1–3/30 in every arm.
+
+**Primary test.** Xo against O on `kept`, paired. b = cases where O kept and Xo did not; c = the reverse.
+- The test passes if b − c ≥ 4 and the one-sided sign p ≤ .05.
+- **Guards.** Xo's count of `no_object`, `residue`, `map colour` and `degraded` may each exceed O's by at most 3.
+
+**Readings, fixed now.**
+- **KILL** (the test fails): removing the old arm's source tokens does not remove kept old arms.
+  - The copy hypothesis is dropped.
+  - Step 3 data teaches removal without relying on hiding the source.
+- **MECHANISM SUPPORTED, MASK NOT USABLE** (the test passes, a guard fails): the old arm is read from the source, but hiding it costs too much. Step 3 teaches the removal instead.
+- **SUPPORTED** (the test passes, the guards hold): kept old arms are read from the source tokens. Isolating `old_y` joins the inference recipe, and step 3 keeps it.
+
+**Secondary, reported, does not change the reading.** XR against O on `kept`, with the same test and guards plus `identity`. XR removes the clothing and body detail that should carry over inside R, so identity is the cost to watch.
+
+**Checks done here (CPU).**
+- `python bench/e1k_isolate.py --self-test`:
+  - the mask layout;
+  - O equals stock;
+  - the mask applies in every block;
+  - a change in the isolated cells reaches no other token (0.0);
+  - a readable cell still reaches the output;
+  - the narrow version leaks.
+- `python bench/e1_inpaint.py --self-test`:
+  - the reading rule;
+  - cells on all 30 real cases: O empty, Xo inside XR, and Xo empty exactly in the 4 cases above.
+- At generation, each image refuses unless the mask was applied in 2 × 28 × (all blocks) attention calls.
+
+**Commands (the user, GPU).**
+```bash
+python bench/e1_inpaint.py --generate --followup e1k_open --lora /data/lora/e1b
+python bench/e1_inpaint.py --generate --followup e1k_old --lora /data/lora/e1b
+python bench/e1_inpaint.py --generate --followup e1k_r --lora /data/lora/e1b
+python bench/e1_inpaint.py --panels --followup e1k
+```
+- Then rate `runs/e1/blind_e1k/ledger.json` blind. Do not open `key.json`.
+- Score: `python bench/e1_inpaint.py --score --followup e1k`.

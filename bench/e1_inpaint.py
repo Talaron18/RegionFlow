@@ -498,6 +498,8 @@ def generate(args):
         return generate_e1m(args, s, regions, prompts, cases, fu)
     if fu in E1Y_FOLLOWUPS:
         return generate_e1y(args, s, prompts, cases, fu)
+    if fu in E1K_FOLLOWUPS:
+        return generate_e1k(args, s, prompts, cases, fu)
     if fu in ("map_base", "map_lora", "map_gated", "map_lora_r"):   # E1b B / C, E1d D, E1r E: base settings
         s = dict(s, repo=args.repo_base, steps=E1B_STEPS, guidance=E1B_GUIDANCE,
                  lora=args.lora if fu in ("map_lora", "map_gated", "map_lora_r") else None)
@@ -695,6 +697,151 @@ def score_e1y(args):
     print(f"Cs vs C0 on within-R (reported; R differs): b={bs}, c={cs}, one-sided sign p={sign_p(bs, cs):.3f}")
     print("reading:", e1y_reading(tot["Cy"]["ok"], tot["Cy"]["within_r_fail"], tot["Cs"]["within_r_fail"], b, c,
                                   tot["Cy"]["copied"], tot["Cs"]["copied"]))
+
+
+# ------------------------------------------------------------------------- E1k ---
+E1K_FOLLOWUPS = {"e1k_open": "O", "e1k_old": "Xo", "e1k_r": "XR"}
+E1K_ARMS = (("O", "out_e1k_open"), ("Xo", "out_e1k_old"), ("XR", "out_e1k_r"))
+
+
+def e1k_cells(c, arm, R, win):
+    """Source cells isolated in arm O / Xo / XR (MODERN_BASE_EVAL "E1k"): none / touching old_y / touching R_y."""
+    from PIL import Image  # noqa: PLC0415
+    from e1k_isolate import cells_for  # noqa: PLC0415
+    from e1y_maps import LAYERS_Y  # noqa: PLC0415
+    from flux2_klein_model import model_size  # noqa: PLC0415
+    x0, y0, x1, y1 = win
+    wh = model_size(x1 - x0, y1 - y0, area=MODEL_AREA)
+    if arm == "O":
+        return cells_for(np.zeros_like(R), win, wh)
+    if arm == "Xo":
+        old = np.asarray(Image.open(LAYERS_Y / f"{stem(c)}_old.png")) >= 128
+        if (old & ~R).any():
+            raise SystemExit(f"{c['id']}: old_y reaches outside R_y")
+        return cells_for(old, win, wh)
+    if arm == "XR":
+        return cells_for(R, win, wh)
+    raise ValueError(arm)
+
+
+def generate_e1k(args, s, prompts, cases, fu):
+    """E1k arms: exactly E1y's Cy (E1b LoRA, construction map, R_y, window, MAP_SUFFIX, E1b settings), with the
+    isolation processors installed in every arm; only the isolated source cells differ (bench/e1k_isolate.py)."""
+    from PIL import Image  # noqa: PLC0415
+    import e1k_isolate  # noqa: PLC0415
+    import render_adapter as ra  # noqa: PLC0415
+    from map_lora import is_gated  # noqa: PLC0415
+    arm = E1K_FOLLOWUPS[fu]
+    if not args.lora:
+        raise SystemExit(f"--followup {fu} needs --lora <E1b LoRA dir>")
+    if is_gated(args.lora) or ra.is_e1r(args.lora):
+        raise SystemExit(f"{args.lora} is a gated or E1r LoRA: E1k uses the E1b map LoRA, as E1y's Cy")
+    ra.refuse_adapter(args.lora, f"--followup {fu}")
+    s = dict(s, repo=args.repo_base, steps=E1B_STEPS, guidance=E1B_GUIDANCE, lora=args.lora, e1k_arm=arm)
+    pipe = load_pipe(s["repo"], args.offload)
+    pipe.load_lora_weights(s["lora"])
+    st = e1k_isolate.install(pipe.transformer)              # after the LoRA: it touches linears, not processors
+    blocks = len(pipe.transformer.transformer_blocks) + len(pipe.transformer.single_transformer_blocks)
+    cfg = s["guidance"] > 1 and not getattr(pipe.config, "is_distilled", False)
+    out = OUT / f"out_{fu}"
+    out.mkdir(parents=True, exist_ok=True)
+    log = (OUT / f"generate_{fu}.jsonl").open("a")
+    me = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
+    for c in cases:
+        p = out / f"{stem(c)}_recipe.png"
+        if p.exists():
+            continue
+        src = np.asarray(Image.open(c["image"]).convert("RGB"))
+        R, win, lay = e1y_inputs(c, "e1y_constr", src)
+        ref_map = layout_map(src, R, lay)
+        cells = e1k_cells(c, arm, R, win)
+        st.set_cells(cells)
+        img = inpaint(pipe, src, R, win, prompt_for(prompts, c["id"], "recipe") + MAP_SUFFIX, s["steps"],
+                      s["guidance"], ref_map=ref_map)
+        want = (2 if cfg else 1) * s["steps"] * blocks
+        if st.calls != want:
+            raise SystemExit(f"E1k: mask applied in {st.calls} attention calls, expected {want}")
+        Image.fromarray(img).save(p)
+        log.write(json.dumps({"id": c["id"], "arm": "recipe", "followup": fu, "settings": s, "window": win,
+                              "cells": int(cells.sum()), "of": int(cells.size), "mask_calls": st.calls,
+                              "script_sha": me}) + "\n")
+        log.flush()
+        print(f"  {stem(c)} {fu}: {int(cells.sum())}/{cells.size} source cells isolated")
+
+
+def panels_e1k(args):
+    """E1k sitting: O, Xo, XR on 30 cases, 90 panels, E1y's rubric."""
+    panels_three(E1K_ARMS, SHUFFLE_SEED + 9, "blind_e1k",
+                 extra=f"`degraded` includes {E1R_DEGRADED} (the E1d review's standard); ")
+
+
+def e1k_kept(verdict, limb):
+    """E1k's primary outcome: a kept old arm (or other wrong limb count) = verdict anatomy or limb added/shared."""
+    return verdict == "anatomy" or limb in WITHIN_R_LIMBS
+
+
+E1K_GUARDS = ("no_object", "residue", "map colour", "degraded")
+
+
+def e1k_reading(b, c, failed_guards):
+    """E1k rule (MODERN_BASE_EVAL "E1k", fixed before any image). b, c: Xo vs O on kept (b = O kept, Xo not)."""
+    if not (b - c >= 4 and sign_p(b, c) <= 0.05):
+        return ("KILL: removing the old arm's source tokens does not remove kept old arms -> the copy hypothesis is "
+                "dropped; step 3 data teaches removal without relying on hiding the source")
+    if failed_guards:
+        return (f"MECHANISM SUPPORTED, MASK NOT USABLE ({', '.join(failed_guards)} rose by more than "
+                f"{E1D_WITHIN_MARGIN}): the old arm is read from the source, but hiding it costs; step 3 teaches "
+                "the removal instead")
+    return ("SUPPORTED: kept old arms are read from the source tokens; isolating old_y joins the inference recipe "
+            "and step 3 keeps it")
+
+
+def score_e1k(args):
+    from PIL import Image  # noqa: PLC0415
+    d = OUT / "blind_e1k"
+    led = {e["panel"]: e for e in json.loads((d / "ledger.json").read_text())}
+    key = json.loads((d / "key.json").read_text())
+    if any(led[k["panel"]]["verdict"] not in VERDICTS or led[k["panel"]]["limb"] not in LIMBS for k in key):
+        raise SystemExit("some panels lack a valid verdict / limb")
+    res = {a: {} for a, _ in E1K_ARMS}
+    for k in key:
+        e = led[k["panel"]]
+        res[k["arm"]][k["id"]] = {"verdict": e["verdict"], "kept": e1k_kept(e["verdict"], e["limb"]),
+                                  "colour": "map colour" in e.get("notes", "").lower(),
+                                  "ok": e["verdict"] in EDIT_OK, "clean": e1d_clean(e["verdict"], e["limb"])}
+    ids = [c["id"] for c in load_cases()]
+
+    def count(a, f):
+        if f == "map colour":
+            return sum(res[a][i]["colour"] for i in ids)
+        if f in ("kept", "ok", "clean"):
+            return sum(res[a][i][f] for i in ids)
+        return sum(res[a][i]["verdict"] == f for i in ids)
+    for a, _ in E1K_ARMS:
+        print(f"arm {a}: kept {count(a, 'kept')}/30, edit-right {count(a, 'ok')}/30, clean {count(a, 'clean')}/30, "
+              f"map colour {count(a, 'map colour')}/30, {dict(Counter(res[a][i]['verdict'] for i in ids))}")
+    O = res["O"]
+    for a in ("Xo", "XR"):
+        X = res[a]
+        b = sum(O[i]["kept"] and not X[i]["kept"] for i in ids)
+        c = sum(X[i]["kept"] and not O[i]["kept"] for i in ids)
+        print(f"{a} vs O on kept: b={b}, c={c}, one-sided sign p={sign_p(b, c):.3f}"
+              + (" (primary)" if a == "Xo" else " (secondary)"))
+        gs = E1K_GUARDS + (("identity",) if a == "XR" else ())
+        failed = [g for g in gs if count(a, g) > count("O", g) + E1D_WITHIN_MARGIN]
+        print(f"  guards {', '.join(f'{g} {count(a, g)} vs {count(chr(79), g)}' for g in gs)}; failed: {failed}")
+        print(f"  reading ({a}):", e1k_reading(b, c, failed))
+    # kernel check (reported): O against E1y's Cy, same inputs, masked vs stock attention kernel
+    diffs = []
+    for cc in load_cases():
+        po, py = OUT / "out_e1k_open" / f"{stem(cc)}_recipe.png", OUT / "out_e1y_constr" / f"{stem(cc)}_recipe.png"
+        if po.exists() and py.exists():
+            R = np.asarray(Image.open((OUT / "regions_y") / f"{stem(cc)}.png")) >= 128
+            dd = np.abs(np.asarray(Image.open(po).convert("RGB"), int) - np.asarray(Image.open(py).convert("RGB"), int))
+            diffs.append(float(dd.mean(2)[R].mean()))
+    if diffs:
+        print(f"kernel check, O vs E1y Cy inside R: mean abs diff {np.mean(diffs):.1f} (max {max(diffs):.1f}), "
+              f"n={len(diffs)}")
 
 
 def wide_masks(R_recipe: np.ndarray, R_inst: np.ndarray):
@@ -1478,7 +1625,29 @@ def self_test():
     assert m2_reading(6, 0, 18, 20).startswith("beats")                            # drop of 2 allowed
     assert m2_reading(5, 1, 20, 20).startswith("does not") and m2_reading(5, 0, 20, 20).startswith("beats") and m2_reading(4, 0, 20, 20).startswith("does not")
     _e1m_stub_check(src, R, lm, om)
+    _e1k_check()
     print("SELF-TEST OK")
+
+
+def _e1k_check():
+    """E1k: reading rule, and the isolated cells on the 30 real cases (CPU, from runs/e1/regions_y + layers_y)."""
+    assert e1k_reading(5, 0, []).startswith("SUPPORTED")                         # p = .031
+    assert e1k_reading(6, 1, []).startswith("KILL")                              # p = .0625
+    assert e1k_reading(4, 0, []).startswith("KILL")                              # b - c < 4
+    assert e1k_reading(7, 1, ["degraded"]).startswith("MECHANISM")               # p = .035
+    assert e1k_kept("anatomy", "unchanged") and e1k_kept("clean", "added") and not e1k_kept("degraded", "moved")
+    if not (OUT / "regions_y.json").exists():
+        print("  (E1k cell check skipped: no runs/e1/regions_y.json)")
+        return
+    empty = []
+    for c in load_cases():
+        R, win, _ = e1y_inputs(c, "e1y_constr", None)
+        co, cx, cr = (e1k_cells(c, a, R, win) for a in ("O", "Xo", "XR"))
+        assert not co.any() and cr.any() and not (cx & ~cr).any(), c["id"]
+        if not cx.any():
+            empty.append(c["id"])
+    assert sorted(empty) == ["T-army-flag", "T-hsm1-balloon", "T-nasdaq-mic", "T-spb1-helmet"], empty
+    print(f"  E1k cells OK on 30 cases (Xo inside XR; no old arm in {len(empty)}: Xo == O there)")
 
 
 def main():
@@ -1500,7 +1669,8 @@ def main():
     ap.add_argument("--case", default=None, help="case id for --repanel (E1y)")
     ap.add_argument("--followup", choices=("greyref", "map", "map_base", "map_lora", "e1b", "wide",
                                                        "outline", "greymap", "e1m", "map_gated", "e1d", "map_lora_r", "e1r",
-                                                       "e1y_stick", "e1y_constr", "e1y"),
+                                                       "e1y_stick", "e1y_constr", "e1y",
+                                                       "e1k_open", "e1k_old", "e1k_r", "e1k"),
                     help="E1g greyref / E1b-zero map / E1b arms map_base (B), map_lora (C) / e1b "
                          "sitting / E1m arms outline (O), greymap (G) / e1m sitting")
     a = ap.parse_args()
@@ -1522,10 +1692,10 @@ def main():
         repanel_e1y(a)
     elif a.panels:
         {"e1b": panels_e1b, "wide": panels_wide, "e1m": panels_e1m, "e1d": panels_e1d, "e1r": panels_e1r,
-         "e1y": panels_e1y}.get(a.followup, panels_followup)(a) if a.followup else panels(a)
+         "e1y": panels_e1y, "e1k": panels_e1k}.get(a.followup, panels_followup)(a) if a.followup else panels(a)
     elif a.score:
         {"e1b": score_e1b, "wide": score_wide, "e1m": score_e1m, "e1d": score_e1d, "e1r": score_e1r,
-         "e1y": score_e1y}.get(a.followup, score_followup)(a) if a.followup else score(a)
+         "e1y": score_e1y, "e1k": score_e1k}.get(a.followup, score_followup)(a) if a.followup else score(a)
     else:
         ap.print_help()
 
