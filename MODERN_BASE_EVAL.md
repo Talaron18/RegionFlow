@@ -5728,7 +5728,7 @@ In `both`, the prompt (.040) and the map (.029) get similar small shares. Most a
 ### E1y-attn — E1b, and the user's three claims (2026-12-17)
 
 **Run.** The E1b LoRA with construction maps on 5 Cy anatomy cases: alps3, grad3, kon1, rambrandt1, yama3 (`runs/e1/attn/e1b_constr`, pushed by the user).
-- Each attention run's `both_out.png` matches the crop of its rated E1y output (checked by eye, not bit-compared: the rated file is the full pasted image).
+- Each attention run's `both_out.png` is identical inside R to its rated E1y output, cropped to the logged window. Mean absolute difference 0.0 in all 5; the same case's `prompt_out` gives 18–44.
 - The R grid used in the attention run matches the E1y region (99–100% of cells).
 - `runs/e1/attn/compare.html` now has all 5 runs. Cases overlap only partly: E1b shares kon1 and rambrandt1 with the other runs.
 - Numbers come from `bench/e1y_attn_claims.py` (claims 1–3) and an inline CPU check (old arm). Cond pass, mean over all steps.
@@ -5751,13 +5751,26 @@ In `both`, the prompt (.040) and the map (.029) get similar small shares. Most a
   - red and blue cells: base 1.8–2.5, E1b 2.9–3.2, E1r 2.7–3.1, E1d 1.9–2.0;
   - grey: 1.0–1.2;
   - the photo outside R in the map: 0.5–0.9.
-- Grey is read at exactly its area rate: neither avoided nor sought out. E1b and E1r training sharpened the pull of the coloured shape; E1d did not.
-- **Raw mass does not "dominate".** On R rows: map 0.03–0.08, source 0.09–0.15, own output (self) about 0.45–0.5.
-  - The map's control of shape in the outputs comes from little attention mass. Influence per unit of attention is not something this probe measures.
+- *Map* attention on grey cells runs at exactly their area rate: neither avoided nor sought out. E1b and E1r training sharpened the pull of the coloured shape; E1d did not. (Claim 3, about the *source* under grey, is tested below.)
+- **The outputs do follow the map's shape, thickness, position and size; the attention mass behind that is small.** On R rows: map 0.03–0.08, source 0.09–0.15, own output (self) about 0.45–0.5.
+  - Influence per unit of attention is not something this probe measures.
 - **The map is read outside R too.** Out-of-R rows read the map about as much as R rows: 0.035–0.10.
   - Adding the map lowers their source mass: base 0.136 → 0.115, E1b 0.212 → 0.193.
 
-**Claim 3 and the pre-stated E1b test: the old arm.**
+**Claim 3: the grey does not cut source reading under it.** Confirmed, and worse than stated: grey *raises* it.
+- Test: the per-area density of R rows' source attention, with source keys split by their map label, `prompt` → `both`.
+
+| model | under grey | under colour | outside R |
+|---|---|---|---|
+| base | 1.75 → 1.88 | 1.49 → 1.13 | 0.42 → 0.42 |
+| E1b | 1.74 → 2.04 | 1.82 → 0.89 | 0.28 → 0.30 |
+| E1r | 1.76 → 2.09 | 1.86 → 0.96 | 0.32 → 0.32 |
+| E1d | → 2.05 | → 1.11 | → 0.31 (no `prompt` run) |
+
+- Under colour, the map takes over from the source. Under grey, the source is read more once the map is there. Outside R does not move: claim 1's "read outside more" does not happen.
+- The overall share of R's source attention that falls inside R is unchanged by the map (base .78 → .73/.78, E1b .85 → .85/.85, E1r .84 → .83/.83).
+
+**The pre-stated E1b test: the old arm.**
 - Measure: for R cells over `old_y` versus the other R cells, the own-3×3 share of source attention, and the source mass.
 - The pre-stated contrast (anatomy cases against non-anatomy cases) cannot be run: this run holds anatomy cases only.
 - Substitute, descriptive only (n = 5): the near-copy cases from the old-arm metric against the other two.
@@ -5772,8 +5785,7 @@ E1b, `both`, old-arm cells against other R cells:
 | alps3 | not a copy | .47 vs .51 | .136 vs .149 |
 | yama3 | not a copy | .51 vs .48 | .150 vs .150 |
 
-- **The map causes the gap.** With no map (`prompt`), the near-copy cases show no gap or the reverse (kon1 .45 vs .57). With the construction map, old-arm cells lean on the source beneath them.
-  - So the grey over the old arm does not tell the model to leave it; it does the opposite in these cases. This matches the user's third claim.
+- **In these 3 cases the gap appears or grows when the map is added.** With no map (`prompt`), they show no gap or the reverse (kon1 .45 vs .57). In alps3 the gap goes the other way.
 - **Not specific to E1b.**
   - The base model shows the same old-over-other gap in `both` (alps4 .60/.53, byern .54/.41, rambrandt1 .55/.48).
   - E1r shows it too (byern, kon1, rambrandt1).

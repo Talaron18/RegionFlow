@@ -493,7 +493,7 @@ note (MODERN_BASE_EVAL "E3q2 — paint shape"). Rule in MODERN_BASE_EVAL "E3t":
 - Clean stays at 1–3/30 in every arm, and kept old arms rose (anatomy: Cy 11 vs Cs 6).
 - So the map is not the limit; the model is (the look, and old arms). Step 3 is next.
 - **E1z dropped (the user, 2026-12-16)** before any figure map was drawn: its clean-based rule could hardly pass at clean 1–3/30, and joint placement is not the dominant failure.
-- **E1b attention run done (2026-12-17, MODERN_BASE_EVAL "E1y-attn — E1b").** In the 3 near-copy cases, R cells over the old arm read the source cell beneath them more than other R cells, and the map makes it so. In the 2 other anatomy cases they do not. That is consistent with the copy hypothesis, but n = 5, and the base and E1r models show the same gap where no copy was measured.
+- **E1b attention run done (2026-12-17, MODERN_BASE_EVAL "E1y-attn — E1b").** With the map present, R reads the source under grey more than with no map (E1b 1.74 → 2.04 per area), and nothing shifts to the source outside R. In the 3 near-copy cases, the old-arm cells' lean on the source beneath them appears or grows when the map is added. That is consistent with the copy hypothesis, but n = 3 vs 2, and the base and E1r models show the same gap where no copy was measured.
 6. **The bridge flow stays parked.** It doesn't beat conditioning for creating new content inside R, and our pipeline is already a "bridge" outside R. Its only remaining value is reversibility (parsing), which a VLM plus segmentation may cover more cheaply.
 
 **E1q (pre-registered 2026-12-15, MODERN_BASE_EVAL "E1q"; superseded 2026-12-16 by the draft-level plan above: the hand redraw and the checker loop are dropped, and Claude draws the maps):** Inference only.
