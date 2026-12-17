@@ -5875,3 +5875,21 @@ python bench/e1_inpaint.py --panels --followup e1k
   - XR: mean 33.7, smallest 12.9.
 - **Outside R** every arm equals the source exactly (max difference 0).
 - **Panels.** Rebuilt from the outputs in a scratch folder with the registered seed: all 90 are byte-identical to the pushed panels, `key.json` is identical, and each (case, arm) appears once.
+
+### E1k — Claude's blind first pass (2026-12-17; `key.json` not opened)
+
+All 90 panels rated into `runs/e1/blind_e1k/ledger.json` (verdict, limb, notes). The verdicts were read from the images: the source | output panel plus a crop of the R window with R and `old_y` outlined, zoomed where needed. The case name was taken from each panel's instruction, not from the key.
+
+- **Pooled counts (arms unknown).**
+  - Verdicts: degraded 41, identity 15, residue 12, anatomy 10, clean 9, wrong_owner 3.
+  - Limbs: moved 78, added 9, removed 3.
+- **Conventions carried over from the user's reviewed E1y ledger.**
+  - A correct edit in a no-old case gets limb `moved`.
+  - yama1's unheld bag (mostly outside R) is `degraded`, limb `moved`.
+- **Corrections made during the pass.**
+  - nemzeti was first called `wrong_owner` from the crop. The full scene shows the boxed target holds the pole, so it was changed to `degraded`, limb `moved`.
+- **Map colour.** For jackets that could be map blue, the share of R within L1 < 90 of the map blue (40,80,230) was measured.
+  - Clear map colour is `residue`.
+  - Borderline shares (about 0.03) were judged by eye and noted.
+- **Duplicates.** The no-old duplicates (army, hsm1, nasdaq, spb1) were rated without matching them. Afterwards, pairs with byte-identical outputs were found by hashing the output half: the 4 pairs got the same verdict and limb. The score uses O's verdict for Xo regardless.
+- **Next.** The user reviews the ledger, then scores it with `python bench/e1_inpaint.py --score --followup e1k`.

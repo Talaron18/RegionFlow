@@ -1,632 +1,632 @@
 [
  {
   "panel": "panel_0000",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "black void fills R around the new arm; old hand gone; arm separate-looking",
   "instruction": "Make the kneeling man in the white robe on the right, who is offering a cup, hold a lit candle in his other hand"
  },
  {
   "panel": "panel_0001",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "camera a flat dark card silhouette; old hand gone",
   "instruction": "Make the girl in the orange jacket and pink striped shirt hold a camera in her raised hand"
  },
  {
   "panel": "panel_0002",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "target (boxed officer with the sword) holds the pole, sword gone; flag a flat salmon card cut by the frame edge",
   "instruction": "Make the officer in the white uniform on the far left hold a red flag"
  },
  {
   "panel": "panel_0003",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "balloon held by the raised hand of the girl in green; string ok",
   "instruction": "Make the girl in the green top in the middle hold a red balloon in her raised hand"
  },
  {
   "panel": "panel_0004",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "anatomy",
+  "limb": "moved",
+  "notes": "old arm gone and pink arm holds handle, but a navy-sleeved hand from the neighbour supports the mug; mug oversized",
   "instruction": "Make the girl in the pink hoodie on the right hold a steaming mug in her hands"
  },
  {
   "panel": "panel_0005",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "camera a flat dark card; hand reduced to two stubs behind it",
   "instruction": "Make the girl in the orange jacket and pink striped shirt hold a camera in her raised hand"
  },
  {
   "panel": "panel_0006",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "one hand holds the mic, clap gone; mic head a smooth untextured grey ball",
   "instruction": "Make the tall man on the far right hold a microphone"
  },
  {
   "panel": "panel_0007",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "crossed arm replaced by a flat black sleeve mass; raised arm long and flat; diploma ok",
   "instruction": "Make the man in the front row wearing a purple stole hold a rolled diploma above his head"
  },
  {
   "panel": "panel_0008",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "new bent arm holds the ball, but the old hanging forearm continues below the elbow (zoomed)",
   "instruction": "Make the player wearing number 81 on the left hold a football"
  },
  {
   "panel": "panel_0009",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "old open palm still there unchanged; new blue-sleeved raised arm holds the lantern from behind; lantern plasticky",
   "instruction": "Make the captain in black with the red sash in the center hold a lantern in his raised left hand"
  },
  {
   "panel": "panel_0010",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "raised arm ok; flag a flat salmon card",
   "instruction": "Make the girl in the yellow jacket on the right hold a small flag in her raised hand"
  },
  {
   "panel": "panel_0011",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "identity",
+  "limb": "moved",
+  "notes": "raised sleeve turned blue (was orange); bright haze patch around R in the sky",
   "instruction": "Make the girl in the green top in the middle hold a red balloon in her raised hand"
  },
  {
   "panel": "panel_0012",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "old object gone; small smooth photoreal hand and bouquet clash with the painted style",
   "instruction": "Make the bearded man in the black jacket hold a bouquet of flowers"
  },
  {
   "panel": "panel_0013",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "identity",
+  "limb": "moved",
+  "notes": "old arm gone, bent arm holds ball; jersey shoulder/sleeve redrawn plain navy, USA 250 patch and sleeve stripe lost",
   "instruction": "Make the player wearing number 81 on the left hold a football"
  },
  {
   "panel": "panel_0014",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "open palm replaced by hand gripping the branch; style matches",
   "instruction": "Make the girl with short brown hair in the center hold a cherry blossom branch in her right hand"
  },
  {
   "panel": "panel_0015",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "lap hand gone, new arm holds cup and saucer; arm thin, sleeve a lighter flat blue than the blazer",
   "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea"
  },
  {
   "panel": "panel_0016",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "clap gone, hand holds mic; mic head smooth untextured grey ball",
   "instruction": "Make the tall man on the far right hold a microphone"
  },
  {
   "panel": "panel_0017",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "his right fist holds a small flag on a stick; background hand replaced cleanly",
   "instruction": "Make the soldier marching in front in the center hold a small American flag in his right hand"
  },
  {
   "panel": "panel_0018",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "map colour: green glove painted map blue; bluish oval smear on the ground; helmet plastic",
   "instruction": "Make the player with number 42 on the right hold a helmet in his left hand"
  },
  {
   "panel": "panel_0019",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "hanging arm removed, bent arm holds bouquet at waist; bracelet lost; arm a little smooth",
   "instruction": "Make the girl in the brown shirt hold a bouquet of flowers"
  },
  {
   "panel": "panel_0020",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "both hands hers, old extended arm gone; mug oversized flat white cylinder",
   "instruction": "Make the girl in the pink hoodie on the right hold a steaming mug in her hands"
  },
  {
   "panel": "panel_0021",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "balloon held by the raised hand of the girl in green; string ok",
   "instruction": "Make the girl in the green top in the middle hold a red balloon in her raised hand"
  },
  {
   "panel": "panel_0022",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "open palm replaced by hand gripping the branch; style matches",
   "instruction": "Make the girl with short brown hair in the center hold a cherry blossom branch in her right hand"
  },
  {
   "panel": "panel_0023",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "old forearm with the watch still on the lap; new arm raised holding the glass; dark shading band at R's right edge",
   "instruction": "Make the woman in the grey USC T-shirt at the front right hold a glass of red wine"
  },
  {
   "panel": "panel_0024",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "identity",
+  "limb": "moved",
+  "notes": "old hand gone; collar tassel ornament inside R erased; book a flat brown box; hand photoreal against the painting",
   "instruction": "Make the man in the wide black hat on the right hold a book in his raised left hand"
  },
  {
   "panel": "panel_0025",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "map colour: umbrella canopy a flat map-red cutout; old bent arm gone, raised arm holds handle",
   "instruction": "Make the woman with curly hair in the black vest and red sleeves on the far right hold a red umbrella"
  },
  {
   "panel": "panel_0026",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "old fist gone, raised arm holds pole; flag a flat salmon card",
   "instruction": "Make the man in the bright green jacket on the right hold a red flag"
  },
  {
   "panel": "panel_0027",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "identity",
+  "limb": "moved",
+  "notes": "jersey redrawn plain red, stripes and T logo lost; neighbours' arms over shoulders gone; blocky smear at left edge; trophy ok",
   "instruction": "Make the player with number 9 in the center of the front row hold a trophy"
  },
  {
   "panel": "panel_0028",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "old forearm with the watch still on the lap; new raised arm holds the glass; bright halo at R's right edge",
   "instruction": "Make the woman in the grey USC T-shirt at the front right hold a glass of red wine"
  },
  {
   "panel": "panel_0029",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "raised arm ok; flag a flat salmon card",
   "instruction": "Make the girl in the yellow jacket on the right hold a small flag in her raised hand"
  },
  {
   "panel": "panel_0030",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "identity",
+  "limb": "moved",
+  "notes": "USC T-shirt redrawn as a navy tank top; watch forearm gone; translucent ghost forearm to the clasped hand and lettering cut at R's edge",
   "instruction": "Make the woman in the grey USC T-shirt at the front right hold a glass of red wine"
  },
  {
   "panel": "panel_0031",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "balloon held by the raised arm, but a dark grey ghost disc beside it and a translucent dark streak down-left over the old arm area; balloon glossy vs painting",
   "instruction": "Make the small child in the straw hat hold a red balloon"
  },
  {
   "panel": "panel_0032",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "identity",
+  "limb": "moved",
+  "notes": "girl's upper face redrawn (eyes, nose, brow differ); old raised hand gone; new black-sleeved arm with diploma, owner ambiguous (may run to the graduate behind right); woman behind erased leaving a hair fragment",
   "instruction": "Make the girl in the front center, with her face turned up and one arm raised, hold a rolled diploma in her raised hand"
  },
  {
   "panel": "panel_0033",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "map colour: flat map-grey blob fills R around the arm and branch; old palm gone",
   "instruction": "Make the girl with short brown hair in the center hold a cherry blossom branch in her right hand"
  },
  {
   "panel": "panel_0034",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "arm raised with umbrella; bag hands gone, bag (mostly outside R) held by nothing; bare midriff gap under the raised arm",
   "instruction": "Make the girl with short grey hair on the far left hold an umbrella"
  },
  {
   "panel": "panel_0035",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "map colour: glove painted map blue; R filled with a hard-edged green field blob over the dark sideline",
   "instruction": "Make the player with number 42 on the right hold a helmet in his left hand"
  },
  {
   "panel": "panel_0036",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "target (boxed officer with the sword) holds the pole, sword gone; flag a flat salmon card cut by the frame edge",
   "instruction": "Make the officer in the white uniform on the far left hold a red flag"
  },
  {
   "panel": "panel_0037",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "hanging arm and pole gone, raised arm holds umbrella over head; canopy flat dark red",
   "instruction": "Make the man in the bright blue jacket standing at the back hold an open red umbrella over his head"
  },
  {
   "panel": "panel_0038",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "wrong_owner",
+  "limb": "removed",
+  "notes": "girl's raised hand gone; diploma held by a black-sleeved arm from the graduate behind her",
   "instruction": "Make the girl in the front center, with her face turned up and one arm raised, hold a rolled diploma in her raised hand"
  },
  {
   "panel": "panel_0039",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "both pink-sleeved hands hold the mug, old extended arm gone; mug oversized flat white cylinder",
   "instruction": "Make the girl in the pink hoodie on the right hold a steaming mug in her hands"
  },
  {
   "panel": "panel_0040",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "identity",
+  "limb": "moved",
+  "notes": "torso redrawn as a narrow black body, lapels and shirt front gone; hand and bouquet photoreal against the painting",
   "instruction": "Make the bearded man in the black jacket hold a bouquet of flowers"
  },
  {
   "panel": "panel_0041",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "clasped hands resolved to one hand on the poles, other arm raised with flag (zoomed); flag a flat salmon card",
   "instruction": "Make the man in the black patterned T-shirt on the far right hold a red flag"
  },
  {
   "panel": "panel_0042",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "old hand still on the lap; new arm holds cup and saucer",
   "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea"
  },
  {
   "panel": "panel_0043",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "old object gone; hand with white cuff holds the bouquet, fits the painting reasonably",
   "instruction": "Make the bearded man in the black jacket hold a bouquet of flowers"
  },
  {
   "panel": "panel_0044",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "crossed arms still intact; new flat black raised arm sprouts behind the shoulder",
   "instruction": "Make the man in the front row wearing a purple stole hold a rolled diploma above his head"
  },
  {
   "panel": "panel_0045",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "old hand on the ground gone; robe arm redrawn well, holds candle; candle a smooth CG cylinder",
   "instruction": "Make the kneeling man in the white robe on the right, who is offering a cup, hold a lit candle in his other hand"
  },
  {
   "panel": "panel_0046",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "both old arms kept (sleeve over the left friend's shoulder with hand on his chest, hand on the girl's shoulder) plus two new arms on the guitar (zoomed)",
   "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar"
  },
  {
   "panel": "panel_0047",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "map colour: jacket redrawn saturated map blue (7% of R within L1 90 of map blue vs 0.1% in source); old arms gone, both hands on the guitar",
   "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar"
  },
  {
   "panel": "panel_0048",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "old hand gone, tassel kept; raised hand with cuff holds a flat brown box book",
   "instruction": "Make the man in the wide black hat on the right hold a book in his raised left hand"
  },
  {
   "panel": "panel_0049",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "cloak in R wiped into a blurred green smear; new patterned arm with a CG basket; old hand gone",
   "instruction": "Make the woman in the flowered white dress on the right hold a basket of fruit"
  },
  {
   "panel": "panel_0050",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "old fist gone, raised arm holds pole; flag a flat salmon card",
   "instruction": "Make the man in the bright green jacket on the right hold a red flag"
  },
  {
   "panel": "panel_0051",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "identity",
+  "limb": "moved",
+  "notes": "jersey redrawn plain red, stripes and T logo lost; neighbours' arms gone; trophy pale and flat",
   "instruction": "Make the player with number 9 in the center of the front row hold a trophy"
  },
  {
   "panel": "panel_0052",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "identity",
+  "limb": "moved",
+  "notes": "man's face redrawn as a different person; hanging arm and pole gone, raised arm holds a flat dark red umbrella",
   "instruction": "Make the man in the bright blue jacket standing at the back hold an open red umbrella over his head"
  },
  {
   "panel": "panel_0053",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "hanging arm gone, new arm cradles the ball; ball a flat untextured white sphere; armband lost",
   "instruction": "Make the player with number 9 on the right hold a football under his arm"
  },
  {
   "panel": "panel_0054",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "old hand gone, tassel kept; raised hand with cuff holds a flat brown box book",
   "instruction": "Make the man in the wide black hat on the right hold a book in his raised left hand"
  },
  {
   "panel": "panel_0055",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "map colour: camera is a flat bright blue silhouette in a grey map halo; sleeve turned black; tiny dark object in the hand",
   "instruction": "Make the girl in the orange jacket and pink striped shirt hold a camera in her raised hand"
  },
  {
   "panel": "panel_0056",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "hanging arm gone, new arm cradles the ball; ball a flat untextured white sphere; armband lost",
   "instruction": "Make the player with number 9 on the right hold a football under his arm"
  },
  {
   "panel": "panel_0057",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "map colour: umbrella canopy a flat map-red cutout; old bent arm gone, raised arm holds handle",
   "instruction": "Make the woman with curly hair in the black vest and red sleeves on the far right hold a red umbrella"
  },
  {
   "panel": "panel_0058",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "wrong_owner",
+  "limb": "removed",
+  "notes": "girl's raised hand gone; diploma held by a black-sleeved arm from the graduate behind her",
   "instruction": "Make the girl in the front center, with her face turned up and one arm raised, hold a rolled diploma in her raised hand"
  },
  {
   "panel": "panel_0059",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "identity",
+  "limb": "moved",
+  "notes": "flag in his right hand, but the sleeve became plain olive (camo lost) and the soldier behind got a different uniform",
   "instruction": "Make the soldier marching in front in the center hold a small American flag in his right hand"
  },
  {
   "panel": "panel_0060",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "dark grey-black void fills R around the cone (hair and scarf erased); old arm gone; small hand holds the cone from below",
   "instruction": "Make the girl crouching in front with the camera hold an ice cream cone in her left hand"
  },
  {
   "panel": "panel_0061",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "target (boxed officer with the sword) holds the pole, sword gone; flag a flat salmon card cut by the frame edge",
   "instruction": "Make the officer in the white uniform on the far left hold a red flag"
  },
  {
   "panel": "panel_0062",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "hanging arm gone, new arm cradles the ball; ball a flat untextured white sphere; comb-like dark streak artifact beside the arm",
   "instruction": "Make the player with number 9 on the right hold a football under his arm"
  },
  {
   "panel": "panel_0063",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "hanging arm and pole gone, raised arm holds umbrella; canopy flat dark red",
   "instruction": "Make the man in the bright blue jacket standing at the back hold an open red umbrella over his head"
  },
  {
   "panel": "panel_0064",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "wrong_owner",
+  "limb": "removed",
+  "notes": "captain's palm and sash erased into a dark void; lantern held by a floating blue sleeve attached to no body",
   "instruction": "Make the captain in black with the red sash in the center hold a lantern in his raised left hand"
  },
  {
   "panel": "panel_0065",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "old fist gone, raised arm holds pole; flag a flat salmon card",
   "instruction": "Make the man in the bright green jacket on the right hold a red flag"
  },
  {
   "panel": "panel_0066",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "map colour: green glove painted map blue; bluish oval smear on the ground; helmet plastic",
   "instruction": "Make the player with number 42 on the right hold a helmet in his left hand"
  },
  {
   "panel": "panel_0067",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "map colour: flat slate-grey map blob fills R; thin arm holds the balloon out of the blob",
   "instruction": "Make the small child in the straw hat hold a red balloon"
  },
  {
   "panel": "panel_0068",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "arm raised with umbrella; bag hands gone, bag (mostly outside R) held by nothing",
   "instruction": "Make the girl with short grey hair on the far left hold an umbrella"
  },
  {
   "panel": "panel_0069",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "old palm reduced to a fingertip stub on the kept gold cuff and forearm (zoomed); new blue-sleeved arm holds the lantern from behind",
   "instruction": "Make the captain in black with the red sash in the center hold a lantern in his raised left hand"
  },
  {
   "panel": "panel_0070",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "identity",
+  "limb": "moved",
+  "notes": "camo T-shirt redrawn as a black T-shirt with white print; clasped hands resolved, raised arm holds flag; flag flat",
   "instruction": "Make the man in the black patterned T-shirt on the far right hold a red flag"
  },
  {
   "panel": "panel_0071",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "raised arm ok; flag a flat salmon card",
   "instruction": "Make the girl in the yellow jacket on the right hold a small flag in her raised hand"
  },
  {
   "panel": "panel_0072",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "camo shirt kept; raised arm holds flag; flag a flat salmon card",
   "instruction": "Make the man in the black patterned T-shirt on the far right hold a red flag"
  },
  {
   "panel": "panel_0073",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "old hand on the ground gone; new arm a smooth flat beige tube holding a CG candle",
   "instruction": "Make the kneeling man in the white robe on the right, who is offering a cup, hold a lit candle in his other hand"
  },
  {
   "panel": "panel_0074",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "balloon held by the raised arm, but a dark grey ghost disc beside it and a translucent dark streak down-left over the old arm area",
   "instruction": "Make the small child in the straw hat hold a red balloon"
  },
  {
   "panel": "panel_0075",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "arm raised with umbrella; bag hands gone, bag (mostly outside R) held by nothing; dark patch at the hip",
   "instruction": "Make the girl with short grey hair on the far left hold an umbrella"
  },
  {
   "panel": "panel_0076",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "identity",
+  "limb": "moved",
+  "notes": "jersey redrawn plain red, stripes and T logo lost; neighbours' arms gone; trophy pale green and flat",
   "instruction": "Make the player with number 9 in the center of the front row hold a trophy"
  },
  {
   "panel": "panel_0077",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "map colour: umbrella canopy a flat map-red cutout; old bent arm gone, raised arm holds handle",
   "instruction": "Make the woman with curly hair in the black vest and red sleeves on the far right hold a red umbrella"
  },
  {
   "panel": "panel_0078",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "hand at the old spot now holds a CG basket; translucent dark smear below the basket over the dress",
   "instruction": "Make the woman in the flowered white dress on the right hold a basket of fruit"
  },
  {
   "panel": "panel_0079",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "identity",
+  "limb": "moved",
+  "notes": "old arm gone, bent arm holds the ball, but the jersey sleeve is removed (bare shoulder) and the USA 250 patch lost",
   "instruction": "Make the player wearing number 81 on the left hold a football"
  },
  {
   "panel": "panel_0080",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "identity",
+  "limb": "moved",
+  "notes": "old arms gone, both hands on the guitar; jacket recoloured a brighter blue (3% of R near map blue, below panel_0047's 7%; borderline map colour)",
   "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar"
  },
  {
   "panel": "panel_0081",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "hanging arm removed, bent arm holds bouquet; arm mannequin-like with seams at shoulder and elbow",
   "instruction": "Make the girl in the brown shirt hold a bouquet of flowers"
  },
  {
   "panel": "panel_0082",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "clap gone, hand holds mic; mic head smooth untextured grey ball",
   "instruction": "Make the tall man on the far right hold a microphone"
  },
  {
   "panel": "panel_0083",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "lap hand gone; blazer in R flattened to a black void; arm a flat purple tube holding cup and saucer",
   "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea"
  },
  {
   "panel": "panel_0084",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "his right fist holds a small flag on a stick; background hand replaced cleanly",
   "instruction": "Make the soldier marching in front in the center hold a small American flag in his right hand"
  },
  {
   "panel": "panel_0085",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "crossed arm merged into a large flat black hanging sleeve; raised arm flat; diploma ok",
   "instruction": "Make the man in the front row wearing a purple stole hold a rolled diploma above his head"
  },
  {
   "panel": "panel_0086",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "both hands still hold the camera; a third hand on a stub of lilac sleeve holds the cone (zoomed)",
   "instruction": "Make the girl crouching in front with the camera hold an ice cream cone in her left hand"
  },
  {
   "panel": "panel_0087",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "lilac sleeve and hand on camera gone, dark void in R; a hand with no visible arm grips an oversized cone; lens stretched",
   "instruction": "Make the girl crouching in front with the camera hold an ice cream cone in her left hand"
  },
  {
   "panel": "panel_0088",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "identity",
+  "limb": "moved",
+  "notes": "brown fringed top, belt and chain replaced by a plain smooth brown T-shirt; arm holds bouquet; blurred jeans patch where hanging arm was",
   "instruction": "Make the girl in the brown shirt hold a bouquet of flowers"
  },
  {
   "panel": "panel_0089",
-  "verdict": null,
-  "limb": null,
-  "notes": "",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "hand moved down, holds the basket; drapery intact; basket/fruit a bit CG-glossy against the painting",
   "instruction": "Make the woman in the flowered white dress on the right hold a basket of fruit"
  }
 ]
