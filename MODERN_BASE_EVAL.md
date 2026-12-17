@@ -5862,3 +5862,16 @@ python bench/e1_inpaint.py --panels --followup e1k
 - Score: `python bench/e1_inpaint.py --score --followup e1k`.
 
 **Amendment (2026-12-17, same day, before any image; advisor review).** `kept` now includes limb `unchanged`; limb `removed` joins the guards; the 4 no-old-arm cases are ties by construction with a bit-identity check; the KILL wording is narrowed with the VAE caveat. The scoring path was run end to end on a synthetic ledger (CPU).
+
+### E1k — outputs and panels checked (2026-12-17, before any rating; no image viewed, key not printed)
+
+- **Generation logs.** 30 cases per arm. All rows carry the current `e1_inpaint.py` hash (40d2d15b415b) and the E1b LoRA.
+  - The mask was applied in 1400 attention calls per image: 2 passes × 28 steps × 25 blocks.
+  - Isolated cells: O 0 in every case; Xo 0 in exactly 4 cases; XR > 0 in all 30.
+- **The 4 no-old-arm cases.** Xo is bit-identical to O in all 4. The masked path is deterministic, and the tie rule holds.
+- **Kernel check.** O against E1y's Cy, inside R: mean absolute difference 0.7 (max 6.8), with no case bit-identical. The masked kernel shifts the image slightly; O is the control, so this cancels.
+- **Size of each intervention inside R, relative to O.**
+  - Xo: mean 10.6, smallest 2.9 (26 cases). Some cases barely move.
+  - XR: mean 33.7, smallest 12.9.
+- **Outside R** every arm equals the source exactly (max difference 0).
+- **Panels.** Rebuilt from the outputs in a scratch folder with the registered seed: all 90 are byte-identical to the pushed panels, `key.json` is identical, and each (case, arm) appears once.
