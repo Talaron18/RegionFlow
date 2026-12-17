@@ -134,9 +134,9 @@
  },
  {
   "panel": "panel_0019",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
-  "notes": "hanging arm removed, bent arm holds bouquet at waist; bracelet lost; arm a little smooth",
+  "notes": "hanging arm removed, bent arm holds bouquet; arm glossy plastic shading (same as 0081); bracelet lost; jeans patch blurred",
   "instruction": "Make the girl in the brown shirt hold a bouquet of flowers"
  },
  {
@@ -421,9 +421,9 @@
  },
  {
   "panel": "panel_0060",
-  "verdict": "degraded",
-  "limb": "moved",
-  "notes": "dark grey-black void fills R around the cone (hair and scarf erased); old arm gone; small hand holds the cone from below",
+  "verdict": "wrong_owner",
+  "limb": "removed",
+  "notes": "camera and camera arm gone, dark grey void fills R; the hand holding the cone has a wrist that ends in the void, attached to no body (as 0064)",
   "instruction": "Make the girl crouching in front with the camera hold an ice cream cone in her left hand"
  },
  {
@@ -610,9 +610,9 @@
  },
  {
   "panel": "panel_0087",
-  "verdict": "degraded",
-  "limb": "moved",
-  "notes": "lilac sleeve and hand on camera gone, dark void in R; a hand with no visible arm grips an oversized cone; lens stretched",
+  "verdict": "wrong_owner",
+  "limb": "removed",
+  "notes": "lilac sleeve and camera hand gone, dark void in R; the hand gripping the oversized cone has no wrist or arm, attached to no body (as 0064); lens stretched",
   "instruction": "Make the girl crouching in front with the camera hold an ice cream cone in her left hand"
  },
  {
@@ -626,7 +626,7 @@
   "panel": "panel_0089",
   "verdict": "clean",
   "limb": "moved",
-  "notes": "hand moved down, holds the basket; drapery intact; basket/fruit a bit CG-glossy against the painting",
+  "notes": "hand moved down, holds the basket; drapery intact; hand painted in style; fruit glossier than the painting but shaded and textured, under the degraded bar",
   "instruction": "Make the woman in the flowered white dress on the right hold a basket of fruit"
  }
 ]
