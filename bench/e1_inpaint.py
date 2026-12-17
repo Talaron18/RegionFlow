@@ -776,18 +776,21 @@ def panels_e1k(args):
 
 
 def e1k_kept(verdict, limb):
-    """E1k's primary outcome: a kept old arm (or other wrong limb count) = verdict anatomy or limb added/shared."""
-    return verdict == "anatomy" or limb in WITHIN_R_LIMBS
+    """E1k's primary outcome: the old arm survives = verdict anatomy, or limb added / shared (old arm kept beside a
+    new one) or unchanged (old arm still in its old pose, no new arm). Amended before any image (advisor)."""
+    return verdict == "anatomy" or limb in WITHIN_R_LIMBS or limb == "unchanged"
 
 
-E1K_GUARDS = ("no_object", "residue", "map colour", "degraded")
+E1K_GUARDS = ("no_object", "residue", "map colour", "degraded", "removed")
+E1K_NO_OLD = ("T-army-flag", "T-hsm1-balloon", "T-nasdaq-mic", "T-spb1-helmet")   # no old_y: Xo is O
 
 
 def e1k_reading(b, c, failed_guards):
     """E1k rule (MODERN_BASE_EVAL "E1k", fixed before any image). b, c: Xo vs O on kept (b = O kept, Xo not)."""
     if not (b - c >= 4 and sign_p(b, c) <= 0.05):
-        return ("KILL: removing the old arm's source tokens does not remove kept old arms -> the copy hypothesis is "
-                "dropped; step 3 data teaches removal without relying on hiding the source")
+        return ("KILL: isolating the source cells over old_y does not remove kept old arms -> source-token copying "
+                "is dropped as the fix (caveat: VAE latents carry some neighbouring / global pixels); step 3 data "
+                "teaches removal without relying on hiding the source")
     if failed_guards:
         return (f"MECHANISM SUPPORTED, MASK NOT USABLE ({', '.join(failed_guards)} rose by more than "
                 f"{E1D_WITHIN_MARGIN}): the old arm is read from the source, but hiding it costs; step 3 teaches "
@@ -806,12 +809,20 @@ def score_e1k(args):
     res = {a: {} for a, _ in E1K_ARMS}
     for k in key:
         e = led[k["panel"]]
-        res[k["arm"]][k["id"]] = {"verdict": e["verdict"], "kept": e1k_kept(e["verdict"], e["limb"]),
+        res[k["arm"]][k["id"]] = {"verdict": e["verdict"], "limb": e["limb"], "kept": e1k_kept(e["verdict"], e["limb"]),
                                   "colour": "map colour" in e.get("notes", "").lower(),
                                   "ok": e["verdict"] in EDIT_OK, "clean": e1d_clean(e["verdict"], e["limb"])}
     ids = [c["id"] for c in load_cases()]
+    for i in E1K_NO_OLD:                  # Xo == O by construction: bit-identical outputs, O's verdict for both
+        c_ = {c["id"]: c for c in load_cases()}[i]
+        a_, b_ = (np.asarray(Image.open(OUT / sub / f"{stem(c_)}_recipe.png")) for sub in ("out_e1k_open", "out_e1k_old"))
+        if not np.array_equal(a_, b_):
+            raise SystemExit(f"{i}: Xo differs from O with no cells isolated; the masked path is not deterministic")
+        res["Xo"][i] = dict(res["O"][i])
 
     def count(a, f):
+        if f == "removed":
+            return sum(res[a][i]["limb"] == "removed" for i in ids)
         if f == "map colour":
             return sum(res[a][i]["colour"] for i in ids)
         if f in ("kept", "ok", "clean"):
@@ -829,7 +840,8 @@ def score_e1k(args):
               + (" (primary)" if a == "Xo" else " (secondary)"))
         gs = E1K_GUARDS + (("identity",) if a == "XR" else ())
         failed = [g for g in gs if count(a, g) > count("O", g) + E1D_WITHIN_MARGIN]
-        print(f"  guards {', '.join(f'{g} {count(a, g)} vs {count(chr(79), g)}' for g in gs)}; failed: {failed}")
+        shown = ", ".join(f"{g} {count(a, g)} vs {count('O', g)}" for g in gs)
+        print(f"  guards {shown}; failed: {failed}")
         print(f"  reading ({a}):", e1k_reading(b, c, failed))
     # kernel check (reported): O against E1y's Cy, same inputs, masked vs stock attention kernel
     diffs = []
@@ -1635,7 +1647,8 @@ def _e1k_check():
     assert e1k_reading(6, 1, []).startswith("KILL")                              # p = .0625
     assert e1k_reading(4, 0, []).startswith("KILL")                              # b - c < 4
     assert e1k_reading(7, 1, ["degraded"]).startswith("MECHANISM")               # p = .035
-    assert e1k_kept("anatomy", "unchanged") and e1k_kept("clean", "added") and not e1k_kept("degraded", "moved")
+    assert e1k_kept("anatomy", "moved") and e1k_kept("clean", "added") and e1k_kept("wrong_owner", "unchanged")
+    assert not e1k_kept("degraded", "moved") and not e1k_kept("clean", "removed")
     if not (OUT / "regions_y.json").exists():
         print("  (E1k cell check skipped: no runs/e1/regions_y.json)")
         return

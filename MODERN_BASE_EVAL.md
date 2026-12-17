@@ -5818,20 +5818,20 @@ E1b, `both`, old-arm cells against other R cells:
 | Xo | cells touching `old_y` (any overlap, `pool_mask > 0`, so the arm's edge cells cannot leak): median 6% of the window, 16% of R's cells |
 | XR | cells touching R_y (any overlap): median 50% of the window |
 
-- 4 cases have no `old_y`: army, hsm1, nasdaq, spb1. There Xo is O; it is generated, and should come out identical (a tie).
+- 4 cases have no `old_y`: army, hsm1, nasdaq, spb1. There Xo is O. Both are generated and rated, but the score requires the two outputs to be bit-identical (a determinism check on the masked path) and uses O's verdict for Xo there, so these 4 are ties by construction. The rater will see 4 duplicate pairs; that is a small leak about which arms differ, accepted.
 - **Kernel check, reported only.** Mean absolute difference inside R between O and E1y's Cy outputs (same inputs, masked against stock kernel).
 
 **Rating.** A fresh blind sitting, `blind_e1k`, with E1y's rubric and standard; `degraded` includes E1R_DEGRADED. The E1y verdicts are not reused.
 
-**Primary outcome, per case: `kept`** = verdict `anatomy`, or limb `added` / `shared`. Clean is not used: it sits at 1–3/30 in every arm.
+**Primary outcome, per case: `kept`** = verdict `anatomy`, or limb `added` / `shared` (old arm beside a new one), or limb `unchanged` (old arm still in its old pose, no new arm: the copy outcome in its purest form). Clean is not used: it sits at 1–3/30 in every arm.
 
 **Primary test.** Xo against O on `kept`, paired. b = cases where O kept and Xo did not; c = the reverse.
 - The test passes if b − c ≥ 4 and the one-sided sign p ≤ .05.
-- **Guards.** Xo's count of `no_object`, `residue`, `map colour` and `degraded` may each exceed O's by at most 3.
+- **Guards.** Xo's count of `no_object`, `residue`, `map colour`, `degraded` and limb `removed` (no arm drawn at all, which `kept` would score as a win) may each exceed O's by at most 3.
 
 **Readings, fixed now.**
-- **KILL** (the test fails): removing the old arm's source tokens does not remove kept old arms.
-  - The copy hypothesis is dropped.
+- **KILL** (the test fails): isolating the source cells over `old_y` does not remove kept old arms.
+  - Source-token copying is dropped as the fix. Caveat: the tokens are VAE latents, and the FLUX.2 VAE encoder has self-attention in its mid block, so every latent cell carries some information from the old arm's pixels; token isolation is not pixel removal, and KILL does not rule out copying through the readable cells.
   - Step 3 data teaches removal without relying on hiding the source.
 - **MECHANISM SUPPORTED, MASK NOT USABLE** (the test passes, a guard fails): the old arm is read from the source, but hiding it costs too much. Step 3 teaches the removal instead.
 - **SUPPORTED** (the test passes, the guards hold): kept old arms are read from the source tokens. Isolating `old_y` joins the inference recipe, and step 3 keeps it.
@@ -5847,7 +5847,7 @@ E1b, `both`, old-arm cells against other R cells:
   - a readable cell still reaches the output;
   - the narrow version leaks.
 - `python bench/e1_inpaint.py --self-test`:
-  - the reading rule;
+  - the reading rule and the `kept` definition;
   - cells on all 30 real cases: O empty, Xo inside XR, and Xo empty exactly in the 4 cases above.
 - At generation, each image refuses unless the mask was applied in 2 × 28 × (all blocks) attention calls.
 
@@ -5860,3 +5860,5 @@ python bench/e1_inpaint.py --panels --followup e1k
 ```
 - Then rate `runs/e1/blind_e1k/ledger.json` blind. Do not open `key.json`.
 - Score: `python bench/e1_inpaint.py --score --followup e1k`.
+
+**Amendment (2026-12-17, same day, before any image; advisor review).** `kept` now includes limb `unchanged`; limb `removed` joins the guards; the 4 no-old-arm cases are ties by construction with a bit-identity check; the KILL wording is narrowed with the VAE caveat. The scoring path was run end to end on a synthetic ledger (CPU).
