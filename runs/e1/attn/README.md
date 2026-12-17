@@ -62,3 +62,10 @@ And one **column per question**:
 - About 50% of every patch's attention goes to the image being made, and about 25% goes to the prompt's padding, an empty filler that soaks up attention.
 - Shares of 2–5% are normal for the prompt and the map.
 - Attention shows where the model *looks*, not what *causes* the result. Treat these as clues and check them against the outputs.
+
+## Comparing experiments: `compare.html`
+`python bench/e1y_attn.py --compare runs/e1/attn` writes `runs/e1/attn/compare.html` (self-contained). One section per
+case; rows = every run dir × condition; each heat column shares one colour scale across all rows of that case (99th
+percentile pooled), so brightness compares across experiments. The section's line "shared colour-scale tops" gives the
+value that reaches yellow. Under each case, and at the top as a mean over cases: the summary.json numbers. Re-run it
+after adding a run dir (e.g. the E1b probe) and the new run joins every section.

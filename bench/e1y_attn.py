@@ -520,6 +520,133 @@ def render(root):
     print(f"-> {root}/panel_*.png, summary.json")
 
 
+# ------------------------------------------------------------------ compare page ---
+HEAT_KEYS = ("prompt", "map", "src", "object", "read_map")
+NUM_COLS = (("instr", "instr"), ("suffix", "suffix"), ("template", "template"), ("pad", "pad"), ("out", "out (self)"),
+            ("src", "src"), ("map", "map"), ("nb3_src", "src 3x3"), ("nb3_map", "map 3x3"))
+
+
+def _b64_jpeg(img, q=85):
+    import base64  # noqa: PLC0415
+    import io  # noqa: PLC0415
+    buf = io.BytesIO()
+    img.convert("RGB").save(buf, "JPEG", quality=q)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def _case_values(d, cond):
+    """Heat values of one (run, case, condition): the same quantities `render` draws."""
+    acc, (gh, gw), in_r, words = load_npz(d / f"{cond}.npz")
+    mass = _sum_bins(acc, "mass")
+    word = _sum_bins(acc, "word")
+    v = {"prompt": mass[0] + mass[1], "map": mass[6], "src": mass[5],
+         "object": word[words.index("object")] if "object" in words else None,
+         "read_map": _sum_bins(acc, "read_map") if cond != "prompt" else None}
+    return v, gh, gw
+
+
+def compare(root, out=None, tile=200):
+    """One HTML page: per case, every run dir under `root` x condition as a row; each heat column shares ONE
+    colour scale (99th percentile pooled over all rows of that case), so experiments are directly comparable.
+    Under each case: that case's numbers from every run's summary.json (R rows, cond pass)."""
+    import html  # noqa: PLC0415
+    from PIL import Image  # noqa: PLC0415
+    root = Path(root)
+    runs = [d for d in sorted(root.iterdir()) if (d / "meta.json").exists()]
+    if not runs:
+        raise SystemExit(f"no run dirs (with meta.json) under {root}")
+    metas = {d.name: json.loads((d / "meta.json").read_text()) for d in runs}
+    sums = {d.name: json.loads((d / "summary.json").read_text()) if (d / "summary.json").exists() else {} for d in runs}
+    cases = sorted({c.name for d in runs for c in d.iterdir() if c.is_dir()})
+    bar = _b64_jpeg(Image.fromarray(colorize(np.linspace(0, 1, 256)[None].repeat(12, 0), 1.0)))
+    parts = []
+    for case in cases:
+        rows = []
+        for d in runs:
+            cd = d / case
+            for cond in CONDS:
+                if (cd / f"{cond}.npz").exists():
+                    rows.append((d, cd, cond, *_case_values(cd, cond)))
+        if not rows:
+            continue
+        vmax = {}
+        for k in HEAT_KEYS:
+            pool = [r[3][k] for r in rows if r[3][k] is not None]
+            vmax[k] = float(np.percentile(np.concatenate(pool), 99)) if pool else 1.0
+        src = Image.open(rows[0][1] / "source.png")
+        th = round(tile * src.size[1] / src.size[0])
+        trs = []
+        for d, cd, cond, v, gh, gw in rows:
+            s_img, R = Image.open(cd / "source.png"), Image.open(cd / "R.png")
+            mp = Image.open(cd / "map.png") if (cd / "map.png").exists() else s_img
+            cells = [(mp if cond != "prompt" else s_img).resize((tile, th)),
+                     Image.open(cd / f"{cond}_out.png").resize((tile, th))]
+            for k in ("prompt", "map", "src", "object"):
+                cells.append(heat_tile(v[k], gh, gw, (tile, th), vmax[k], s_img, R) if v[k] is not None else None)
+            cells.append(heat_tile(v["read_map"], gh, gw, (tile, th), vmax["read_map"], mp)
+                         if v["read_map"] is not None else None)
+            tds = "".join(f'<td><img src="{_b64_jpeg(c)}" width="{tile}" height="{th}"></td>' if c is not None
+                          else f'<td class="na" style="width:{tile}px;height:{th}px">not recorded</td>' for c in cells)
+            trs.append(f'<tr><th class="rl">{html.escape(d.name)}<br><span>{cond}</span></th>{tds}</tr>')
+        head = "".join(f"<th>{html.escape(t)}</th>" for _, t in COLS)
+        scale = " · ".join(f"{k}: {vmax[k]:.4g}" for k in HEAT_KEYS)
+        # numbers table
+        nrows = []
+        for d in runs:
+            for cond in CONDS:
+                hit = [r for r in sums[d.name].get(cond, []) if r["case"] == case]
+                if not hit:
+                    continue
+                r = hit[0]
+                tds = "".join(f"<td>{'—' if r.get(k) is None else f'{r[k]:.3f}'}</td>" for k, _ in NUM_COLS)
+                nrows.append(f"<tr><th class='rl'>{html.escape(d.name)}</th><td>{cond}</td>{tds}"
+                             f"<td>{r['uniform']:.4f}</td></tr>")
+        nhead = "".join(f"<th>{t}</th>" for _, t in NUM_COLS)
+        parts.append(f"""<section><h2>{html.escape(case)}</h2>
+<p class="scale">shared colour-scale tops (value that reaches yellow): {scale}</p>
+<table class="heat"><tr><th></th>{head}</tr>{''.join(trs)}</table>
+<h3>summary.json, this case (share of attention of R rows, cond pass)</h3>
+<table class="num"><tr><th>run</th><th>cond</th>{nhead}<th>uniform 3x3</th></tr>{''.join(nrows)}</table></section>""")
+    # mean over cases, per run
+    mrows = []
+    for d in runs:
+        for cond in CONDS:
+            rs = sums[d.name].get(cond, [])
+            if not rs:
+                continue
+            f = lambda k: ("—" if rs[0].get(k) is None else f"{np.mean([r[k] for r in rs]):.3f}")  # noqa: E731
+            mrows.append(f"<tr><th class='rl'>{html.escape(d.name)}</th><td>{cond}</td><td>{len(rs)}</td>"
+                         + "".join(f"<td>{f(k)}</td>" for k, _ in NUM_COLS) + "</tr>")
+    nhead = "".join(f"<th>{t}</th>" for _, t in NUM_COLS)
+    meta_rows = "".join(f"<tr><th class='rl'>{html.escape(n)}</th><td>{html.escape(str(m.get('kind')))}</td>"
+                        f"<td>{html.escape(str(m.get('map')))}</td><td>{html.escape(', '.join(m.get('conds', [])))}</td>"
+                        f"<td>{html.escape(str(m.get('diffusers')))}</td></tr>" for n, m in metas.items())
+    page = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>E1y attention: experiments compared</title>
+<style>
+body{{font:14px/1.4 system-ui,sans-serif;margin:24px;color:#1b1b1b;background:#fff}}
+h1{{font-size:20px}} h2{{font-size:17px;margin-top:36px;border-top:1px solid #ddd;padding-top:16px}} h3{{font-size:14px}}
+table{{border-collapse:collapse}} .heat td{{padding:2px}} .heat th{{font-weight:600;font-size:12px;padding:4px}}
+th.rl{{text-align:left;font-size:12px;white-space:nowrap;padding-right:8px}} th.rl span{{font-weight:400;color:#555}}
+td.na{{background:#eee;color:#888;font-size:11px;text-align:center}}
+.num td,.num th{{border:1px solid #ddd;padding:3px 8px;font-variant-numeric:tabular-nums;text-align:right;font-size:12px}}
+.scale{{color:#555;font-size:12px}} .bar img{{vertical-align:middle}}
+</style></head><body>
+<h1>E1y attention — the same case across experiments, on one colour scale</h1>
+<p>Each case below has one row per experiment × condition. Within a case, every heat-map <b>column</b> uses one colour scale
+shared by all its rows (top = 99th percentile pooled over those rows), so a brighter cell means more attention, whichever
+experiment it is in. Scales differ between cases and between columns. Green line = repaint region R.
+How to read the columns: runs/e1/attn/README.md.</p>
+<p class="bar">dark = little attention <img src="{bar}" width="256" height="12"> bright = a lot (top 1% saturates)</p>
+<h3>Runs</h3><table class="num"><tr><th>run</th><th>LoRA kind</th><th>map</th><th>conditions</th><th>diffusers</th></tr>{meta_rows}</table>
+<h3>summary.json, mean over cases</h3>
+<table class="num"><tr><th>run</th><th>cond</th><th>cases</th>{nhead}</tr>{''.join(mrows)}</table>
+{''.join(parts)}
+</body></html>"""
+    out = Path(out) if out else root / "compare.html"
+    out.write_text(page)
+    print(f"{len(cases)} cases x {len(runs)} runs -> {out} ({out.stat().st_size / 1e6:.1f} MB)")
+
+
 # --------------------------------------------------------------------- self-test ---
 def _brute(q, k, lay, nbr):
     """Full softmax for every head, then the same statistics, for comparison."""
@@ -685,6 +812,7 @@ def main():
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--run", action="store_true")
     ap.add_argument("--render")
+    ap.add_argument("--compare", help="dir holding run dirs (e.g. runs/e1/attn): one HTML page, shared scales")
     ap.add_argument("--cases", nargs="*")
     ap.add_argument("--map", choices=("constr", "stick"), default="constr")
     ap.add_argument("--map-text", choices=("suffix", "empty"), default="suffix",
@@ -700,6 +828,8 @@ def main():
         run(a)
     elif a.render:
         render(a.render)
+    elif a.compare:
+        compare(a.compare, a.out)
     else:
         ap.print_help()
 
