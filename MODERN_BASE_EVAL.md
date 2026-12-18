@@ -5900,3 +5900,49 @@ All 90 panels rated into `runs/e1/blind_e1k/ledger.json` (verdict, limb, notes).
   - Borderline shares (about 0.03) were judged by eye and noted.
 - **Duplicates.** The no-old duplicates (army, hsm1, nasdaq, spb1) were rated without matching them. Afterwards, pairs with byte-identical outputs were found by hashing the output half: the 4 pairs got the same verdict and limb. The score uses O's verdict for Xo regardless.
 - **Next.** The user reviews the ledger, then scores it with `python bench/e1_inpaint.py --score --followup e1k`.
+
+## E1k — result (scored 2026-12-18; `--score --followup e1k`)
+
+**Ledger.** The user's review of Claude's blind first pass (`runs/e1/blind_e1k/ledger.json`, 37545c6) changed 17 panels: 9 Xo, 5 O and 3 XR.
+- 12 changes raise a verdict to `anatomy` or `identity`. Most are degraded → anatomy with limb `added`.
+- 0089 changes clean → degraded.
+- The review changed verdicts and limbs but not the notes. Where a verdict changed, the note is still the first-pass text.
+
+The score was reproduced on CPU from the pushed ledger and matches the user's output.
+
+| arm | kept | edit-right | clean | map colour | anatomy | identity | residue | degraded | wrong_owner |
+|---|---|---|---|---|---|---|---|---|---|
+| O  | 10/30 | 14 | 3 | 2 | 10 | 3 | 2 | 11 | 1 |
+| Xo |  8/30 | 13 | 2 | 3 |  7 | 5 | 3 | 11 | 2 |
+| XR |  4/30 |  7 | 0 | 6 |  4 | 11 | 6 | 7 | 2 |
+
+**Primary, Xo vs O on kept: b = 4, c = 2, p = .344. KILL.**
+- b = 4 cases where only O kept the old arm: alps6, grad3, spb3, yama3.
+- c = 2 cases where only Xo kept it: yama1, yama4.
+- No guard failed.
+- Reading, as pre-registered: cutting the source cells over `old_y` off from every other token does not remove kept old arms. Copying from the source tokens is dropped as the fix.
+- Caveat: the VAE latents mix in neighbouring and global pixels, so token isolation is not pixel removal.
+
+**Secondary, XR vs O on kept: b = 7, c = 1, p = .035. MECHANISM SUPPORTED, MASK NOT USABLE.**
+- Hiding all of R does cut kept arms, from 10 to 4.
+- But identity rose from 3 to 11, residue from 2 to 6 and map colour from 2 to 6. Edit-right fell from 14 to 7 and clean from 3 to 0.
+- So the old arm is read from the source somewhere in R, not only over `old_y`, and hiding it costs the person's look.
+
+**Judge sensitivity (reported beside the primary, as in E1y). The reading flips with the rater.**
+- The scorer was run on Claude's unreviewed first pass (63d7da3); the ledger was then restored.
+  - Kept: O 7, Xo 2, XR 1.
+  - Xo vs O: b = 5, c = 0, p = .031. All guards hold: residue 3 vs 3, map colour 3 vs 2, degraded 16 vs 14, removed 2 vs 1.
+  - Reading: **SUPPORTED**.
+- The review raised Xo kept from 2 to 8, and O from 7 to 10. Six of the review's 9 Xo changes are degraded/residue/clean → `anatomy` with limb `added`.
+  - The images are the same; the raters disagree on the new arm. The first pass read it as the target's old arm, moved and badly rendered, so `degraded`. The review read it as an extra limb, so `anatomy`. Example: yama4 Xo, 0071 — a yellow sleeve that does not join her jacket at the shoulder.
+  - This is a rubric ambiguity (moved-but-detached vs added), not a difference in what is visible.
+- Both ledgers agree on three points:
+  - XR vs O cuts kept arms: b = 7, c = 1, p = .035 in both.
+  - XR fails its identity and map-colour guards.
+  - About half of all outputs are `degraded` or `identity`, whichever arm made them.
+- The pre-registered record is the reviewed ledger, so the result is **KILL**. It is a weak KILL: the Xo effect is not settled, and the result should not be quoted as evidence that `old_y` source tokens play no role. No re-rating after unblinding. A future test of the copy hypothesis would need the rubric to separate a detached moved arm from an added one first.
+
+**What this leaves.**
+- Hiding the source at inference is not the fix. XR shows that the information is there, but taking it away also takes the look.
+- Step 3 (NEXT_STAGE) teaches removal in training data instead.
+- Kernel check, O vs E1y Cy inside R: mean absolute difference 0.7 (max 6.8), n = 30.
