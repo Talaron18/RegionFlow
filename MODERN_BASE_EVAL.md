@@ -5904,7 +5904,8 @@ All 90 panels rated into `runs/e1/blind_e1k/ledger.json` (verdict, limb, notes).
 ## E1k — result (scored 2026-12-18; `--score --followup e1k`)
 
 **Ledger.** The user's review of Claude's blind first pass (`runs/e1/blind_e1k/ledger.json`, 37545c6) changed 17 panels: 9 Xo, 5 O and 3 XR.
-- 12 changes raise a verdict to `anatomy` or `identity`. Most are degraded → anatomy with limb `added`.
+- 15 changes raise a verdict: 11 to `anatomy` (0007, 0010, 0014, 0015, 0020, 0022, 0034, 0039, 0071, 0074, 0083) and 4 to `identity` (0072, 0073, 0075, 0081).
+- 0031 changes only the limb: residue with `moved` → `added`.
 - 0089 changes clean → degraded.
 - The review changed verdicts and limbs but not the notes. Where a verdict changed, the note is still the first-pass text.
 
@@ -5926,20 +5927,25 @@ The score was reproduced on CPU from the pushed ledger and matches the user's ou
 **Secondary, XR vs O on kept: b = 7, c = 1, p = .035. MECHANISM SUPPORTED, MASK NOT USABLE.**
 - Hiding all of R does cut kept arms, from 10 to 4.
 - But identity rose from 3 to 11, residue from 2 to 6 and map colour from 2 to 6. Edit-right fell from 14 to 7 and clean from 3 to 0.
-- So the old arm is read from the source somewhere in R, not only over `old_y`, and hiding it costs the person's look.
+- So the old arm is read from the source within R. On the reviewed ledger Xo does not cut it, which points beyond `old_y`. On the first pass Xo does cut it (see below), so where in R it is read is not settled. Either way, hiding R costs the person's look.
 
 **Judge sensitivity (reported beside the primary, as in E1y). The reading flips with the rater.**
 - The scorer was run on Claude's unreviewed first pass (63d7da3); the ledger was then restored.
   - Kept: O 7, Xo 2, XR 1.
   - Xo vs O: b = 5, c = 0, p = .031. All guards hold: residue 3 vs 3, map colour 3 vs 2, degraded 16 vs 14, removed 2 vs 1.
   - Reading: **SUPPORTED**.
-- The review raised Xo kept from 2 to 8, and O from 7 to 10. Six of the review's 9 Xo changes are degraded/residue/clean → `anatomy` with limb `added`.
+- The review raised Xo kept from 2 to 8, and O from 7 to 10.
+  - Six of the review's 9 Xo changes made a panel kept. Five became `anatomy` with limb `added` (0014, 0015, 0020, 0034, 0071).
+  - The sixth, 0031, is kept through its limb: residue, `moved` → `added`.
   - The images are the same; the raters disagree on the new arm. The first pass read it as the target's old arm, moved and badly rendered, so `degraded`. The review read it as an extra limb, so `anatomy`. Example: yama4 Xo, 0071 — a yellow sleeve that does not join her jacket at the shoulder.
   - This is a rubric ambiguity (moved-but-detached vs added), not a difference in what is visible.
 - Both ledgers agree on three points:
   - XR vs O cuts kept arms: b = 7, c = 1, p = .035 in both.
   - XR fails its identity and map-colour guards.
   - About half of all outputs are `degraded` or `identity`, whichever arm made them.
+- The map-colour guard counts notes, not verdicts. It flags any note containing "map colour", so it also counts 0080 (alps6 Xo, `identity`, "borderline map colour") on both ledgers.
+  - No reading moves: Xo is 3 vs 2, inside the margin.
+  - The scorer is left as registered.
 - The pre-registered record is the reviewed ledger, so the result is **KILL**. It is a weak KILL: the Xo effect is not settled, and the result should not be quoted as evidence that `old_y` source tokens play no role. No re-rating after unblinding. A future test of the copy hypothesis would need the rubric to separate a detached moved arm from an added one first.
 
 **What this leaves.**
