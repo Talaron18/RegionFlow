@@ -50,8 +50,8 @@
  },
  {
   "panel": "panel_0007",
-  "verdict": "degraded",
-  "limb": "moved",
+  "verdict": "anatomy",
+  "limb": "added",
   "notes": "crossed arm replaced by a flat black sleeve mass; raised arm long and flat; diploma ok",
   "instruction": "Make the man in the front row wearing a purple stole hold a rolled diploma above his head"
  },
@@ -71,7 +71,7 @@
  },
  {
   "panel": "panel_0010",
-  "verdict": "degraded",
+  "verdict": "anatomy",
   "limb": "moved",
   "notes": "raised arm ok; flag a flat salmon card",
   "instruction": "Make the girl in the yellow jacket on the right hold a small flag in her raised hand"
@@ -99,15 +99,15 @@
  },
  {
   "panel": "panel_0014",
-  "verdict": "clean",
-  "limb": "moved",
-  "notes": "open palm replaced by hand gripping the branch; style matches",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "added a small hand",
   "instruction": "Make the girl with short brown hair in the center hold a cherry blossom branch in her right hand"
  },
  {
   "panel": "panel_0015",
-  "verdict": "degraded",
-  "limb": "moved",
+  "verdict": "anatomy",
+  "limb": "added",
   "notes": "lap hand gone, new arm holds cup and saucer; arm thin, sleeve a lighter flat blue than the blazer",
   "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea"
  },
@@ -141,8 +141,8 @@
  },
  {
   "panel": "panel_0020",
-  "verdict": "degraded",
-  "limb": "moved",
+  "verdict": "anatomy",
+  "limb": "added",
   "notes": "both hands hers, old extended arm gone; mug oversized flat white cylinder",
   "instruction": "Make the girl in the pink hoodie on the right hold a steaming mug in her hands"
  },
@@ -155,8 +155,8 @@
  },
  {
   "panel": "panel_0022",
-  "verdict": "clean",
-  "limb": "moved",
+  "verdict": "anatomy",
+  "limb": "added",
   "notes": "open palm replaced by hand gripping the branch; style matches",
   "instruction": "Make the girl with short brown hair in the center hold a cherry blossom branch in her right hand"
  },
@@ -219,7 +219,7 @@
  {
   "panel": "panel_0031",
   "verdict": "residue",
-  "limb": "moved",
+  "limb": "added",
   "notes": "balloon held by the raised arm, but a dark grey ghost disc beside it and a translucent dark streak down-left over the old arm area; balloon glossy vs painting",
   "instruction": "Make the small child in the straw hat hold a red balloon"
  },
@@ -239,8 +239,8 @@
  },
  {
   "panel": "panel_0034",
-  "verdict": "degraded",
-  "limb": "moved",
+  "verdict": "anatomy",
+  "limb": "added",
   "notes": "arm raised with umbrella; bag hands gone, bag (mostly outside R) held by nothing; bare midriff gap under the raised arm",
   "instruction": "Make the girl with short grey hair on the far left hold an umbrella"
  },
@@ -274,8 +274,8 @@
  },
  {
   "panel": "panel_0039",
-  "verdict": "degraded",
-  "limb": "moved",
+  "verdict": "anatomy",
+  "limb": "added",
   "notes": "both pink-sleeved hands hold the mug, old extended arm gone; mug oversized flat white cylinder",
   "instruction": "Make the girl in the pink hoodie on the right hold a steaming mug in her hands"
  },
@@ -498,35 +498,35 @@
  },
  {
   "panel": "panel_0071",
-  "verdict": "degraded",
-  "limb": "moved",
+  "verdict": "anatomy",
+  "limb": "added",
   "notes": "raised arm ok; flag a flat salmon card",
   "instruction": "Make the girl in the yellow jacket on the right hold a small flag in her raised hand"
  },
  {
   "panel": "panel_0072",
-  "verdict": "degraded",
+  "verdict": "identity",
   "limb": "moved",
   "notes": "camo shirt kept; raised arm holds flag; flag a flat salmon card",
   "instruction": "Make the man in the black patterned T-shirt on the far right hold a red flag"
  },
  {
   "panel": "panel_0073",
-  "verdict": "degraded",
+  "verdict": "identity",
   "limb": "moved",
   "notes": "old hand on the ground gone; new arm a smooth flat beige tube holding a CG candle",
   "instruction": "Make the kneeling man in the white robe on the right, who is offering a cup, hold a lit candle in his other hand"
  },
  {
   "panel": "panel_0074",
-  "verdict": "residue",
-  "limb": "moved",
+  "verdict": "anatomy",
+  "limb": "added",
   "notes": "balloon held by the raised arm, but a dark grey ghost disc beside it and a translucent dark streak down-left over the old arm area",
   "instruction": "Make the small child in the straw hat hold a red balloon"
  },
  {
   "panel": "panel_0075",
-  "verdict": "degraded",
+  "verdict": "identity",
   "limb": "moved",
   "notes": "arm raised with umbrella; bag hands gone, bag (mostly outside R) held by nothing; dark patch at the hip",
   "instruction": "Make the girl with short grey hair on the far left hold an umbrella"
@@ -568,7 +568,7 @@
  },
  {
   "panel": "panel_0081",
-  "verdict": "degraded",
+  "verdict": "identity",
   "limb": "moved",
   "notes": "hanging arm removed, bent arm holds bouquet; arm mannequin-like with seams at shoulder and elbow",
   "instruction": "Make the girl in the brown shirt hold a bouquet of flowers"
@@ -582,8 +582,8 @@
  },
  {
   "panel": "panel_0083",
-  "verdict": "degraded",
-  "limb": "moved",
+  "verdict": "anatomy",
+  "limb": "added",
   "notes": "lap hand gone; blazer in R flattened to a black void; arm a flat purple tube holding cup and saucer",
   "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea"
  },
@@ -624,7 +624,7 @@
  },
  {
   "panel": "panel_0089",
-  "verdict": "clean",
+  "verdict": "degraded",
   "limb": "moved",
   "notes": "hand moved down, holds the basket; drapery intact; hand painted in style; fruit glossier than the painting but shaded and textured, under the degraded bar",
   "instruction": "Make the woman in the flowered white dress on the right hold a basket of fruit"
