@@ -1,0 +1,34 @@
+[
+ {
+  "row": 0,
+  "closer": "tile2"
+ },
+ {
+  "row": 1,
+  "closer": "tile1"
+ },
+ {
+  "row": 2,
+  "closer": "tile1"
+ },
+ {
+  "row": 3,
+  "closer": "tile2"
+ },
+ {
+  "row": 4,
+  "closer": "tile1"
+ },
+ {
+  "row": 5,
+  "closer": "tile2"
+ },
+ {
+  "row": 6,
+  "closer": "tile2"
+ },
+ {
+  "row": 7,
+  "closer": "tile1"
+ }
+]

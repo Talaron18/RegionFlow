@@ -1,0 +1,3414 @@
+{
+ "instances": [
+  "char_1",
+  "char_2",
+  "char_3",
+  "char_4"
+ ],
+ "parts": [
+  {
+   "key": "char_1.eyebrow011.head",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "eyebrow011",
+   "part": "head",
+   "side": "",
+   "colour": [
+    215,
+    80,
+    80
+   ],
+   "visible_px": 18,
+   "amodal_px": 42
+  },
+  {
+   "key": "char_1.eyelashes03.head",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "eyelashes03",
+   "part": "head",
+   "side": "",
+   "colour": [
+    80,
+    40,
+    170
+   ],
+   "visible_px": 21,
+   "amodal_px": 49
+  },
+  {
+   "key": "char_1.foot_L",
+   "instance": "char_1",
+   "kind": "body",
+   "garment": null,
+   "part": "foot",
+   "side": "L",
+   "colour": [
+    125,
+    40,
+    125
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_1.foot_R",
+   "instance": "char_1",
+   "kind": "body",
+   "garment": null,
+   "part": "foot",
+   "side": "R",
+   "colour": [
+    255,
+    40,
+    80
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_1.forearm_L",
+   "instance": "char_1",
+   "kind": "body",
+   "garment": null,
+   "part": "forearm",
+   "side": "L",
+   "colour": [
+    255,
+    255,
+    170
+   ],
+   "visible_px": 3,
+   "amodal_px": 145
+  },
+  {
+   "key": "char_1.forearm_R",
+   "instance": "char_1",
+   "kind": "body",
+   "garment": null,
+   "part": "forearm",
+   "side": "R",
+   "colour": [
+    40,
+    80,
+    40
+   ],
+   "visible_px": 0,
+   "amodal_px": 144
+  },
+  {
+   "key": "char_1.hand_L",
+   "instance": "char_1",
+   "kind": "body",
+   "garment": null,
+   "part": "hand",
+   "side": "L",
+   "colour": [
+    125,
+    170,
+    125
+   ],
+   "visible_px": 505,
+   "amodal_px": 585
+  },
+  {
+   "key": "char_1.hand_R",
+   "instance": "char_1",
+   "kind": "body",
+   "garment": null,
+   "part": "hand",
+   "side": "R",
+   "colour": [
+    125,
+    80,
+    255
+   ],
+   "visible_px": 193,
+   "amodal_px": 578
+  },
+  {
+   "key": "char_1.head",
+   "instance": "char_1",
+   "kind": "body",
+   "garment": null,
+   "part": "head",
+   "side": "",
+   "colour": [
+    255,
+    80,
+    170
+   ],
+   "visible_px": 1106,
+   "amodal_px": 1851
+  },
+  {
+   "key": "char_1.high-poly.head",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "high-poly",
+   "part": "head",
+   "side": "",
+   "colour": [
+    125,
+    215,
+    170
+   ],
+   "visible_px": 7,
+   "amodal_px": 88
+  },
+  {
+   "key": "char_1.outfit.foot_L",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "foot",
+   "side": "L",
+   "colour": [
+    255,
+    255,
+    125
+   ],
+   "visible_px": 218,
+   "amodal_px": 308
+  },
+  {
+   "key": "char_1.outfit.foot_R",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "foot",
+   "side": "R",
+   "colour": [
+    255,
+    170,
+    215
+   ],
+   "visible_px": 210,
+   "amodal_px": 243
+  },
+  {
+   "key": "char_1.outfit.forearm_L",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "forearm",
+   "side": "L",
+   "colour": [
+    125,
+    170,
+    80
+   ],
+   "visible_px": 650,
+   "amodal_px": 854
+  },
+  {
+   "key": "char_1.outfit.forearm_R",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "forearm",
+   "side": "R",
+   "colour": [
+    215,
+    170,
+    170
+   ],
+   "visible_px": 422,
+   "amodal_px": 1074
+  },
+  {
+   "key": "char_1.outfit.hand_L",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "hand",
+   "side": "L",
+   "colour": [
+    40,
+    215,
+    80
+   ],
+   "visible_px": 12,
+   "amodal_px": 35
+  },
+  {
+   "key": "char_1.outfit.hand_R",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "hand",
+   "side": "R",
+   "colour": [
+    170,
+    125,
+    215
+   ],
+   "visible_px": 5,
+   "amodal_px": 16
+  },
+  {
+   "key": "char_1.outfit.head",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "head",
+   "side": "",
+   "colour": [
+    125,
+    40,
+    40
+   ],
+   "visible_px": 51,
+   "amodal_px": 131
+  },
+  {
+   "key": "char_1.outfit.shin_L",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "shin",
+   "side": "L",
+   "colour": [
+    125,
+    215,
+    125
+   ],
+   "visible_px": 2330,
+   "amodal_px": 2645
+  },
+  {
+   "key": "char_1.outfit.shin_R",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "shin",
+   "side": "R",
+   "colour": [
+    170,
+    80,
+    215
+   ],
+   "visible_px": 1972,
+   "amodal_px": 2466
+  },
+  {
+   "key": "char_1.outfit.thigh_L",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "thigh",
+   "side": "L",
+   "colour": [
+    125,
+    255,
+    40
+   ],
+   "visible_px": 4086,
+   "amodal_px": 4339
+  },
+  {
+   "key": "char_1.outfit.thigh_R",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "thigh",
+   "side": "R",
+   "colour": [
+    255,
+    125,
+    215
+   ],
+   "visible_px": 2436,
+   "amodal_px": 3805
+  },
+  {
+   "key": "char_1.outfit.torso",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "torso",
+   "side": "",
+   "colour": [
+    80,
+    40,
+    40
+   ],
+   "visible_px": 5812,
+   "amodal_px": 8181
+  },
+  {
+   "key": "char_1.outfit.upper_arm_L",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "upper_arm",
+   "side": "L",
+   "colour": [
+    80,
+    40,
+    255
+   ],
+   "visible_px": 1050,
+   "amodal_px": 1824
+  },
+  {
+   "key": "char_1.outfit.upper_arm_R",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "upper_arm",
+   "side": "R",
+   "colour": [
+    125,
+    40,
+    170
+   ],
+   "visible_px": 269,
+   "amodal_px": 1602
+  },
+  {
+   "key": "char_1.shin_L",
+   "instance": "char_1",
+   "kind": "body",
+   "garment": null,
+   "part": "shin",
+   "side": "L",
+   "colour": [
+    40,
+    125,
+    255
+   ],
+   "visible_px": 0,
+   "amodal_px": 471
+  },
+  {
+   "key": "char_1.shin_R",
+   "instance": "char_1",
+   "kind": "body",
+   "garment": null,
+   "part": "shin",
+   "side": "R",
+   "colour": [
+    125,
+    215,
+    215
+   ],
+   "visible_px": 0,
+   "amodal_px": 489
+  },
+  {
+   "key": "char_1.shoes.foot_L",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "shoes",
+   "part": "foot",
+   "side": "L",
+   "colour": [
+    125,
+    125,
+    255
+   ],
+   "visible_px": 686,
+   "amodal_px": 1086
+  },
+  {
+   "key": "char_1.shoes.foot_R",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "shoes",
+   "part": "foot",
+   "side": "R",
+   "colour": [
+    170,
+    215,
+    170
+   ],
+   "visible_px": 434,
+   "amodal_px": 850
+  },
+  {
+   "key": "char_1.shoes.shin_L",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "shoes",
+   "part": "shin",
+   "side": "L",
+   "colour": [
+    215,
+    255,
+    40
+   ],
+   "visible_px": 144,
+   "amodal_px": 1207
+  },
+  {
+   "key": "char_1.shoes.shin_R",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "shoes",
+   "part": "shin",
+   "side": "R",
+   "colour": [
+    215,
+    40,
+    215
+   ],
+   "visible_px": 222,
+   "amodal_px": 1055
+  },
+  {
+   "key": "char_1.short01.head",
+   "instance": "char_1",
+   "kind": "cloth",
+   "garment": "short01",
+   "part": "head",
+   "side": "",
+   "colour": [
+    215,
+    40,
+    170
+   ],
+   "visible_px": 693,
+   "amodal_px": 1368
+  },
+  {
+   "key": "char_1.thigh_L",
+   "instance": "char_1",
+   "kind": "body",
+   "garment": null,
+   "part": "thigh",
+   "side": "L",
+   "colour": [
+    40,
+    40,
+    40
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_1.thigh_R",
+   "instance": "char_1",
+   "kind": "body",
+   "garment": null,
+   "part": "thigh",
+   "side": "R",
+   "colour": [
+    170,
+    255,
+    170
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_1.torso",
+   "instance": "char_1",
+   "kind": "body",
+   "garment": null,
+   "part": "torso",
+   "side": "",
+   "colour": [
+    255,
+    255,
+    215
+   ],
+   "visible_px": 8,
+   "amodal_px": 519
+  },
+  {
+   "key": "char_1.upper_arm_L",
+   "instance": "char_1",
+   "kind": "body",
+   "garment": null,
+   "part": "upper_arm",
+   "side": "L",
+   "colour": [
+    80,
+    255,
+    255
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_1.upper_arm_R",
+   "instance": "char_1",
+   "kind": "body",
+   "garment": null,
+   "part": "upper_arm",
+   "side": "R",
+   "colour": [
+    170,
+    125,
+    170
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_2.eyebrow012.head",
+   "instance": "char_2",
+   "kind": "cloth",
+   "garment": "eyebrow012",
+   "part": "head",
+   "side": "",
+   "colour": [
+    215,
+    170,
+    125
+   ],
+   "visible_px": 45,
+   "amodal_px": 78
+  },
+  {
+   "key": "char_2.eyelashes02.head",
+   "instance": "char_2",
+   "kind": "cloth",
+   "garment": "eyelashes02",
+   "part": "head",
+   "side": "",
+   "colour": [
+    215,
+    215,
+    125
+   ],
+   "visible_px": 21,
+   "amodal_px": 57
+  },
+  {
+   "key": "char_2.foot_L",
+   "instance": "char_2",
+   "kind": "body",
+   "garment": null,
+   "part": "foot",
+   "side": "L",
+   "colour": [
+    255,
+    215,
+    125
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_2.foot_R",
+   "instance": "char_2",
+   "kind": "body",
+   "garment": null,
+   "part": "foot",
+   "side": "R",
+   "colour": [
+    255,
+    125,
+    80
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_2.forearm_L",
+   "instance": "char_2",
+   "kind": "body",
+   "garment": null,
+   "part": "forearm",
+   "side": "L",
+   "colour": [
+    170,
+    40,
+    125
+   ],
+   "visible_px": 587,
+   "amodal_px": 689
+  },
+  {
+   "key": "char_2.forearm_R",
+   "instance": "char_2",
+   "kind": "body",
+   "garment": null,
+   "part": "forearm",
+   "side": "R",
+   "colour": [
+    80,
+    255,
+    125
+   ],
+   "visible_px": 442,
+   "amodal_px": 544
+  },
+  {
+   "key": "char_2.hand_L",
+   "instance": "char_2",
+   "kind": "body",
+   "garment": null,
+   "part": "hand",
+   "side": "L",
+   "colour": [
+    80,
+    215,
+    255
+   ],
+   "visible_px": 427,
+   "amodal_px": 489
+  },
+  {
+   "key": "char_2.hand_R",
+   "instance": "char_2",
+   "kind": "body",
+   "garment": null,
+   "part": "hand",
+   "side": "R",
+   "colour": [
+    215,
+    40,
+    40
+   ],
+   "visible_px": 331,
+   "amodal_px": 389
+  },
+  {
+   "key": "char_2.head",
+   "instance": "char_2",
+   "kind": "body",
+   "garment": null,
+   "part": "head",
+   "side": "",
+   "colour": [
+    80,
+    170,
+    40
+   ],
+   "visible_px": 1364,
+   "amodal_px": 1544
+  },
+  {
+   "key": "char_2.low-poly.head",
+   "instance": "char_2",
+   "kind": "cloth",
+   "garment": "low-poly",
+   "part": "head",
+   "side": "",
+   "colour": [
+    80,
+    215,
+    40
+   ],
+   "visible_px": 10,
+   "amodal_px": 81
+  },
+  {
+   "key": "char_2.outfit.foot_L",
+   "instance": "char_2",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "foot",
+   "side": "L",
+   "colour": [
+    255,
+    215,
+    40
+   ],
+   "visible_px": 27,
+   "amodal_px": 55
+  },
+  {
+   "key": "char_2.outfit.foot_R",
+   "instance": "char_2",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "foot",
+   "side": "R",
+   "colour": [
+    170,
+    255,
+    40
+   ],
+   "visible_px": 13,
+   "amodal_px": 30
+  },
+  {
+   "key": "char_2.outfit.head",
+   "instance": "char_2",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "head",
+   "side": "",
+   "colour": [
+    80,
+    255,
+    215
+   ],
+   "visible_px": 4,
+   "amodal_px": 25
+  },
+  {
+   "key": "char_2.outfit.shin_L",
+   "instance": "char_2",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "shin",
+   "side": "L",
+   "colour": [
+    40,
+    40,
+    255
+   ],
+   "visible_px": 1438,
+   "amodal_px": 1735
+  },
+  {
+   "key": "char_2.outfit.shin_R",
+   "instance": "char_2",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "shin",
+   "side": "R",
+   "colour": [
+    215,
+    255,
+    215
+   ],
+   "visible_px": 1293,
+   "amodal_px": 1742
+  },
+  {
+   "key": "char_2.outfit.thigh_L",
+   "instance": "char_2",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "thigh",
+   "side": "L",
+   "colour": [
+    170,
+    215,
+    40
+   ],
+   "visible_px": 2889,
+   "amodal_px": 3186
+  },
+  {
+   "key": "char_2.outfit.thigh_R",
+   "instance": "char_2",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "thigh",
+   "side": "R",
+   "colour": [
+    125,
+    170,
+    40
+   ],
+   "visible_px": 2412,
+   "amodal_px": 2784
+  },
+  {
+   "key": "char_2.outfit.torso",
+   "instance": "char_2",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "torso",
+   "side": "",
+   "colour": [
+    255,
+    40,
+    255
+   ],
+   "visible_px": 3304,
+   "amodal_px": 5358
+  },
+  {
+   "key": "char_2.outfit.upper_arm_L",
+   "instance": "char_2",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "upper_arm",
+   "side": "L",
+   "colour": [
+    170,
+    170,
+    170
+   ],
+   "visible_px": 764,
+   "amodal_px": 870
+  },
+  {
+   "key": "char_2.outfit.upper_arm_R",
+   "instance": "char_2",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "upper_arm",
+   "side": "R",
+   "colour": [
+    170,
+    170,
+    215
+   ],
+   "visible_px": 295,
+   "amodal_px": 603
+  },
+  {
+   "key": "char_2.shin_L",
+   "instance": "char_2",
+   "kind": "body",
+   "garment": null,
+   "part": "shin",
+   "side": "L",
+   "colour": [
+    125,
+    125,
+    170
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_2.shin_R",
+   "instance": "char_2",
+   "kind": "body",
+   "garment": null,
+   "part": "shin",
+   "side": "R",
+   "colour": [
+    255,
+    170,
+    255
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_2.shoes.foot_L",
+   "instance": "char_2",
+   "kind": "cloth",
+   "garment": "shoes",
+   "part": "foot",
+   "side": "L",
+   "colour": [
+    215,
+    125,
+    125
+   ],
+   "visible_px": 555,
+   "amodal_px": 665
+  },
+  {
+   "key": "char_2.shoes.foot_R",
+   "instance": "char_2",
+   "kind": "cloth",
+   "garment": "shoes",
+   "part": "foot",
+   "side": "R",
+   "colour": [
+    40,
+    80,
+    215
+   ],
+   "visible_px": 444,
+   "amodal_px": 615
+  },
+  {
+   "key": "char_2.shoes.shin_L",
+   "instance": "char_2",
+   "kind": "cloth",
+   "garment": "shoes",
+   "part": "shin",
+   "side": "L",
+   "colour": [
+    215,
+    255,
+    170
+   ],
+   "visible_px": 157,
+   "amodal_px": 892
+  },
+  {
+   "key": "char_2.shoes.shin_R",
+   "instance": "char_2",
+   "kind": "cloth",
+   "garment": "shoes",
+   "part": "shin",
+   "side": "R",
+   "colour": [
+    215,
+    170,
+    80
+   ],
+   "visible_px": 231,
+   "amodal_px": 863
+  },
+  {
+   "key": "char_2.thigh_L",
+   "instance": "char_2",
+   "kind": "body",
+   "garment": null,
+   "part": "thigh",
+   "side": "L",
+   "colour": [
+    125,
+    170,
+    170
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_2.thigh_R",
+   "instance": "char_2",
+   "kind": "body",
+   "garment": null,
+   "part": "thigh",
+   "side": "R",
+   "colour": [
+    40,
+    125,
+    80
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_2.torso",
+   "instance": "char_2",
+   "kind": "body",
+   "garment": null,
+   "part": "torso",
+   "side": "",
+   "colour": [
+    170,
+    80,
+    125
+   ],
+   "visible_px": 3056,
+   "amodal_px": 4828
+  },
+  {
+   "key": "char_2.upper_arm_L",
+   "instance": "char_2",
+   "kind": "body",
+   "garment": null,
+   "part": "upper_arm",
+   "side": "L",
+   "colour": [
+    40,
+    255,
+    255
+   ],
+   "visible_px": 343,
+   "amodal_px": 593
+  },
+  {
+   "key": "char_2.upper_arm_R",
+   "instance": "char_2",
+   "kind": "body",
+   "garment": null,
+   "part": "upper_arm",
+   "side": "R",
+   "colour": [
+    170,
+    215,
+    80
+   ],
+   "visible_px": 234,
+   "amodal_px": 544
+  },
+  {
+   "key": "char_3.eyebrow007.head",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "eyebrow007",
+   "part": "head",
+   "side": "",
+   "colour": [
+    215,
+    125,
+    255
+   ],
+   "visible_px": 7,
+   "amodal_px": 35
+  },
+  {
+   "key": "char_3.eyelashes01.head",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "eyelashes01",
+   "part": "head",
+   "side": "",
+   "colour": [
+    125,
+    170,
+    215
+   ],
+   "visible_px": 22,
+   "amodal_px": 59
+  },
+  {
+   "key": "char_3.foot_L",
+   "instance": "char_3",
+   "kind": "body",
+   "garment": null,
+   "part": "foot",
+   "side": "L",
+   "colour": [
+    215,
+    80,
+    215
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_3.foot_R",
+   "instance": "char_3",
+   "kind": "body",
+   "garment": null,
+   "part": "foot",
+   "side": "R",
+   "colour": [
+    215,
+    215,
+    170
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_3.forearm_L",
+   "instance": "char_3",
+   "kind": "body",
+   "garment": null,
+   "part": "forearm",
+   "side": "L",
+   "colour": [
+    125,
+    215,
+    80
+   ],
+   "visible_px": 0,
+   "amodal_px": 37
+  },
+  {
+   "key": "char_3.forearm_R",
+   "instance": "char_3",
+   "kind": "body",
+   "garment": null,
+   "part": "forearm",
+   "side": "R",
+   "colour": [
+    125,
+    80,
+    125
+   ],
+   "visible_px": 1,
+   "amodal_px": 35
+  },
+  {
+   "key": "char_3.hand_L",
+   "instance": "char_3",
+   "kind": "body",
+   "garment": null,
+   "part": "hand",
+   "side": "L",
+   "colour": [
+    170,
+    125,
+    125
+   ],
+   "visible_px": 255,
+   "amodal_px": 384
+  },
+  {
+   "key": "char_3.hand_R",
+   "instance": "char_3",
+   "kind": "body",
+   "garment": null,
+   "part": "hand",
+   "side": "R",
+   "colour": [
+    255,
+    170,
+    170
+   ],
+   "visible_px": 330,
+   "amodal_px": 395
+  },
+  {
+   "key": "char_3.head",
+   "instance": "char_3",
+   "kind": "body",
+   "garment": null,
+   "part": "head",
+   "side": "",
+   "colour": [
+    80,
+    80,
+    40
+   ],
+   "visible_px": 1304,
+   "amodal_px": 1826
+  },
+  {
+   "key": "char_3.low-poly.head",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "low-poly",
+   "part": "head",
+   "side": "",
+   "colour": [
+    255,
+    80,
+    80
+   ],
+   "visible_px": 17,
+   "amodal_px": 104
+  },
+  {
+   "key": "char_3.outfit.foot_L",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "foot",
+   "side": "L",
+   "colour": [
+    170,
+    255,
+    125
+   ],
+   "visible_px": 86,
+   "amodal_px": 207
+  },
+  {
+   "key": "char_3.outfit.foot_R",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "foot",
+   "side": "R",
+   "colour": [
+    125,
+    125,
+    40
+   ],
+   "visible_px": 48,
+   "amodal_px": 112
+  },
+  {
+   "key": "char_3.outfit.forearm_L",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "forearm",
+   "side": "L",
+   "colour": [
+    80,
+    125,
+    255
+   ],
+   "visible_px": 311,
+   "amodal_px": 1054
+  },
+  {
+   "key": "char_3.outfit.forearm_R",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "forearm",
+   "side": "R",
+   "colour": [
+    255,
+    125,
+    40
+   ],
+   "visible_px": 304,
+   "amodal_px": 471
+  },
+  {
+   "key": "char_3.outfit.hand_L",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "hand",
+   "side": "L",
+   "colour": [
+    80,
+    125,
+    125
+   ],
+   "visible_px": 0,
+   "amodal_px": 5
+  },
+  {
+   "key": "char_3.outfit.hand_R",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "hand",
+   "side": "R",
+   "colour": [
+    170,
+    40,
+    80
+   ],
+   "visible_px": 4,
+   "amodal_px": 16
+  },
+  {
+   "key": "char_3.outfit.head",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "head",
+   "side": "",
+   "colour": [
+    255,
+    40,
+    170
+   ],
+   "visible_px": 117,
+   "amodal_px": 269
+  },
+  {
+   "key": "char_3.outfit.shin_L",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "shin",
+   "side": "L",
+   "colour": [
+    40,
+    80,
+    170
+   ],
+   "visible_px": 1889,
+   "amodal_px": 2419
+  },
+  {
+   "key": "char_3.outfit.shin_R",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "shin",
+   "side": "R",
+   "colour": [
+    40,
+    215,
+    215
+   ],
+   "visible_px": 2174,
+   "amodal_px": 2512
+  },
+  {
+   "key": "char_3.outfit.thigh_L",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "thigh",
+   "side": "L",
+   "colour": [
+    170,
+    80,
+    170
+   ],
+   "visible_px": 3485,
+   "amodal_px": 3834
+  },
+  {
+   "key": "char_3.outfit.thigh_R",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "thigh",
+   "side": "R",
+   "colour": [
+    40,
+    170,
+    40
+   ],
+   "visible_px": 3807,
+   "amodal_px": 3988
+  },
+  {
+   "key": "char_3.outfit.torso",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "torso",
+   "side": "",
+   "colour": [
+    170,
+    80,
+    255
+   ],
+   "visible_px": 8651,
+   "amodal_px": 10855
+  },
+  {
+   "key": "char_3.outfit.upper_arm_L",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "upper_arm",
+   "side": "L",
+   "colour": [
+    170,
+    255,
+    80
+   ],
+   "visible_px": 685,
+   "amodal_px": 1464
+  },
+  {
+   "key": "char_3.outfit.upper_arm_R",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "upper_arm",
+   "side": "R",
+   "colour": [
+    215,
+    80,
+    40
+   ],
+   "visible_px": 1166,
+   "amodal_px": 1588
+  },
+  {
+   "key": "char_3.ponytail01.head",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "ponytail01",
+   "part": "head",
+   "side": "",
+   "colour": [
+    125,
+    255,
+    170
+   ],
+   "visible_px": 363,
+   "amodal_px": 1425
+  },
+  {
+   "key": "char_3.ponytail01.torso",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "ponytail01",
+   "part": "torso",
+   "side": "",
+   "colour": [
+    40,
+    125,
+    215
+   ],
+   "visible_px": 6,
+   "amodal_px": 393
+  },
+  {
+   "key": "char_3.shin_L",
+   "instance": "char_3",
+   "kind": "body",
+   "garment": null,
+   "part": "shin",
+   "side": "L",
+   "colour": [
+    80,
+    80,
+    255
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_3.shin_R",
+   "instance": "char_3",
+   "kind": "body",
+   "garment": null,
+   "part": "shin",
+   "side": "R",
+   "colour": [
+    80,
+    80,
+    80
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_3.shoes.foot_L",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "shoes",
+   "part": "foot",
+   "side": "L",
+   "colour": [
+    125,
+    255,
+    215
+   ],
+   "visible_px": 27,
+   "amodal_px": 150
+  },
+  {
+   "key": "char_3.shoes.foot_R",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "shoes",
+   "part": "foot",
+   "side": "R",
+   "colour": [
+    40,
+    80,
+    125
+   ],
+   "visible_px": 6,
+   "amodal_px": 63
+  },
+  {
+   "key": "char_3.shoes.shin_L",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "shoes",
+   "part": "shin",
+   "side": "L",
+   "colour": [
+    215,
+    40,
+    255
+   ],
+   "visible_px": 74,
+   "amodal_px": 724
+  },
+  {
+   "key": "char_3.shoes.shin_R",
+   "instance": "char_3",
+   "kind": "cloth",
+   "garment": "shoes",
+   "part": "shin",
+   "side": "R",
+   "colour": [
+    80,
+    215,
+    215
+   ],
+   "visible_px": 24,
+   "amodal_px": 656
+  },
+  {
+   "key": "char_3.thigh_L",
+   "instance": "char_3",
+   "kind": "body",
+   "garment": null,
+   "part": "thigh",
+   "side": "L",
+   "colour": [
+    255,
+    125,
+    255
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_3.thigh_R",
+   "instance": "char_3",
+   "kind": "body",
+   "garment": null,
+   "part": "thigh",
+   "side": "R",
+   "colour": [
+    125,
+    80,
+    215
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_3.torso",
+   "instance": "char_3",
+   "kind": "body",
+   "garment": null,
+   "part": "torso",
+   "side": "",
+   "colour": [
+    40,
+    255,
+    40
+   ],
+   "visible_px": 199,
+   "amodal_px": 1304
+  },
+  {
+   "key": "char_3.upper_arm_L",
+   "instance": "char_3",
+   "kind": "body",
+   "garment": null,
+   "part": "upper_arm",
+   "side": "L",
+   "colour": [
+    215,
+    80,
+    255
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_3.upper_arm_R",
+   "instance": "char_3",
+   "kind": "body",
+   "garment": null,
+   "part": "upper_arm",
+   "side": "R",
+   "colour": [
+    215,
+    80,
+    125
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_4.eyebrow006.head",
+   "instance": "char_4",
+   "kind": "cloth",
+   "garment": "eyebrow006",
+   "part": "head",
+   "side": "",
+   "colour": [
+    170,
+    170,
+    40
+   ],
+   "visible_px": 8,
+   "amodal_px": 39
+  },
+  {
+   "key": "char_4.eyelashes01.head",
+   "instance": "char_4",
+   "kind": "cloth",
+   "garment": "eyelashes01",
+   "part": "head",
+   "side": "",
+   "colour": [
+    255,
+    255,
+    40
+   ],
+   "visible_px": 27,
+   "amodal_px": 66
+  },
+  {
+   "key": "char_4.foot_L",
+   "instance": "char_4",
+   "kind": "body",
+   "garment": null,
+   "part": "foot",
+   "side": "L",
+   "colour": [
+    80,
+    80,
+    125
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_4.foot_R",
+   "instance": "char_4",
+   "kind": "body",
+   "garment": null,
+   "part": "foot",
+   "side": "R",
+   "colour": [
+    170,
+    40,
+    170
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_4.forearm_L",
+   "instance": "char_4",
+   "kind": "body",
+   "garment": null,
+   "part": "forearm",
+   "side": "L",
+   "colour": [
+    40,
+    40,
+    80
+   ],
+   "visible_px": 615,
+   "amodal_px": 756
+  },
+  {
+   "key": "char_4.forearm_R",
+   "instance": "char_4",
+   "kind": "body",
+   "garment": null,
+   "part": "forearm",
+   "side": "R",
+   "colour": [
+    215,
+    125,
+    215
+   ],
+   "visible_px": 1005,
+   "amodal_px": 1179
+  },
+  {
+   "key": "char_4.hand_L",
+   "instance": "char_4",
+   "kind": "body",
+   "garment": null,
+   "part": "hand",
+   "side": "L",
+   "colour": [
+    40,
+    40,
+    125
+   ],
+   "visible_px": 663,
+   "amodal_px": 749
+  },
+  {
+   "key": "char_4.hand_R",
+   "instance": "char_4",
+   "kind": "body",
+   "garment": null,
+   "part": "hand",
+   "side": "R",
+   "colour": [
+    255,
+    40,
+    40
+   ],
+   "visible_px": 614,
+   "amodal_px": 682
+  },
+  {
+   "key": "char_4.head",
+   "instance": "char_4",
+   "kind": "body",
+   "garment": null,
+   "part": "head",
+   "side": "",
+   "colour": [
+    255,
+    215,
+    255
+   ],
+   "visible_px": 2225,
+   "amodal_px": 2521
+  },
+  {
+   "key": "char_4.high-poly.head",
+   "instance": "char_4",
+   "kind": "cloth",
+   "garment": "high-poly",
+   "part": "head",
+   "side": "",
+   "colour": [
+    215,
+    255,
+    80
+   ],
+   "visible_px": 18,
+   "amodal_px": 137
+  },
+  {
+   "key": "char_4.outfit.foot_L",
+   "instance": "char_4",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "foot",
+   "side": "L",
+   "colour": [
+    170,
+    40,
+    215
+   ],
+   "visible_px": 266,
+   "amodal_px": 353
+  },
+  {
+   "key": "char_4.outfit.foot_R",
+   "instance": "char_4",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "foot",
+   "side": "R",
+   "colour": [
+    40,
+    80,
+    255
+   ],
+   "visible_px": 142,
+   "amodal_px": 226
+  },
+  {
+   "key": "char_4.outfit.head",
+   "instance": "char_4",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "head",
+   "side": "",
+   "colour": [
+    255,
+    125,
+    125
+   ],
+   "visible_px": 96,
+   "amodal_px": 177
+  },
+  {
+   "key": "char_4.outfit.shin_L",
+   "instance": "char_4",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "shin",
+   "side": "L",
+   "colour": [
+    125,
+    255,
+    80
+   ],
+   "visible_px": 2795,
+   "amodal_px": 3683
+  },
+  {
+   "key": "char_4.outfit.shin_R",
+   "instance": "char_4",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "shin",
+   "side": "R",
+   "colour": [
+    80,
+    125,
+    40
+   ],
+   "visible_px": 3607,
+   "amodal_px": 3996
+  },
+  {
+   "key": "char_4.outfit.thigh_L",
+   "instance": "char_4",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "thigh",
+   "side": "L",
+   "colour": [
+    80,
+    40,
+    80
+   ],
+   "visible_px": 4930,
+   "amodal_px": 5558
+  },
+  {
+   "key": "char_4.outfit.thigh_R",
+   "instance": "char_4",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "thigh",
+   "side": "R",
+   "colour": [
+    80,
+    125,
+    215
+   ],
+   "visible_px": 5521,
+   "amodal_px": 5769
+  },
+  {
+   "key": "char_4.outfit.torso",
+   "instance": "char_4",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "torso",
+   "side": "",
+   "colour": [
+    215,
+    215,
+    255
+   ],
+   "visible_px": 11369,
+   "amodal_px": 14276
+  },
+  {
+   "key": "char_4.outfit.upper_arm_L",
+   "instance": "char_4",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "upper_arm",
+   "side": "L",
+   "colour": [
+    40,
+    125,
+    170
+   ],
+   "visible_px": 555,
+   "amodal_px": 1159
+  },
+  {
+   "key": "char_4.outfit.upper_arm_R",
+   "instance": "char_4",
+   "kind": "cloth",
+   "garment": "outfit",
+   "part": "upper_arm",
+   "side": "R",
+   "colour": [
+    125,
+    125,
+    215
+   ],
+   "visible_px": 1078,
+   "amodal_px": 1286
+  },
+  {
+   "key": "char_4.shin_L",
+   "instance": "char_4",
+   "kind": "body",
+   "garment": null,
+   "part": "shin",
+   "side": "L",
+   "colour": [
+    255,
+    80,
+    215
+   ],
+   "visible_px": 0,
+   "amodal_px": 783
+  },
+  {
+   "key": "char_4.shin_R",
+   "instance": "char_4",
+   "kind": "body",
+   "garment": null,
+   "part": "shin",
+   "side": "R",
+   "colour": [
+    40,
+    170,
+    255
+   ],
+   "visible_px": 0,
+   "amodal_px": 742
+  },
+  {
+   "key": "char_4.shoes.foot_L",
+   "instance": "char_4",
+   "kind": "cloth",
+   "garment": "shoes",
+   "part": "foot",
+   "side": "L",
+   "colour": [
+    170,
+    215,
+    255
+   ],
+   "visible_px": 23,
+   "amodal_px": 191
+  },
+  {
+   "key": "char_4.shoes.foot_R",
+   "instance": "char_4",
+   "kind": "cloth",
+   "garment": "shoes",
+   "part": "foot",
+   "side": "R",
+   "colour": [
+    170,
+    215,
+    215
+   ],
+   "visible_px": 0,
+   "amodal_px": 79
+  },
+  {
+   "key": "char_4.shoes.shin_L",
+   "instance": "char_4",
+   "kind": "cloth",
+   "garment": "shoes",
+   "part": "shin",
+   "side": "L",
+   "colour": [
+    170,
+    170,
+    255
+   ],
+   "visible_px": 14,
+   "amodal_px": 995
+  },
+  {
+   "key": "char_4.shoes.shin_R",
+   "instance": "char_4",
+   "kind": "cloth",
+   "garment": "shoes",
+   "part": "shin",
+   "side": "R",
+   "colour": [
+    80,
+    40,
+    125
+   ],
+   "visible_px": 1,
+   "amodal_px": 880
+  },
+  {
+   "key": "char_4.thigh_L",
+   "instance": "char_4",
+   "kind": "body",
+   "garment": null,
+   "part": "thigh",
+   "side": "L",
+   "colour": [
+    80,
+    170,
+    80
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_4.thigh_R",
+   "instance": "char_4",
+   "kind": "body",
+   "garment": null,
+   "part": "thigh",
+   "side": "R",
+   "colour": [
+    40,
+    170,
+    125
+   ],
+   "visible_px": 0,
+   "amodal_px": 0
+  },
+  {
+   "key": "char_4.torso",
+   "instance": "char_4",
+   "kind": "body",
+   "garment": null,
+   "part": "torso",
+   "side": "",
+   "colour": [
+    40,
+    255,
+    215
+   ],
+   "visible_px": 25,
+   "amodal_px": 984
+  },
+  {
+   "key": "char_4.upper_arm_L",
+   "instance": "char_4",
+   "kind": "body",
+   "garment": null,
+   "part": "upper_arm",
+   "side": "L",
+   "colour": [
+    40,
+    215,
+    170
+   ],
+   "visible_px": 445,
+   "amodal_px": 1255
+  },
+  {
+   "key": "char_4.upper_arm_R",
+   "instance": "char_4",
+   "kind": "body",
+   "garment": null,
+   "part": "upper_arm",
+   "side": "R",
+   "colour": [
+    170,
+    80,
+    40
+   ],
+   "visible_px": 793,
+   "amodal_px": 1088
+  }
+ ],
+ "joints": [],
+ "edges": [
+  {
+   "type": "part_of",
+   "a": "char_1.foot_L",
+   "b": "char_1"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.foot_L",
+   "b": "char_1.shin_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.foot_R",
+   "b": "char_1"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.foot_R",
+   "b": "char_1.shin_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.forearm_L",
+   "b": "char_1"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.forearm_L",
+   "b": "char_1.upper_arm_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.forearm_R",
+   "b": "char_1"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.forearm_R",
+   "b": "char_1.upper_arm_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.hand_L",
+   "b": "char_1"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.hand_L",
+   "b": "char_1.forearm_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.hand_R",
+   "b": "char_1"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.hand_R",
+   "b": "char_1.forearm_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.head",
+   "b": "char_1"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.head",
+   "b": "char_1.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.shin_L",
+   "b": "char_1"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.shin_L",
+   "b": "char_1.thigh_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.shin_R",
+   "b": "char_1"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.shin_R",
+   "b": "char_1.thigh_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.thigh_L",
+   "b": "char_1"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.thigh_L",
+   "b": "char_1.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.thigh_R",
+   "b": "char_1"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.thigh_R",
+   "b": "char_1.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.torso",
+   "b": "char_1"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.upper_arm_L",
+   "b": "char_1"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.upper_arm_L",
+   "b": "char_1.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.upper_arm_R",
+   "b": "char_1"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.upper_arm_R",
+   "b": "char_1.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.eyebrow011.head",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.eyebrow011.head",
+   "b": "char_1.head"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.eyelashes03.head",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.eyelashes03.head",
+   "b": "char_1.head"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.high-poly.head",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.high-poly.head",
+   "b": "char_1.head"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.outfit.foot_L",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.outfit.foot_L",
+   "b": "char_1.foot_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.outfit.foot_R",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.outfit.foot_R",
+   "b": "char_1.foot_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.outfit.forearm_L",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.outfit.forearm_L",
+   "b": "char_1.forearm_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.outfit.forearm_R",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.outfit.forearm_R",
+   "b": "char_1.forearm_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.outfit.hand_L",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.outfit.hand_L",
+   "b": "char_1.hand_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.outfit.hand_R",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.outfit.hand_R",
+   "b": "char_1.hand_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.outfit.head",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.outfit.head",
+   "b": "char_1.head"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.outfit.shin_L",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.outfit.shin_L",
+   "b": "char_1.shin_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.outfit.shin_R",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.outfit.shin_R",
+   "b": "char_1.shin_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.outfit.thigh_L",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.outfit.thigh_L",
+   "b": "char_1.thigh_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.outfit.thigh_R",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.outfit.thigh_R",
+   "b": "char_1.thigh_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.outfit.torso",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.outfit.torso",
+   "b": "char_1.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.outfit.upper_arm_L",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.outfit.upper_arm_L",
+   "b": "char_1.upper_arm_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.outfit.upper_arm_R",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.outfit.upper_arm_R",
+   "b": "char_1.upper_arm_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.shoes.foot_L",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.shoes.foot_L",
+   "b": "char_1.foot_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.shoes.foot_R",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.shoes.foot_R",
+   "b": "char_1.foot_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.shoes.shin_L",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.shoes.shin_L",
+   "b": "char_1.shin_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.shoes.shin_R",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.shoes.shin_R",
+   "b": "char_1.shin_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_1.short01.head",
+   "b": "char_1"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_1.short01.head",
+   "b": "char_1.head"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.foot_L",
+   "b": "char_2"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.foot_L",
+   "b": "char_2.shin_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.foot_R",
+   "b": "char_2"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.foot_R",
+   "b": "char_2.shin_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.forearm_L",
+   "b": "char_2"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.forearm_L",
+   "b": "char_2.upper_arm_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.forearm_R",
+   "b": "char_2"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.forearm_R",
+   "b": "char_2.upper_arm_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.hand_L",
+   "b": "char_2"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.hand_L",
+   "b": "char_2.forearm_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.hand_R",
+   "b": "char_2"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.hand_R",
+   "b": "char_2.forearm_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.head",
+   "b": "char_2"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.head",
+   "b": "char_2.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.shin_L",
+   "b": "char_2"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.shin_L",
+   "b": "char_2.thigh_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.shin_R",
+   "b": "char_2"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.shin_R",
+   "b": "char_2.thigh_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.thigh_L",
+   "b": "char_2"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.thigh_L",
+   "b": "char_2.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.thigh_R",
+   "b": "char_2"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.thigh_R",
+   "b": "char_2.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.torso",
+   "b": "char_2"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.upper_arm_L",
+   "b": "char_2"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.upper_arm_L",
+   "b": "char_2.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.upper_arm_R",
+   "b": "char_2"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.upper_arm_R",
+   "b": "char_2.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.eyebrow012.head",
+   "b": "char_2"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_2.eyebrow012.head",
+   "b": "char_2.head"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.eyelashes02.head",
+   "b": "char_2"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_2.eyelashes02.head",
+   "b": "char_2.head"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.low-poly.head",
+   "b": "char_2"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_2.low-poly.head",
+   "b": "char_2.head"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.outfit.foot_L",
+   "b": "char_2"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_2.outfit.foot_L",
+   "b": "char_2.foot_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.outfit.foot_R",
+   "b": "char_2"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_2.outfit.foot_R",
+   "b": "char_2.foot_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.outfit.head",
+   "b": "char_2"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_2.outfit.head",
+   "b": "char_2.head"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.outfit.shin_L",
+   "b": "char_2"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_2.outfit.shin_L",
+   "b": "char_2.shin_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.outfit.shin_R",
+   "b": "char_2"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_2.outfit.shin_R",
+   "b": "char_2.shin_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.outfit.thigh_L",
+   "b": "char_2"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_2.outfit.thigh_L",
+   "b": "char_2.thigh_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.outfit.thigh_R",
+   "b": "char_2"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_2.outfit.thigh_R",
+   "b": "char_2.thigh_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.outfit.torso",
+   "b": "char_2"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_2.outfit.torso",
+   "b": "char_2.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.outfit.upper_arm_L",
+   "b": "char_2"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_2.outfit.upper_arm_L",
+   "b": "char_2.upper_arm_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.outfit.upper_arm_R",
+   "b": "char_2"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_2.outfit.upper_arm_R",
+   "b": "char_2.upper_arm_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.shoes.foot_L",
+   "b": "char_2"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_2.shoes.foot_L",
+   "b": "char_2.foot_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.shoes.foot_R",
+   "b": "char_2"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_2.shoes.foot_R",
+   "b": "char_2.foot_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.shoes.shin_L",
+   "b": "char_2"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_2.shoes.shin_L",
+   "b": "char_2.shin_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_2.shoes.shin_R",
+   "b": "char_2"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_2.shoes.shin_R",
+   "b": "char_2.shin_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.foot_L",
+   "b": "char_3"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.foot_L",
+   "b": "char_3.shin_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.foot_R",
+   "b": "char_3"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.foot_R",
+   "b": "char_3.shin_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.forearm_L",
+   "b": "char_3"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.forearm_L",
+   "b": "char_3.upper_arm_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.forearm_R",
+   "b": "char_3"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.forearm_R",
+   "b": "char_3.upper_arm_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.hand_L",
+   "b": "char_3"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.hand_L",
+   "b": "char_3.forearm_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.hand_R",
+   "b": "char_3"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.hand_R",
+   "b": "char_3.forearm_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.head",
+   "b": "char_3"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.head",
+   "b": "char_3.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.shin_L",
+   "b": "char_3"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.shin_L",
+   "b": "char_3.thigh_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.shin_R",
+   "b": "char_3"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.shin_R",
+   "b": "char_3.thigh_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.thigh_L",
+   "b": "char_3"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.thigh_L",
+   "b": "char_3.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.thigh_R",
+   "b": "char_3"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.thigh_R",
+   "b": "char_3.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.torso",
+   "b": "char_3"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.upper_arm_L",
+   "b": "char_3"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.upper_arm_L",
+   "b": "char_3.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.upper_arm_R",
+   "b": "char_3"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.upper_arm_R",
+   "b": "char_3.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.eyebrow007.head",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.eyebrow007.head",
+   "b": "char_3.head"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.eyelashes01.head",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.eyelashes01.head",
+   "b": "char_3.head"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.low-poly.head",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.low-poly.head",
+   "b": "char_3.head"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.outfit.foot_L",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.outfit.foot_L",
+   "b": "char_3.foot_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.outfit.foot_R",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.outfit.foot_R",
+   "b": "char_3.foot_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.outfit.forearm_L",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.outfit.forearm_L",
+   "b": "char_3.forearm_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.outfit.forearm_R",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.outfit.forearm_R",
+   "b": "char_3.forearm_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.outfit.hand_L",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.outfit.hand_L",
+   "b": "char_3.hand_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.outfit.hand_R",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.outfit.hand_R",
+   "b": "char_3.hand_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.outfit.head",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.outfit.head",
+   "b": "char_3.head"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.outfit.shin_L",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.outfit.shin_L",
+   "b": "char_3.shin_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.outfit.shin_R",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.outfit.shin_R",
+   "b": "char_3.shin_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.outfit.thigh_L",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.outfit.thigh_L",
+   "b": "char_3.thigh_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.outfit.thigh_R",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.outfit.thigh_R",
+   "b": "char_3.thigh_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.outfit.torso",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.outfit.torso",
+   "b": "char_3.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.outfit.upper_arm_L",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.outfit.upper_arm_L",
+   "b": "char_3.upper_arm_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.outfit.upper_arm_R",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.outfit.upper_arm_R",
+   "b": "char_3.upper_arm_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.ponytail01.head",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.ponytail01.head",
+   "b": "char_3.head"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.ponytail01.torso",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.ponytail01.torso",
+   "b": "char_3.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.shoes.foot_L",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.shoes.foot_L",
+   "b": "char_3.foot_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.shoes.foot_R",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.shoes.foot_R",
+   "b": "char_3.foot_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.shoes.shin_L",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.shoes.shin_L",
+   "b": "char_3.shin_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_3.shoes.shin_R",
+   "b": "char_3"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_3.shoes.shin_R",
+   "b": "char_3.shin_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.foot_L",
+   "b": "char_4"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.foot_L",
+   "b": "char_4.shin_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.foot_R",
+   "b": "char_4"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.foot_R",
+   "b": "char_4.shin_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.forearm_L",
+   "b": "char_4"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.forearm_L",
+   "b": "char_4.upper_arm_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.forearm_R",
+   "b": "char_4"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.forearm_R",
+   "b": "char_4.upper_arm_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.hand_L",
+   "b": "char_4"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.hand_L",
+   "b": "char_4.forearm_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.hand_R",
+   "b": "char_4"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.hand_R",
+   "b": "char_4.forearm_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.head",
+   "b": "char_4"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.head",
+   "b": "char_4.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.shin_L",
+   "b": "char_4"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.shin_L",
+   "b": "char_4.thigh_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.shin_R",
+   "b": "char_4"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.shin_R",
+   "b": "char_4.thigh_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.thigh_L",
+   "b": "char_4"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.thigh_L",
+   "b": "char_4.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.thigh_R",
+   "b": "char_4"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.thigh_R",
+   "b": "char_4.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.torso",
+   "b": "char_4"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.upper_arm_L",
+   "b": "char_4"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.upper_arm_L",
+   "b": "char_4.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.upper_arm_R",
+   "b": "char_4"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.upper_arm_R",
+   "b": "char_4.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.eyebrow006.head",
+   "b": "char_4"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_4.eyebrow006.head",
+   "b": "char_4.head"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.eyelashes01.head",
+   "b": "char_4"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_4.eyelashes01.head",
+   "b": "char_4.head"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.high-poly.head",
+   "b": "char_4"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_4.high-poly.head",
+   "b": "char_4.head"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.outfit.foot_L",
+   "b": "char_4"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_4.outfit.foot_L",
+   "b": "char_4.foot_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.outfit.foot_R",
+   "b": "char_4"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_4.outfit.foot_R",
+   "b": "char_4.foot_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.outfit.head",
+   "b": "char_4"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_4.outfit.head",
+   "b": "char_4.head"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.outfit.shin_L",
+   "b": "char_4"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_4.outfit.shin_L",
+   "b": "char_4.shin_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.outfit.shin_R",
+   "b": "char_4"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_4.outfit.shin_R",
+   "b": "char_4.shin_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.outfit.thigh_L",
+   "b": "char_4"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_4.outfit.thigh_L",
+   "b": "char_4.thigh_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.outfit.thigh_R",
+   "b": "char_4"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_4.outfit.thigh_R",
+   "b": "char_4.thigh_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.outfit.torso",
+   "b": "char_4"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_4.outfit.torso",
+   "b": "char_4.torso"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.outfit.upper_arm_L",
+   "b": "char_4"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_4.outfit.upper_arm_L",
+   "b": "char_4.upper_arm_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.outfit.upper_arm_R",
+   "b": "char_4"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_4.outfit.upper_arm_R",
+   "b": "char_4.upper_arm_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.shoes.foot_L",
+   "b": "char_4"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_4.shoes.foot_L",
+   "b": "char_4.foot_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.shoes.foot_R",
+   "b": "char_4"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_4.shoes.foot_R",
+   "b": "char_4.foot_R"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.shoes.shin_L",
+   "b": "char_4"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_4.shoes.shin_L",
+   "b": "char_4.shin_L"
+  },
+  {
+   "type": "part_of",
+   "a": "char_4.shoes.shin_R",
+   "b": "char_4"
+  },
+  {
+   "type": "attached_to",
+   "a": "char_4.shoes.shin_R",
+   "b": "char_4.shin_R"
+  },
+  {
+   "type": "occludes",
+   "a": "char_2.forearm_R",
+   "b": "char_1.outfit.upper_arm_L",
+   "px": 219
+  },
+  {
+   "type": "occludes",
+   "a": "char_2.hand_R",
+   "b": "char_1.outfit.torso",
+   "px": 322
+  },
+  {
+   "type": "occludes",
+   "a": "char_2.hand_R",
+   "b": "char_1.outfit.upper_arm_L",
+   "px": 217
+  },
+  {
+   "type": "occludes",
+   "a": "char_3.outfit.upper_arm_L",
+   "b": "char_4.forearm_R",
+   "px": 58
+  },
+  {
+   "type": "occludes",
+   "a": "char_4.forearm_R",
+   "b": "char_3.outfit.forearm_L",
+   "px": 79
+  },
+  {
+   "type": "occludes",
+   "a": "char_4.forearm_R",
+   "b": "char_3.outfit.upper_arm_L",
+   "px": 437
+  },
+  {
+   "type": "occludes",
+   "a": "char_4.hand_R",
+   "b": "char_3.outfit.forearm_L",
+   "px": 563
+  }
+ ],
+ "source": {
+  "script_sha": "54537f1ea931",
+  "e0_render_sha": "c1088888d580"
+ }
+}

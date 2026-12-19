@@ -1,0 +1,150 @@
+{"id": "e3_002", "tag": "e5s_T", "person": "p2", "side": "R", "object": "flag", "R_frac": 0.0361, "R_empty": false, "object_px": 3889, "arm_px": 2149, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_002", "tag": "e5s_M", "person": "p2", "side": "L", "object": "flag", "R_frac": 0.0476, "R_empty": false, "object_px": 3710, "arm_px": 1990, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_002", "tag": "e5s_U", "person": "p2", "side": "R", "object": "flag", "R_frac": 0.0449, "R_empty": false, "object_px": 4808, "arm_px": 2468, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_002", "tag": "e5s_W", "person": "p2", "side": "R", "object": "flag", "R_frac": 0.0346, "R_empty": false, "object_px": 4038, "arm_px": 1653, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_002", "tag": "e5s_P", "person": "p3", "side": "R", "object": "flag", "R_frac": 0.0462, "R_empty": false, "object_px": 4008, "arm_px": 1797, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_003", "tag": "e5s_T", "person": "p1", "side": "L", "object": "book", "R_frac": 0.0289, "R_empty": false, "object_px": 1687, "arm_px": 1621, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_003", "tag": "e5s_M", "person": "p1", "side": "R", "object": "book", "R_frac": 0.0318, "R_empty": false, "object_px": 2321, "arm_px": 2366, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_003", "tag": "e5s_U", "person": "p1", "side": "L", "object": "book", "R_frac": 0.0337, "R_empty": false, "object_px": 1528, "arm_px": 2589, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_003", "tag": "e5s_W", "person": "p1", "side": "L", "object": "book", "R_frac": 0.031, "R_empty": false, "object_px": 2024, "arm_px": 2825, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_003", "tag": "e5s_P", "person": "p2", "side": "L", "object": "book", "R_frac": 0.03, "R_empty": false, "object_px": 781, "arm_px": 1762, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_004", "tag": "e5s_T", "person": "p2", "side": "R", "object": "microphone", "R_frac": 0.0239, "R_empty": false, "object_px": 407, "arm_px": 1450, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_004", "tag": "e5s_M", "person": "p2", "side": "L", "object": "microphone", "R_frac": 0.0232, "R_empty": false, "object_px": 358, "arm_px": 1481, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_004", "tag": "e5s_U", "person": "p2", "side": "R", "object": "microphone", "R_frac": 0.0207, "R_empty": false, "object_px": 301, "arm_px": 1152, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_004", "tag": "e5s_W", "person": "p2", "side": "R", "object": "microphone", "R_frac": 0.0219, "R_empty": false, "object_px": 471, "arm_px": 1277, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_004", "tag": "e5s_P", "person": "p3", "side": "R", "object": "microphone", "R_frac": 0.0258, "R_empty": false, "object_px": 370, "arm_px": 1819, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_005", "tag": "e5s_T", "person": "p2", "side": "R", "object": "ball", "R_frac": 0.0153, "R_empty": false, "object_px": 925, "arm_px": 881, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_005", "tag": "e5s_M", "person": "p2", "side": "L", "object": "ball", "R_frac": 0.0147, "R_empty": false, "object_px": 888, "arm_px": 990, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_005", "tag": "e5s_U", "person": "p2", "side": "R", "object": "ball", "R_frac": 0.0167, "R_empty": false, "object_px": 984, "arm_px": 975, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_005", "tag": "e5s_W", "person": "p2", "side": "R", "object": "ball", "R_frac": 0.0156, "R_empty": false, "object_px": 869, "arm_px": 1157, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_005", "tag": "e5s_P", "person": "p1", "side": "R", "object": "ball", "R_frac": 0.0108, "R_empty": false, "object_px": 966, "arm_px": 967, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_006", "tag": "e5s_T", "person": "p3", "side": "L", "object": "mug", "R_frac": 0.0521, "R_empty": false, "object_px": 1214, "arm_px": 5642, "fingertip_contacts": 3, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_006", "tag": "e5s_M", "person": "p3", "side": "R", "object": "mug", "R_frac": 0.0509, "R_empty": false, "object_px": 1254, "arm_px": 5776, "fingertip_contacts": 3, "fam": "M"}
+{"id": "e3_006", "tag": "e5s_U", "person": "p3", "side": "L", "object": "mug", "R_frac": 0.0507, "R_empty": false, "object_px": 1069, "arm_px": 4701, "fingertip_contacts": 3, "fam": "U"}
+{"id": "e3_006", "tag": "e5s_W", "person": "p3", "side": "L", "object": "mug", "R_frac": 0.0495, "R_empty": false, "object_px": 1610, "arm_px": 4317, "fingertip_contacts": 3, "fam": "W"}
+{"id": "e3_006", "tag": "e5s_P", "person": "p1", "side": "L", "object": "mug", "R_frac": 0.0665, "R_empty": false, "object_px": 200, "arm_px": 8630, "fingertip_contacts": 3, "fam": "P"}
+{"id": "e3_012", "tag": "e5s_T", "person": "p2", "side": "L", "object": "umbrella", "R_frac": 0.1042, "R_empty": false, "object_px": 29559, "arm_px": 2093, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_012", "tag": "e5s_M", "person": "p2", "side": "R", "object": "umbrella", "R_frac": 0.0965, "R_empty": false, "object_px": 28040, "arm_px": 2119, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_012", "tag": "e5s_U", "person": "p2", "side": "L", "object": "umbrella", "R_frac": 0.1009, "R_empty": false, "object_px": 27051, "arm_px": 2007, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_012", "tag": "e5s_W", "person": "p2", "side": "L", "object": "umbrella", "R_frac": 0.0852, "R_empty": false, "object_px": 20202, "arm_px": 1772, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_012", "tag": "e5s_P", "person": "p3", "side": "L", "object": "umbrella", "R_frac": 0.1149, "R_empty": false, "object_px": 30369, "arm_px": 2398, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_013", "tag": "e5s_T", "person": "p2", "side": "R", "object": "bottle", "R_frac": 0.0219, "R_empty": false, "object_px": 922, "arm_px": 2334, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_013", "tag": "e5s_M", "person": "p2", "side": "L", "object": "bottle", "R_frac": 0.0249, "R_empty": false, "object_px": 787, "arm_px": 2214, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_013", "tag": "e5s_U", "person": "p2", "side": "R", "object": "bottle", "R_frac": 0.0237, "R_empty": false, "object_px": 720, "arm_px": 2496, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_013", "tag": "e5s_W", "person": "p2", "side": "R", "object": "bottle", "R_frac": 0.0226, "R_empty": false, "object_px": 1174, "arm_px": 1804, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_013", "tag": "e5s_P", "person": "p1", "side": "R", "object": "bottle", "R_frac": 0.0326, "R_empty": false, "object_px": 1415, "arm_px": 1944, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_014", "tag": "e5s_T", "person": "p1", "side": "R", "object": "mug", "R_frac": 0.0329, "R_empty": false, "object_px": 933, "arm_px": 6402, "fingertip_contacts": 3, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_014", "tag": "e5s_M", "person": "p1", "side": "L", "object": "mug", "R_frac": 0.049, "R_empty": false, "object_px": 953, "arm_px": 5928, "fingertip_contacts": 3, "fam": "M"}
+{"id": "e3_014", "tag": "e5s_U", "person": "p1", "side": "R", "object": "mug", "R_frac": 0.0381, "R_empty": false, "object_px": 749, "arm_px": 5514, "fingertip_contacts": 3, "fam": "U"}
+{"id": "e3_014", "tag": "e5s_W", "person": "p1", "side": "R", "object": "mug", "R_frac": 0.0347, "R_empty": false, "object_px": 1116, "arm_px": 4516, "fingertip_contacts": 3, "fam": "W"}
+{"id": "e3_014", "tag": "e5s_P", "person": "p2", "side": "R", "object": "mug", "R_frac": 0.034, "R_empty": false, "object_px": 953, "arm_px": 3015, "fingertip_contacts": 3, "fam": "P"}
+{"id": "e3_016", "tag": "e5s_T", "person": "p1", "side": "R", "object": "bottle", "R_frac": 0.0155, "R_empty": false, "object_px": 336, "arm_px": 718, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_016", "tag": "e5s_M", "person": "p1", "side": "L", "object": "bottle", "R_frac": 0.0163, "R_empty": false, "object_px": 389, "arm_px": 700, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_016", "tag": "e5s_U", "person": "p1", "side": "R", "object": "bottle", "R_frac": 0.0153, "R_empty": false, "object_px": 306, "arm_px": 657, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_016", "tag": "e5s_W", "person": "p1", "side": "R", "object": "bottle", "R_frac": 0.0155, "R_empty": false, "object_px": 404, "arm_px": 725, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_016", "tag": "e5s_P", "person": "p3", "side": "R", "object": "bottle", "R_frac": 0.02, "R_empty": false, "object_px": 393, "arm_px": 1265, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_017", "tag": "e5s_T", "person": "p3", "side": "L", "object": "ball", "R_frac": 0.029, "R_empty": false, "object_px": 1377, "arm_px": 3117, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_017", "tag": "e5s_M", "person": "p3", "side": "R", "object": "ball", "R_frac": 0.035, "R_empty": false, "object_px": 1458, "arm_px": 3108, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_017", "tag": "e5s_U", "person": "p3", "side": "L", "object": "ball", "R_frac": 0.0278, "R_empty": false, "object_px": 1235, "arm_px": 2777, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_017", "tag": "e5s_W", "person": "p3", "side": "L", "object": "ball", "R_frac": 0.0274, "R_empty": false, "object_px": 1444, "arm_px": 2861, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_017", "tag": "e5s_P", "person": "p4", "side": "L", "object": "ball", "R_frac": 0.0292, "R_empty": false, "object_px": 1363, "arm_px": 1776, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_018", "tag": "e5s_T", "person": "p2", "side": "L", "object": "balloon", "R_frac": 0.0426, "R_empty": false, "object_px": 4780, "arm_px": 2487, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_018", "tag": "e5s_M", "person": "p2", "side": "R", "object": "balloon", "R_frac": 0.051, "R_empty": false, "object_px": 4152, "arm_px": 2273, "fingertip_contacts": 3, "fam": "M"}
+{"id": "e3_018", "tag": "e5s_U", "person": "p2", "side": "L", "object": "balloon", "R_frac": 0.0484, "R_empty": false, "object_px": 5913, "arm_px": 2433, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_018", "tag": "e5s_W", "person": "p2", "side": "L", "object": "balloon", "R_frac": 0.0402, "R_empty": false, "object_px": 4615, "arm_px": 2171, "fingertip_contacts": 3, "fam": "W"}
+{"id": "e3_018", "tag": "e5s_P", "person": "p1", "side": "L", "object": "balloon", "R_frac": 0.0501, "R_empty": false, "object_px": 4135, "arm_px": 2697, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_019", "tag": "e5s_T", "person": "p1", "side": "L", "object": "candle", "R_frac": 0.0151, "R_empty": false, "object_px": 1268, "arm_px": 1421, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_019", "tag": "e5s_M", "person": "p1", "side": "R", "object": "candle", "R_frac": 0.0355, "R_empty": false, "object_px": 1332, "arm_px": 1919, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_019", "tag": "e5s_U", "person": "p1", "side": "L", "object": "candle", "R_frac": 0.0234, "R_empty": false, "object_px": 958, "arm_px": 2615, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_019", "tag": "e5s_W", "person": "p1", "side": "L", "object": "candle", "R_frac": 0.0199, "R_empty": false, "object_px": 1046, "arm_px": 2333, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_019", "tag": "e5s_P", "person": "p2", "side": "L", "object": "candle", "R_frac": 0.0383, "R_empty": false, "object_px": 1402, "arm_px": 2392, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_023", "tag": "e5s_T", "person": "p3", "side": "R", "object": "bottle", "R_frac": 0.0407, "R_empty": false, "object_px": 1003, "arm_px": 3383, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_023", "tag": "e5s_M", "person": "p3", "side": "L", "object": "bottle", "R_frac": 0.0364, "R_empty": false, "object_px": 996, "arm_px": 2774, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_023", "tag": "e5s_U", "person": "p3", "side": "R", "object": "bottle", "R_frac": 0.0403, "R_empty": false, "object_px": 974, "arm_px": 3163, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_023", "tag": "e5s_W", "person": "p3", "side": "R", "object": "bottle", "R_frac": 0.0384, "R_empty": false, "object_px": 1370, "arm_px": 2730, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_023", "tag": "e5s_P", "person": "p1", "side": "R", "object": "bottle", "R_frac": 0.0456, "R_empty": false, "object_px": 1675, "arm_px": 3861, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_025", "tag": "e5s_T", "person": "p2", "side": "R", "object": "balloon", "R_frac": 0.0525, "R_empty": false, "object_px": 4174, "arm_px": 2619, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_025", "tag": "e5s_M", "person": "p2", "side": "L", "object": "balloon", "R_frac": 0.0527, "R_empty": false, "object_px": 4249, "arm_px": 2500, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_025", "tag": "e5s_U", "person": "p2", "side": "R", "object": "balloon", "R_frac": 0.0533, "R_empty": false, "object_px": 5018, "arm_px": 2206, "fingertip_contacts": 3, "fam": "U"}
+{"id": "e3_025", "tag": "e5s_W", "person": "p2", "side": "R", "object": "balloon", "R_frac": 0.051, "R_empty": false, "object_px": 4822, "arm_px": 2026, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_025", "tag": "e5s_P", "person": "p1", "side": "R", "object": "balloon", "R_frac": 0.0492, "R_empty": false, "object_px": 3950, "arm_px": 2434, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_026", "tag": "e5s_T", "person": "p1", "side": "R", "object": "mug", "R_frac": 0.0228, "R_empty": false, "object_px": 799, "arm_px": 1465, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_026", "tag": "e5s_M", "person": "p1", "side": "L", "object": "mug", "R_frac": 0.0239, "R_empty": false, "object_px": 832, "arm_px": 1630, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_026", "tag": "e5s_U", "person": "p1", "side": "R", "object": "mug", "R_frac": 0.0246, "R_empty": false, "object_px": 790, "arm_px": 1450, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_026", "tag": "e5s_W", "person": "p1", "side": "R", "object": "mug", "R_frac": 0.0244, "R_empty": false, "object_px": 735, "arm_px": 2253, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_026", "tag": "e5s_P", "person": "p2", "side": "R", "object": "mug", "R_frac": 0.0182, "R_empty": false, "object_px": 633, "arm_px": 1437, "fingertip_contacts": 2, "fam": "P"}
+{"id": "e3_027", "tag": "e5s_T", "person": "p3", "side": "L", "object": "candle", "R_frac": 0.0322, "R_empty": false, "object_px": 719, "arm_px": 2681, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_027", "tag": "e5s_M", "person": "p3", "side": "R", "object": "candle", "R_frac": 0.0333, "R_empty": false, "object_px": 766, "arm_px": 2818, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_027", "tag": "e5s_U", "person": "p3", "side": "L", "object": "candle", "R_frac": 0.0356, "R_empty": false, "object_px": 624, "arm_px": 3568, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_027", "tag": "e5s_W", "person": "p3", "side": "L", "object": "candle", "R_frac": 0.0311, "R_empty": false, "object_px": 569, "arm_px": 2798, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_027", "tag": "e5s_P", "person": "p4", "side": "L", "object": "candle", "R_frac": 0.029, "R_empty": false, "object_px": 755, "arm_px": 2030, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_028", "tag": "e5s_T", "person": "p1", "side": "R", "object": "candle", "R_frac": 0.0306, "R_empty": false, "object_px": 1852, "arm_px": 3605, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_028", "tag": "e5s_M", "person": "p1", "side": "L", "object": "candle", "R_frac": 0.0388, "R_empty": false, "object_px": 2068, "arm_px": 2089, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_028", "tag": "e5s_U", "person": "p1", "side": "R", "object": "candle", "R_frac": 0.0427, "R_empty": false, "object_px": 1520, "arm_px": 4335, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_028", "tag": "e5s_W", "person": "p1", "side": "R", "object": "candle", "R_frac": 0.0407, "R_empty": false, "object_px": 1462, "arm_px": 3986, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_028", "tag": "e5s_P", "person": "p2", "side": "R", "object": "candle", "R_frac": 0.0219, "R_empty": false, "object_px": 0, "arm_px": 2375, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_029", "tag": "e5s_T", "person": "p2", "side": "L", "object": "book", "R_frac": 0.0129, "R_empty": false, "object_px": 886, "arm_px": 1187, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_029", "tag": "e5s_M", "person": "p2", "side": "R", "object": "book", "R_frac": 0.0187, "R_empty": false, "object_px": 525, "arm_px": 1011, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_029", "tag": "e5s_U", "person": "p2", "side": "L", "object": "book", "R_frac": 0.0176, "R_empty": false, "object_px": 786, "arm_px": 1183, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_029", "tag": "e5s_W", "person": "p2", "side": "L", "object": "book", "R_frac": 0.0154, "R_empty": false, "object_px": 708, "arm_px": 909, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_029", "tag": "e5s_P", "person": "p3", "side": "L", "object": "book", "R_frac": 0.0201, "R_empty": false, "object_px": 695, "arm_px": 1235, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_030", "tag": "e5s_T", "person": "p3", "side": "R", "object": "candle", "R_frac": 0.016, "R_empty": false, "object_px": 796, "arm_px": 1372, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_030", "tag": "e5s_M", "person": "p3", "side": "L", "object": "candle", "R_frac": 0.027, "R_empty": false, "object_px": 853, "arm_px": 1365, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_030", "tag": "e5s_U", "person": "p3", "side": "R", "object": "candle", "R_frac": 0.0218, "R_empty": false, "object_px": 551, "arm_px": 1758, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_030", "tag": "e5s_W", "person": "p3", "side": "R", "object": "candle", "R_frac": 0.0214, "R_empty": false, "object_px": 669, "arm_px": 1579, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_030", "tag": "e5s_P", "person": "p1", "side": "R", "object": "candle", "R_frac": 0.0343, "R_empty": false, "object_px": 689, "arm_px": 2647, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_031", "tag": "e5s_T", "person": "p2", "side": "R", "object": "umbrella", "R_frac": 0.1256, "R_empty": false, "object_px": 40674, "arm_px": 2306, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_031", "tag": "e5s_M", "person": "p2", "side": "L", "object": "umbrella", "R_frac": 0.0816, "R_empty": false, "object_px": 14279, "arm_px": 1994, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_031", "tag": "e5s_U", "person": "p2", "side": "R", "object": "umbrella", "R_frac": 0.0843, "R_empty": false, "object_px": 17493, "arm_px": 2510, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_031", "tag": "e5s_W", "person": "p2", "side": "R", "object": "umbrella", "R_frac": 0.1348, "R_empty": false, "object_px": 44096, "arm_px": 1948, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_031", "tag": "e5s_P", "person": "p3", "side": "R", "object": "umbrella", "R_frac": 0.1388, "R_empty": false, "object_px": 40826, "arm_px": 3586, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_032", "tag": "e5s_T", "person": "p1", "side": "R", "object": "book", "R_frac": 0.042, "R_empty": false, "object_px": 2753, "arm_px": 3671, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_032", "tag": "e5s_M", "person": "p1", "side": "L", "object": "book", "R_frac": 0.0433, "R_empty": false, "object_px": 2866, "arm_px": 3298, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_032", "tag": "e5s_U", "person": "p1", "side": "R", "object": "book", "R_frac": 0.0459, "R_empty": false, "object_px": 3321, "arm_px": 3983, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_032", "tag": "e5s_W", "person": "p1", "side": "R", "object": "book", "R_frac": 0.0315, "R_empty": false, "object_px": 2383, "arm_px": 3951, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_032", "tag": "e5s_P", "person": "p2", "side": "R", "object": "book", "R_frac": 0.033, "R_empty": false, "object_px": 102, "arm_px": 4578, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_033", "tag": "e5s_T", "person": "p2", "side": "R", "object": "bottle", "R_frac": 0.0369, "R_empty": false, "object_px": 636, "arm_px": 3096, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_033", "tag": "e5s_M", "person": "p2", "side": "L", "object": "bottle", "R_frac": 0.0381, "R_empty": false, "object_px": 1236, "arm_px": 2778, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_033", "tag": "e5s_U", "person": "p2", "side": "R", "object": "bottle", "R_frac": 0.0373, "R_empty": false, "object_px": 1150, "arm_px": 2631, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_033", "tag": "e5s_W", "person": "p2", "side": "R", "object": "bottle", "R_frac": 0.039, "R_empty": false, "object_px": 1625, "arm_px": 2779, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_033", "tag": "e5s_P", "person": "p1", "side": "R", "object": "bottle", "R_frac": 0.0568, "R_empty": false, "object_px": 694, "arm_px": 6099, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_034", "tag": "e5s_T", "person": "p2", "side": "R", "object": "candle", "R_frac": 0.0346, "R_empty": false, "object_px": 888, "arm_px": 3557, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_034", "tag": "e5s_M", "person": "p2", "side": "L", "object": "candle", "R_frac": 0.031, "R_empty": false, "object_px": 689, "arm_px": 3605, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_034", "tag": "e5s_U", "person": "p2", "side": "R", "object": "candle", "R_frac": 0.0379, "R_empty": false, "object_px": 1170, "arm_px": 3388, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_034", "tag": "e5s_W", "person": "p2", "side": "R", "object": "candle", "R_frac": 0.031, "R_empty": false, "object_px": 866, "arm_px": 3101, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_034", "tag": "e5s_P", "person": "p1", "side": "R", "object": "candle", "R_frac": 0.0487, "R_empty": false, "object_px": 1114, "arm_px": 5572, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_038", "tag": "e5s_T", "person": "p2", "side": "R", "object": "microphone", "R_frac": 0.0127, "R_empty": false, "object_px": 536, "arm_px": 1256, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_038", "tag": "e5s_M", "person": "p2", "side": "L", "object": "microphone", "R_frac": 0.0194, "R_empty": false, "object_px": 396, "arm_px": 1889, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_038", "tag": "e5s_U", "person": "p2", "side": "R", "object": "microphone", "R_frac": 0.0178, "R_empty": false, "object_px": 471, "arm_px": 1450, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_038", "tag": "e5s_W", "person": "p2", "side": "R", "object": "microphone", "R_frac": 0.0173, "R_empty": false, "object_px": 441, "arm_px": 1710, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_038", "tag": "e5s_P", "person": "p3", "side": "R", "object": "microphone", "R_frac": 0.0247, "R_empty": false, "object_px": 717, "arm_px": 1348, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_039", "tag": "e5s_T", "person": "p4", "side": "L", "object": "mug", "R_frac": 0.0316, "R_empty": false, "object_px": 529, "arm_px": 2904, "fingertip_contacts": 3, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_039", "tag": "e5s_M", "person": "p4", "side": "R", "object": "mug", "R_frac": 0.0331, "R_empty": false, "object_px": 655, "arm_px": 3133, "fingertip_contacts": 3, "fam": "M"}
+{"id": "e3_039", "tag": "e5s_U", "person": "p4", "side": "L", "object": "mug", "R_frac": 0.0306, "R_empty": false, "object_px": 496, "arm_px": 2541, "fingertip_contacts": 3, "fam": "U"}
+{"id": "e3_039", "tag": "e5s_W", "person": "p4", "side": "L", "object": "mug", "R_frac": 0.0296, "R_empty": false, "object_px": 631, "arm_px": 2624, "fingertip_contacts": 3, "fam": "W"}
+{"id": "e3_039", "tag": "e5s_P", "person": "p1", "side": "L", "object": "mug", "R_frac": 0.0347, "R_empty": false, "object_px": 365, "arm_px": 2847, "fingertip_contacts": 1, "fam": "P"}
+{"id": "e3_042", "tag": "e5s_T", "person": "p1", "side": "L", "object": "microphone", "R_frac": 0.0347, "R_empty": false, "object_px": 779, "arm_px": 3627, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_042", "tag": "e5s_M", "person": "p1", "side": "R", "object": "microphone", "R_frac": 0.0397, "R_empty": false, "object_px": 760, "arm_px": 3208, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_042", "tag": "e5s_U", "person": "p1", "side": "L", "object": "microphone", "R_frac": 0.0363, "R_empty": false, "object_px": 768, "arm_px": 3660, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_042", "tag": "e5s_W", "person": "p1", "side": "L", "object": "microphone", "R_frac": 0.0312, "R_empty": false, "object_px": 1074, "arm_px": 2964, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_042", "tag": "e5s_P", "person": "p2", "side": "L", "object": "microphone", "R_frac": 0.0053, "R_empty": false, "object_px": 0, "arm_px": 106, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_045", "tag": "e5s_T", "person": "p2", "side": "L", "object": "umbrella", "R_frac": 0.0928, "R_empty": false, "object_px": 23091, "arm_px": 2712, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_045", "tag": "e5s_M", "person": "p2", "side": "R", "object": "umbrella", "R_frac": 0.0941, "R_empty": false, "object_px": 26138, "arm_px": 2750, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_045", "tag": "e5s_U", "person": "p2", "side": "L", "object": "umbrella", "R_frac": 0.0596, "R_empty": false, "object_px": 6765, "arm_px": 2473, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_045", "tag": "e5s_W", "person": "p2", "side": "L", "object": "umbrella", "R_frac": 0.0884, "R_empty": false, "object_px": 19985, "arm_px": 2363, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_045", "tag": "e5s_P", "person": "p1", "side": "L", "object": "umbrella", "R_frac": 0.0801, "R_empty": false, "object_px": 16731, "arm_px": 1879, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_046", "tag": "e5s_T", "person": "p2", "side": "R", "object": "bottle", "R_frac": 0.0246, "R_empty": false, "object_px": 825, "arm_px": 3201, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_046", "tag": "e5s_M", "person": "p2", "side": "L", "object": "bottle", "R_frac": 0.0434, "R_empty": false, "object_px": 806, "arm_px": 3762, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_046", "tag": "e5s_U", "person": "p2", "side": "R", "object": "bottle", "R_frac": 0.0287, "R_empty": false, "object_px": 698, "arm_px": 2279, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_046", "tag": "e5s_W", "person": "p2", "side": "R", "object": "bottle", "R_frac": 0.0363, "R_empty": false, "object_px": 916, "arm_px": 3386, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_046", "tag": "e5s_P", "person": "p1", "side": "R", "object": "bottle", "R_frac": 0.0347, "R_empty": false, "object_px": 713, "arm_px": 2981, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_049", "tag": "e5s_T", "person": "p2", "side": "R", "object": "umbrella", "R_frac": 0.1568, "R_empty": false, "object_px": 43794, "arm_px": 4075, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_049", "tag": "e5s_M", "person": "p2", "side": "L", "object": "umbrella", "R_frac": 0.1274, "R_empty": false, "object_px": 29550, "arm_px": 3817, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_049", "tag": "e5s_U", "person": "p2", "side": "R", "object": "umbrella", "R_frac": 0.1135, "R_empty": false, "object_px": 21392, "arm_px": 4153, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_049", "tag": "e5s_W", "person": "p2", "side": "R", "object": "umbrella", "R_frac": 0.2072, "R_empty": false, "object_px": 66886, "arm_px": 3501, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_049", "tag": "e5s_P", "person": "p1", "side": "R", "object": "umbrella", "R_frac": 0.1427, "R_empty": false, "object_px": 37885, "arm_px": 7089, "fingertip_contacts": 4, "fam": "P"}
+{"id": "e3_050", "tag": "e5s_T", "person": "p2", "side": "L", "object": "umbrella", "R_frac": 0.0652, "R_empty": false, "object_px": 1682, "arm_px": 7921, "fingertip_contacts": 4, "fam": "T", "truth_iou": [1.0, 1.0]}
+{"id": "e3_050", "tag": "e5s_M", "person": "p2", "side": "R", "object": "umbrella", "R_frac": 0.0674, "R_empty": false, "object_px": 3401, "arm_px": 7204, "fingertip_contacts": 4, "fam": "M"}
+{"id": "e3_050", "tag": "e5s_U", "person": "p2", "side": "L", "object": "umbrella", "R_frac": 0.1085, "R_empty": false, "object_px": 18707, "arm_px": 6467, "fingertip_contacts": 4, "fam": "U"}
+{"id": "e3_050", "tag": "e5s_W", "person": "p2", "side": "L", "object": "umbrella", "R_frac": 0.0549, "R_empty": false, "object_px": 1181, "arm_px": 5009, "fingertip_contacts": 4, "fam": "W"}
+{"id": "e3_050", "tag": "e5s_P", "person": "p1", "side": "L", "object": "umbrella", "R_frac": 0.0738, "R_empty": false, "object_px": 7552, "arm_px": 7223, "fingertip_contacts": 4, "fam": "P"}

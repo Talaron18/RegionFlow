@@ -1,0 +1,438 @@
+{
+ "ids": [
+  "e3_063",
+  "e3_065",
+  "e3_066",
+  "e3_070",
+  "e3_071",
+  "e3_072",
+  "e3_074",
+  "e3_075",
+  "e3_076",
+  "e3_077",
+  "e3_080",
+  "e3_081",
+  "e3_082",
+  "e3_083",
+  "e3_084",
+  "e3_085",
+  "e3_087",
+  "e3_088",
+  "e3_089",
+  "e3_090",
+  "e3_091",
+  "e3_092",
+  "e3_093",
+  "e3_097",
+  "e3_099",
+  "e3_100",
+  "e3_102",
+  "e3_103",
+  "e3_104",
+  "e3_106",
+  "e3_107",
+  "e3_111",
+  "e3_113",
+  "e3_114",
+  "e3_116",
+  "e3_117",
+  "e3_119",
+  "e3_122",
+  "e3_124",
+  "e3_125",
+  "e3_127",
+  "e3_128",
+  "e3_129",
+  "e3_130",
+  "e3_132",
+  "e3_133",
+  "e3_134",
+  "e3_138",
+  "e3_142",
+  "e3_149",
+  "e3_151",
+  "e3_152",
+  "e3_153",
+  "e3_154",
+  "e3_155",
+  "e3_156",
+  "e3_167",
+  "e3_169",
+  "e3_170",
+  "e3_171"
+ ],
+ "truth_ids": [
+  "e3_066",
+  "e3_071",
+  "e3_072",
+  "e3_080",
+  "e3_085",
+  "e3_090",
+  "e3_092",
+  "e3_130",
+  "e3_170",
+  "e3_171"
+ ],
+ "of": 120,
+ "scenes": "runs/e3/scenes_n",
+ "not_ok": [
+  [
+   "e3_060",
+   {
+    "grip": false
+   }
+  ],
+  [
+   "e3_061",
+   {
+    "grip": false
+   }
+  ],
+  [
+   "e3_062",
+   {
+    "hand_visible": false,
+    "object_visible": false,
+    "grip": false,
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_064",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_067",
+   {
+    "object_visible": false,
+    "grip": false
+   }
+  ],
+  [
+   "e3_068",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_069",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_073",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_078",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_079",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_086",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_094",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_095",
+   {
+    "grip": false,
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_096",
+   {
+    "grip": false,
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_098",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_101",
+   {
+    "grip": false
+   }
+  ],
+  [
+   "e3_105",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_108",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_109",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_110",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_112",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_115",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_118",
+   {
+    "object_visible": false,
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_120",
+   {
+    "geom_in_R": false,
+    "hand_visible": false,
+    "object_visible": false,
+    "grip": false
+   }
+  ],
+  [
+   "e3_121",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_123",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_126",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_131",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_135",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_136",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_137",
+   {
+    "grip": false,
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_139",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_140",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_141",
+   {
+    "grip": false
+   }
+  ],
+  [
+   "e3_143",
+   {
+    "object_visible": false,
+    "grip": false
+   }
+  ],
+  [
+   "e3_144",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_145",
+   {
+    "hand_visible": false,
+    "object_visible": false,
+    "grip": false,
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_146",
+   {
+    "hand_visible": false,
+    "object_visible": false,
+    "grip": false
+   }
+  ],
+  [
+   "e3_147",
+   {
+    "grip": false
+   }
+  ],
+  [
+   "e3_148",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_150",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_157",
+   {
+    "object_visible": false
+   }
+  ],
+  [
+   "e3_158",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_159",
+   {
+    "grip": false
+   }
+  ],
+  [
+   "e3_160",
+   {
+    "object_visible": false
+   }
+  ],
+  [
+   "e3_161",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_162",
+   {
+    "grip": false
+   }
+  ],
+  [
+   "e3_163",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_164",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_165",
+   {
+    "object_visible": false,
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_166",
+   {
+    "grip": false
+   }
+  ],
+  [
+   "e3_168",
+   {
+    "geom_in_R": false,
+    "hand_visible": false,
+    "object_visible": false,
+    "grip": false,
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_172",
+   {
+    "grip": false
+   }
+  ],
+  [
+   "e3_176",
+   {
+    "grip": false
+   }
+  ],
+  [
+   "e3_177",
+   {
+    "heads_in_frame": false
+   }
+  ],
+  [
+   "e3_179",
+   {
+    "heads_in_frame": false
+   }
+  ]
+ ]
+}

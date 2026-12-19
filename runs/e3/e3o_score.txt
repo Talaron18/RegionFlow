@@ -1,0 +1,13 @@
+F   median blue mass 0.87% of R; paints 31/58; median layout share 0.59; no-edit 1
+QT  median blue mass 4.01% of R; paints 43/58; median layout share 0.58; no-edit 0
+N   median blue mass 5.58% of R; paints 40/58; median layout share 0.29; no-edit 0
+SX  median blue mass 1.39% of R; paints 33/58; median layout share 0.92; no-edit 0
+MX  median blue mass 3.01% of R; paints 43/58; median layout share 0.63; no-edit 4
+QT  vs F, more paint: b=22 c=3 of 58 p=0.0002 (positive control)
+N   vs F, more paint: b=25 c=5 of 58 p=0.0003 (descriptive)
+SX  vs F, more paint: b=10 c=6 of 58 p=0.4545
+MX  vs F, more paint: b=23 c=6 of 58 p=0.0023
+SX  layout share, F more on layout: b=1 c=12 pairs=27 (descriptive)
+MX  layout share, F more on layout: b=8 c=6 pairs=29 (descriptive)
+CALLS: {'SX': 'no detected rise', 'MX': 'raises'}
+READING (E3o): PASS (MX): the map's read of the output carries QT's rise; the source's does not

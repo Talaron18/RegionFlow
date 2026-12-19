@@ -1,0 +1,5 @@
+{
+ "kind": "E1r edit LoRA (stage 2)",
+ "adapter": "/data/lora/e1r_adapter",
+ "adapter_sha": "1a6518ec58d2c296"
+}

@@ -1,0 +1,9 @@
+{
+ "repo": "black-forest-labs/FLUX.2-klein-4B",
+ "steps": 4,
+ "guidance": 1.0,
+ "strength": 1.0,
+ "seed": 0,
+ "feather": 4.0,
+ "frozen": "2026-12-01"
+}

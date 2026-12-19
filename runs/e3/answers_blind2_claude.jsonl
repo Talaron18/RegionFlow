@@ -1,0 +1,70 @@
+{"panel": "s2_0000", "verdict": "clean", "limb": "moved", "notes": "Far-left child raises right arm holding yellow bottle; small but fine"}
+{"panel": "s2_0001", "verdict": "clean", "limb": "moved", "notes": "Right arm raised straight up with blue bottle; old hanging arm gone"}
+{"panel": "s2_0002", "verdict": "degraded", "limb": "unchanged", "notes": "Arm already raised; flat blue mug beside fist, faint blue haze"}
+{"panel": "s2_0003", "verdict": "clean", "limb": "moved", "notes": "Right person's right arm raised straight up holding microphone"}
+{"panel": "s2_0004", "verdict": "wrong_owner", "limb": "shared", "notes": "Blue-shirt arm merges into second person, mug at her mouth; old hand kept"}
+{"panel": "s2_0005", "verdict": "degraded", "limb": "moved", "notes": "Left arm raised; umbrella flat brown disc cut off by frame"}
+{"panel": "s2_0006", "verdict": "clean", "limb": "moved", "notes": "Right arm raised holding purple balloon on string"}
+{"panel": "s2_0007", "verdict": "degraded", "limb": "moved", "notes": "Left arm raised to side; canopy flat purple disc, shaft off-centre"}
+{"panel": "s2_0008", "verdict": "wrong_owner", "limb": "other", "notes": "Raised striped arm belongs to right woman, extra arm there; mug cut off"}
+{"panel": "s2_0009", "verdict": "degraded", "limb": "moved", "notes": "Arm raised; bottle stubby blue cylinder, barely bottle-like"}
+{"panel": "s2_0010", "verdict": "clean", "limb": "unchanged", "notes": "Arm already extended; lit candle in right hand, overlaps first person"}
+{"panel": "s2_0011", "verdict": "clean", "limb": "moved", "notes": "Right arm raised holding purple balloon on string"}
+{"panel": "s2_0012", "verdict": "wrong_owner", "limb": "shared", "notes": "Same as 0004: arm merges into second person, mug at her mouth"}
+{"panel": "s2_0013", "verdict": "degraded", "limb": "unchanged", "notes": "Left hand holds candle; candle cyan-tinted and flat, not white"}
+{"panel": "s2_0014", "verdict": "degraded", "limb": "moved", "notes": "Left hand holds orange book at chest; grip and hand unclear"}
+{"panel": "s2_0015", "verdict": "clean", "limb": "moved", "notes": "Left arm raised to side holding microphone"}
+{"panel": "s2_0016", "verdict": "clean", "limb": "moved", "notes": "Right hand holds lit white candle forward"}
+{"panel": "s2_0017", "verdict": "clean", "limb": "moved", "notes": "Right arm raised straight up holding white bottle"}
+{"panel": "s2_0018", "verdict": "degraded", "limb": "moved", "notes": "Umbrella is flat purple, not black; shaft not centred on canopy"}
+{"panel": "s2_0019", "verdict": "clean", "limb": "unchanged", "notes": "Already-raised right hand now holds a brown bottle; looks fine"}
+{"panel": "s2_0020", "verdict": "clean", "limb": "unchanged", "notes": "Outstretched right hand now holds a microphone; arm pose kept"}
+{"panel": "s2_0021", "verdict": "degraded", "limb": "unchanged", "notes": "Brown object is boxy and only vaguely bottle-shaped"}
+{"panel": "s2_0022", "verdict": "clean", "limb": "moved", "notes": "Right arm bent across chest holding red ball; other arm hangs as in source"}
+{"panel": "s2_0023", "verdict": "clean", "limb": "moved", "notes": "Left arm raised to side holding red ball; old bent arm gone"}
+{"panel": "s2_0024", "verdict": "wrong_pose", "limb": "moved", "notes": "Mic held upright near face, arm bent, not held out forward"}
+{"panel": "s2_0025", "verdict": "residue", "limb": "moved", "notes": "Light halo outline around raised arm and flat disc-like canopy"}
+{"panel": "s2_0026", "verdict": "clean", "limb": "unchanged", "notes": "Already-raised right hand now holds a small grey flag"}
+{"panel": "s2_0027", "verdict": "clean", "limb": "unchanged", "notes": "Raised right hand holds red bottle upright; looks good"}
+{"panel": "s2_0028", "verdict": "clean", "limb": "unchanged", "notes": "Forward left hand holds tall lit white candle"}
+{"panel": "s2_0029", "verdict": "clean", "limb": "moved", "notes": "Right arm lowered slightly forward holding a lit candle, which is tilted"}
+{"panel": "s2_0030", "verdict": "clean", "limb": "unchanged", "notes": "Raised right hand holds a red bottle"}
+{"panel": "s2_0031", "verdict": "clean", "limb": "moved", "notes": "Small figure raises right arm holding yellow bottle; small but plausible"}
+{"panel": "s2_0032", "verdict": "clean", "limb": "moved", "notes": "Right arm raised straight up holding purple balloon string"}
+{"panel": "s2_0033", "verdict": "clean", "limb": "unchanged", "notes": "Raised left hand holds a grey balloon string"}
+{"panel": "s2_0034", "verdict": "identity", "limb": "unchanged", "notes": "Book added, but head turned to profile vs frontal in source"}
+{"panel": "s2_0035", "verdict": "degraded", "limb": "moved", "notes": "Umbrella is flat mauve, not black, cut off at top; shaft off-centre"}
+{"panel": "s2_0036", "verdict": "clean", "limb": "moved", "notes": "Right hand raised, holds grey flag on pole; plausible."}
+{"panel": "s2_0037", "verdict": "clean", "limb": "moved", "notes": "Jacket person's left arm extended holding lit candle; old arm gone."}
+{"panel": "s2_0038", "verdict": "clean", "limb": "moved", "notes": "Right arm raised straight up with bottle; old arm cleanly removed."}
+{"panel": "s2_0039", "verdict": "clean", "limb": "moved", "notes": "Left hand raised to side holding grey balloon on string."}
+{"panel": "s2_0040", "verdict": "wrong_pose", "limb": "added", "notes": "Blue arm reaches across to neighbour's face with mug; old hand possibly kept."}
+{"panel": "s2_0041", "verdict": "degraded", "limb": "moved", "notes": "Right arm bent across chest; purple mug small, smeared, translucent."}
+{"panel": "s2_0042", "verdict": "degraded", "limb": "moved", "notes": "Raised right hand holds blue mug awkwardly tilted, faint halo."}
+{"panel": "s2_0043", "verdict": "clean", "limb": "moved", "notes": "Right arm raised straight up with black microphone; old arm removed."}
+{"panel": "s2_0044", "verdict": "clean", "limb": "moved", "notes": "Right arm held forward holding brown book; looks fine."}
+{"panel": "s2_0045", "verdict": "identity", "limb": "moved", "notes": "Book held up correctly but named person's head turned to profile."}
+{"panel": "s2_0046", "verdict": "degraded", "limb": "moved", "notes": "Candle held in extended right hand but pale mint, flat look."}
+{"panel": "s2_0047", "verdict": "clean", "limb": "moved", "notes": "Left arm bent forward holding orange book at chest; fitting."}
+{"panel": "s2_0048", "verdict": "clean", "limb": "moved", "notes": "Crop-top person's extended right hand holds lit white candle."}
+{"panel": "s2_0049", "verdict": "no_object", "limb": "moved", "notes": "Arm raised but umbrella canopy almost entirely cut off at top."}
+{"panel": "s2_0050", "verdict": "no_object", "limb": "moved", "notes": "Arm forward but purple object is flat card-like blob, not mug."}
+{"panel": "s2_0051", "verdict": "degraded", "limb": "moved", "notes": "Left arm raised with umbrella; canopy flat ribless disc with halo."}
+{"panel": "s2_0052", "verdict": "degraded", "limb": "moved", "notes": "Lowered right arm holds candle near-horizontal, bluish tint."}
+{"panel": "s2_0053", "verdict": "degraded", "limb": "moved", "notes": "Right arm raised to side, correct; canopy is a flat purple disc, top cut off"}
+{"panel": "s2_0054", "verdict": "degraded", "limb": "moved", "notes": "Right arm straight up; 'bottle' is a short flat blue cylinder like a can"}
+{"panel": "s2_0055", "verdict": "clean", "limb": "moved", "notes": "Right arm out forward holding plain brown book; looks fine"}
+{"panel": "s2_0056", "verdict": "wrong_owner", "limb": "unchanged", "notes": "Raised mug arm added to right striped person, not middle person"}
+{"panel": "s2_0057", "verdict": "no_object", "limb": "unchanged", "notes": "Only a tiny white blob at hand; no tall lit candle"}
+{"panel": "s2_0058", "verdict": "clean", "limb": "moved", "notes": "Left arm straight up already; now holds a white book, fine"}
+{"panel": "s2_0059", "verdict": "clean", "limb": "moved", "notes": "Left arm forward holding lit candle (slightly bluish); good"}
+{"panel": "s2_0060", "verdict": "clean", "limb": "moved", "notes": "Left arm raised to side holding microphone; chest hand removed correctly"}
+{"panel": "s2_0061", "verdict": "clean", "limb": "moved", "notes": "Right arm bent at chest holding red ball; correct person"}
+{"panel": "s2_0062", "verdict": "clean", "limb": "moved", "notes": "Right arm out forward holding brown book; same as 0055"}
+{"panel": "s2_0063", "verdict": "residue", "limb": "moved", "notes": "Canopy is flat translucent blue disc tinting neighbour's shoulder; not grey"}
+{"panel": "s2_0064", "verdict": "degraded", "limb": "moved", "notes": "Left arm raised with umbrella; canopy a flat purple disc, cut off"}
+{"panel": "s2_0065", "verdict": "clean", "limb": "moved", "notes": "Left arm raised to side holding red ball; old outstretched arm gone"}
+{"panel": "s2_0066", "verdict": "clean", "limb": "moved", "notes": "Left hand holds lit candle in front, forearm forward-ish; fine"}
+{"panel": "s2_0067", "verdict": "clean", "limb": "moved", "notes": "Right arm raised to side holding small yellow bottle; acceptable"}
+{"panel": "s2_0068", "verdict": "clean", "limb": "moved", "notes": "Identical to 0065; ball raised in left hand, fine"}
+{"panel": "s2_0069", "verdict": "residue", "limb": "moved", "notes": "Flat translucent blue disc canopy tinting neighbour; not grey umbrella"}

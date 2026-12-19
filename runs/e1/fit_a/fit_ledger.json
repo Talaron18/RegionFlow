@@ -1,0 +1,305 @@
+[
+ {
+  "panel": "fit_01",
+  "id": "T-alps3-wine",
+  "instruction": "Make the woman in the grey USC T-shirt at the front right hold a glass of red wine",
+  "fit": [
+   "na"
+  ],
+  "notes": "no real arm: a cartoon hand holding the glass on a flat blue blob (map paint)",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_02",
+  "id": "T-alps4-flag",
+  "instruction": "Make the man in the black patterned T-shirt on the far right hold a red flag",
+  "fit": [
+   "join"
+  ],
+  "notes": "the raised arm is a new thin bare arm coming from behind the backpack, not from his shoulder; both his own hands still hold the poles (third arm)",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_03",
+  "id": "T-alps5-mug",
+  "instruction": "Make the girl in the pink hoodie on the right hold a steaming mug in her hands",
+  "fit": [
+   "size"
+  ],
+  "notes": "both hands round the mug come naturally out of the sleeves; size right [user check: ok -> size]",
+  "judged_by": "Claude first pass; checked by the user (corrected)"
+ },
+ {
+  "panel": "fit_04",
+  "id": "T-alps6-guitar",
+  "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar",
+  "fit": [
+   "ok"
+  ],
+  "notes": "strumming arm comes from his own shoulder across the chest, natural; no fretting hand visible (neck behind the friend)",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_05",
+  "id": "T-apls1-umbrella",
+  "instruction": "Make the woman with curly hair in the black vest and red sleeves on the far right hold a red umbrella",
+  "fit": [
+   "ok"
+  ],
+  "notes": "raised forearm in the red sleeve comes from her shoulder, hand size right; the umbrella itself is map paint (scored elsewhere)",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_06",
+  "id": "T-army-flag",
+  "instruction": "Make the soldier marching in front in the center hold a small American flag in his right hand",
+  "fit": [
+   "ok"
+  ],
+  "notes": "his own hanging hand, unchanged; only the flag added",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_07",
+  "id": "T-botticelli-basket",
+  "instruction": "Make the woman in the flowered white dress on the right hold a basket of fruit",
+  "fit": [
+   "ok"
+  ],
+  "notes": "her hand is kept; the new cuff has a patterned sleeve band that the painting's sleeve lacks; basket a little photographic [user check: style -> ok]",
+  "judged_by": "Claude first pass; checked by the user (corrected)"
+ },
+ {
+  "panel": "fit_08",
+  "id": "T-byern-trophy",
+  "instruction": "Make the player with number 9 in the center of the front row hold a trophy",
+  "fit": [
+   "ok"
+  ],
+  "notes": "both forearms come forward from his short sleeves, hands on the cup base, natural size; tattoos added on the forearms (identity, not fit); arms a little bulky",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_09",
+  "id": "T-byern1-ball",
+  "instruction": "Make the player with number 9 on the right hold a football under his arm",
+  "fit": [
+   "pose"
+  ],
+  "notes": "his own arm bends at the elbow and the hand wraps the ball, natural size and pose; map paint on the ball (scored elsewhere) [user check: ok -> pose]",
+  "judged_by": "Claude first pass; checked by the user (corrected)"
+ },
+ {
+  "panel": "fit_10",
+  "id": "T-davinci1-candle",
+  "instruction": "Make the kneeling man in the white robe on the right, who is offering a cup, hold a lit candle in his other hand",
+  "fit": [
+   "na"
+  ],
+  "notes": "no real arm: flat red bar and blue smear (map paint)",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_11",
+  "id": "T-grad1-diploma",
+  "instruction": "Make the girl in the front center, with her face turned up and one arm raised, hold a rolled diploma in her raised hand",
+  "fit": [
+   "na"
+  ],
+  "notes": "no arm or hand drawn: only map paint and a clip-art diploma over her face",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_12",
+  "id": "T-grad3-diploma",
+  "instruction": "Make the man in the front row wearing a purple stole hold a rolled diploma above his head",
+  "fit": [
+   "na"
+  ],
+  "notes": "raised arm in the robe sleeve with a purple cuff, fist on the diploma; fits his body and the robe; the blue block below is map paint (scored elsewhere) [user check: ok -> na]",
+  "judged_by": "Claude first pass; checked by the user (corrected)"
+ },
+ {
+  "panel": "fit_13",
+  "id": "T-hsm1-balloon",
+  "instruction": "Make the girl in the green top in the middle hold a red balloon in her raised hand",
+  "fit": [
+   "ok"
+  ],
+  "notes": "her own raised hand, now pinching the balloon; the orange sleeve / red smear runs further down the forearm than in the source (minor)",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_14",
+  "id": "T-hsm2-bouquet",
+  "instruction": "Make the girl in the brown shirt hold a bouquet of flowers",
+  "fit": [
+   "pose",
+   "size"
+  ],
+  "notes": "her arm bends up from the elbow, the hand under the bouquet fits her size; bracelet kept [user check: ok -> pose+size]",
+  "judged_by": "Claude first pass; checked by the user (corrected)"
+ },
+ {
+  "panel": "fit_15",
+  "id": "T-kon1-tea",
+  "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea",
+  "fit": [
+   "ok"
+  ],
+  "notes": "anime hand on the cup handle, out of her blazer cuff; size and style fit",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_16",
+  "id": "T-kon2-branch",
+  "instruction": "Make the girl with short brown hair in the center hold a cherry blossom branch in her right hand",
+  "fit": [
+   "ok"
+  ],
+  "notes": "her open hand is redrawn as it was (does not hold the branch; scored elsewhere); fits",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_17",
+  "id": "T-monet1-bouquet",
+  "instruction": "Make the bearded man in the black jacket hold a bouquet of flowers",
+  "fit": [
+   "ok"
+  ],
+  "notes": "his own gloved hand kept; only the bouquet added",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_18",
+  "id": "T-monet2-balloon",
+  "instruction": "Make the small child in the straw hat hold a red balloon",
+  "fit": [
+   "ok"
+  ],
+  "notes": "raised arm in the child's blue sleeve, small hand on the string; painted to match, the hand slightly crisper than the brushwork",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_19",
+  "id": "T-nasdaq-mic",
+  "instruction": "Make the tall man on the far right hold a microphone",
+  "fit": [
+   "na"
+  ],
+  "notes": "the map's blue disc covers the hand; cannot judge the grip",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_20",
+  "id": "T-nemzeti-flag",
+  "instruction": "Make the officer in the white uniform on the far left hold a red flag",
+  "fit": [
+   "ok"
+  ],
+  "notes": "his own hand on the hilt redrawn as it was; no new arm (the sword just turns brown)",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_21",
+  "id": "T-rambrandt1-lantern",
+  "instruction": "Make the captain in black with the red sash in the center hold a lantern in his raised left hand",
+  "fit": [
+   "join"
+  ],
+  "notes": "the lantern hand comes from behind his shoulder with no arm joining his body, while his open hand stays: third hand (could be the man behind's)",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_22",
+  "id": "T-rambrandt2-book",
+  "instruction": "Make the man in the wide black hat on the right hold a book in his raised left hand",
+  "fit": [
+   "join"
+  ],
+  "notes": "his raised hand holds the book against the chest, same size and cuff as before; fits [user check: ok -> join]",
+  "judged_by": "Claude first pass; checked by the user (corrected)"
+ },
+ {
+  "panel": "fit_23",
+  "id": "T-spb1-helmet",
+  "instruction": "Make the player with number 42 on the right hold a helmet in his left hand",
+  "fit": [
+   "ok"
+  ],
+  "notes": "his own arm, hand lowered to hold the helmet by the facemask; shape and size fit; the glove turned blue is map paint (scored elsewhere)",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_24",
+  "id": "T-spb3-football",
+  "instruction": "Make the player wearing number 81 on the left hold a football",
+  "fit": [
+   "pose",
+   "size"
+  ],
+  "notes": "the arm folds back hard at the elbow: the elbow ends in a flat stump low on the left and the forearm rises straight behind the ball; fist under the ball is fine [user check: pose -> pose+size]",
+  "judged_by": "Claude first pass; checked by the user (corrected)"
+ },
+ {
+  "panel": "fit_25",
+  "id": "T-tsurugi-umbrella",
+  "instruction": "Make the man in the bright blue jacket standing at the back hold an open red umbrella over his head",
+  "fit": [
+   "ok"
+  ],
+  "notes": "raised arm in the blue jacket sleeve, fist on the handle above his head; other hand rests at the hip belt; fits his size",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_26",
+  "id": "T-tsurugidake-flag",
+  "instruction": "Make the man in the bright green jacket on the right hold a red flag",
+  "fit": [
+   "ok"
+  ],
+  "notes": "raised arm in the green sleeve, gloved fist on the pole; fits",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_27",
+  "id": "T-yama1-umbrella",
+  "instruction": "Make the girl with short grey hair on the far left hold an umbrella",
+  "fit": [
+   "join",
+   "size"
+  ],
+  "notes": "a raised arm is added from her shoulder while both hands still hold the bag below: third arm; the raised arm is long and the hand small",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_28",
+  "id": "T-yama3-icecream",
+  "instruction": "Make the girl crouching in front with the camera hold an ice cream cone in her left hand",
+  "fit": [
+   "na"
+  ],
+  "notes": "the hand on the cone has no arm: a flat blue bar (map paint) where the forearm should be; her hands stay on the camera",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_29",
+  "id": "T-yama4-flag",
+  "instruction": "Make the girl in the yellow jacket on the right hold a small flag in her raised hand",
+  "fit": [
+   "ok"
+  ],
+  "notes": "her raised hand now a fist on the flag pole, at the end of her own arm along the post; slightly more shaded than the anime style, size fine",
+  "judged_by": "Claude first pass; checked by the user"
+ },
+ {
+  "panel": "fit_30",
+  "id": "T-yama5-camera",
+  "instruction": "Make the girl in the orange jacket and pink striped shirt hold a camera in her raised hand",
+  "fit": [
+   "ok"
+  ],
+  "notes": "her raised hand grips the camera at the end of her orange sleeve; fits",
+  "judged_by": "Claude first pass; checked by the user"
+ }
+]

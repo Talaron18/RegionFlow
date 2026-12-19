@@ -1,0 +1,27 @@
+{
+ "model": "D",
+ "lora": "/data/lora/e1d",
+ "repo": "/data/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d",
+ "attn": {
+  "gate": "map tokens only, 60 LoRA layers",
+  "attn": {
+   "mode": "mapiso",
+   "double": 5,
+   "single": 20,
+   "diffusers": "0.40.0",
+   "kernel": "split: two unmasked attention calls (same function as the mask)"
+  }
+ },
+ "draw_indices": [
+  62,
+  187,
+  312,
+  437,
+  562,
+  687,
+  812,
+  937
+ ],
+ "n_train": 1000,
+ "script_sha": "c1d25b4b65d2"
+}
