@@ -5952,3 +5952,53 @@ The score was reproduced on CPU from the pushed ledger and matches the user's ou
 - Hiding the source at inference is not the fix. XR shows that the information is there, but taking it away also takes the look.
 - Step 3 (NEXT_STAGE) teaches removal in training data instead.
 - Kernel check, O vs E1y Cy inside R: mean absolute difference 0.7 (max 6.8), n = 30.
+
+## Renders: all LoRAs side by side, and where they attend (written 2026-12-19, before any new run; descriptive)
+
+**Why.** On the 30 E3 render scenes the E1b LoRA does what the map says:
+- the arm goes on blue;
+- the object goes on red, in the prompted colour;
+- the old arm under grey is usually removed (e3_013, e3_017, e3_028, e3_030; `runs/e3/look.html`).
+
+On photos, grey is where it fails (kept old arms, E1k). The user asked to see every LoRA on renders, then their attention.
+
+**Arms** (`bench/e3_editor.py`, look arms; never in a sitting):
+- OB, OD and OR are OL with only the model changed. `look_settings` refuses any other difference from OL's logged settings, and refuses the wrong LoRA kind.
+  - OB: base-4B, no LoRA.
+  - OD: the E1d gated LoRA, through `load_gated`.
+  - OR: the E1r edit LoRA, adapter dropped as in its sitting.
+- Viewed with `bench/e3_look.py`. CPU self-tests pass, including a check against the real OL record.
+
+**Attention** (`bench/e1y_attn.py --e3`). It uses the E3 oracle map, R and `e1b_prompt`, exactly as the oracle arms read them. The default is 4 scenes where the old arm moves out from under grey: e3_003 (book), e3_017 (ball), e3_016 (bottle), e3_027 (candle). Runs go to `runs/e1/attn/<model>_render/`.
+
+**New per-colour readout** (`bench/e1y_attn_claims.py`, from existing records):
+- keys: the share of R pixels' map attention on blue / red / grey map cells, and its density;
+- rows: R pixels grouped by their own map colour, with their map mass, their source mass, and the share on the 3×3 map cells at their own position.
+
+**Photo reference** (existing runs, `both` condition, 4–5 cases):
+
+| model | key density red / blue / grey | grey pixels: map, src, own-3×3 map | blue pixels: map, src, own-3×3 map |
+|---|---|---|---|
+| base | 1.3 / 2.1 / 1.0 | 0.027, 0.102, 0.006 | 0.036, 0.061, 0.011 |
+| E1b  | 3.6 / 2.6 / 1.0 | 0.025, 0.177, 0.007 | 0.040, 0.085, 0.017 |
+
+On photos, grey pixels read the source about twice as much as blue pixels do. They barely read the map at their own position. E1b raises their source reading over the base.
+
+**How it will be read (written before the render runs; descriptive, n = 4, no kill):**
+- **Grey learned as "remove".** On renders, grey pixels read the map more, or the source less, than on photos (E1b: source mass clearly under 0.177, and own-3×3 map share over 0.007).
+- **Render success from the domain, not the colour.** Grey pixels' numbers on renders look like the photo numbers. The model reconstructs the render world from the source and the prompt; the map's grey adds nothing.
+- Blue and red pixels are read the same way: the map at their own position against the source.
+
+**Commands (GPU, the user):**
+```
+python bench/e3_editor.py --generate --arm OB
+python bench/e3_editor.py --generate --arm OD --lora /data/lora/e1d
+python bench/e3_editor.py --generate --arm OR --lora /data/lora/e1r
+python bench/e3_look.py --arms O OB OL OD OR PL
+python bench/e1y_attn.py --run --e3
+python bench/e1y_attn.py --run --e3 --lora /data/lora/e1b
+python bench/e1y_attn.py --run --e3 --lora /data/lora/e1d
+python bench/e1y_attn.py --run --e3 --lora /data/lora/e1r
+python bench/e1y_attn.py --compare runs/e1/attn
+python bench/e1y_attn_claims.py base_render e1b_render e1d_render e1r_render e1b_constr base_constr
+```

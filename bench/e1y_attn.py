@@ -37,6 +37,7 @@ Per-block / per-step curves are exploratory.
     python bench/e1y_attn.py --run --lora <dir>/e1d            # gated (arm D): safe now (not in the E1y sitting)
     python bench/e1y_attn.py --run --lora <dir>/e1r            # E1r (arm E): safe now
     python bench/e1y_attn.py --run --lora <dir>/e1b            # arm C: AFTER the E1y blind sitting and review only
+    python bench/e1y_attn.py --run --e3 [--lora <dir>]           # E3 render scenes, oracle map -> runs/e1/attn/<model>_render
     python bench/e1y_attn.py --render runs/e1/attn/base_constr # panels + summary (CPU)
 """
 from __future__ import annotations
@@ -55,6 +56,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 GROUPS = ("instr", "suffix", "template", "pad", "out", "src", "map")
 CONDS = ("prompt", "map", "both")
 DEFAULT_CASES = ("T-alps4-flag", "T-byern-trophy", "T-kon1-tea", "T-rambrandt1-lantern")
+# --e3 (2026-12-19): the E3 render scenes, oracle map and R (runs/e3/scenes/<id>/{source,map_O,R_O}.png), prompt =
+# the scene's e1b_prompt (+ MAP_SUFFIX), as bench/e3_editor.py arms O / OL / OB / OD / OR. Default: 4 scenes where the
+# old arm moves out from under grey (book, ball, bottle, candle).
+E3_DEFAULT_CASES = ("e3_003", "e3_017", "e3_016", "e3_027")
 NOUN = {"umbrella": "umbrella", "wineglass": "glass", "flag": "flag", "mug": "mug", "guitar": "guitar",
         "trophy": "trophy", "ball": "football", "scroll": "diploma", "balloon": "balloon", "bouquet": "bouquet",
         "mic": "microphone", "helmet": "helmet", "amfootball": "football", "teacup": "teacup",
@@ -309,13 +314,14 @@ def run(args):
     import diffusers  # noqa: PLC0415
     if diffusers.__version__ not in DIFFUSERS_READ:
         raise SystemExit(f"E1y-attn was read against diffusers {DIFFUSERS_READ}; this is {diffusers.__version__}")
-    specs = json.loads(Path("bench/e1y_specs.json").read_text())
-    prompts = json.loads((E.OUT / "prompts.json").read_text())
-    cases = {c["id"]: c for c in E.load_cases()}
-    ids = args.cases or list(DEFAULT_CASES)
-    fu = "e1y_constr" if args.map == "constr" else "e1y_stick"
+    if args.e3:
+        ids = args.cases or list(E3_DEFAULT_CASES)
+        get_inputs = e3_inputs(ids)
+    else:
+        ids = args.cases or list(DEFAULT_CASES)
+        get_inputs = photo_inputs(args.map)
     kind = lora_kind(args.lora)
-    tag = kind + "_" + args.map + ("_maptextempty" if args.map_text == "empty" else "")
+    tag = kind + "_" + ("render" if args.e3 else args.map) + ("_maptextempty" if args.map_text == "empty" else "")
     root = Path(args.out or OUT_ROOT / tag)
     root.mkdir(parents=True, exist_ok=True)
     pipe = E.load_pipe(args.repo_base, args.offload)
@@ -332,21 +338,16 @@ def run(args):
     # the gated LoRA (E1d) acts on map tokens only and its hook requires [out | src | map]: with no map it IS
     # the base model, so `prompt` is skipped for it (base_*/ has that row)
     conds = tuple(c_ for c_ in CONDS if not (kind == "e1d" and c_ == "prompt"))
-    meta = {"lora": args.lora, "kind": kind, "gate": gate_info, "map": args.map, "map_text": args.map_text, "steps": E1B_S, "guidance": E1B_G,
+    meta = {"lora": args.lora, "kind": kind, "gate": gate_info, "map": "e3_oracle" if args.e3 else args.map, "map_text": args.map_text, "steps": E1B_S, "guidance": E1B_G,
             "seed": E.SEED, "cfg": cfg, "diffusers": diffusers.__version__, "cases": ids, "conds": list(conds)}
     (root / "meta.json").write_text(json.dumps(meta, indent=1))
     try:
         for cid in ids:
-            c = cases[cid]
-            src = np.asarray(Image.open(c["image"]).convert("RGB"))
-            R, win, lay = E.e1y_inputs(c, fu, src)
-            ref = E.layout_map(src, R, lay)
+            src, R, win, ref, core, nouns = get_inputs(cid)
             x0, y0, x1, y1 = win
             w, h = model_size(x1 - x0, y1 - y0, area=E.MODEL_AREA)
             gh, gw = h // PATCH, w // PATCH
             in_r = pool_mask(R[y0:y1, x0:x1], gh, gw).reshape(-1) >= 0.5
-            core = prompts[cid]["core"]
-            nouns = {"object": [NOUN[specs[cid]["obj"]["kind"]]], "limb": list(LIMB_WORDS)}
             d = root / cid
             d.mkdir(exist_ok=True)
             Image.fromarray(src[y0:y1, x0:x1]).save(d / "source.png")
@@ -389,6 +390,45 @@ def run(args):
         hook.remove()
         rec.remove()
     print(f"-> {root}; render: python bench/e1y_attn.py --render {root}")
+
+
+def photo_inputs(map_kind):
+    """The 30 photo cases (E1y construction / stick maps): src, R, window, map, prompt core, nouns per case id."""
+    from PIL import Image  # noqa: PLC0415
+    import e1_inpaint as E  # noqa: PLC0415
+    specs = json.loads(Path("bench/e1y_specs.json").read_text())
+    prompts = json.loads((E.OUT / "prompts.json").read_text())
+    cases = {c["id"]: c for c in E.load_cases()}
+    fu = "e1y_constr" if map_kind == "constr" else "e1y_stick"
+
+    def get(cid):
+        c = cases[cid]
+        src = np.asarray(Image.open(c["image"]).convert("RGB"))
+        R, win, lay = E.e1y_inputs(c, fu, src)
+        return (src, R, win, E.layout_map(src, R, lay), prompts[cid]["core"],
+                {"object": [NOUN[specs[cid]["obj"]["kind"]]], "limb": list(LIMB_WORDS)})
+    return get
+
+
+def e3_inputs(ids):
+    """The E3 render scenes with the oracle map and R, exactly as bench/e3_editor.py's oracle arms read them."""
+    from PIL import Image  # noqa: PLC0415
+    import e1_inpaint as E  # noqa: PLC0415
+    from e3_editor import load_cases as e3_cases  # noqa: PLC0415
+    cases = {c["id"]: c for c in e3_cases()}
+    miss = [i for i in ids if i not in cases]
+    if miss:
+        raise SystemExit(f"not E3 case ids: {miss}")
+
+    def get(cid):
+        c = cases[cid]
+        d = Path(c["_dir"])
+        src = np.asarray(Image.open(d / "source.png").convert("RGB"))
+        R = np.asarray(Image.open(d / "R_O.png")) >= 128
+        ref = np.asarray(Image.open(d / "map_O.png").convert("RGB"))
+        return src, R, E.crop_window([R], R.shape), ref, c["e1b_prompt"], {"object": [c["object"]],
+                                                                            "limb": list(LIMB_WORDS)}
+    return get
 
 
 E1B_S, E1B_G = 28, 4.0          # bench/e1_inpaint.py E1B_STEPS, E1B_GUIDANCE (checked in self-test)
@@ -804,6 +844,19 @@ def self_test():
                                 words=np.array(["object"]), **flat)
         render(td)
         assert (Path(td) / "panel_T-x.png").exists()
+    # --e3 inputs: every E3 scene gives a non-empty R inside its window, a map the size of the source, and a
+    # prompt holding the object and a limb word (text_layout needs both)
+    if (Path("runs/e3") / "cases.json").exists():
+        from e3_editor import load_cases as e3_cases  # noqa: PLC0415
+        e3_ids = [c["id"] for c in e3_cases()]
+        assert set(E3_DEFAULT_CASES) <= set(e3_ids)
+        get = e3_inputs(e3_ids)
+        for cid in e3_ids:
+            src, R, (x0, y0, x1, y1), ref, core, nouns = get(cid)
+            assert src.shape == ref.shape and R.shape == src.shape[:2] and R.any(), cid
+            assert R[y0:y1, x0:x1].sum() == R.sum(), cid
+            assert nouns["object"][0] in core and any(w in core for w in LIMB_WORDS), cid
+        print(f"  --e3 inputs OK on {len(e3_ids)} scenes")
     print("e1y_attn self-test OK")
 
 
@@ -814,6 +867,7 @@ def main():
     ap.add_argument("--render")
     ap.add_argument("--compare", help="dir holding run dirs (e.g. runs/e1/attn): one HTML page, shared scales")
     ap.add_argument("--cases", nargs="*")
+    ap.add_argument("--e3", action="store_true", help="the E3 render scenes (oracle map); default 4 scenes")
     ap.add_argument("--map", choices=("constr", "stick"), default="constr")
     ap.add_argument("--map-text", choices=("suffix", "empty"), default="suffix",
                     help="prompt of the `map` condition: MAP_SUFFIX alone (default) or the empty string")

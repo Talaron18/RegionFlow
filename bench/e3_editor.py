@@ -38,6 +38,11 @@ plus the GPU generation step. Order:
     # 7. E3o (MODERN_BASE_EVAL "E3o", user request): SX, MX on cases_n; scored automatically
     python bench/e3_editor.py --generate --arm SX --cases cases_n.json   # then --arm MX
     python bench/e3q_paint_shape.py --e3o
+    # 8. look arms (2026-12-19, descriptive): OL with only the model changed; then bench/e3_look.py
+    python bench/e3_editor.py --generate --arm OB
+    python bench/e3_editor.py --generate --arm OD --lora <E1d LoRA dir>
+    python bench/e3_editor.py --generate --arm OR --lora <E1r LoRA dir>
+    python bench/e3_look.py --arms O OB OL OD OR PL
     python bench/e3_editor.py --self-test
 
 Arms: P = LLM plan -> builder R + map -> E1b-zero inpaint; O = the rendered after arm through the
@@ -89,9 +94,14 @@ E3T_ARMS, E3T_CASES = ("Q2", "QT", "N"), "cases_n.json"     # E3t (MODERN_BASE_E
 E3O_ARMS = ("SX", "MX")                                     # E3o (MODERN_BASE_EVAL "E3o"): cases_n only, like N
 ATTN_ARMS = tuple(ATTN_MODE)
 STOCK_RERUN = "Os"                            # arm O re-generated with stock processors: reproduction check, not judged
-GEN_ARMS = ARMS + ("OL",) + ATTN_ARMS + (STOCK_RERUN,)
-MAP_ARMS, LORA_ARMS = ("P", "O", "PL", "OL") + ATTN_ARMS + (STOCK_RERUN,), ("PL", "OL")
-ORACLE_ARMS = ("O", "OL") + ATTN_ARMS + (STOCK_RERUN,)   # use the oracle map / R
+# Look arms (2026-12-19, the user's request; descriptive, never in a sitting): OL with exactly one change, the
+# model. OB = base-4B with no LoRA, OD = the E1d gated map LoRA (load_gated), OR = the E1r edit LoRA (adapter
+# dropped, as in its sitting). Viewed with bench/e3_look.py.
+LOOK_ARMS = ("OB", "OD", "OR")
+BASE_REPO = "black-forest-labs/FLUX.2-klein-base-4B"
+GEN_ARMS = ARMS + ("OL",) + ATTN_ARMS + (STOCK_RERUN,) + LOOK_ARMS
+MAP_ARMS, LORA_ARMS = ("P", "O", "PL", "OL") + ATTN_ARMS + (STOCK_RERUN,) + LOOK_ARMS, ("PL", "OL")
+ORACLE_ARMS = ("O", "OL") + ATTN_ARMS + (STOCK_RERUN,) + LOOK_ARMS   # use the oracle map / R
 BREAK_DELTA = 6            # E3q: no_object + degraded up by >= 6 vs F = the cut breaks the model (per 30 cases)
 N_CASES_N = 60             # E3q-n: new cases, scenes e3_060 on (fresh --start), none seen by any arm
 F_AGREE = 24               # E3q2: F's paint call in sitting 4 should match sitting 3 on >= 24/30 (note only)
@@ -432,6 +442,34 @@ def check_vs_f(arm, s, log, ids=None):
         raise SystemExit(f"--arm {arm} must match F's logged settings / versions: {diff}")
 
 
+def look_settings(arm, base, lora, repo, steps, guidance, ol):
+    """Settings for a look arm: OL's logged settings with only the model changed (no LoRA for OB, the E1d
+    gated LoRA for OD, the E1r edit LoRA for OR). Refuses the wrong LoRA kind, and any other difference from OL."""
+    import render_adapter as ra  # noqa: PLC0415
+    from map_lora import is_gated  # noqa: PLC0415
+    lora = lora or None
+    ra.refuse_adapter(lora, f"--arm {arm}")
+    if arm == "OB" and lora:
+        raise SystemExit("--arm OB is the base model: no --lora")
+    if arm == "OD" and not is_gated(lora):
+        raise SystemExit("--arm OD needs the E1d gated map LoRA dir (bench/map_lora.py MARKER)")
+    if arm == "OR" and not ra.is_e1r(lora):
+        raise SystemExit(f"--arm OR needs the E1r edit LoRA dir ({ra.E1R_MARKER})")
+    s = dict(base, repo=repo, steps=steps, guidance=guidance)
+    if arm == "OD":
+        s = dict(s, lora=lora, lora_sha=lora_sha(lora))
+    elif arm == "OR":
+        s = dict(s, lora=lora, lora_sha=ra.weights_sha(lora),
+                 e1r=json.loads((Path(lora) / ra.E1R_MARKER).read_text()))
+    if ol is None:
+        raise SystemExit(f"--arm {arm} is matched to OL: no OL record")
+    model_keys = ("lora", "lora_sha", "e1r")
+    diff = {k: (ol.get(k), s.get(k)) for k in set(s) | set(ol) if k not in model_keys and ol.get(k) != s.get(k)}
+    if diff:
+        raise SystemExit(f"--arm {arm} must match OL's settings except the model: {diff}")
+    return s
+
+
 def cmd_generate(a):
     from PIL import Image  # noqa: PLC0415
     import e1_inpaint as E1  # noqa: PLC0415
@@ -443,7 +481,15 @@ def cmd_generate(a):
         if a.arm in ("P", "PL") and not a.tag:
             raise SystemExit(f"--arm {a.arm} needs --tag (the answers' tag)")
         s = json.loads((ROOT / "runs" / "e1" / "settings.json").read_text())     # E1b-zero, frozen 2026-12-01
+        if a.arm in LOOK_ARMS:
+            ol = [r["settings"] for r in read_jsonl(OUT / "generate.jsonl") if r.get("arm") == "OL" and "settings" in r]
+            repo = ol[0]["repo"] if ol and a.repo_base == BASE_REPO else a.repo_base   # default: OL's own snapshot
+            s = look_settings(a.arm, s, a.lora, repo, E1.E1B_STEPS, E1.E1B_GUIDANCE, ol[0] if ol else None)
         if a.arm in LORA_ARMS:                  # E1b trained arm C settings, pre-registered 2026-12-02
+            import render_adapter as ra  # noqa: PLC0415
+            from map_lora import is_gated  # noqa: PLC0415
+            if is_gated(a.lora or None) or ra.is_e1r(a.lora or None) or ra.is_adapter(a.lora or None):
+                raise SystemExit(f"--arm {a.arm} takes the E1b map LoRA only (use OD / OR for E1d / E1r)")
             if not a.lora:
                 raise SystemExit(f"--arm {a.arm} needs --lora <the final E1b LoRA dir>")
             s = dict(s, repo=a.repo_base, steps=E1.E1B_STEPS, guidance=E1.E1B_GUIDANCE, lora=a.lora,
@@ -471,7 +517,10 @@ def cmd_generate(a):
             from e3q_attn import install  # noqa: PLC0415
             s = dict(s, attn=install(pipe.transformer, ATTN_MODE[a.arm]))
             print(f"E3q attention routing: {s['attn']}")
-        if s.get("lora"):
+        if a.arm == "OD":                       # E1d: gate + mapiso mask, as e1_inpaint --followup map_gated
+            from map_lora import load_gated  # noqa: PLC0415
+            s = dict(s, **load_gated(pipe, s["lora"]))
+        elif s.get("lora"):
             pipe.load_lora_weights(s["lora"])
             print(f"LoRA loaded from {s['lora']} (sha {s['lora_sha']})")
         mtag = "O" if a.arm in ORACLE_ARMS else a.tag
@@ -991,6 +1040,37 @@ def self_test():
         assert no_edit_reason(td, "x") == "R empty"
         Image.fromarray(np.full((8, 8), 255, np.uint8)).save(td / "R_x.png")
         assert no_edit_reason(td, "x") is None
+    # look arms: OL's settings with only the model changed; wrong LoRA kinds refused
+    import render_adapter as ra  # noqa: PLC0415
+    import map_lora  # noqa: PLC0415
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        dd, rr, bb = td / "e1d", td / "e1r", td / "e1b"
+        for x in (dd, rr, bb):
+            x.mkdir()
+            (x / ra.WEIGHTS).write_bytes(b"w" + x.name.encode())
+        (dd / map_lora.MARKER).write_text("{}")
+        (rr / ra.E1R_MARKER).write_text('{"adapter": "a"}')
+        base = {"feather": 4.0, "seed": 0, "strength": 1.0, "frozen": "2026-12-01", "repo": "distilled", "steps": 4,
+                "guidance": 1.0}
+        ol = dict(base, repo="B", steps=28, guidance=4.0, lora=str(bb), lora_sha="x")
+        assert "lora" not in look_settings("OB", base, "", "B", 28, 4.0, ol)
+        assert look_settings("OD", base, str(dd), "B", 28, 4.0, ol)["lora"] == str(dd)
+        assert look_settings("OR", base, str(rr), "B", 28, 4.0, ol)["e1r"] == {"adapter": "a"}
+        for arm, lo, rep_, st in (("OB", str(bb), "B", 28), ("OD", str(bb), "B", 28), ("OD", str(rr), "B", 28),
+                                  ("OR", str(dd), "B", 28), ("OR", str(rr), "other", 28), ("OB", "", "B", 4)):
+            try:
+                look_settings(arm, base, lo, rep_, st, 4.0, ol)
+            except SystemExit:
+                continue
+            raise AssertionError((arm, lo, rep_, st))
+        try:
+            look_settings("OB", base, "", "B", 28, 4.0, None)
+            raise AssertionError("no OL record accepted")
+        except SystemExit:
+            pass
+    assert set(LOOK_ARMS) <= set(ORACLE_ARMS) and not set(LOOK_ARMS) & set(LORA_ARMS)
+    assert all(not set(LOOK_ARMS) & set(v) for v in SITTING_ARMS.values())
     # reading table
     er = {"P": 20, "O": 22, "klein": 10, "qwen": 12}
     assert reading(er, 12, 2, 10, 2, 13, 1, 11, 1, 10)[0].startswith("PASS")
@@ -1123,8 +1203,8 @@ def main(argv=None):
     ap.add_argument("--qwen-repo", default="Qwen/Qwen-Image-Edit-2511")
     ap.add_argument("--qwen-mode", choices=("nf4", "sequential", "full"), default="nf4")
     ap.add_argument("--qwen-nf4-dir", default="")
-    ap.add_argument("--lora", default="", help="arms PL / OL: the final E1b LoRA dir")
-    ap.add_argument("--repo-base", default="black-forest-labs/FLUX.2-klein-base-4B", help="arms PL / OL base model")
+    ap.add_argument("--lora", default="", help="arms PL / OL: the final E1b LoRA dir; OD: E1d; OR: E1r")
+    ap.add_argument("--repo-base", default=BASE_REPO, help="arms PL / OL base model (look arms: OL's logged one)")
     a = ap.parse_args(argv)
     if a.self_test:
         return self_test()

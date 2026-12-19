@@ -5,6 +5,10 @@
      share of R rows' map attention on red+blue cells, on grey cells, on the photo outside R; density = share / area share.
   3. With a map present, pixels OUTSIDE R also read the map (and read the source less than with no map).
      out-of-R rows: map mass, src mass; src mass in the prompt condition for reference.
+Per colour (2026-12-19, map conditions): does each colour do its own job?
+  keys: share of R rows' map attention on blue / red / grey map cells, and density (share / area share);
+  rows: R pixels grouped by their own map colour: their map mass, source mass, and share on the 3x3 map cells
+  around their own position (do pixels read the map where they are?).
 Usage: python bench/e1y_attn_claims.py [run ...]   (default: every run dir under runs/e1/attn)"""
 import sys
 from pathlib import Path
@@ -53,6 +57,14 @@ def case_stats(d, cond):
         for k, m in (("col", col), ("grey", grey), ("photo", ~in_r)):
             r[f"map_{k}"] = rm[m].sum() / rm.sum()
             r[f"map_{k}_dens"] = r[f"map_{k}"] / max(m.mean(), 1e-9)
+        nb3m = A._sum_bins(acc, "nb3_map")
+        for k in COL:
+            m = in_r & (lab == k)
+            r[f"key_{k}"] = rm[m].sum() / rm.sum()
+            r[f"key_{k}_dens"] = r[f"key_{k}"] / max(m.mean(), 1e-9)
+            r[f"row_{k}_n"] = int(m.sum())
+            if m.any():
+                r[f"row_{k}"] = (mass[6][m].mean(), mass[5][m].mean(), nb3m[m].mean())
     return r
 
 
@@ -75,6 +87,20 @@ def main():
             print(f"{cond:6s} | {m('srcR'):.2f} of R area {m('Rarea'):.2f} (x{m('srcR_dens'):.1f}; "
                   f"{' '.join(f'{x:.1f}' for x in th)}) | {mp} | {m('R_src'):.3f},{m('R_map'):.3f} | "
                   f"{m('out_src'):.3f},{m('out_map'):.3f}")
+        print("  per colour (map conds): keys = share of R rows' map attention on blue/red/grey cells (density); "
+              "rows = R pixels by own colour: map mass, src mass, own-3x3 map share")
+        for cond in A.CONDS:
+            st = [case_stats(c, cond) for c in cases if cond != "prompt" and (c / f"{cond}.npz").exists()]
+            if not st:
+                continue
+            keys = " ".join(f"{k} {np.mean([s[f'key_{k}'] for s in st]):.2f} "
+                            f"(x{np.mean([s[f'key_{k}_dens'] for s in st]):.1f})" for k in COL)
+            rows = []
+            for k in COL:
+                v = [s[f"row_{k}"] for s in st if f"row_{k}" in s]
+                rows.append(f"{k} " + ("-" if not v else "{:.3f},{:.3f},{:.3f}".format(*np.mean(v, 0)))
+                            + f" [{len(v)}]")
+            print(f"  {cond:6s} | keys: {keys} | rows: {'  '.join(rows)}")
 
 
 if __name__ == "__main__":
