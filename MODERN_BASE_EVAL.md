@@ -6022,22 +6022,34 @@ python bench/e1y_attn_claims.py base_render e1b_render e1d_render e1r_render bas
 
 **Widths.** Fixed shares of the side-on upper-arm length. The E3 medians (shoulder .42, elbow .36, wrist .21) agree with the 20 arms drawn for E1y photos (.40, .34, .24).
 
-**Audit, 30 scenes, seed 0** (seeds 1–3 in brackets where they differ):
+**Correction (same day, after an advisor review).** The first version of this entry said the region R was widened "mostly" by shadows. That was wrong: 10 of its 22 widened scenes had real geometry sticking out, and several "shadows" were the object's blurred edge. Where that happened, the grey bulged out at the true object position and so gave it away. Changes:
+- shadows are counted as in `e1b_gen.finish`, only away from the moving parts;
+- R gets a fixed extra margin around the draft object and hand (8% of the arm unit + 8% of the object's length), the same in training and testing;
+- yellow closes the gaps between fingers, and patches too small to matter are dropped;
+- in scenes where the arm stays, only the old open hand is yellow, outside the draft (the first version left these scenes empty). **The user has not agreed to this yet.**
+
+**Audit of the current version, 30 scenes, seed 0** (`audit.json`; other draws in brackets):
 
 | Check | Value |
 |---|---|
 | IoU of draft vs exact, median | arm .68, object .51 |
-| True arm and object outside R before the correction | median 0, worst 9.9% (12%, 19%, 21%) |
-| Scenes over 5% | 3 (3, 4, 3): flag, balloon and umbrella |
-| Scenes where the correction widened R | 22/30, mostly shadows |
-| R area vs the exact map's R, median | 1.08× |
-| Yellow on the true new arm / object, worst scene | 4.5% / 3.4% (5.4% / 0%) |
+| Scenes where real geometry widens R | 2/30 (7/90 over seeds 0–2, 31/90 with no extra margin; seed 7, not used for tuning: 2/30) |
+| Worst share of the true arm and object outside R before widening | 4.9% (seed 7: 6.7%) |
+| Scenes where only a cast shadow widens R | 10/30 |
+| R area vs the exact map's R, median | 1.26× (1.20× over seeds 0–2) |
+| Yellow on the true new arm, worst scene | 12.2% over seeds 0–2, 14.2% for seed 7; median 0.4% |
 | Least visible object | 51% |
-| Yellow maps | 18 of 19 pose-change scenes; in e3_006 the old arm is hidden. None in the 11 others |
+| Yellow maps | 18 of 19 scenes where the arm moves (in e3_006 the old arm is hidden), 5 of 11 where it stays |
 
-**Fixed after looking at the sheets.** Umbrellas seen from below were drawn side on (48% of the shape missed); a bottle floated off the hand; yellow traced single fingers; the hand hid the mugs; object angles varied too much (sd 8° → 5°).
+The extra margin was chosen from four values (0, .05/.03, .05/.06, .08/.08) after .12/.12 covered too much of the shirts in the photo drafts.
+
+**Photos.** The same rule was drawn on six E1 cases (`photos.png`): five photos and one painting. Joints, grip and angle come from the E1y specs; widths and object size come from the rule. Two real-size objects land badly because the specs were made for smaller ones: the tsurugi umbrella leaves the frame, and the football is larger than in E1y. The wine photo's `old` mask still misses the fingers.
+
+**Fixed after looking at the sheets.** Umbrellas seen from below were drawn side on (48% of the shape missed); a bottle floated off the hand; the hand hid the mugs; object angles varied too much (sd 8° → 5°).
 
 **Limits.**
-- E3 has no saved after-edit part labels, so changes such as cloth folds are found by brightness difference. The training scenes have both ID images.
-- Photo-only objects (wine glass, guitar, trophy, …) have no real size in the rule yet, and no photo has been drawn with it.
+- E3 has no saved after-edit part labels, so small body changes such as shirt folds are not counted. The training scenes have both ID images.
+- Cast shadows put grey patches on bystanders and the ground (e3_045). The current LoRA was trained with the same kind of patches.
+- The rule draws one arm. Two-handed objects (guitar, trophy) are not covered.
 - The rule was tuned on these 30 scenes, so they cannot test it independently.
+- **Not frozen.** The user views the sheets first.

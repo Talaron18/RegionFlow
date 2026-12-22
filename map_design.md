@@ -154,7 +154,7 @@ Train once. For each training sample, choose the grey map or the yellow map with
 ### Use one drawing rule everywhere
 
 The model must see the same kind of draft in training and in testing. Use one piece of code for the training scenes, the E3 scenes and the fresh photos. Start from [the E1y drawing code](bench/e1y_maps.py#L314), which already draws tapered arms, a mitten hand and most props. 
-**Built 2026-12-22, not frozen yet:** [bench/drafts.py](bench/drafts.py), with [contact sheets of all 30 E3 scenes](runs/e3/drafts). The rule is frozen once the user has viewed the sheets.
+**Built 2026-12-22, not frozen yet:** [bench/drafts.py](bench/drafts.py), with [contact sheets of all 30 E3 scenes and six E1 cases](runs/e3/drafts). It includes usual real sizes for the photo objects. The rule is frozen once the user has viewed the sheets. It draws one arm, so two-handed objects are left out of the fresh set.
 
 - **Arm:** tapered capsules through shoulder, elbow, wrist and hand end. Widths are fixed shares of the upper-arm length *as if seen side on* (shoulder 0.42, elbow 0.35, wrist 0.23, hand 0.30). The projected length would fail for an arm pointing at the camera. The target's own width never enters.
 - **Object:** the E1y silhouette at its real size, placed at the grip and turned along the object's axis. It must touch the hand, and at least half of it must stay visible.
@@ -188,12 +188,15 @@ In training, R reaches the model only as the grey area of the map. It also sets 
 The exact R is the target silhouette plus a margin, so its grey edge would reveal the shape even with a coarse draft. Build the grey area from the old arm and the draft:
 
 ```text
-R_draft = dilate(old ∪ new_draft ∪ object_draft, d)
+R_draft = dilate(old ∪ new_draft, d) ∪ dilate(object_draft, d + a)
+a       = 8% of the arm unit + 8% of the object's length
 missed  = changed_pixels − R_draft
 R       = R_draft ∪ dilate(missed, d)
 ```
 
-`changed_pixels` covers changed part labels, the final arm and object, and cast shadows, as in the current generator. The second step keeps every real change inside R, but it follows the target locally. At test time, build R from the old layer, the draft and the `extra` layer with the same dilation.
+`changed_pixels` covers changed part labels, the final arm and object, and cast shadows, as in the current generator. The second step keeps every real change inside R, but it follows the target locally. At test time, build R from the old layer, the draft and the `extra` layer with the same margins.
+
+The extra margin `a` keeps the grey from pointing at the true object. Without it, real geometry stuck out in 31 of 90 test draws, and the grey bulged exactly there. With it, 7 of 90. The region grows to about 1.2 times the exact one. A larger margin covers more of the person's clothes, which costs identity.
 
 Audit this correction before training. Separate missed geometry from shadow-only changes, and inspect the largest corrections, including thin objects. If missed geometry is common, make the drafts more generous.
 
@@ -213,7 +216,7 @@ yellow = (grow(old_visible) ∩ R) − grow(new_draft ∪ object_draft) − prot
 
 `grow(old_visible)` closes the gaps between fingers. A pixel-exact outline would be finer than any hand-drawn photo mask. The gap around the draft keeps yellow off the new shoulder, and small leftover scraps are dropped. Other people are protected.
 
-Use no yellow when nothing must disappear. Keep blue for the proposed arm, red for the object and grey for the remaining editable area. Use the same yellow instruction in training and inference, including when the scene has no yellow. G vs F then measures the label and its instruction together.
+When the arm stays in place, only the old open hand is yellow, because a gripping hand replaces it. **This is a proposal for the user to confirm.** The alternative is no yellow at all in those scenes, but then training would show unmarked fingers disappearing too. Use no yellow when nothing must disappear. Keep blue for the proposed arm, red for the object and grey for the remaining editable area. Use the same yellow instruction in training and inference, including when the scene has no yellow. G vs F then measures the label and its instruction together.
 
 **Check for conflicting supervision.** A narrow draft can label pixels yellow where the final arm or object still belongs. For each nonempty yellow mask, report the fraction overlapping the exact final arm and the fraction overlapping the exact object. Inspect high-overlap examples. Count empty masks separately, and verify that no-repose controls requiring no removal have no yellow. Use exact overlaps only for diagnosis. Cutting the true outlines out of yellow would leak the target.
 

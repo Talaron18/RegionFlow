@@ -13,6 +13,7 @@ For renders the spec comes from the posed rig (--dump). For photos it is written
     python bench/drafts.py --dump [--ids e3_003 ...]     # runs/e3/drafts/specs/<id>.json + .npz (old arm masks)
     # CPU
     python bench/drafts.py --sheets                      # runs/e3/drafts: contact sheets + audit.json
+    python bench/drafts.py --photos T-alps3-wine T-spb3-football   # the same rule on E1 photos
     python bench/drafts.py --self-test
 """
 from __future__ import annotations
@@ -40,9 +41,16 @@ HAND_LEN = 0.34                     # wrist -> far end of a closed hand
 # kind -> (metres per template unit, template options)
 REAL_SIZE = {"umbrella": (0.85, {"shaft": 0.72}), "flag": (0.65, {"cloth_w": 0.5, "cloth_h": 0.31}),
              "candle": (0.2, {}), "microphone": (0.27, {}), "bottle": (0.22, {}),
-             "balloon": (0.4, {"string": 1.5}), "ball": (0.22, {}), "book": (0.22, {}), "mug": (0.11, {})}
+             "balloon": (0.4, {"string": 1.5}), "ball": (0.22, {}), "book": (0.22, {}), "mug": (0.11, {}),
+             # photo objects: usual real sizes, no render counterpart
+             "wineglass": (0.15, {}), "teacup": (0.11, {}), "guitar": (0.42, {}), "amfootball": (0.28, {}),
+             "helmet": (0.28, {}), "trophy": (0.25, {}), "scroll": (0.30, {}), "bouquet": (0.30, {}),
+             "lantern": (0.30, {}), "camera": (0.14, {}), "camera_front": (0.14, {}), "icecream": (0.12, {}),
+             "branch": (0.50, {}), "basket": (0.40, {})}
 ALIAS = {"microphone": "mic"}
-OLD_GROW, CLEAR = 0.06, 0.08         # yellow: growth of the old mask, gap kept to the draft (shares of unit)
+OLD_CLOSE, OLD_GROW, CLEAR = 0.12, 0.05, 0.08   # yellow: gaps closed, growth, gap kept to the draft (shares of unit)
+OLD_MIN = 0.05                      # smallest yellow patch kept (share of unit squared)
+ALLOW_UNIT, ALLOW_SIZE = 0.08, 0.08  # extra margin of R around the draft object and hand: + unit, + object length
 MIN_SEEN = 0.5                      # at least this share of the object stays visible beside the hand and arm
 MIN_FORE, MIN_SIDE = 0.35, 0.3      # an axis pointing at the camera still gets a readable object
 JITTER = {"joint": 0.05, "width_all": 0.15, "width_each": 0.08, "size": 0.15, "aspect": 0.10, "angle": 5.0}
@@ -101,30 +109,43 @@ def draft(spec, shape, seed=None):
     return new, obj
 
 
-def region(old, new, obj, d, changed=None, extra=None):
+def allowance(obj, unit):
+    """Extra margin (px) around the draft object and hand: an object may sit, lean and measure differently from its
+    draft. The same in training and at test time, so the grey does not point at the true position."""
+    ys, xs = np.nonzero(obj)
+    size = math.hypot(np.ptp(ys) + 1, np.ptp(xs) + 1) if len(ys) else 0.0
+    return int(round(ALLOW_UNIT * unit + ALLOW_SIZE * min(size, 3 * unit)))
+
+
+def region(old, new, obj, d, unit, changed=None, extra=None):
     """(R, R_draft, missed). changed: true changed pixels, training only (map_design.md "Build R from the draft")."""
     from e1_inpaint import disk_dilate  # noqa: PLC0415
     z = np.zeros(old.shape, bool)
     base = disk_dilate(old | new | obj | (z if extra is None else extra), d)
+    if obj.any():
+        base |= disk_dilate(obj, d + allowance(obj, unit))
     missed = z if changed is None else changed & ~base
     return (base | disk_dilate(missed, d) if missed.any() else base), base, missed
 
 
 def draft_maps(src, R, new, obj, old_visible, unit, protected=None, seed=None):
     """(grey map, yellow map, yellow mask). Grey = e1_inpaint.layout_map, unchanged. Yellow = the visible old arm,
-    made as coarse as a hand-drawn photo mask (finger gaps closed, grown by about OLD_GROW), kept CLEAR of the draft."""
+    made as coarse as a hand-drawn photo mask (finger gaps closed, slightly grown), kept CLEAR of the draft."""
     from e1_inpaint import disk_dilate, layout_map  # noqa: PLC0415
     grey = layout_map(src, R, {"obj": obj, "new": new})
     k = random.Random(f"old-{seed}").uniform(0.5, 1.5) if seed is not None else 1.0
     y = np.zeros(R.shape, bool)
     if old_visible.any():
-        grown = disk_dilate(old_visible, max(1, round(OLD_GROW * unit * k)))
+        c = max(1, round(OLD_CLOSE * unit))
+        pad = np.pad(old_visible, c + 1)
+        closed = ~disk_dilate(~disk_dilate(pad, c), c)[c + 1:-c - 1, c + 1:-c - 1]
+        grown = disk_dilate(closed | old_visible, max(1, round(OLD_GROW * unit * k)))
         y = grown & R & ~disk_dilate(new | obj, max(1, round(CLEAR * unit)))
         from scipy import ndimage  # noqa: PLC0415
         lab, m = ndimage.label(y)                        # drop scraps left around the new shoulder
         area = np.bincount(lab.ravel())[1:]
         for c in range(m):
-            if area[c] < 0.15 * area.max():
+            if area[c] < max(0.15 * area.max(), OLD_MIN * unit * unit):
                 y[lab == c + 1] = False
     if protected is not None:
         y &= ~protected
@@ -209,20 +230,20 @@ def dump(a):
 
 
 # ---------------------------------------------------------------- E3 sheets + audit (CPU) ---
-def visible(sdir, sc, others=False):
-    """Visible source pixels of the moving arm, or (others) of every other person."""
+def visible(sdir, sc, others=False, parts=("hand", "forearm", "upper_arm")):
+    """Visible source pixels of the target's arm (or some of its parts), or (others) of every other person."""
     from PIL import Image  # noqa: PLC0415
     g = json.loads((sdir / "graph_before.json").read_text())
     idm = np.asarray(Image.open(sdir / "graph_before_id.png").convert("RGB")).astype(int)
     inst = sc["persons"][sc["target"]]["inst"]
+    cols = [p["colour"] for p in g["parts"] if (p["instance"].startswith("char_") and p["instance"] != inst if others else
+            p["instance"] == inst and p["part"] in parts and p["side"] == sc["arm"])]
     out = np.zeros(idm.shape[:2], bool)
-    for p in g["parts"]:
-        if others:
-            hit = p["instance"].startswith("char_") and p["instance"] != inst
-        else:
-            hit = p["instance"] == inst and p["part"] in ("hand", "forearm", "upper_arm") and p["side"] == sc["arm"]
-        if hit:
-            out |= np.abs(idm - np.array(p["colour"])).max(-1) <= 3
+    vals, inv = np.unique(idm.reshape(-1, 3) @ np.array([65536, 256, 1]), return_inverse=True)     # each colour once
+    if cols:
+        rgb = np.stack([vals >> 16, (vals >> 8) & 255, vals & 255], 1)
+        hit = (np.abs(rgb[:, None] - np.array(cols)[None]).max(-1) <= 3).any(1)
+        out = hit[inv].reshape(out.shape)
     return out
 
 
@@ -231,7 +252,7 @@ def e3_case(i, seed):
     from PIL import Image  # noqa: PLC0415
 
     import e1b_gen as G  # noqa: PLC0415
-    from e1_inpaint import dilation_radius, layout_map  # noqa: PLC0415
+    from e1_inpaint import dilation_radius, disk_dilate, layout_map  # noqa: PLC0415
     d = E3 / "scenes" / i
     sc, spec = json.loads((d / "scene.json").read_text()), json.loads((OUT / "specs" / f"{i}.json").read_text())
     im = lambda f: np.asarray(Image.open(d / f).convert("RGB"))  # noqa: E731
@@ -241,12 +262,13 @@ def e3_case(i, seed):
     rad = dilation_radius(W, H)
     new, obj = draft(spec, (H, W), None if seed is None else f"{seed}-{i}")
     truth = t["arm"] | t["obj"]
-    shadow = G.shading_change(src, tgt) & ~truth
-    R, base, missed = region(old, new, obj, rad, changed=truth | shadow)
-    vis = visible(d, sc)
+    shadow = G.shading_change(src, tgt) & ~disk_dilate(truth | old, rad)         # cast shadows, as e1b_gen.finish
+    unit = spec["arm"]["unit"]
+    R, base, missed = region(old, new, obj, rad, unit, changed=truth | shadow)
+    # the arm moves: all of it leaves. It stays: only the open hand does, replaced by a gripping one
+    vis = visible(d, sc) if sc["repose"] else visible(d, sc, parts=("hand",))
     protected = visible(d, sc, others=True)
-    grey, yel, y = draft_maps(src, R, new, obj, vis if sc["repose"] else np.zeros_like(vis), spec["arm"]["unit"],
-                              protected, None if seed is None else f"{seed}-{i}")
+    grey, yel, y = draft_maps(src, R, new, obj, vis, unit, protected, None if seed is None else f"{seed}-{i}")
     R_O = np.asarray(Image.open(d / "R_O.png").convert("L")) > 127
     exact = layout_map(src, R_O, {"obj": t["obj"], "new": t["arm"]})
     n = lambda m: int(m.sum())  # noqa: E731
@@ -254,7 +276,7 @@ def e3_case(i, seed):
     rec = {"id": i, "object": sc["object"], "repose": sc["repose"], "pose": f"{sc['pose_before']}->{sc['pose_after']}",
            "iou_arm": iou(new, t["arm"]), "iou_obj": iou(obj, t["obj"]),
            "missed_geometry": round(n(truth & ~base) / max(1, n(truth)), 4), "missed_shadow_px": n(shadow & ~base),
-           "corrected": bool(n(R) != n(base)), "correction_area": round(n(R & ~base) / n(R), 4),
+           "corrected_by": ("geometry" if (truth & ~base).any() else "shadow" if missed.any() else None), "correction_area": round(n(R & ~base) / n(R), 4),
            "R_vs_exact_R": round(n(R) / n(R_O), 3), "yellow_px": n(y), "old_visible_px": n(vis),
            "obj_seen": round(n(obj & ~new) / max(1, n(obj)), 2),
            "yellow_on_arm": round(n(y & t["arm"]) / n(y), 3) if y.any() else None,
@@ -295,16 +317,62 @@ def sheets(a):
     med = lambda k, rs: round(float(np.median([r[k] for r in rs])), 3) if rs else None  # noqa: E731
     yel = [r for r in recs if r["yellow_px"]]
     summ = {"n": len(recs), "seed": a.seed, "iou_arm": med("iou_arm", recs), "iou_obj": med("iou_obj", recs),
-            "corrected": sum(r["corrected"] for r in recs), "missed_geometry": med("missed_geometry", recs),
+            "corrected_geometry": sum(r["corrected_by"] == "geometry" for r in recs),
+            "corrected_shadow_only": sum(r["corrected_by"] == "shadow" for r in recs), "missed_geometry": med("missed_geometry", recs),
             "missed_geometry_max": max(r["missed_geometry"] for r in recs),
             "correction_area_max": max(r["correction_area"] for r in recs), "R_vs_exact_R": med("R_vs_exact_R", recs),
-            "yellow_nonempty": len(yel), "repose": sum(r["repose"] for r in recs),
+            "yellow_nonempty": {str(v): sum(r["repose"] == v for r in yel) for v in (True, False)}, "repose": sum(r["repose"] for r in recs),
             "obj_seen_min": min(r["obj_seen"] for r in recs),
             "yellow_on_arm": med("yellow_on_arm", yel), "yellow_on_obj": med("yellow_on_obj", yel)}
     (OUT / "audit.json").write_text(json.dumps({"summary": summ, "scenes": recs}, indent=1))
     for r in recs:
         print(r)
     print(summ)
+
+
+def photos(a):
+    """The rule on E1 photos: the E1y specs supply joints, grip and angle; widths and object size come from the rule."""
+    from PIL import Image, ImageDraw  # noqa: PLC0415
+
+    from e1_inpaint import crop_window, dilation_radius, layout_map, load_cases, stem  # noqa: PLC0415
+    from e1y_maps import LAYERS_Y, REGIONS_Y  # noqa: PLC0415
+    specs, rows = json.loads(Path("bench/e1y_specs.json").read_text()), []
+    for c in load_cases():
+        s = specs[c["id"]]
+        if c["id"] not in a.photos:
+            continue
+        if len(s["arms"]) != 1 or len(s["arms"][0]["pts"]) != 3:
+            raise SystemExit(f"{c['id']}: the rule draws one full arm")
+        src = np.asarray(Image.open(c["image"]).convert("RGB"))
+        m = {k: np.asarray(Image.open(LAYERS_Y / f"{stem(c)}_{k}.png").convert("L")) > 127 for k in ("old", "new", "obj")}
+        p = s["arms"][0]["pts"]
+        unit = max(math.dist(p[0], p[1]), math.dist(p[1], p[2]))          # neither segment is longer than side on
+        o = s["obj"]
+        spec = {"arm": {"pts": p, "hand": s["arms"][0]["hand"], "unit": unit},
+                "obj": {"kind": o["kind"], "at": o["at"], "angle": o.get("angle", 0.0), "flip": o.get("flip", False)}}
+        new, obj = draft(spec, src.shape[:2])
+        R, _, _ = region(m["old"], new, obj, dilation_radius(src.shape[1], src.shape[0]), unit)
+        grey, yel, _ = draft_maps(src, R, new, obj, m["old"], unit)
+        R_y = np.asarray(Image.open(REGIONS_Y / f"{stem(c)}.png").convert("L")) > 127
+        x0, y0, x1, y1 = crop_window([R | R_y], R.shape)
+        h, tiles = 330, [src, layout_map(src, R_y, m), grey, yel]
+        tiles = [Image.fromarray(t[y0:y1, x0:x1]) for t in tiles]
+        tiles = [t.resize((max(1, int(t.width * h / t.height)), h)) for t in tiles]
+        row = Image.new("RGB", (max(560, sum(t.width for t in tiles) + 18), h + 18), "white")
+        ImageDraw.Draw(row).text((3, 3), f"{c['id']}   unit {unit:.0f} px   source | E1y map | draft grey | draft yellow",
+                                 fill=(0, 0, 0))
+        x = 0
+        for t in tiles:
+            row.paste(t, (x, 18))
+            x += t.width + 6
+        rows.append(row)
+    sh = Image.new("RGB", (max(r.width for r in rows), sum(r.height for r in rows)), "white")
+    y = 0
+    for r in rows:
+        sh.paste(r, (0, y))
+        y += r.height
+    sh.save(OUT / "photos.png")
+    print(f"{len(rows)} photos -> {OUT / 'photos.png'}")
 
 
 def self_test():
@@ -334,9 +402,9 @@ def self_test():
     old[200:260, 90:120] = True
     changed = np.zeros(shape, bool)
     changed[20:24, 380:384] = True
-    R, base, missed = region(old, new, obj, 5, changed)
+    R, base, missed = region(old, new, obj, 5, 70, changed)
     assert (R & changed).sum() == changed.sum() and not (base & changed).any() and missed.sum() == 16
-    assert (region(old, new, obj, 5)[0] == base).all()
+    assert (region(old, new, obj, 5, 70)[0] == base).all()
     src = np.full(shape + (3,), 77, np.uint8)
     grey, yel, y = draft_maps(src, R, new, obj, old, 70)
     assert (grey[~R] == 77).all() and (yel[~y] == grey[~y]).all() and (yel[y] == MAP_YELLOW).all()
@@ -357,7 +425,14 @@ def self_test():
     two[200:260, 90:120], two[60:64, 60:64] = True, True
     assert not draft_maps(src, np.ones(shape, bool), new, obj, two, 70)[2][50:75, 50:75].any(), "scraps are dropped"
     import e1b_gen as G  # noqa: PLC0415
-    assert set(REAL_SIZE) == set(G.OBJECTS), "a training object has no real size"
+    assert set(REAL_SIZE) >= set(G.OBJECTS), "a training object has no real size"
+    from e1y_maps import KINDS  # noqa: PLC0415
+    assert set(KINDS) <= {ALIAS.get(k, k) for k in REAL_SIZE}, "a photo object has no real size"
+    fingers = np.zeros(shape, bool)
+    for q in range(4):
+        fingers[100:140, 300 + 8 * q:304 + 8 * q] = True
+    f = draft_maps(src, np.ones(shape, bool), new, obj, fingers, 70)[2]
+    assert f[110:130, 300:328].all(), "gaps between fingers are closed"
     print("drafts self-test OK")
 
 
@@ -365,6 +440,7 @@ def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--dump", action="store_true")
     ap.add_argument("--sheets", action="store_true")
+    ap.add_argument("--photos", nargs="+", help="E1 case ids: runs/e3/drafts/photos.png")
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--ids", nargs="*")
     ap.add_argument("--seed", type=int, default=0, help="perturbation seed; -1 = none")
@@ -373,6 +449,8 @@ def main(argv):
         return self_test()
     if a.dump:
         return dump(a)
+    if a.photos:
+        return photos(a)
     if a.sheets:
         return sheets(a)
     ap.print_help()
