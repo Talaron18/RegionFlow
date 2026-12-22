@@ -7,6 +7,8 @@ bench/fresh_specs.json, per photo, in source pixels:
   obj : {"kind", "at", "angle", "flip"}; widths and the object's size come from the frozen rule (bench/drafts.py)
   keep (optional) : polygons that must stay as they are (faces, the other arm, other people, things in front): taken
                     out of R, except where the old arm, the new arm or the object lies, so the source is restored there
+  front (optional): things in FRONT of the arm (another hand, a head): cut out of the old arm, the new arm, the object
+                    and R, so the arm passes behind them and they are restored
   extra (optional): polygons added to R only (a cast shadow of the old arm)
 
     python bench/fresh_drafts.py [--ids M007 ...]    # runs/fresh/drafts/maps + review_<k>.jpg
@@ -41,13 +43,15 @@ def build(case, spec):
     from e1_inpaint import dilation_radius  # noqa: PLC0415
     src = np.asarray(Image.open(case["image"]).convert("RGB"))
     H, W = src.shape[:2]
-    old, unit = polys(spec["old"], (H, W)), spec["arm"]["unit"]
-    new, obj = D.draft(spec, (H, W))
+    front = polys(spec.get("front"), (H, W))
+    old, unit = polys(spec["old"], (H, W)) & ~front, spec["arm"]["unit"]
+    new, obj = (q & ~front for q in D.draft(spec, (H, W)))
     R, _, _ = D.region(old, new, obj, dilation_radius(W, H), unit, extra=polys(spec.get("extra"), (H, W)))
-    keep = polys(spec.get("keep"), (H, W)) & ~(old | new | obj)
+    raw = polys(spec.get("keep"), (H, W))
+    keep = (raw & ~(old | new | obj)) | front
     R = R & ~keep
     grey, yel, y = D.draft_maps(src, R, new, obj, old, unit, keep)
-    return {"src": src, "old": old, "new": new, "obj": obj, "R": R, "keep": keep, "grey": grey, "yellow": yel, "y": y}
+    return {"src": src, "old": old, "new": new, "obj": obj, "R": R, "keep": keep, "covered": raw & (new | obj), "grey": grey, "yellow": yel, "y": y}
 
 
 def problems(case, spec, m):
@@ -122,6 +126,7 @@ def main():
         free = m["old"] & ~(m["new"] | m["obj"])
         checks[i] = {"group": c["group"], "notes": notes[i], "old_px": int(m["old"].sum()),
                      "old_vacated": round(float(free.sum() / m["old"].sum()), 3), "yellow_px": int(m["y"].sum()),
+                     "protected_px": int(m["keep"].sum()), "protected_but_covered_px": int(m["covered"].sum()),
                      "yellow_empty": not m["y"].any(), "R_frac": round(float(m["R"].mean()), 4)}
         x0, y0, x1, y1 = crop_window([m["R"]], m["R"].shape)
         lined = m["src"].copy()
@@ -151,6 +156,8 @@ def self_test():
     H, W = cases[i]["height"], cases[i]["width"]
     s["keep"] = [[[0, 0], [W, 0], [W, H], [0, H]]]
     m = build(cases[i], s)
+    s["front"] = s.pop("keep")
+    assert not build(cases[i], s)["R"].any() and not build(cases[i], s)["new"].any(), "front hides everything"
     assert (m["R"] == (m["old"] | m["new"] | m["obj"])).all() and (m["grey"][~m["R"]] == m["src"][~m["R"]]).all(), "keep"
     print("fresh_drafts self-test OK")
 

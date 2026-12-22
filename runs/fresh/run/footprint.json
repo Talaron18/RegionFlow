@@ -200,10 +200,10 @@
   "yellow_empty": false
  },
  "M039": {
-  "hidden": 323,
-  "of": 2688,
+  "hidden": 331,
+  "of": 2752,
   "share": 0.12,
-  "protected_cells": 170,
+  "protected_cells": 153,
   "hidden_protected": 0,
   "yellow_empty": false
  },
@@ -315,8 +315,8 @@
   "hidden": 281,
   "of": 2688,
   "share": 0.105,
-  "protected_cells": 167,
-  "hidden_protected": 5,
+  "protected_cells": 192,
+  "hidden_protected": 0,
   "yellow_empty": false
  },
  "M064": {
@@ -331,7 +331,7 @@
   "hidden": 238,
   "of": 3584,
   "share": 0.066,
-  "protected_cells": 0,
+  "protected_cells": 143,
   "hidden_protected": 0,
   "yellow_empty": false
  },
@@ -379,8 +379,8 @@
   "hidden": 206,
   "of": 2560,
   "share": 0.08,
-  "protected_cells": 0,
-  "hidden_protected": 0,
+  "protected_cells": 176,
+  "hidden_protected": 2,
   "yellow_empty": false
  },
  "M072": {
@@ -416,10 +416,10 @@
   "yellow_empty": false
  },
  "M076": {
-  "hidden": 389,
-  "of": 2816,
-  "share": 0.138,
-  "protected_cells": 0,
+  "hidden": 401,
+  "of": 2880,
+  "share": 0.139,
+  "protected_cells": 206,
   "hidden_protected": 0,
   "yellow_empty": false
  },
@@ -440,19 +440,19 @@
   "yellow_empty": false
  },
  "M079": {
-  "hidden": 290,
-  "of": 3392,
-  "share": 0.085,
-  "protected_cells": 0,
+  "hidden": 300,
+  "of": 3456,
+  "share": 0.087,
+  "protected_cells": 111,
   "hidden_protected": 0,
   "yellow_empty": false
  },
  "M080": {
-  "hidden": 266,
-  "of": 3584,
-  "share": 0.074,
-  "protected_cells": 439,
-  "hidden_protected": 3,
+  "hidden": 281,
+  "of": 3392,
+  "share": 0.083,
+  "protected_cells": 515,
+  "hidden_protected": 9,
   "yellow_empty": false
  },
  "M081": {
@@ -464,11 +464,11 @@
   "yellow_empty": false
  },
  "M082": {
-  "hidden": 150,
-  "of": 3584,
-  "share": 0.042,
-  "protected_cells": 320,
-  "hidden_protected": 7,
+  "hidden": 161,
+  "of": 3456,
+  "share": 0.047,
+  "protected_cells": 400,
+  "hidden_protected": 5,
   "yellow_empty": false
  },
  "M083": {
@@ -480,10 +480,10 @@
   "yellow_empty": false
  },
  "S002": {
-  "hidden": 116,
-  "of": 3904,
-  "share": 0.03,
-  "protected_cells": 155,
+  "hidden": 117,
+  "of": 3776,
+  "share": 0.031,
+  "protected_cells": 154,
   "hidden_protected": 0,
   "yellow_empty": true
  },
@@ -552,10 +552,10 @@
   "yellow_empty": false
  },
  "S018": {
-  "hidden": 122,
-  "of": 3136,
-  "share": 0.039,
-  "protected_cells": 205,
+  "hidden": 123,
+  "of": 3200,
+  "share": 0.038,
+  "protected_cells": 213,
   "hidden_protected": 0,
   "yellow_empty": true
  },
