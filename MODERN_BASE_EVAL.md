@@ -6119,3 +6119,14 @@ The secondary E1b local map increases are +0.005185 on grey (low band) and +0.01
 The planned “direct copy” interpretation is too strong. Attention measures access to source information. It cannot establish copying. Only 366/2,560 grey query cells cover the visible old arm. There the mean local source share fell from 0.04778 (OB) to 0.02429 (OL), while other grey cells rose from 0.05874 to 0.09653. Dropping scene 017 shrinks the old-arm difference from −0.02349 to −0.00349.
 
 Among 19 pose changes, median per-scene RGB absolute error against the target on visible old-arm pixels under grey was 44.12 for OB, 10.01 for OL, 10.68 for OD and 12.76 for OR (0–255). All three LoRAs also reduced mean error inside R on the 11 fixed-pose controls. These results describe fidelity to render targets. They do not score anatomy or establish that yellow would help on photos. Keep the previous E1 decisions and the fresh-photo gate in [map_design.md](map_design.md).
+
+### Claude's look at all 30 scenes (2026-12-23, unblinded; not a verdict)
+
+The report's per-image errors and grey attention averages were recomputed from the pushed files and match. The old-arm split was not recomputed.
+
+On the 19 scenes where the arm moves:
+- **OB (base, no LoRA) leaves the old arm in 10:** 003, 012, 017, 023, 025, 026, 027, 033, 049, 050. In most of these a new arm or map paint is added beside it.
+- **OL, OD and OR leave no complete old arm in any of the 19.** OD has a smear of old sleeve in 039.
+- **All three LoRAs give the arm to the wrong person in 006:** the raised sleeve gets the front woman's stripes instead of the blue of the person behind her. The old arm is almost entirely hidden there (8 visible pixels).
+
+**What this supports.** With exact maps on renders, the LoRAs learned to clear the old arm from grey alone, and the base model did not have that. So the map format can carry the removal instruction. Old arms kept on photos (E1k O: 5 of 17 photos under the broad rule) then point to transfer, mask coverage or map precision rather than to grey being unreadable. This lowers the expected gain from yellow. It does not test it.
