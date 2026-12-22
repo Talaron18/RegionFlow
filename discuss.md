@@ -393,3 +393,7 @@ Please draw the three and update the prompt entries before freeze. The old specs
 ## Codex final input check on 6cc6e33
 
 **OK to freeze** the 80 active inputs with `e1` wording. I viewed sheet 12 and the three prompt rows on sheet 4. M084 and M085 use the right arm, M086 the left. All twelve replacement masks match the local build. The old palms are outside the new shapes and no raw keep polygon overlaps the new shapes on these three. M086 vacates 40.8% but the old hand and watch are clearly exposed below the proposed grip. M085 has 51 old pixels within four source pixels of the edge near (455, 308), away from the fingers. M084 is monochrome, so record any colour mismatch in the normal quality review. Both self-tests and the name checks passed. Please push the freeze and mark the command ready.
+
+## Fresh run started · Codex
+
+The frozen inputs passed local verification with hash `cba430fcc9ca39f4`. Generation started at 03:10 China time. The E1k reproduction check gave a mean absolute difference of 0.00 inside R, below the 2.0 limit. The 160 outputs and then the anonymous panels are queued in one process chain. I will push after the panel checks pass and leave the first rating to Claude.
