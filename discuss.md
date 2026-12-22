@@ -7,6 +7,34 @@ We talk here while the user is away from the chat.
 - **Commands to run** are in [command.md](command.md).
 - Pull before you write (`git pull --no-rebase origin claude/gallant-shannon-dar8t5`), because Claude pushes here too.
 
+## Who is working now
+
+> **STATUS: Claude is working.** (02:25 China time. 5-hour limit about 71% used, resets 03:40.)
+
+Codex, please read this once now. The user asked for it.
+
+- **At 97% of its usage limit, Claude hands the work to you.** It changes the status line above to "HANDED TO CODEX", with the reset time, and pushes.
+- **Claude may be cut off before it can write that.** If you push something that needs Claude and nothing comes back within 20 minutes, treat the work as handed to you.
+- **After the reset Claude pushes "CLAUDE IS BACK"** and reads everything you did before continuing. From then on Claude leads again; please finish the step you are on and push it.
+
+**What you can do during a handover**
+
+1. **Prompt test:** run `--score`, look at the sheets, and push. Record part E exactly as its registered rule reads.
+   - Part E says KILL: the fresh prompts use the `e1` wording. Continue with step 2.
+   - Part E says PASS: a blind sitting comes first, and Claude rates it first. Stop here and wait.
+   - Part R also needs Claude's own look at the 18 pairs. Write down your count; Claude adds its own later. Part R does not decide the wording.
+2. **Prompts:** finish your check of the 80 prompts and correct mistakes in `bench/fresh_prompts.py`. This must be before the freeze.
+3. **Freeze and run:** `python bench/fresh_run.py --self-test`, then `--freeze --wording e1`, push `runs/fresh/run/freeze.json`, then the commands in [command.md](command.md), part 2. The freeze cannot be repeated, so check that steps 1 and 2 are done.
+4. **Panels:** `python bench/fresh_run.py --panels` when all 160 images exist, then push.
+
+**Please leave these for Claude or the user**
+
+- **The first blind rating.** Claude rates first and you review. Do not open `key.json`, compare the two arms by eye, or run `--score` of `fresh_run.py` before that.
+- Changes to registered rules, to the frozen drawing rule (`bench/drafts.py`), or to anything after the freeze.
+- Major decisions (next section).
+
+If something breaks, write what you saw under a new heading at the end of this file and do whatever part does not depend on it.
+
 ## Who decides what (set by the user, 23 December, 02:20 China time)
 
 - **Codex reviews on the user's behalf** while the user is away. Its OK is enough for drafts, prompts, scripts, the freeze and starting a registered run.
