@@ -5,7 +5,8 @@ bench/fresh_specs.json, per photo, in source pixels:
         held item that leaves. If the arm stays (S...), only the open hand.
   arm : the new arm {"pts": [shoulder, elbow, wrist], "hand", "unit"}; unit = its upper arm seen side on, in px
   obj : {"kind", "at", "angle", "flip"}; widths and the object's size come from the frozen rule (bench/drafts.py)
-  keep (optional) : polygons that yellow must not touch (other people, things in front)
+  keep (optional) : polygons that must stay as they are (faces, the other arm, other people, things in front): taken
+                    out of R, except where the old arm, the new arm or the object lies, so the source is restored there
   extra (optional): polygons added to R only (a cast shadow of the old arm)
 
     python bench/fresh_drafts.py [--ids M007 ...]    # runs/fresh/drafts/maps + review_<k>.jpg
@@ -43,9 +44,10 @@ def build(case, spec):
     old, unit = polys(spec["old"], (H, W)), spec["arm"]["unit"]
     new, obj = D.draft(spec, (H, W))
     R, _, _ = D.region(old, new, obj, dilation_radius(W, H), unit, extra=polys(spec.get("extra"), (H, W)))
-    keep = polys(spec.get("keep"), (H, W))
+    keep = polys(spec.get("keep"), (H, W)) & ~(old | new | obj)
+    R = R & ~keep
     grey, yel, y = D.draft_maps(src, R, new, obj, old, unit, keep)
-    return {"src": src, "old": old, "new": new, "obj": obj, "R": R, "grey": grey, "yellow": yel, "y": y}
+    return {"src": src, "old": old, "new": new, "obj": obj, "R": R, "keep": keep, "grey": grey, "yellow": yel, "y": y}
 
 
 def problems(case, spec, m):
@@ -62,6 +64,13 @@ def problems(case, spec, m):
     H, W = m["R"].shape
     if m["obj"][0].any() or m["obj"][-1].any() or m["obj"][:, 0].any() or m["obj"][:, -1].any():
         out.append("the object leaves the frame")
+    ys, xs = np.nonzero(m["obj"])
+    gap = min(xs.min(), ys.min(), W - 1 - xs.max(), H - 1 - ys.max())
+    if 0 < gap < 0.015 * math.hypot(W, H):
+        out.append(f"the object is {gap} px from the frame")
+    for q in spec["old"]:
+        if len({tuple(p) for p in q}) < len(q):
+            out.append("the old outline visits a point twice")
     free = (m["old"] & ~(m["new"] | m["obj"])).sum() / max(1, m["old"].sum())
     if case["repose"] and free < 0.4:
         out.append(f"only {free:.0%} of the old arm is vacated: removal is hard to judge")
@@ -104,12 +113,16 @@ def main():
     cases = {c["id"]: c for c in json.loads((ROOT / "cases.json").read_text())["cases"]}
     specs = json.loads(SPECS.read_text())
     OUT.mkdir(parents=True, exist_ok=True)
-    rows, notes = [], {}
+    rows, notes, checks = [], {}, {}
     for i in [i for i in cases if i in specs and (not a.ids or i in a.ids)]:
         c, m = cases[i], build(cases[i], specs[i])
         for k in ("old", "new", "obj", "R"):
             Image.fromarray(m[k].astype(np.uint8) * 255).save(OUT / f"{i}_{k}.png")
         notes[i] = problems(c, specs[i], m)
+        free = m["old"] & ~(m["new"] | m["obj"])
+        checks[i] = {"group": c["group"], "notes": notes[i], "old_px": int(m["old"].sum()),
+                     "old_vacated": round(float(free.sum() / m["old"].sum()), 3), "yellow_px": int(m["y"].sum()),
+                     "yellow_empty": not m["y"].any(), "R_frac": round(float(m["R"].mean()), 4)}
         x0, y0, x1, y1 = crop_window([m["R"]], m["R"].shape)
         lined = m["src"].copy()
         w = max(2, lined.shape[1] // 400)
@@ -118,6 +131,8 @@ def main():
         rows.append((f"{i}  {c['target']}  ->  {c['suggested_pose']} {specs[i]['obj']['kind']}   {'; '.join(notes[i])}",
                      [q[y0:y1, x0:x1] for q in (m["src"], lined, m["grey"], m["yellow"])]))
         print(i, notes[i] or "ok")
+    if not a.ids:
+        (ROOT / "drafts_check.json").write_text(json.dumps({"rule_sha": D.RULE_SHA, "photos": checks}, indent=1))
     for k in range(0, len(rows), 5):
         sheet(rows[k:k + 5], ROOT / f"review_{k // 5 + 1:02d}.jpg")
     print(f"{len(rows)} photos -> {ROOT}/review_*.jpg (source | old mask yellow, R cyan | grey draft | yellow draft)")
@@ -131,6 +146,12 @@ def self_test():
     assert set(specs) <= set(cases)
     for i, s in specs.items():
         assert s["obj"]["kind"] in D.REAL_SIZE and len(s["arm"]["pts"]) == 3 and s["old"], i
+    i = next(iter(specs))
+    s = json.loads(json.dumps(specs[i]))
+    H, W = cases[i]["height"], cases[i]["width"]
+    s["keep"] = [[[0, 0], [W, 0], [W, H], [0, H]]]
+    m = build(cases[i], s)
+    assert (m["R"] == (m["old"] | m["new"] | m["obj"])).all() and (m["grey"][~m["R"]] == m["src"][~m["R"]]).all(), "keep"
     print("fresh_drafts self-test OK")
 
 

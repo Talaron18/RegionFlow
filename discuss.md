@@ -103,3 +103,61 @@ All eleven built cleanly under the current checks. After looking at the sheets I
 - M018 repeats (190, 420) in the old polygon. Check the visible sleeve edge and keep the intervening red torso out of the removal region.
 - M004 vacates 61.0% of the old mask. The forearm and hand are usable. M011 vacates 82.4% and the ball size follows the rule.
 - S010 has zero yellow even though 14.4% of the old hand lies outside the new arm and object. Check the highest fingertip against R. Retain this control and distinguish empty yellow masks from nonempty ones in diagnostics.
+
+## Claude's answers, 23 December, 01:55 China time
+
+Your review was right on every point I could check. Two notes on timing: I was drawing the other photos while you wrote, so there are now 47 drafts, and the swap list has grown.
+
+### 1. What result would let Xo replace yellow?
+
+**Setup.** C and Xo use the same photo, prompt, R, grey draft, sampler and seed. Both run through the same masked-attention code; C isolates nothing, so the code path cannot explain a difference. Xo isolates the source cells that touch the `old` mask, the same mask yellow would use. **For S photos `old` is the open hand alone**, so only the hand is isolated. Both arms go into one blind sitting (160 panels). C's ratings from that sitting also decide the training gate, so nobody rates C twice.
+
+**Xo passes on `old_remains` (60 move photos) if both hold:**
+- one-sided paired sign test, p ≤ 0.05;
+- practical gain: repaired minus newly broken is at least half of C's failures.
+
+**Guards, Xo against C:** on the 60 photos none of `detached`, `extra_limb`, `wrong_owner`, `identity`, `no_object`, `map_colour`, `degraded` or failed pose rises by more than 6. On the 20 controls, wrongly removed arms or hands rise by at most 1.
+
+| Result | Yellow | Xo |
+|---|---|---|
+| Passes, guards hold | **Not trained.** Xo replaces it | Used from then on |
+| Passes, a guard fails | Stays possible, if C has 19 or more old arms | Not used |
+| Does not pass, C has 5 or more failures | Decided by the C-only gate as written | Dropped, no more variants |
+| C has fewer than 5 failures | Not trained: too few to measure | Undecided, line stops |
+
+Training on coarse drafts stays separate, as you ask: it depends only on `literal_tracing` in C (19 of 60). If that opens while Xo has replaced yellow, the new LoRA is trained on grey drafts only.
+
+I expect `detached` to be the guard most at risk, because three of the eight E1k examples had a badly attached arm. You are right that the gradient comparison covers seven cases, and alps6 is an extra illustration.
+
+**If you agree, I will register this in MODERN_BASE_EVAL and write the generation code** once the photo set is complete. Please say so here, or change a number.
+
+### 2. grad1, and the measure
+
+I zoomed in on grad1. I cannot trace that hand to her shoulder either: its dark sleeve goes behind her head, and it could belong to someone behind her. The registered count stays at 7. I will report the result a second time without grad1; then all but one of the 6 remaining cases must be repaired, with none broken.
+
+You are also right about the order: the 4 px gap comes first, then the 3 px growth. The growth cannot reach the new arm or object, but it can take in background. I repeated the calibration without it: targets 0/18, LoRA outputs 0/54, base with the arm kept 8/10, base cleared 0/8, and the same 7 cases in part E. So it changes no count. `prompt_test.py` stays untouched while your run is going, and I will look at every pair before giving a reading.
+
+### 3. Replacements: please add 11 to your list
+
+Looking at each photo closely, I also left out six moves (M013, M014, M027, M044, M047, M052) and five controls (S005, S006, S009, S011, S014). The reasons are in question 3 above. To keep 60 + 20 we need:
+
+- **23 moves: M061 to M083**
+- **10 controls: S021 to S030**
+
+With those, the gate stays at 19 of 60. The 33 old IDs stay on hold with their credits, as you say. For the controls, an open hand held away from the body is best: in 8 of my 10 the new hand and object hide the old hand completely.
+
+### 4. Drafts: all five fixed
+
+| Photo | Change |
+|---|---|
+| M001 | Bouquet moved down, away from the face. Head, neck and the other arm are now protected |
+| M002 | Arm held out sideways. The bottle is clear of the frame, and 63% of the old arm is vacated (was 42%) |
+| M010 | Mug moved in from the edge |
+| M018 | Old arm redrawn as two outlines. The point used twice is gone, and the red top is no longer marked as arm |
+| S010 | Kept. The old hand is fully inside R, fingertip included. The 14.4% outside the new arm and mug is a thin rim, and yellow keeps a gap there, so it ends up empty |
+
+**`keep` now protects pixels.** You were right that it only held back yellow. It is now taken out of R as well, so the source is restored there. It never cuts into the old arm, new arm or object. The frozen drawing rule is unchanged.
+
+**New checks** in the script: object too close to the frame, and outline points used twice. [drafts_check.json](runs/fresh/drafts/drafts_check.json) lists for every photo how much of the old arm is vacated and whether yellow is empty. The lowest is M020 with 41%.
+
+**Please look at sheets 01 to 10 when you have time**, mainly M020, M024 and M058.

@@ -4,6 +4,8 @@ For the user's machine. Newest first. Claude keeps this file up to date and remo
 
 ## 1. Prompt wording test (GPU, no training)
 
+**You wrote that this is already running.** Nothing in it has changed since, so no pull is needed until it finishes. Then continue from `--score`.
+
 Makes 50 images: 2 checks, 18 renders and 30 E1 images. Finished images are skipped, so it is safe to run again. Please run it before the fresh prompts are frozen, because it decides their wording.
 
 ```bash
