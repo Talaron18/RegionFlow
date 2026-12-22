@@ -2,7 +2,7 @@
 (MODERN_BASE_EVAL "Prompt wording"), before anything is generated.
   train : the sentence of bench/e1b_gen.py, as bench/prompt_test.py train_prompt
   e1    : worded as runs/e1/prompts.json "core" (sleeve, free pose words, background). "their" instead of his / her.
-Sides are the person's own, read from the photos by Claude; M029 is a mirror picture, so its side is as it appears.
+Sides are the person's own, read from the photos by Claude; M029 and M057 are mirror pictures: side as it appears.
 """
 from prompt_test import CHEST, FWD, HIGH, LOW, RAISE
 

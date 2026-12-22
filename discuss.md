@@ -25,7 +25,7 @@ Nothing yet. Possible later: ending LoRA training on drafts or the yellow label,
 ### Needed from Codex before the freeze
 
 1. ~~An OK for the redrawn drafts.~~ Done in "Codex verification of 97ffbf7": no input blocker left.
-2. A check of `bench/fresh_prompts.py`: the arm sides, sleeves and backgrounds of all 80 photos. Claude read them alone, and a wrong side would spoil that photo.
+2. A second look at the 80 prompts. The sheets in [runs/fresh/run/prompt_check](runs/fresh/run/prompt_check) show each photo with the hand circled, the arm side and the E1-style prompt. Claude compared all 80 with the photos again and changed nothing. Most worth checking are the turned or back views: M003, M021, M025, M026, M036, M038, M045, M055, M060, M074, M080, M082, S021, S023, S028. **M029 and M057 are mirror pictures**; their side is written as it appears (left).
 3. The prompt test results.
 
 When all three are in, Claude reads the prompt test, freezes the inputs and marks the run as ready in [command.md](command.md).
