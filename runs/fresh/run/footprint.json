@@ -7,14 +7,6 @@
   "hidden_protected": 2,
   "yellow_empty": false
  },
- "M002": {
-  "hidden": 288,
-  "of": 3328,
-  "share": 0.087,
-  "protected_cells": 0,
-  "hidden_protected": 0,
-  "yellow_empty": false
- },
  "M003": {
   "hidden": 215,
   "of": 2624,
@@ -27,14 +19,6 @@
   "hidden": 413,
   "of": 2752,
   "share": 0.15,
-  "protected_cells": 0,
-  "hidden_protected": 0,
-  "yellow_empty": false
- },
- "M007": {
-  "hidden": 259,
-  "of": 1984,
-  "share": 0.131,
   "protected_cells": 0,
   "hidden_protected": 0,
   "yellow_empty": false
@@ -196,14 +180,6 @@
   "of": 3200,
   "share": 0.065,
   "protected_cells": 0,
-  "hidden_protected": 0,
-  "yellow_empty": false
- },
- "M039": {
-  "hidden": 331,
-  "of": 2752,
-  "share": 0.12,
-  "protected_cells": 153,
   "hidden_protected": 0,
   "yellow_empty": false
  },
@@ -476,6 +452,30 @@
   "of": 2624,
   "share": 0.134,
   "protected_cells": 64,
+  "hidden_protected": 0,
+  "yellow_empty": false
+ },
+ "M084": {
+  "hidden": 299,
+  "of": 1600,
+  "share": 0.187,
+  "protected_cells": 119,
+  "hidden_protected": 0,
+  "yellow_empty": false
+ },
+ "M085": {
+  "hidden": 597,
+  "of": 2688,
+  "share": 0.222,
+  "protected_cells": 102,
+  "hidden_protected": 4,
+  "yellow_empty": false
+ },
+ "M086": {
+  "hidden": 378,
+  "of": 2368,
+  "share": 0.16,
+  "protected_cells": 5,
   "hidden_protected": 0,
   "yellow_empty": false
  },

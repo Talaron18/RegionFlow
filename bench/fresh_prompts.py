@@ -16,10 +16,8 @@ OBJ = {"bottle": "a green glass bottle", "mug": "a white mug", "book": "a closed
 # id: (side, pose, sleeve, background)
 P = {
     "M001": (R, CHEST, "arm in a loose white shirt sleeve", "striped vest and black background"),
-    "M002": (L, RAISE, "arm in a short red and blue sleeve", "white wall"),
     "M003": (R, LOW, "arm in a short striped sleeve", "stubble field"),
     "M004": (L, CHEST, "bare arm", "white tank top"),
-    "M007": (L, CHEST, "arm in a dark rolled-up shirt sleeve", "dark shirt"),
     "M010": (R, FWD, "arm in a short black sleeve", "green leaves"),
     "M011": (R, CHEST, "bare arm", "bare chest"),
     "M012": (R, LOW, "arm in a short grey uniform sleeve", "dark forest"),
@@ -40,7 +38,6 @@ P = {
     "M036": (L, HIGH, "arm in a short blue sleeve", "tall green plants"),
     "M037": (R, FWD, "arm in a white martial arts sleeve", "bright training hall"),
     "M038": (R, LOW, "arm in a short white sleeve", "black stage"),
-    "M039": (R, CHEST, "arm in a short black sleeve", "black T-shirt"),
     "M040": (L, CHEST, "arm in a short red sleeve", "red T-shirt"),
     "M041": (R, CHEST, "arm in a black blouse sleeve", "black blouse"),
     "M045": (L, CHEST, "bare arm", "light blue tunic"),
@@ -75,6 +72,9 @@ P = {
     "M081": (L, CHEST, "arm in a short black sleeve", "black T-shirt"),
     "M082": (R, LOW, "bare arm", "dark green trees"),
     "M083": (L, CHEST, "arm in a black suit sleeve", "white shirt and black suit"),
+    "M084": (R, RAISE, "arm in a wide white sleeve", "bright glass doors"),
+    "M085": (R, CHEST, "arm in a wide white silk sleeve", "white silk shirt"),
+    "M086": (L, CHEST, "arm in a short white sleeve with a silver watch", "white T-shirt"),
     "S002": (R, CHEST, "bare arm", "yellow running top"),
     "S003": (L, CHEST, "bare arm", "white running top"),
     "S004": (L, FWD, "arm in a short black sleeve", "dark screen"),
