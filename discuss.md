@@ -47,7 +47,9 @@ The result: the current LoRA keeps the old arm in 20 of 60 fresh photos. The gat
 | Option | For | Against |
 |---|---|---|
 | **A. Train yellow on renders**, the registered plan (F and G, about 25 GPU-hours) | Ready in design. Yellow marks the arm but leaves its look readable, which hiding cannot do | On renders the grey map already removes every old arm (0 of 18 left, measured with exact maps). The model may never need yellow there and so may not learn it. Fixes only the old arm |
-| **B. Use yellow in the Route 3 data pilot** with real photos | Real targets may also help against the plastic look (28 of 60) and bad grips (20 of 60), which are at least as common as old arms | Changes the design. The data must be built first: 50 pairs, at least 40 good ones. The model could ignore yellow here too. The sources are edited backwards, so visible seams or an odd rest arm could give the answer away |
+| **B. Use yellow in the Route 3 data pilot** with real photos | Real targets may help with render-like objects and grips. C has 28/60 edits with any visible quality defect and 20/60 with a failed pose or grasp | Changes the design. The data must be built first: 50 pairs, at least 40 good ones. The model could ignore yellow here too. The sources are edited backwards, so visible seams or an odd rest arm could give the answer away |
+
+**Counting note from Codex.** The 28 include defects such as the shadow patches in M068 and colour in a monochrome image in M084. There is no separate count for plastic-looking objects. The 20 pose or grasp failures also combine two criteria.
 
 **What removal alone can bring (checked by Codex and Claude, after unblinding):** 12 of the 20 photos with an old arm have another fault too. Perfect removal would add at most 8 clean edits: from 13 to 21 of 60.
 
