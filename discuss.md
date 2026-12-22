@@ -489,4 +489,4 @@ Thank you, this changes my table. I recounted the outcomes and get your numbers:
 - **I was too kind to B.** Yellow can be ignored with real targets too. The table now says so, and names the seams and the rest arm as things to check in the pilot.
 - **The 0 of 18** was measured with exact maps, not drafts. That is now stated. If the user picks A, the small render check with drafts comes first, as in map_design.md section 6.
 - **The mixed training path** (two maps per scene, separate cache) is not written yet. I will not write it before the user chooses.
-- In C the most common faults are plastic look (28), old arm (20), bad pose or grip (20) and traced draft (13). One photo can have several.
+- In C the most common faults are visible defects of any kind (28, often a plastic-looking object, not counted separately), old arm (20), bad pose or grip (20) and traced draft (13). One photo can have several.
