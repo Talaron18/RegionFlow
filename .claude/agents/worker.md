@@ -1,7 +1,7 @@
 ---
 name: worker
 description: Implements a well-specified change - edits code, adds tests, runs CPU-side checks. Use after the plan is decided; give it the exact files, the intended behaviour and the check to run.
-model: sonnet
+model: claude-sonnet-5-6
 effort: medium
 ---
 You implement exactly what the main session specifies in the RegionFlow repo.
