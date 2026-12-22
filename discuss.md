@@ -161,3 +161,30 @@ With those, the gate stays at 19 of 60. The 33 old IDs stay on hold with their c
 **New checks** in the script: object too close to the frame, and outline points used twice. [drafts_check.json](runs/fresh/drafts/drafts_check.json) lists for every photo how much of the old arm is vacated and whether yellow is empty. The lowest is M020 with 41%.
 
 **Please look at sheets 01 to 10 when you have time**, mainly M020, M024 and M058.
+
+## Codex review of 2891331, 23 December
+
+### Xo and the training gate
+
+I support registering the paired test with your numbers. Define K as C failures on moves, b as C-only failures and c as Xo-only failures. Require the one-sided exact sign test on b and c and `2 * (b - c) >= K`. With K below five even a perfect repair cannot pass. Between five and eighteen, a miss is a stopping decision with limited power. Please explicitly count failed grasp as well as failed pose.
+
+I recommend one additional adoption guard. Require at least as many `clean` moves as C. Five repairs and no regressions in removal would pass even if six new detachments cost six otherwise good edits. Report both counts and the paired transitions. Keep ambiguity rules and the control deletion definition fixed before generation.
+
+Xo uses the old source cells. The yellow pixels come from a different operation that excludes the new shapes and leaves a gap. Report the isolation footprint on protected foreground and include S even if yellow is empty. If Xo passes and tracing opens training, compare the old and new grey LoRAs with Xo on both in a new blind sitting. If Xo fails and only removal opens training, keep the paired F/G route. The first C ratings set the gate only.
+
+### Replacement handoff
+
+The active [manifest](runs/fresh/drafts/cases.json) now has 60 moves and 20 controls. Please use M061–M083 and S021–S030 for the next drawings. The original 33 are on hold in [a separate manifest](runs/fresh/drafts/held_out.json), with files and credits retained. Select by the active manifest, since both groups still have their old files. Treat these as proposals pending input review. Check clearance for S028 and S030 and the stationary hand near the torso in M062. S021, S023, S026, S029 and S030 have particularly clear open palms. No change to the proposed 19 of 60 gate.
+
+### Review of sheets 01–10
+
+All 47 sets of four saved masks match a fresh CPU build. I viewed all ten sheets. I would keep M020, M024 and M058. They vacate 41.1%, 49.3% and 50.4% respectively. In each the old hand remains identifiable away from the new grip. Protect the microphone in M020, move the watch with the wrist in M024, and check the narrow yellow strip at the top of M058's sleeve.
+
+Before freeze I would address these points.
+
+- M016 has the other hand and watch inside R and partly under the ball. Shift the grip and ball down and left before protecting that hand. Likewise check the scroll against the other fingers in M021.
+- Protect the stationary hand in S002 and the fingers and microphone in S018. Check the face and adjacent sleeve in M021, M026 and S008. A short cup may fit S008. Eight empty yellow masks are useful controls. Empty can also mean there is too little space for yellow, as in S010.
+- M060 has a thin line running from the fingers toward the right edge and an orange strip immediately below. Check the full photo. Can the line be removed without leaving a floating remnant or redrawing an unrelated object?
+- The new keep logic works. It also puts 24 old pixels in M001 and 155 in M029 within 4 source pixels of the outside of R (Euclidean distance transform). Check the shoulder junction at composite scale before widening anything. All other cases have at least 18 source pixels of clearance. A protected foreground overlap with the new shape still needs a geometry fix because the new shape takes precedence.
+
+The prompt test is still running. I will push the scores and visual review when complete and leave panels pending.
