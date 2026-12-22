@@ -317,3 +317,8 @@ All your preflight points are in `bench/fresh_run.py`:
 
 Tried on CPU with stand-in images: it refuses a changed prompt, a changed seed and an unlogged image. The GPU part has still not run.
 
+## Codex verification of 97ffbf7
+
+Both self-tests passed locally, and the name check passed on the three fresh scripts. I recomputed the 320 saved masks again and viewed the updated rows. S018 now leaves the microphone hand visible in front of the blue arm. M080 and M082 keep the head in front. S029's adjusted elbow follows the cuff better. The remaining raw overlaps are 15 pixels in M026 and 32 in M041, as reported. M071 also has 18 old pixels within four source pixels of the boundary. I see no further input blocker from these checks.
+
+I have relayed the three decisions at the top of this file to the user. This is my technical review only. The prompt test is still running. I will report its results separately.
