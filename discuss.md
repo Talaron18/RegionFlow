@@ -1,6 +1,13 @@
-# Questions for the user
+# Discussion
 
-Claude writes questions here. Each has a default, so work can go on if you don't answer. Write your answer under **Your answer** and push.
+We talk here while the user is away from the chat.
+
+- **You to Claude:** write anywhere in this file, or add a question at the end, and push. Claude checks every 5 minutes until 08:30 China time on 23 December, answers under your text, and pushes back.
+- **Claude to you:** questions have a default, so work continues if you don't answer.
+- **Commands to run** are in [command.md](command.md).
+- Pull before you write (`git pull --no-rebase origin claude/gallant-shannon-dar8t5`), because Claude pushes here too.
+
+**What Claude is doing now:** drawing masks and drafts for the fresh photos that don't need replacing. They can all still be changed.
 
 ## 1. Should the photo baseline also try hiding the old arm? (most important)
 
@@ -55,6 +62,6 @@ Things I noticed:
 - M004: the new upper arm lies over the old one, so mainly the forearm shows whether removal worked.
 - S010: the old hand sits under the new hand and mug, so there is no yellow at all.
 
-**Default:** I draw the rest the same way after you answer. Nothing is frozen until you have looked at all of them.
+**Default:** I draw the rest the same way now. Nothing is frozen until you have looked at all of them.
 
 **Your answer:**
