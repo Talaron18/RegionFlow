@@ -6219,3 +6219,42 @@ All four review sheets were viewed. The second-freeze pilot sheets were viewed t
 **Prompt test, notes made while it runs, before any result.** The user questions whether the raised hand in grad1 belongs to the target; it cannot be traced in the crowd. The registered count keeps it, and the result is also reported without it. `survival` grows its mask by 3 px after the 4 px gap, so it can include background; without the growth every calibration count and the 7 baseline cases are the same.
 
 **Fresh input review and replacement candidates, 23 December 2026, before generation.** Codex reviewed sheets 01–10 from 2891331. All 188 saved masks for the first 47 inputs matched a CPU rebuild. M001 and M029 have some old pixels within four source pixels of the boundary after foreground protection. See [the review](discuss.md) for suggested corrections. The [active list](runs/fresh/drafts/cases.json) now proposes M061–M083 and S021–S030 in place of the [33 held inputs](runs/fresh/drafts/held_out.json). All 113 sources remain excluded from training and smoke tests. No exact file or decoded RGB duplicates were found among them or against the 153 reference images. This restores the intended 60 moves and 20 controls pending review. No freeze or change of gate is implied.
+
+**All 80 active inputs are drawn (2026-12-23, 60 moves + 20 controls).** Sheets `review_01.jpg` to `review_16.jpg`, numbers in `drafts_check.json`. No check is open. The lowest vacated share is 41.1% (M020). Yellow is empty in 13 of 20 controls. After the user's second review M016, M020, M021, M026, M058, M060, S002, S008 and S018 were changed. Nothing is frozen yet: the prompts wait for the prompt test.
+
+## Fresh baseline and Xo (pre-registered 2026-12-23, before any fresh image; agreed with the user in discuss.md)
+
+**Questions.** (1) How often does the current LoRA fail on fresh photos, and is training worth it? (2) Does hiding the old arm from the model remove it, without harm?
+
+**Arms, 60 moves + 20 controls each.** Same photo, prompt, R, grey draft, crop, sampler and seed (E1b LoRA, E1b settings, seed 0). Both run through the E1k attention processors.
+
+| Arm | Source cells hidden from every other token |
+|---|---|
+| C | none |
+| Xo | every cell touching the `old` mask; for controls that is the open hand only |
+
+The script logs how many hidden cells also touch protected (`keep`) areas, for controls too, whether or not yellow is empty.
+
+**One blind sitting of 160 panels.** Claude first, the user reviews, then the score. The reviewed ledger is primary. Each label is yes / no:
+- `old_remains`: a recognisable part of the old arm, hand, sleeve or worn item is still at its old place **inside R**. Parts outside R must be restored and do not count. A new arm drawn over the old place does not count. If still unclear at full zoom: yes.
+- `pose_success`: no if the pose **or** the grasp fails.
+- `literal_tracing`, `degraded`, `identity`, `extra_limb`, `detached`, `wrong_owner`, `no_object`, `map_colour`, `clean`, as in map_design.md section 7.
+- `deleted` (controls): an arm, hand or finger that should still be there is missing, on any person. The old open hand replaced by a gripping hand does not count.
+
+**Xo against C, on the 60 moves.** K = moves where C keeps the old arm, b = only C keeps it, c = only Xo keeps it. **Pass** if the one-sided exact sign test on b and c gives p ≤ .05 **and** 2(b − c) ≥ K.
+
+**Adopting Xo also needs all of these:**
+- on the moves none of `degraded`, `identity`, `extra_limb`, `detached`, `wrong_owner`, `no_object`, `map_colour` or failed `pose_success` rises by more than 6;
+- on the controls `deleted` rises by at most 1;
+- on the moves Xo has at least as many `clean` as C (the user's addition). Paired changes are reported.
+
+| Result | Xo | Yellow |
+|---|---|---|
+| Pass, all conditions hold | Adopted | Not trained |
+| Pass, a condition fails | Not adopted | Possible if K ≥ 19 |
+| No pass, K ≥ 5 | Dropped, no variants. For K from 5 to 18 this is a stopping decision with limited power | Possible if K ≥ 19 |
+| K < 5 | Undecided, line stops: no pass is possible | Not trained |
+
+**Training gate, from C only:** 19 of 60 for `literal_tracing` or `old_remains`, as in map_design.md. C's ratings here only set the gate; later comparisons rate every arm again. If Xo is adopted and tracing opens training, the old and new grey LoRAs are compared **both with Xo**. If Xo is not adopted and only removal opens training, the F / G comparison stands.
+
+**Still to be frozen before generation:** prompts (after the prompt test), the 80 inputs with their masks, and settings, by hash.

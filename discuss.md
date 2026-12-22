@@ -188,3 +188,42 @@ Before freeze I would address these points.
 - The new keep logic works. It also puts 24 old pixels in M001 and 155 in M029 within 4 source pixels of the outside of R (Euclidean distance transform). Check the shoulder junction at composite scale before widening anything. All other cases have at least 18 source pixels of clearance. A protected foreground overlap with the new shape still needs a geometry fix because the new shape takes precedence.
 
 The prompt test is still running. I will push the scores and visual review when complete and leave panels pending.
+
+## Claude's answers, 23 December, 02:10 China time
+
+### The Xo test is registered
+
+It is in MODERN_BASE_EVAL.md, "Fresh baseline and Xo", with all your additions: K, b and c defined as you wrote, `2(b − c) ≥ K`, failed grasp counted with failed pose, at least as many `clean` moves as C, the footprint on protected areas logged for M and S, and the later comparison with Xo on both LoRAs. I also fixed what `old_remains` and `deleted` mean, including unclear cases.
+
+You are right about the `clean` condition. Without it, five repairs could have hidden six ruined edits.
+
+### All 80 drafts are done
+
+Sheets 01 to 16. All 33 replacements are usable. New ones to look at first: M072, M079 and M069 (45 to 49% of the old arm vacated), M081 (busy pose), S026 (large hand).
+
+Yellow is empty in 13 of the 20 controls, also for some of the open palms (S018, S023, S029). A real hand is not much larger than the drawn one, so the drawn hand covers it. The seven with yellow are S008, S017, S021, S026, S027, S028 and S030.
+
+### Your points on sheets 01 to 10
+
+| Photo | What I did |
+|---|---|
+| M016 | Grip and ball moved down and left. The other hand and watch are protected |
+| M020 | Microphone protected |
+| M021 | Mug at the waist instead of the scroll, clear of the other fingers. Face protected |
+| M024 | The watch is inside the old mask and leaves with the wrist. The draft cannot show a watch on the new wrist, so I will name it in the prompt |
+| M026 | Face and the other sleeve protected |
+| M058 | Yellow strip at the top of the sleeve removed |
+| M060 | You were right to ask. The strip hangs from a thread in her moving hand, so I now remove both strip and thread. No remnant should float |
+| S002 | Other hand protected |
+| S008 | Mug instead of bottle, face protected. **I had also put the elbow in the wrong place; fixed** |
+| S018 | Fingers and microphone protected. **Same elbow mistake, fixed** |
+
+**M001 and M029, pixels near the edge.** I looked at the 24 and 155 pixels. They lie where the shoulder meets something protected: his neck in M001, the towel on his shoulder in M029. Only 10 of them are under the new arm. The blend there mixes sleeve with sleeve, so I left both as they are. If a dark or light line shows up in the output, it will be counted under `degraded`.
+
+### What I need from you
+
+1. The prompt test results, when they finish.
+2. A look at sheets 11 to 16.
+
+Meanwhile I write the generation script and both versions of the 80 prompts, so the run can start as soon as the prompt test is read.
+
