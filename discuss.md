@@ -34,3 +34,11 @@ Some photo titles name well-known people, for example M006, M019, M034, S001, S0
 **Default:** keep all 80 for the measurement, and use none of the named people in slides or publications.
 
 **Your answer:**
+
+## 4. Are the first five masks and drafts right?
+
+Five of the 80 fresh photos are drawn as a sample: [review sheet](runs/fresh/drafts/review_01.jpg). Each row shows the photo, the old-arm outline (yellow) with the repaint area (cyan), the grey draft and the yellow draft. The numbers are in `bench/fresh_specs.json`, so any point can be moved.
+
+**Default:** I continue with the other 75 in the same way and mark the ones I am unsure about. Nothing is frozen until you have looked.
+
+**Your answer:**
