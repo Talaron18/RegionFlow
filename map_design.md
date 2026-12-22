@@ -2,9 +2,9 @@
 
 **Design proposal · 2026-12-22**
 
-The current layout map shows where to draw the new arm and object. It gives the same grey label to the old arm, newly exposed surfaces and the space allowed for blending. Can the detail model execute a pose change more reliably if it knows **which parts move, what must disappear and what should become visible**?
+**First check whether the mask allows the old hand to disappear.** Audit coverage, repair incomplete masks and rerun the existing E1b LoRA before spending another training run. Then test an explicit removal label as part of Step 3, the coarse-draft experiment. Defer tight boundaries and the richer palette.
 
-The first experiment should separate two decisions. The edit mask controls **where** pixels may change. The layout map describes **what** should happen there. We can test a tighter boundary and richer labels independently.
+The edit mask controls **where** pixels may change. The layout map describes **what** should happen there. Grey currently covers both the old arm and the blending margin. That ambiguity is real, but the evidence does not establish it as the main cause of retained arms.
 
 This document describes the existing implementation and proposes experiments. It does not change the frozen E1 or E3 protocols. See [NEXT_STAGE.md](NEXT_STAGE.md#8-immediate-next-step) for the project plan and [MODERN_BASE_EVAL.md](MODERN_BASE_EVAL.md) for registered results.
 
@@ -64,7 +64,7 @@ The [layout encoder](bench/e1_inpaint.py#L382) fills R with grey, paints the obj
 
 ![Source, stick map and construction map for the wine glass case](runs/e1/e1y_previews/02_T-alps3-wine.png)
 
-In the [construction output](runs/e1/out_e1y_constr/02_T-alps3-wine_recipe.png), the new hand holds the glass while the original arm with the watch remains on the table. The source is 1620 × 1080 px and the [dilation radius](runs/e1/regions_y.json) is 29 px. The specified wrist width is 32 px.
+In the [construction output](runs/e1/out_e1y_constr/02_T-alps3-wine_recipe.png), the new hand holds the glass while the original arm with the watch remains on her lap. The edge of R cuts through the old hand. Some fingers lie outside R and the compositor must restore those pixels exactly. The same problem is visible in the [E1k open control](runs/e1/out_e1k_open/02_T-alps3-wine_recipe.png). The source is 1620 × 1080 px and the [dilation radius](runs/e1/regions_y.json) is 29 px. The specified wrist width is 32 px.
 
 The following counts come from the saved [region](runs/e1/regions_y/02_T-alps3-wine.png) and [part masks](runs/e1/layers_y). Count each pixel in R once, giving priority to the new arm, then the object, then the old mask.
 
@@ -76,82 +76,98 @@ The following counts come from the saved [region](runs/e1/regions_y/02_T-alps3-w
 | Remaining grey area | 40,960 | 59.39% |
 | **Total** | **68,968** | **100%** |
 
-Grey covers **76.19%** of this edit region. The old mask already identifies a useful subset of those pixels. The remaining grey area includes margins and other possible changes. Its size alone cannot tell us how much is safe to preserve. This is a single example and does not establish why the model retained the arm.
+Grey covers **76.19%** of this edit region. The old mask already identifies a useful subset of those pixels. The remaining grey area includes margins and other possible changes. Its size alone cannot tell us how much is safe to preserve. The uncovered fingers explain why a complete removal was impossible. They do not explain why the model retained the forearm inside R.
 
-## 4. Proposed representation
+## 4. What the existing evidence supports
 
-Keep three aligned sets of labels derived from the source graph G and the edited graph G′. Store part IDs, owner IDs and visibility separately from the colours used to display them.
+The same E1b LoRA and grey convention already support removal on renders. The reviewed E3r sittings recorded 0/30 retained arms with oracle layouts (OL) and 2/30 with planner layouts (PL). The E1k open control (O) recorded 10/30 under its original `kept` rule. These counts come from different tasks and scoring conventions.
 
-| Representation | Question it answers | Example |
-|---|---|---|
-| Source parts | What is visible here now, and who owns it? | The woman's watch and forearm |
-| Target parts | What should be visible here after the edit? | Her raised hand around the glass stem |
-| Edit operations | How does the visible content change? | Vacate the old forearm position and reveal the table |
+- Of the [30 E3 scenes](runs/e3/cases.json), 19 have `repose=true` in their scene metadata. The other 11 keep the original pose. The E3 comparison excludes unchanged limbs, which are often correct in these scenes.
+- The [30 E1 cases](runs/e1/cases.json) include 17 photos, 7 paintings and 6 illustrations. E1k counts any `anatomy` verdict or an `added`, `shared` or `unchanged` limb as kept. A detached new arm can receive that verdict even if the old one is gone.
+- Image domain, old-mask coverage, draft precision and occlusion complexity all change across these sets. A LoRA trained on yellow labels in the same render domain could face the same transfer problem.
 
-The graph retains attachment and ownership, including which hand holds which object. A shared hand colour alone cannot distinguish two people's hands. Keep hidden geometry for planning and use the intended frontmost surface when drawing visible labels. This lets fingers pass in front of a handle while other fingers remain behind it.
+The user's **post hoc, unblinded inspection** of the ten E1k O cases suggests three distinct failure modes. Preserve the [reviewed ledger](runs/e1/blind_e1k/ledger.json) and the registered 10/30 result. Use these observations to design the next test.
 
-### First test — one additional removal label
+| Observation | Cases | Count |
+|---|---|---:|
+| R cuts through the old hand or something it holds | alps3 (wine), grad3, yama3 | 3 |
+| R appears to cover the arm and the old arm remains | alps6, spb3, kon1, rambrandt1 | 4 |
+| The old arm appears gone and another defect remains | alps5, kon2, monet2 | 3 |
 
-Keep the current source and single layout reference. Start with the existing masks.
+The E1k O control also had only 3/30 clean outputs and 11/30 degraded outputs. A successful removal can still leave a poorly rendered hand or object. Keep appearance quality as a separate outcome.
+
+## 5. Next experiment — coverage before training
+
+### Audit all 30 development inputs
+
+Inspect the source, instruction, old layer, proposed layout and R without consulting generated outputs. Record the visible old arm, sleeve, wrist, fingers and any held item that must move or disappear. For an existing prop, specify whether it moves, stays with another hand or leaves the scene. Mark protected foreground, joint clearance, distance to the edge of R and overlap between old and proposed poses.
+
+Check two masks independently. An incomplete R can force original pixels back into the output. An incomplete old layer can leave a visible piece of the arm unmarked even when R is large enough. Yellow could make this second error worse by suggesting that unmarked pixels may stay.
+
+### Repair and rerun the existing grey model
+
+1. Save revised layers and regions separately. Preserve the original cases, settings and outputs. Repair missing coverage and protect unrelated foreground people. Keep the current dilation policy.
+2. Rerun E1b on affected cases with the E1k O settings. Hold the source, target draft, prompt, sampling parameters and seed fixed. At fixed R, changing only the old layer has no effect on the current grey encoder. Rerun only when an actual model input changes.
+3. Use one crop window large enough for both masks. If a repair changes the crop, regenerate the original-mask control in that same window. Otherwise a scale change could masquerade as a mask effect.
+4. Review paired outputs for retained source parts, new limb defects and collateral edits. Report the affected cases and regressions. Treat the rerun as exploratory because these failures informed the repairs.
+
+### Keep the outer boundary generous
+
+With the current 4 px feather, an ideal straight edge leaves roughly 31% of the source contribution 2 px inside R and 16% at 4 px. The actual values depend on shape and rasterisation. A narrow margin can preserve a ghost of the old fingers. A boundary fitted to the exact target can also leak the silhouette that Step 3 asks the model to infer. E1x attributed 26 of 91 non-clean outputs to tracing the draft too literally.
+
+Keep detailed part IDs, ownership and visibility in the underlying data for checks and future supervision. Defer separate colours for sleeves, fingers, handles and revealed surfaces. More contours could encourage tracing, and leaked brown or pink paint would be hard to distinguish from skin, wood or clothing.
+
+### Finish the render comparison
+
+The local generation log on 2026-12-22 contains 30 outputs each for OB, OD and OR. These additional runs are local and have no registered verdicts. Compare the base (OB) with E1b (OL), E1d (OD) and E1r (OR) on the same oracle layouts. Separate scenes that require movement from unchanged-pose controls. Check whether the base removes the original limb and whether it actually completes the requested edit.
+
+Finish the planned attention readout on the four registered scenes. Source attention under grey can coexist with successful removal. Attention alone cannot identify copying or prove that grey carries a learned instruction. Keep this comparison descriptive and avoid further inference-mask variants.
+
+## 6. Step 3 — two matched training runs
+
+Reuse E1b as the baseline. Budget roughly 25 GPU-hours per new run at the earlier E1b throughput, about 50 hours total. These are estimates. Skip a separate exact-map yellow training run.
+
+| Arm | Training geometry | Removal encoding | Purpose |
+|---|---|---|---|
+| C · existing E1b | Exact render silhouettes | Grey | Existing baseline |
+| F · Draft Grey | Coarse drafts | Grey | F vs C tests training on coarse geometry |
+| G · Draft Yellow | Same coarse drafts as F | Yellow | G vs F tests explicit removal conditioning |
+
+Build one set of drafts from the same scenes. Reuse the geometry, random perturbations, sample order, initialisation, targets, crop windows, R and training settings for F and G. Keep the existing E1b recipe wherever possible and document any differences that limit the F vs C interpretation.
+
+For G, paint only the visible source footprint that should disappear. Use the **draft** to determine where new content takes priority.
 
 ```text
-remove_candidate = (old ∩ R) − (new ∪ obj)
-remove           = remove_candidate − protected_foreground
+yellow = (old_visible ∩ R) − (new_draft ∪ object_draft ∪ protected_foreground)
 ```
 
-Mark the exposed old footprint yellow. Keep the existing red and blue labels and explain yellow in the prompt. Protect any unchanged foreground occluder. Review ambiguous overlaps manually when visibility labels are missing. An empty old mask produces no removal label.
+Use no yellow when nothing must disappear. Keep blue for the proposed arm, red for the object and grey for the remaining editable area. Check that neither yellow nor R reveals exact target contours. Explain yellow consistently in training and inference. G vs F then measures the label and its instruction together.
 
-This tests whether an explicit removal instruction reduces retained arms. It does not require the model to know the exact surface behind every arm.
+At test time give C, F and G the same construction geometry, source, R, crop, seed, sampling steps and guidance. C and F see the same grey reference. G adds the removal label and its explanation. G vs C measures the combined change.
 
-### Richer part and operation labels
+## 7. Fresh evaluation and stopping rules
 
-The following palette is a proposal for inspection. Introduce labels in stages so each experiment has a clear interpretation.
+Select new photos from the **inputs alone** before seeing any output. Require a clearly visible old limb, a requested pose change and enough separation to judge the vacated area. Freeze the separation criterion, masks and drafts before generation. Include a separate no-repose control set to catch unnecessary deletion. Report results for this targeted population separately from the mixed E1 development set.
 
-| Colour | Part or operation |
+Use independent labels so one output can succeed at removal and fail at anatomy.
+
+| Label | Question for the blind review |
 |---|---|
-| Dark blue / light blue | Upper arm / forearm |
-| Green | Hand and fingers |
-| Purple | Visible sleeve moving with the arm |
-| Red / orange | Object body / handle or grip area |
-| Yellow | Old content to remove when the revealed surface is unknown |
-| Brown / pink | Reveal clothing / reveal background |
-| Grey | Transition area for local blending |
-| Original RGB | Preserve |
+| `old_remains` | Does a recognisable part that should have disappeared remain at its original position? |
+| `extra_limb` | Is there an additional limb? |
+| `detached` | Does the new limb fail to connect to the body? |
+| `wrong_owner` | Is the limb or object attached to the wrong person? |
+| `pose_success` | Did the intended pose and grasp occur? |
+| `clean` | Is the overall edit visually acceptable? |
 
-A separate operation view can distinguish `KEEP`, `REMOVE`, `MOVE`, `ADD`, `REVEAL` and `BLEND`. Removal and reveal can occur at the same pixel. Keep both facts in the underlying layers. In a single combined map, draw the known revealed surface in preference to generic removal.
+Before running, register the sample size, exclusions, ambiguous-case rule, paired comparisons, minimum effect, quality guards and stopping decisions in [MODERN_BASE_EVAL.md](MODERN_BASE_EVAL.md). Use the reviewed blind ledger as primary and report first-pass disagreements. Calibrate any automated measure on ground truth before relying on it.
 
-Blender can supervise hidden surfaces. On photographs, the content behind an arm often requires inference. Mark uncertain regions explicitly and evaluate with the information available at inference time. Reserve exact target-derived labels for oracle comparisons.
+- **Coverage rerun.** Decide in advance which repairs qualify for rerunning. End the diagnosis after the paired review. Keep the old scores intact.
+- **F vs C.** Score whether coarse training reduces literal tracing while preserving placement, ownership and grip. Freeze the tracing rubric before rating.
+- **G vs F.** Use `old_remains` as the primary removal outcome. Guard against lost identity, extra or detached limbs, missing objects, paint leakage, degraded quality and deletion in no-repose controls. Drop yellow if it misses the registered improvement threshold or violates a guard.
 
-## 5. More precise edit boundaries
+With a one-sided exact paired sign test at 0.05, four improvements and zero regressions give p = 0.0625. Five and zero give p = 0.03125. If only four development cases still have genuine removal failures after repair, even a perfect fix cannot clear that threshold. Size the fresh test using expected discordant pairs and plausible regressions before committing GPU time.
 
-1. **Identify the moving parts.** On photos, combine the target instance, pose landmarks and human part segmentation. Check the sleeve, wrist, hand, previous prop and overlapping people. Compare estimates with manual masks before relying on them.
-2. **Build the core edit region.** Include visible old and new footprints, changed contacts and newly exposed surfaces. On renders, compare visible part IDs before and after. Include motion within the same part ID, joint deformation and shadow changes that an ID difference misses.
-3. **Add local margins.** Use the width of each part and the uncertainty of its boundary. Allow more room near the shoulder and less around a narrow handle. Keep cast shadows in a separate mask.
-4. **Protect unchanged pixels.** Separate the core, transition and preserve regions. Clip the transition band against unchanged foreground people and objects. Verify exact preservation outside the final mask.
+## 8. What follows
 
-Candidate margins for a visual pilot are 2–4 source pixels around fingers and handles, 10% of local width at the palm, 10–15% at the forearm and 20–30% at the shoulder. These are starting values. Check them across image scales and inspect the interaction with the current 4 px feather, which could suppress edits near a tight boundary.
-
-## 6. Validation plan
-
-### Inspect maps before training
-
-Start with `T-alps3-wine`, `T-alps5-mug`, `T-alps6-guitar`, `T-tsurugi-umbrella` and a scene with overlapping people. Show the source, the four variants below and a separate source-parts / target-parts / operations view.
-
-| Variant | Boundary | Labels |
-|---|---|---|
-| A | Existing E1y | Existing red, blue and grey |
-| B | Part-specific | Existing red, blue and grey |
-| C | Existing E1y | Explicit removal |
-| D | Part-specific | Explicit removal |
-
-Check that the old hand is covered, the shoulder stays connected, the grip is readable and the correct person's limbs are protected. Include no-repose cases to catch accidental removal. Fix label or visibility errors before spending a training run.
-
-### Train and evaluate
-
-- Generate matched Blender labels for the proposed conditions. Keep the source, target, crop window, seed, model settings and training budget fixed across comparisons. Use the same generation and compositing mask policy within each label comparison.
-- Train on the new colour semantics. The existing LoRA has only seen the original palette. A zero-shot recolouring alone cannot establish whether the new representation is learnable.
-- Compare C with A and D with B for removal. Compare B with A and D with C for boundaries. Test finer arm, sleeve, hand and grip labels separately once the removal comparison is complete. Keep draft coarseness and training domain fixed in this experiment.
-- Use reviewed blind ratings for retained or extra limbs, identity, ownership, grip, missing objects, residue, colour leakage and visual quality. Report `clean` separately from `edit-right`. Check any automatic metric against ground truth first.
-- Before generation, register the primary paired comparison, numerical success threshold, quality guards and stopping rule in [MODERN_BASE_EVAL.md](MODERN_BASE_EVAL.md). Stop the removal approach if it fails the agreed improvement threshold or damages preservation beyond the guard limits.
-
-Treat the repeatedly inspected E1 cases as development examples. Confirm any improvement on fresh images with frozen inputs and report photos, paintings and illustrations separately. The key question is whether exposing more of the graph's edit information improves the final image while preserving the rest of the scene.
+Carry forward any supported structural change that passes its quality guards. Report `clean` separately from `edit-right`. In parallel, pilot the [Route 3 real-target data plan](NEXT_STAGE.md) with 50 reverse-built pairs and the proposed 40/50 quality gate. Real-target supervision addresses the render look, which may persist even when the model removes the old arm and follows the draft correctly.
