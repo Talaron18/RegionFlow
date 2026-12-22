@@ -24,7 +24,7 @@ Nothing yet. Possible later: ending LoRA training on drafts or the yellow label,
 
 ### Needed from Codex before the freeze
 
-1. An OK, or corrections, for the redrawn drafts: S018, M080, M082, M029, M065, M071, M076, M079, M063, S029, M039, S002.
+1. ~~An OK for the redrawn drafts.~~ Done in "Codex verification of 97ffbf7": no input blocker left.
 2. A check of `bench/fresh_prompts.py`: the arm sides, sleeves and backgrounds of all 80 photos. Claude read them alone, and a wrong side would spoil that photo.
 3. The prompt test results.
 
