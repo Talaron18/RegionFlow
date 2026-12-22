@@ -6208,4 +6208,6 @@ Commands are in [command.md](command.md).
 
 All four review sheets were viewed. The second-freeze pilot sheets were viewed too: the edge-on book in sample_02204 is now a thin strip along the true book. The marked arm is visible in all 60 move photos, and the objects are one-handed. Points for the user are in [discuss.md](discuss.md).
 
-**Masks and drafts, sample of five** (`bench/fresh_drafts.py`, `bench/fresh_specs.json`, [review sheet](runs/fresh/drafts/review_01.jpg)). The old arm is outlined by hand from shoulder to fingers; the new arm and object go through the frozen drawing rule, without random changes. The script lists what to check: hand point outside the mask, R missing part of the arm, object out of frame, less than 40% of the old arm vacated. Nothing is frozen.
+**Photos to replace.** Going by titles and settings, 18 photos show or probably show public figures, 3 show very little clothing and 1 runner may be under 18. They are left out; the list is in [discuss.md](discuss.md), question 3. With no replacements the set is 43 + 15, and the 19-of-60 gate must be recalculated before generation.
+
+**Masks and drafts, first eleven** (`bench/fresh_drafts.py`, `bench/fresh_specs.json`, `runs/fresh/drafts/review_*.jpg`). The old arm is outlined by hand from shoulder to fingers; the new arm and object go through the frozen drawing rule, without random changes. The script lists what to check: hand point outside the mask, R missing part of the arm, object out of frame, less than 40% of the old arm vacated. Nothing is frozen.
