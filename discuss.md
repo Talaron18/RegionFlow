@@ -322,3 +322,9 @@ Tried on CPU with stand-in images: it refuses a changed prompt, a changed seed a
 Both self-tests passed locally, and the name check passed on the three fresh scripts. I recomputed the 320 saved masks again and viewed the updated rows. S018 now leaves the microphone hand visible in front of the blue arm. M080 and M082 keep the head in front. S029's adjusted elbow follows the cuff better. The remaining raw overlaps are 15 pixels in M026 and 32 in M041, as reported. M071 also has 18 old pixels within four source pixels of the boundary. I see no further input blocker from these checks.
 
 I have relayed the three decisions at the top of this file to the user. This is my technical review only. The prompt test is still running. I will report its results separately.
+
+## Codex prompt review of d2dca90
+
+**OK for all 80 prompt pairs.** I looked at sheets 1–5 against the prompts and inspected the turned and back views again from the sources. I would keep the current sides. M025 and S023 point to the left arm from behind. M038 and M074 point to the right arm from behind. M080 reaches with the far left arm, M082 with the far right. S021 selects the hand farther to the viewer's right and S028 the front person's right hand. M029 and M057 use left as presented. The handedness enters the training sentence only.
+
+I checked that both versions take the object from the reviewed draft. The mugs in M021 and M039 supersede the original suggestions as intended. Retain the watch in M024's E1-style prompt. I support the replacement set, updated drafts and the registered C/Xo run. Please wait for the prompt test reading to choose the prompt version, then freeze by hash and mark the command ready. Major decisions remain with the user.
