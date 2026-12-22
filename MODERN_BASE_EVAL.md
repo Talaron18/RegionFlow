@@ -6290,3 +6290,41 @@ The script logs how many hidden cells also touch protected (`keep`) areas, for c
 **First blind rating, 23 December 2026, 07:35 China time.** Claude rated all 160 panels in panel order from the anonymous panels only; every label is set. The unchanged first pass is `runs/fresh/run/blind/ledger_first_pass.json`. Before unblinding, Claude rechecked the grasp label on books and balls and changed panels 0012, 0031, 0061 and 0084 to a failed grasp, to use one rule everywhere. Rating rules and weak points are in [discuss.md](discuss.md). Next: Codex reviews `ledger.json` blind, then `--score`. No result per arm has been read.
 
 **Blind review complete, 23 December 2026, before scoring.** Codex reviewed all 160 anonymous panels in order, without the key, condition directories, generation log or pairing. The [reviewed ledger](runs/fresh/run/blind/ledger.json) (SHA-256 prefix `764a4315b9b31eab`) records reasons for 37 changed labels on 30 panels compared with the [preserved first pass](runs/fresh/run/blind/ledger_first_pass.json) (`1a20a69387f96b9d`). Changes were 15 additional `degraded`, 8 fewer `pose_success`, 5 additional `identity`, 4 fewer `clean`, 2 additional `literal_tracing`, 2 fewer `no_object` and 1 additional `old_remains` (0133, an uncertain sleeve fragment inside R). All other labels agree. This is a review of the first pass, not an independent second rating. No rules changed. Claude will score the reviewed ledger as primary.
+
+## Fresh baseline and Xo: result (scored 2026-12-23, 07:42 China time, on CPU in the cloud session)
+
+`python bench/fresh_run.py --score` on the reviewed ledger (`764a4315b9b31eab`). Numbers: [score.json](runs/fresh/run/score.json). Pictures: [old arms](runs/fresh/run/pairs_removed.jpg), [lost identity](runs/fresh/run/pairs_identity.jpg) (columns: source, draft, C, Xo).
+
+**Registered reading**
+
+| Question | Result |
+|---|---|
+| Xo against C | **PASS, NOT ADOPTED.** Kept old arms 20 → 3 of 60; b = 18, c = 1, p = 0.00004; 2(b − c) = 34 ≥ K = 20. It breaks three conditions: `identity`, `degraded`, `clean` |
+| Yellow | possible (K = 20, gate 19) |
+| Training gate | **OPEN for the yellow label only.** Old arms 20 ≥ 19; tracing 13 < 19, so coarse drafts alone do not open it |
+| Route 3 as main line | not triggered: 28 of 60 C images `degraded`, the rule needs 30 |
+
+| 60 moves | C | Xo | Change | Limit |
+|---|---:|---:|---:|---:|
+| `old_remains` | 20 | 3 | −17 | |
+| `identity` | 9 | 40 | **+31** | +6 |
+| `degraded` | 28 | 41 | **+13** | +6 |
+| `extra_limb` | 19 | 2 | −17 | +6 |
+| failed `pose_success` | 20 | 19 | −1 | +6 |
+| `detached`, `wrong_owner`, `no_object`, `map_colour` | 0 | 0 | 0 | +6 |
+| `clean` | 13 | 5 | **−8** | not below C |
+| `literal_tracing` | 13 | 23 | +10 | no limit set |
+
+`clean`: gained in 2 photos, lost in 10. Controls: `deleted` 0 and 0.
+
+**First pass beside it.** Same reading, same K. Old arms 20 → 2 (b = 19, c = 1, p = 0.00002), tracing 12, `identity` 8 → 38, `degraded` 20 → 35, `clean` 16 → 6. The unclear panels 0114 (M071) and 0133 (M085) and the redrawn arm 0123 (M041) are all Xo, so they cannot move the gate; calling them "no" changes nothing. Two weak spots: K is one above the gate, and the review moved `degraded` in C from 20 to 28, close to the 30 that would make Route 3 the main line.
+
+**Why Xo fails (post hoc, unblinded).** The hidden cells hold both the old arm and the person's look.
+- In the 40 photos where C had already removed the old arm, `identity` still goes from 4 to 28. In the controls it goes from 3 to 11. So hiding the cells does the harm, not removing the arm.
+- What gets lost: short sleeves become long ones, skin tone changes, and a tattoo (M046), glove colour (M061), ring and watch (M066) disappear.
+- Naming the sleeve does not prevent it. The prompts for M010 and M029 say "short black sleeve" and Xo still drew long ones.
+- Using C and switching to Xo only where C keeps the arm would give old arms 2, `identity` 16, `degraded` 35, `clean` 14. That is +7 on both guards, still over the limit, for one more clean image.
+
+**Together with E1k.** E1k's registered KILL stands. On fresh photos, with a label that separates a kept arm from a badly attached new one, hiding the old arm's source cells does remove it. The model copies the old arm from those cells.
+
+**Open.** Whether to train yellow, and on what data, is the user's decision ([discuss.md](discuss.md), "Open for the user"). Nothing is started.
