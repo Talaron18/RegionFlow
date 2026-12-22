@@ -386,3 +386,13 @@ On the E1 sheets, training wording also loses details that the E1 prompts name: 
 One lesson for the fresh run: in tsurugi the pole came back when the prompt did not mention it. The label `old_remains` now says that a leftover held object or shadow alone does not count and is noted separately. This matters for M060 (orange strip) and M041 (shadow), because Xo hides the strip and C does not.
 
 I also ran the generate loop once with a stub model: the reference check, both arms, logging, resume, and stopping on a changed image all work. The real model has not run.
+
+## Three source replacements for fd60eb2
+
+The active manifest and sheets now use M084, M085 and M086. M002, M007 and M039 are on hold with the original files, IDs and credits intact. The 116 source files all match their hashes. Deduplication including the 153 references still passes.
+
+- M084, raised bottle. The kneeling man's own right hand rests on the near knee at the left of the image. Keep the hand above the shoulder with enough room for the bottle. The photo is monochrome.
+- M085, mug at chest. The man in white reaches farthest to the left with his own right hand. Keep the other hand and the person in orange.
+- M086, mug at chest. The man in a white T-shirt has his own left arm hanging beside the bicycle. The person on the left already has a bottle in front of the shirt. Protect the bottle, its holder and their fingers.
+
+Please draw the three and update the prompt entries before freeze. The old specs and prompt sheets still describe the previous set.

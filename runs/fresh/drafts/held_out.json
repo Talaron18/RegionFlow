@@ -3,7 +3,7 @@
   "purpose": "On hold after input review. Exclude from generation, training and smoke tests.",
   "rule_sha": "aa198ceb57eb8f15",
   "counts": {
-    "move": 23,
+    "move": 26,
     "stay": 10
   },
   "cases": [
@@ -633,6 +633,63 @@
       "open_images_id": "2d15d4b4f1fbdcbb",
       "split": "test",
       "sha256": "db17fa4ae1baf9bf7c88848c6a242e5965ad946c16436294081206936786beb5"
+    },
+    {
+      "id": "M002",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M002.jpg",
+      "width": 1024,
+      "height": 596,
+      "mode": "RGB",
+      "target": "player in red, free arm away from the paddle",
+      "old_hand_xy": [
+        668,
+        316
+      ],
+      "suggested_pose": "raise",
+      "suggested_object": "bottle",
+      "open_images_id": "9d7473ca9151c08d",
+      "split": "validation",
+      "sha256": "2c6dcb0cea0912d5e80721e48bc55857917f6d00922e0da2af63b229b25cedc3"
+    },
+    {
+      "id": "M007",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M007.jpg",
+      "width": 1024,
+      "height": 683,
+      "mode": "RGB",
+      "target": "man in dark jacket, outstretched arm at image right",
+      "old_hand_xy": [
+        882,
+        386
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "mug",
+      "open_images_id": "a4001b30820e5d82",
+      "split": "validation",
+      "sha256": "c8f71e7922f51d99aaaa823a60cfdc167c8d1e94b32d867b4a96a29ce62b97e4"
+    },
+    {
+      "id": "M039",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M039.jpg",
+      "width": 1024,
+      "height": 683,
+      "mode": "RGB",
+      "target": "speaker with scarf, arm gesturing at screen",
+      "old_hand_xy": [
+        184,
+        238
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "book",
+      "open_images_id": "3d26ebf4a5888023",
+      "split": "test",
+      "sha256": "f0e85322ddc69d7ec61a7013c1481ac0c3b6a15516e91805c28c235f30a6292a"
     }
   ]
 }

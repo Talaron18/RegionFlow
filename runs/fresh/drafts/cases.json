@@ -27,25 +27,6 @@
       "sha256": "a2df46c243d74195046c71e4f5188032757cb3161391d3aafc788d41410606af"
     },
     {
-      "id": "M002",
-      "group": "move",
-      "repose": true,
-      "image": "runs/fresh/drafts/move/M002.jpg",
-      "width": 1024,
-      "height": 596,
-      "mode": "RGB",
-      "target": "player in red, free arm away from the paddle",
-      "old_hand_xy": [
-        668,
-        316
-      ],
-      "suggested_pose": "raise",
-      "suggested_object": "bottle",
-      "open_images_id": "9d7473ca9151c08d",
-      "split": "validation",
-      "sha256": "2c6dcb0cea0912d5e80721e48bc55857917f6d00922e0da2af63b229b25cedc3"
-    },
-    {
       "id": "M003",
       "group": "move",
       "repose": true,
@@ -82,25 +63,6 @@
       "open_images_id": "97c830f8052faed0",
       "split": "validation",
       "sha256": "8dbc78cd5c02d388d121d768535cf21c872cf9ce8bfc9318beac37996c118e99"
-    },
-    {
-      "id": "M007",
-      "group": "move",
-      "repose": true,
-      "image": "runs/fresh/drafts/move/M007.jpg",
-      "width": 1024,
-      "height": 683,
-      "mode": "RGB",
-      "target": "man in dark jacket, outstretched arm at image right",
-      "old_hand_xy": [
-        882,
-        386
-      ],
-      "suggested_pose": "chest",
-      "suggested_object": "mug",
-      "open_images_id": "a4001b30820e5d82",
-      "split": "validation",
-      "sha256": "c8f71e7922f51d99aaaa823a60cfdc167c8d1e94b32d867b4a96a29ce62b97e4"
     },
     {
       "id": "M010",
@@ -481,25 +443,6 @@
       "open_images_id": "a36b127b858bbb0e",
       "split": "test",
       "sha256": "1f44f9f30e92c89ac83eb0a83648b0b0c499680cf9a12721b013b886f4cf37cb"
-    },
-    {
-      "id": "M039",
-      "group": "move",
-      "repose": true,
-      "image": "runs/fresh/drafts/move/M039.jpg",
-      "width": 1024,
-      "height": 683,
-      "mode": "RGB",
-      "target": "speaker with scarf, arm gesturing at screen",
-      "old_hand_xy": [
-        184,
-        238
-      ],
-      "suggested_pose": "chest",
-      "suggested_object": "book",
-      "open_images_id": "3d26ebf4a5888023",
-      "split": "test",
-      "sha256": "f0e85322ddc69d7ec61a7013c1481ac0c3b6a15516e91805c28c235f30a6292a"
     },
     {
       "id": "M040",
@@ -1146,6 +1089,63 @@
       "open_images_id": "13253d29a3ecad33",
       "split": "test",
       "sha256": "4e42d5a43ea83a1780f270f789293ed74d5f963c32d7bcfb4bc512b0fba98fac"
+    },
+    {
+      "id": "M084",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M084.jpg",
+      "width": 702,
+      "height": 1024,
+      "mode": "L",
+      "target": "Kneeling man in white, hand on the left resting on the near knee.",
+      "old_hand_xy": [
+        178,
+        731
+      ],
+      "suggested_pose": "raise",
+      "suggested_object": "bottle",
+      "open_images_id": "61b1d48f59a13381",
+      "split": "test",
+      "sha256": "83545834b737b5664205f34a41704dd8c7587441194b427aafe21e86dd9283e0"
+    },
+    {
+      "id": "M085",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M085.jpg",
+      "width": 1024,
+      "height": 880,
+      "mode": "RGB",
+      "target": "Man in white in front, hand reaching farthest to the left.",
+      "old_hand_xy": [
+        110,
+        500
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "mug",
+      "open_images_id": "3d9aa1a7fb189176",
+      "split": "test",
+      "sha256": "69a29e264c260783110e4c6fa69f6b3c8fdaa695b89d39e9c8971d8eacdb2931"
+    },
+    {
+      "id": "M086",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M086.jpg",
+      "width": 933,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "Man in a white T-shirt on the right, lowered hand next to the bicycle.",
+      "old_hand_xy": [
+        793,
+        884
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "mug",
+      "open_images_id": "821ab6d359527262",
+      "split": "test",
+      "sha256": "a8983812398683080babec0f987b7ab8ed6bf14601c3aeb6d4d59d45715467ef"
     },
     {
       "id": "S002",
