@@ -6052,4 +6052,21 @@ The extra margin was chosen from four values (0, .05/.03, .05/.06, .08/.08) afte
 - Cast shadows put grey patches on bystanders and the ground (e3_045). The current LoRA was trained with the same kind of patches.
 - The rule draws one arm. Two-handed objects (guitar, trophy) are not covered.
 - The rule was tuned on these 30 scenes, so they cannot test it independently.
-- **Not frozen.** The user views the sheets first.
+- **Frozen by the user, 2026-12-22**, fingerprint `e890393ce62fc97b` (`drafts.RULE_SHA`, checked by the self-test). `audit.json` and the sheets are unchanged by the freeze.
+
+### Rebuilding the training scenes (script built and tested on synthetic scenes, 2026-12-22; the real pilot has not run)
+
+**What.** `bench/drafts_rebuild.py` recovers the joints, the prop axis and the part key of E1b training scenes. It runs `e1b_gen.one_sample()` unchanged and copies the saved images in place of rendering, so no GPU is needed.
+
+**Limits, fixed before the pilot.** A scene is accepted if all recorded fields equal `meta.json`, IoU ≥ 0.98 for arm, object (against `map.png`) and R (against `R.png`), and ≥ 98% of the old arm visible in the saved ID image lies on the rebuilt old arm. The pilot is 20 varied scenes. More than 1 rejected → the rebuild is not used, and a new set is generated with joint dumps.
+
+**Tested in the cloud** on synthetic v1 scenes (384 px, `bpy` 5.2.2, MPFB 2.0.18), not on the real v2 set:
+- 10 different scenes rebuilt; all match exactly (IoU 1.0, every field equal). A longer run of 14 hit a time limit after 9.
+- A wrong seed is rejected. A swapped before-ID image is rejected by the old-arm check only (26% on the arm); R alone scored 0.986 and would have passed.
+- The dataset folder is not modified.
+
+**Command (the user; CPU, where the training set was generated):**
+
+    python bench/drafts_rebuild.py --data <training set folder> --hdri-dir /data/scene --pilot 20
+
+It writes `runs/drafts_pilot/`: `checks.json`, sheets, `audit.json` and the per-scene specs and masks.

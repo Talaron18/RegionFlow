@@ -56,6 +56,25 @@ MIN_FORE, MIN_SIDE = 0.35, 0.3      # an axis pointing at the camera still gets 
 JITTER = {"joint": 0.05, "width_all": 0.15, "width_each": 0.08, "size": 0.15, "aspect": 0.10, "angle": 5.0}
 
 
+# FROZEN 2026-12-22 (the user). rule_sha() covers the code and constants that turn a spec into a map; the self-test
+# fails if any of it changes. A change needs the user's decision, new sheets and a new pilot.
+RULE_SHA = "e890393ce62fc97b"
+
+
+def rule_sha():
+    import hashlib  # noqa: PLC0415
+    import inspect  # noqa: PLC0415
+
+    import e1_inpaint as E1  # noqa: PLC0415
+    import e1y_maps as Y  # noqa: PLC0415
+    fns = [draft, allowance, region, draft_maps, E1.disk_dilate, E1.layout_map, E1.dilation_radius, Y.ell, Y.rect, Y.seg,
+           Y.chain, Y.ring, Y.wave, Y.place, Y.raster, Y.arm_polys] + [Y.KINDS[k] for k in sorted(Y.KINDS)]
+    const = [MAP_YELLOW, UPPER_ARM_M, WIDTHS, HAND_LEN, REAL_SIZE, ALIAS, MIN_SEEN, MIN_FORE, MIN_SIDE, OLD_MIN, OLD_CLOSE,
+             OLD_GROW, CLEAR, ALLOW_UNIT, ALLOW_SIZE, JITTER, E1.D_FRAC, E1.MAP_GREY, E1.MAP_OBJ, E1.MAP_ARM, Y.UNIT_N]
+    src = "\n".join(inspect.getsource(f) for f in fns) + json.dumps(const, sort_keys=True)
+    return hashlib.sha256(src.encode()).hexdigest()[:16]
+
+
 def draft(spec, shape, seed=None):
     """(new, obj) bool masks. seed None: no perturbation (photos, whose specs are hand-made already)."""
     from e1y_maps import KINDS, arm_polys, place, raster  # noqa: PLC0415
@@ -155,12 +174,39 @@ def draft_maps(src, R, new, obj, old_visible, unit, protected=None, seed=None):
 
 
 # ---------------------------------------------------------------- specs from the posed rig (Blender) ---
+def make_spec(cam, scene, dg, root, kind, S, J3, J2, camera):
+    """The draft's spec from a posed rig: root = the prop root's world matrix, J3 / J2 = the target person's joints in
+    the world / in the image (e1b_gen.joint_dump), camera = that dump's camera record."""
+    from e0_render import project  # noqa: PLC0415
+    c = np.array(root.translation)
+    ax = {k: np.array(root.to_3x3().col[i]) for i, k in enumerate("xyz")}
+    ax = {k: v / np.linalg.norm(v) for k, v in ax.items()}
+    wrist, hend = np.array(J3[f"wrist_{S}"]), np.array(J3[f"hand_end_{S}"])
+    hdir = (hend - wrist) / np.linalg.norm(hend - wrist)
+    e = 0.02
+    side_ax = ax["y"] if kind == "book" else ax["x"]      # a book's face is y-z; flag cloth / mug handle on +x
+    pts = np.array([c, c + e * ax["z"], c + e * side_ax, wrist + hdir * HAND_LEN * UPPER_ARM_M,
+                    J3[f"shoulder_{S}"]])
+    px, z = project(cam, scene, dg, pts)
+    f = camera["lens_mm"] / camera["sensor_mm"] * max(camera["res"])
+    unit, ppm = f * UPPER_ARM_M / float(z[4]), f / float(z[0])
+    va, vs = px[1] - px[0], px[2] - px[0]
+    ang = math.atan2(va[0], -va[1])
+    right = np.array([math.cos(ang), math.sin(ang)])
+    j2 = lambda n: [round(float(v), 1) for v in J2[f"{n}_{S}"]]  # noqa: E731
+    r1 = lambda p: [round(float(v), 1) for v in p]  # noqa: E731
+    share = lambda v: round(float(min(1, np.linalg.norm(v) / (e * ppm))), 3)  # noqa: E731
+    return {"arm": {"pts": [j2("shoulder"), j2("elbow"), j2("wrist")], "hand": r1(px[3]), "unit": round(unit, 1)},
+            "obj": {"kind": kind, "at": r1(px[0]), "angle": round(math.degrees(ang), 1), "fore": share(va),
+                    "side": share(vs) if kind in ("flag", "book") else 1.0, "flip": bool(float(vs @ right) < 0)}}
+
+
 def dump_one(sdir: Path, tmp: Path, out: Path):
     import shutil  # noqa: PLC0415
 
     import bpy  # noqa: PLC0415
     import e3_map as M  # noqa: PLC0415
-    from e0_render import amodal_masks, project  # noqa: PLC0415
+    from e0_render import amodal_masks  # noqa: PLC0415
     sc = json.loads((sdir / "scene.json").read_text())
     sl = json.loads((sdir / "slots.json").read_text())
     S, pid = sc["arm"], sc["target"]
@@ -183,32 +229,10 @@ def dump_one(sdir: Path, tmp: Path, out: Path):
     J3 = P["joints_after"]
     _, new, obj = M.build_one(t, pid, S, sc["object"], J3[f"elbow_{S}"], J3[f"wrist_{S}"], "D")
     truth = np.load(sdir / "after_masks.npz")
-    root = bpy.data.objects[sl["prop_root"]].matrix_world
-    c = np.array(root.translation)
-    ax = {k: np.array(root.to_3x3().col[i]) for i, k in enumerate("xyz")}
-    ax = {k: v / np.linalg.norm(v) for k, v in ax.items()}
-    wrist, hend = np.array(J3[f"wrist_{S}"]), np.array(J3[f"hand_end_{S}"])
-    hdir = (hend - wrist) / np.linalg.norm(hend - wrist)
-    e = 0.02
-    side_ax = ax["y"] if sc["object"] == "book" else ax["x"]      # a book's face is y-z; flag cloth / mug handle on +x
-    pts = np.array([c, c + e * ax["z"], c + e * side_ax, wrist + hdir * HAND_LEN * UPPER_ARM_M,
-                    J3[f"shoulder_{S}"]])
     scene = bpy.context.scene
-    px, z = project(scene.camera, scene, bpy.context.evaluated_depsgraph_get(), pts)
-    f = sc["camera"]["lens_mm"] / sc["camera"]["sensor_mm"] * max(sc["res"])
-    unit = f * UPPER_ARM_M / float(z[4])
-    ppm = f / float(z[0])
-    va, vs = px[1] - px[0], px[2] - px[0]
-    ang = math.atan2(va[0], -va[1])
-    right = np.array([math.cos(ang), math.sin(ang)])
-    j2 = lambda n: [round(float(v), 1) for v in P["joints_2d_after"][f"{n}_{S}"]]  # noqa: E731
-    r1 = lambda p: [round(float(v), 1) for v in p]  # noqa: E731
-    spec = {"id": sc["id"], "repose": sc["repose"], "res": sc["res"],
-            "arm": {"pts": [j2("shoulder"), j2("elbow"), j2("wrist")], "hand": r1(px[3]), "unit": round(unit, 1)},
-            "obj": {"kind": sc["object"], "at": r1(px[0]), "angle": round(math.degrees(ang), 1),
-                    "fore": round(float(min(1, np.linalg.norm(va) / (e * ppm))), 3),
-                    "side": round(float(min(1, np.linalg.norm(vs) / (e * ppm))), 3) if sc["object"] in ("flag", "book")
-                    else 1.0, "flip": bool(float(vs @ right) < 0)},
+    spec = make_spec(scene.camera, scene, bpy.context.evaluated_depsgraph_get(),
+                     bpy.data.objects[sl["prop_root"]].matrix_world, sc["object"], S, J3, P["joints_2d_after"], sc["camera"])
+    spec = {"id": sc["id"], "repose": sc["repose"], "res": sc["res"], **spec,
             "check": {"iou_arm": round(M.iou(new, truth["arm"]), 4), "iou_obj": round(M.iou(obj, truth["obj"]), 4)}}
     (out / f"{sc['id']}.json").write_text(json.dumps(spec, indent=1))
     np.savez_compressed(out / f"{sc['id']}.npz", old=old)
@@ -258,47 +282,57 @@ def e3_case(i, seed):
     im = lambda f: np.asarray(Image.open(d / f).convert("RGB"))  # noqa: E731
     src, tgt = im("source.png"), im("target.png")
     old, t = np.load(OUT / "specs" / f"{i}.npz")["old"], np.load(d / "after_masks.npz")
-    H, W = old.shape
-    rad = dilation_radius(W, H)
-    new, obj = draft(spec, (H, W), None if seed is None else f"{seed}-{i}")
-    truth = t["arm"] | t["obj"]
-    shadow = G.shading_change(src, tgt) & ~disk_dilate(truth | old, rad)         # cast shadows, as e1b_gen.finish
-    unit = spec["arm"]["unit"]
-    R, base, missed = region(old, new, obj, rad, unit, changed=truth | shadow)
-    # the arm moves: all of it leaves. It stays: only the open hand does, replaced by a gripping one
+    rad = dilation_radius(old.shape[1], old.shape[0])
     vis = visible(d, sc) if sc["repose"] else visible(d, sc, parts=("hand",))
-    protected = visible(d, sc, others=True)
-    grey, yel, y = draft_maps(src, R, new, obj, vis, unit, protected, None if seed is None else f"{seed}-{i}")
     R_O = np.asarray(Image.open(d / "R_O.png").convert("L")) > 127
     exact = layout_map(src, R_O, {"obj": t["obj"], "new": t["arm"]})
+    changed = t["arm"] | t["obj"] | (G.shading_change(src, tgt) & ~disk_dilate(t["arm"] | t["obj"] | old, rad))
+    return audit({"id": i, "object": sc["object"], "repose": sc["repose"],
+                  "pose": f"{sc['pose_before']}->{sc['pose_after']}"}, spec, src, tgt, old, vis,
+                 visible(d, sc, others=True), t["arm"], t["obj"], changed, R_O, exact, seed)
+
+
+def audit(head, spec, src, tgt, old, vis, protected, t_arm, t_obj, changed, R_exact, exact, seed):
+    """Draw one scene's draft and measure it against the truth. vis: the visible old pixels that leave (the whole arm
+    if it moves, the open hand if it stays); changed: true changed pixels, cast shadows included."""
+    from e1_inpaint import dilation_radius  # noqa: PLC0415
+    H, W = old.shape
+    unit, key = spec["arm"]["unit"], None if seed is None else f"{seed}-{head['id']}"
+    new, obj = draft(spec, (H, W), key)
+    truth = t_arm | t_obj
+    R, base, missed = region(old, new, obj, dilation_radius(W, H), unit, changed=changed | truth)
+    grey, yel, y = draft_maps(src, R, new, obj, vis, unit, protected, key)
     n = lambda m: int(m.sum())  # noqa: E731
     iou = lambda p, q: round(n(p & q) / max(1, n(p | q)), 3)  # noqa: E731
-    rec = {"id": i, "object": sc["object"], "repose": sc["repose"], "pose": f"{sc['pose_before']}->{sc['pose_after']}",
-           "iou_arm": iou(new, t["arm"]), "iou_obj": iou(obj, t["obj"]),
-           "missed_geometry": round(n(truth & ~base) / max(1, n(truth)), 4), "missed_shadow_px": n(shadow & ~base),
-           "corrected_by": ("geometry" if (truth & ~base).any() else "shadow" if missed.any() else None), "correction_area": round(n(R & ~base) / n(R), 4),
-           "R_vs_exact_R": round(n(R) / n(R_O), 3), "yellow_px": n(y), "old_visible_px": n(vis),
+    rec = {**head, "iou_arm": iou(new, t_arm), "iou_obj": iou(obj, t_obj),
+           "missed_geometry": round(n(truth & ~base) / max(1, n(truth)), 4), "missed_other_px": n(missed & ~truth),
+           "corrected_by": ("geometry" if (truth & ~base).any() else "other" if missed.any() else None),
+           "correction_area": round(n(R & ~base) / n(R), 4),
+           "R_vs_exact_R": round(n(R) / n(R_exact), 3), "yellow_px": n(y), "old_visible_px": n(vis),
            "obj_seen": round(n(obj & ~new) / max(1, n(obj)), 2),
-           "yellow_on_arm": round(n(y & t["arm"]) / n(y), 3) if y.any() else None,
-           "yellow_on_obj": round(n(y & t["obj"]) / n(y), 3) if y.any() else None}
-    return rec, {"src": src, "tgt": tgt, "exact": exact, "grey": grey, "yel": yel, "R": R | R_O, "vis": vis}
+           "yellow_on_arm": round(n(y & t_arm) / n(y), 3) if y.any() else None,
+           "yellow_on_obj": round(n(y & t_obj) / n(y), 3) if y.any() else None}
+    return rec, {"src": src, "tgt": tgt, "exact": exact, "grey": grey, "yel": yel, "R": R | R_exact, "vis": vis}
 
 
 def sheets(a):
+    ids = a.ids or json.loads((E3 / "cases.json").read_text())["ids"]
+    write_sheets([e3_case(i, a.seed if a.seed >= 0 else None) for i in ids], OUT, a.seed)
+
+
+def write_sheets(cases, out: Path, seed):
+    """cases: [audit()]. Writes sheet_<k>.png (5 scenes each) and audit.json."""
     from PIL import Image, ImageDraw  # noqa: PLC0415
 
     from e1_inpaint import crop_window  # noqa: PLC0415
-    ids = a.ids or json.loads((E3 / "cases.json").read_text())["ids"]
-    recs, rows = [], []
-    for i in ids:
-        rec, m = e3_case(i, a.seed if a.seed >= 0 else None)
-        recs.append(rec)
+    recs, rows = [r for r, _ in cases], []
+    for rec, m in cases:
         x0, y0, x1, y1 = crop_window([m["R"]], m["R"].shape)
         h = 330
         tiles = [Image.fromarray(m[k][y0:y1, x0:x1]) for k in ("src", "exact", "grey", "yel", "tgt")]
         tiles = [t.resize((max(1, int(t.width * h / t.height)), h)) for t in tiles]
         row = Image.new("RGB", (sum(t.width for t in tiles) + 24, h + 18), "white")
-        ImageDraw.Draw(row).text((3, 3), f"{i}  {rec['object']}  {rec['pose']}  repose={rec['repose']}   IoU arm "
+        ImageDraw.Draw(row).text((3, 3), f"{rec['id']}  {rec['object']}  {rec['pose']}  repose={rec['repose']}   IoU arm "
                                  f"{rec['iou_arm']} obj {rec['iou_obj']}   source | exact map | draft grey | draft yellow"
                                  " | target", fill=(0, 0, 0))
         x = 0
@@ -313,18 +347,19 @@ def sheets(a):
         for r in q:
             sh.paste(r, (0, y))
             y += r.height
-        sh.save(OUT / f"sheet_{k // 5 + 1}.png")
+        sh.save(out / f"sheet_{k // 5 + 1}.png")
     med = lambda k, rs: round(float(np.median([r[k] for r in rs])), 3) if rs else None  # noqa: E731
     yel = [r for r in recs if r["yellow_px"]]
-    summ = {"n": len(recs), "seed": a.seed, "iou_arm": med("iou_arm", recs), "iou_obj": med("iou_obj", recs),
+    summ = {"n": len(recs), "seed": seed, "rule_sha": rule_sha(), "iou_arm": med("iou_arm", recs),
+            "iou_obj": med("iou_obj", recs),
             "corrected_geometry": sum(r["corrected_by"] == "geometry" for r in recs),
-            "corrected_shadow_only": sum(r["corrected_by"] == "shadow" for r in recs), "missed_geometry": med("missed_geometry", recs),
+            "corrected_other_only": sum(r["corrected_by"] == "other" for r in recs),
             "missed_geometry_max": max(r["missed_geometry"] for r in recs),
             "correction_area_max": max(r["correction_area"] for r in recs), "R_vs_exact_R": med("R_vs_exact_R", recs),
-            "yellow_nonempty": {str(v): sum(r["repose"] == v for r in yel) for v in (True, False)}, "repose": sum(r["repose"] for r in recs),
-            "obj_seen_min": min(r["obj_seen"] for r in recs),
+            "yellow_nonempty": {str(v): sum(r["repose"] == v for r in yel) for v in (True, False)},
+            "repose": sum(r["repose"] for r in recs), "obj_seen_min": min(r["obj_seen"] for r in recs),
             "yellow_on_arm": med("yellow_on_arm", yel), "yellow_on_obj": med("yellow_on_obj", yel)}
-    (OUT / "audit.json").write_text(json.dumps({"summary": summ, "scenes": recs}, indent=1))
+    (out / "audit.json").write_text(json.dumps({"summary": summ, "scenes": recs}, indent=1))
     for r in recs:
         print(r)
     print(summ)
@@ -376,6 +411,7 @@ def photos(a):
 
 
 def self_test():
+    assert rule_sha() == RULE_SHA, f"the frozen drawing rule changed: {rule_sha()} vs {RULE_SHA}"
     shape = (300, 400)
     spec = {"arm": {"pts": [[100, 100], [130, 160], [190, 150]], "hand": [210, 145], "unit": 70},
             "obj": {"kind": "bottle", "at": [208, 146], "angle": 0.0, "fore": 1.0}}

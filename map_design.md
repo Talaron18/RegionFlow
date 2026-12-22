@@ -154,7 +154,7 @@ Train once. For each training sample, choose the grey map or the yellow map with
 ### Use one drawing rule everywhere
 
 The model must see the same kind of draft in training and in testing. Use one piece of code for the training scenes, the E3 scenes and the fresh photos. Start from [the E1y drawing code](bench/e1y_maps.py#L314), which already draws tapered arms, a mitten hand and most props. 
-**Built 2026-12-22, not frozen yet:** [bench/drafts.py](bench/drafts.py), with [contact sheets of all 30 E3 scenes and six E1 cases](runs/e3/drafts). It includes usual real sizes for the photo objects. The rule is frozen once the user has viewed the sheets. It draws one arm, so two-handed objects are left out of the fresh set.
+**Built and frozen 2026-12-22 (the user):** [bench/drafts.py](bench/drafts.py), with [contact sheets of all 30 E3 scenes and six E1 cases](runs/e3/drafts). It includes usual real sizes for the photo objects. The self-test holds a fingerprint of the rule (`e890393ce62fc97b`) and fails if the code or a constant changes. The rule draws one arm, so two-handed objects are left out of the fresh set.
 
 - **Arm:** tapered capsules through shoulder, elbow, wrist and hand end. Widths are fixed shares of the upper-arm length *as if seen side on* (shoulder 0.42, elbow 0.35, wrist 0.23, hand 0.30). The projected length would fail for an arm pointing at the camera. The target's own width never enters.
 - **Object:** the E1y silhouette at its real size, placed at the grip and turned along the object's axis. It must touch the hand, and at least half of it must stay visible.
@@ -166,14 +166,14 @@ Tune the rule on the [E3 scenes](runs/e3/scenes) first. Their `scene.json` store
 
 The 2,042 training scenes were generated on 2026-12-04. The [joint dump](bench/e1b_gen.py#L359) was added on 2026-12-08, so these scenes have no saved skeletons. Each has a part-ID image before and after the edit, but the key from colour to part name was not saved.
 
-The [generator](bench/e1b_gen.py#L635) seeds each scene from the original run seed and sample index. Reuse the same generator version (`2026-12-03d`), assets, HDRIs and arguments. Reproducibility is unverified. Include large pose changes, foreshortening, occlusion by another person, long sleeves, adjacent arms, large and slender props, and no-repose cases.
+The [generator](bench/e1b_gen.py#L635) seeds each scene from the original run seed and sample index. Reuse the same generator version (`2026-12-03d`), assets, HDRIs and arguments. Reproducibility on the real set is unverified. The script is [bench/drafts_rebuild.py](bench/drafts_rebuild.py). It runs the generator's own `one_sample()` and hands it the saved images instead of rendering. On a small synthetic set made in the cloud, every scene it finished matched exactly. Include large pose changes, foreshortening, occlusion by another person, long sleeves, adjacent arms, large and slender props, and no-repose cases.
 
 1. Rebuild both posed states without rerendering RGB. Call `joint_dump()` after posing each state and save the colour-to-part key. The ordinary `one_sample()` path does not call this helper.
 2. Check the scene metadata, target person, side, pose, prop and assets. Decode the saved before and after ID images with the recovered key. Compare the visible old hand, arm and sleeve with the rebuilt geometry, accounting for occlusion. A correct final pose alone cannot validate the source of yellow.
 3. Compare projected final masks with the saved red and blue regions in `map.png`. Measure arm and object IoU separately, applying blue over red at overlaps. On no-repose cases verify the arm pose is unchanged while allowing the hand to grip the prop.
 4. Draw the frozen draft and inspect source, visible old mask, exact map, draft and target together.
 
-Set matching tolerances and the maximum acceptable rejection rate before the pilot. If the rebuild is unreliable, generate a new set with both joint dumps and disclose the dataset change in F vs C. Otherwise log the rejected IDs and report the difference from C's sample set.
+**Limits, set before the pilot:** all recorded fields equal; IoU at least 0.98 for the arm, the object and R; at least 98% of the visible old arm on the rebuilt one; at most 1 of 20 scenes rejected. If the rebuild is unreliable, generate a new set with both joint dumps and disclose the dataset change in F vs C. Otherwise log the rejected IDs and report the difference from C's sample set.
 
 ### Change only the map in the training cache
 
