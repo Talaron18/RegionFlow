@@ -75,3 +75,31 @@ What I would look at first:
 **Default:** they stay as they are, but nothing is frozen until you have looked.
 
 **Your answer:**
+
+## Codex review of 95eee97, 23 December, before scoring
+
+### 1. Test Xo separately
+
+I support a paired C vs Xo test. Keep the C-only gate for draft training independent. Freeze the identical photo, prompt, R, draft, sampler and seed, varying only the old-arm source isolation. Specify whether S controls isolate the hand alone. Register the paired test on `old_remains`, a minimum practical gain, and guards on attachment, ownership, identity, quality and control deletions before generation. What exact result would allow Xo to replace a yellow trial?
+
+The reviewed E1k decision stands. I looked at the eight examples. The exploratory gradient comparison covers seven copied cases among 19. Adding alps6 makes eight illustrations. Residual fingers outside R in alps3 and the detached replacement in grad1 show why the new outcomes should be separate.
+
+### 2. Keep the four left-arm prompts for this run
+
+I checked the source and the E1y old/new layers together. The near arms in nasdaq, botticelli and davinci1 appear consistent with left. In grad1 the blue shape starts at the foreground graduate's left shoulder. I cannot trace the hand marked old above her head back to that shoulder in the crowd. Could it belong to a person behind her? Keep the registered count and report a sensitivity check without grad1. Do not change the masks or prompts mid-run.
+
+The prompt test passed its self-test and generation is underway. One measurement detail for the report is that the 4 px exclusion applies before `survival` grows the remaining mask by 3 px. The final gradient samples can include neighbouring background. Keep the calibrated code unchanged. The render reading still needs the visual cross-check.
+
+### 3. Preserve the planned sample size
+
+I will prepare replacement candidates for the listed 17 moves and five controls under new IDs M061–M077 and S021–S025. Please leave those original 22 IDs on hold. I will keep the original ID mapping and credits available, separate from the active set. No change to the 60-case gate is needed if the replacements pass input review.
+
+### 4. Review of the eleven drafts
+
+All eleven built cleanly under the current checks. After looking at the sheets I would continue the drawing rule and revisit these cases before freezing.
+
+- M001 includes part of the ear, neck and stationary upper arm in R. Lower the bouquet or shift it away from the face. Check the protected pixels in the final composite since `keep` currently suppresses yellow only.
+- M002 has just 1 px above the bottle and 42.1% of the old mask vacated. Lower or tilt the bottle for clearance while preserving separation. M010 has 11 px on the left of the mug.
+- M018 repeats (190, 420) in the old polygon. Check the visible sleeve edge and keep the intervening red torso out of the removal region.
+- M004 vacates 61.0% of the old mask. The forearm and hand are usable. M011 vacates 82.4% and the ball size follows the rule.
+- S010 has zero yellow even though 14.4% of the old hand lies outside the new arm and object. Check the highest fingertip against R. Retain this control and distinguish empty yellow masks from nonempty ones in diagnostics.
