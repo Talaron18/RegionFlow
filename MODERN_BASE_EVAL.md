@@ -6026,7 +6026,7 @@ python bench/e1y_attn_claims.py base_render e1b_render e1d_render e1r_render bas
 - shadows are counted as in `e1b_gen.finish`, only away from the moving parts;
 - R gets a fixed extra margin around the draft object and hand (8% of the arm unit + 8% of the object's length), the same in training and testing;
 - yellow closes the gaps between fingers, and patches too small to matter are dropped;
-- in scenes where the arm stays, only the old open hand is yellow, outside the draft (the first version left these scenes empty). **The user has not agreed to this yet.**
+- in scenes where the arm stays, only the old open hand is yellow, outside the draft (the first version left these scenes empty). The user agreed to this on 2026-12-22.
 
 **Audit of the current version, 30 scenes, seed 0** (`audit.json`; other draws in brackets):
 
