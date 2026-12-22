@@ -131,11 +131,11 @@ With the current 4 px feather, an ideal straight edge leaves roughly 31% of the 
 
 Keep detailed part IDs, ownership and visibility in the underlying data for checks and future supervision. Defer separate colours for sleeves, fingers, handles and revealed surfaces. More contours could encourage tracing, and leaked brown or pink paint would be hard to distinguish from skin, wood or clothing.
 
-### Finish the render comparison
+### What the render comparison settled (2026-12-23)
 
-The local generation log on 2026-12-22 contains 30 outputs each for OB, OD and OR. These additional runs are local and have no registered verdicts. Compare the base (OB) with E1b (OL), E1d (OD) and E1r (OR) on the same oracle layouts. Separate scenes that require movement from unchanged-pose controls. Check whether the base removes the original limb and whether it actually completes the requested edit.
+The [matched images and attention report](runs/e1/attn/render_results.md) show that OB can move the arm yet leave blue paint or the original hand. On 19 pose changes the median RGB error against the target in the vacated arm region was 44.12 for OB, 10.01 for OL, 10.68 for OD and 12.76 for OR. These exploratory measurements use exact oracle maps. OB, OD and OR have no blind verdicts.
 
-Finish the planned attention readout on the four registered scenes. Source attention under grey can coexist with successful removal. Attention alone cannot identify copying or prove that grey carries a learned instruction. Keep this comparison descriptive and avoid further inference-mask variants.
+The planned E1b increase in local source attention under grey was +0.028938, inside the unclear interval. Only 14.3% of grey cells in the four probes covered the visible old arm. An exploratory split found lower mean local source attention there and higher attention elsewhere in grey. One scene accounts for much of the decrease. In future checks, keep the old-arm mask separate from the margin even when both are encoded grey. The runs did not test yellow. Keep the fresh-photo gate below.
 
 ## 6. Step 3 — one LoRA, two ways to read a draft
 

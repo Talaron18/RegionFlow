@@ -6092,3 +6092,30 @@ It writes `runs/drafts_pilot/`: `checks.json`, sheets, `audit.json` and the per-
 **Check on E3 books that were not used for the fix** (6 other scenes and 13 from `scenes_n`): 2 count as edge-on, e3_123 (.44 → .68) and e3_116 (.45 → .60). The other 17 are unchanged; in 3 of them the book is out of frame. A book seen from its short end stays rough (e3_131, .25), because the rule keeps objects at a readable minimum size.
 
 The pilot has to be rerun on the training scenes, because the per-scene specs and masks in `runs/drafts_pilot` come from the first freeze. The rebuild result (20/20) is not affected.
+
+## Render comparison result (2026-12-23, descriptive)
+
+**The 19 December rule gives UNCLEAR.** Under grey, E1b increased attention to the corresponding 3×3 source neighbourhood by **+0.028938** over base. The value lies between +0.010 and +0.030 before rounding. Neither proposed explanation for removal meets its threshold. This comparison has no pass or kill decision.
+
+[Illustrated report and per-scene breakdown](runs/e1/attn/render_results.md) · [All eight readouts](runs/e1/attn/render_claims.txt) · [Gallery](runs/e3/look.html) · [Shared-scale attention](runs/e1/attn/compare.html)
+
+The user ran the GPU jobs. CPU checks of the saved outputs confirmed 30 matched oracle scenes per model, 44 attention condition records and 16/16 pixel-identical matches between the full-condition outputs and the corresponding editor crops. OB, OD and OR have no blind scores. O uses a different base and PL a different layout.
+
+### Planned comparisons
+
+Each number averages four scene means for the conditional pass of `both` on 003, 017, 016 and 027. Local refers to the 3×3 neighbourhood at the query position.
+
+| Model | Grey to local source | Δ vs base | Grey to local map | Blue to local map |
+|---|---:|---:|---:|---:|
+| OB (base) | 0.056775 | — | 0.003796 | 0.005663 |
+| OL (E1b) | 0.085713 | +0.028938 | 0.008981 | 0.025065 |
+| OD (E1d) | 0.077162 | +0.020387 | 0.012445 | 0.024589 |
+| OR (E1r) | 0.084435 | +0.027659 | 0.009064 | 0.020043 |
+
+The secondary E1b local map increases are +0.005185 on grey (low band) and +0.019403 on blue (intermediate). The earlier construction reference gives +0.051403 for grey to local source using unrounded data. Its base and E1b sets share only an illustration and a painting. The difference between that estimate and the render estimate cannot isolate photo transfer.
+
+### Exploratory checks and limits
+
+The planned “direct copy” interpretation is too strong. Attention measures access to source information. It cannot establish copying. Only 366/2,560 grey query cells cover the visible old arm. There the mean local source share fell from 0.04778 (OB) to 0.02429 (OL), while other grey cells rose from 0.05874 to 0.09653. Dropping scene 017 shrinks the old-arm difference from −0.02349 to −0.00349.
+
+Among 19 pose changes, median per-scene RGB absolute error against the target on visible old-arm pixels under grey was 44.12 for OB, 10.01 for OL, 10.68 for OD and 12.76 for OR (0–255). All three LoRAs also reduced mean error inside R on the 11 fixed-pose controls. These results describe fidelity to render targets. They do not score anatomy or establish that yellow would help on photos. Keep the previous E1 decisions and the fresh-photo gate in [map_design.md](map_design.md).

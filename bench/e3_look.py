@@ -1,6 +1,6 @@
 """A look page over the E3 render scenes (runs/e3): each case's source, oracle map, outputs and the rendered
 target side by side, cropped to the R window with R outlined, with the reviewed sitting verdicts under each
-output. Descriptive only: every arm shown was judged and unblinded in its sitting before this page existed.
+output. Descriptive only. A blank verdict means no reviewed score is available for that output.
 
     python bench/e3_look.py                  # -> runs/e3/look.html
     python bench/e3_look.py --arms O OL PL OB OD OR   # any arm whose outputs exist in runs/e3/out
@@ -116,8 +116,8 @@ th{{text-align:left;font-weight:600;max-width:230px}}.i{{font-weight:400;color:#
 .v{{font-size:11px;color:#444}}.miss{{color:#aaa;text-align:center}}
 thead th{{position:sticky;top:0;background:#fafafa;z-index:1}}</style></head><body>
 <h2>E3 render scenes: outputs side by side</h2>
-<p>Crops of the R window (+15%), R outlined in green (not on the map). Under each output: the reviewed verdict/limb
-from every sitting it was judged in. All shown arms were scored and unblinded before this page.</p>{note}
+<p>Crops show the R window with 15% padding and a green outline except on the map. Reviewed verdicts and limb
+labels appear below scored outputs. Blank entries have no reviewed score.</p>{note}
 <table><thead><tr><th>case</th>{head}</tr></thead><tbody>{''.join(rows)}</tbody></table></body></html>"""
     Path(out).write_text(page)
     print(f"{len(rows)} cases, columns {cols} -> {out}")

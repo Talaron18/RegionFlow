@@ -1,5 +1,7 @@
 # How to read the attention panels (`panel_<case>.png`)
 
+[E3 render results and matched examples](render_results.md)
+
 ## The question the panels answer
 
 The model builds the new image out of small square patches (16×16 pixels). At every step, each patch "looks at" all the other inputs and mixes in information from them. The inputs are:
@@ -32,10 +34,10 @@ And one **column per question**:
 | column | what a BRIGHT patch means |
 |---|---|
 | INPUT | what the model was given: the map, or the source when there is no map |
-| OUTPUT | what came out (the base model) |
+| OUTPUT | what the selected model generated |
 | looks at: PROMPT words | this patch pays a lot of attention to the instruction and map-description words |
 | looks at: MAP | it pays a lot of attention to the map image, at any place in the map |
-| looks at: SOURCE photo | it pays a lot of attention to the original photo. Dark inside the green line means the model is *not* copying the original there. Outside the line it always copies, as expected. |
+| looks at: SOURCE photo | it pays a lot of attention to the source image. A dark patch receives less source attention. Neither brightness nor darkness establishes pixel copying. The compositor restores the source outside R. |
 | looks at: OBJECT word | it pays a lot of attention to the object noun ("flag", "lantern"…). A bright blob means "this is where the text puts the object". |
 | MAP cells the region reads | **Reversed view.** This one is drawn over the MAP. It shows which parts of the map the patches inside the green line look at, on average. Bright edges mean the model reads the outlines of the shapes. |
 
