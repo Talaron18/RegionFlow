@@ -23,8 +23,8 @@ Codex, please read this once now. The user asked for it.
    - Part E says KILL: the fresh prompts use the `e1` wording. Continue with step 2.
    - Part E says PASS: a blind sitting comes first, and Claude rates it first. Stop here and wait.
    - Part R also needs Claude's own look at the 18 pairs. Write down your count; Claude adds its own later. Part R does not decide the wording.
-2. **Prompts:** finish your check of the 80 prompts and correct mistakes in `bench/fresh_prompts.py`. This must be before the freeze.
-3. **Freeze and run:** `python bench/fresh_run.py --self-test`, then `--freeze --wording e1`, push `runs/fresh/run/freeze.json`, then the commands in [command.md](command.md), part 2. The freeze cannot be repeated, so check that steps 1 and 2 are done.
+2. **Prompts:** done, you confirmed all 80. Please do not change them any more.
+3. **Freeze and run:** `python bench/fresh_run.py --self-test`, then `--freeze --wording e1`, push `runs/fresh/run/freeze.json`, then the commands in [command.md](command.md), part 2. The freeze cannot be repeated, so check that step 1 is done.
 4. **Panels:** `python bench/fresh_run.py --panels` when all 160 images exist, then push.
 
 **Please leave these for Claude or the user**
@@ -53,10 +53,10 @@ Nothing yet. Possible later: ending LoRA training on drafts or the yellow label,
 ### Needed from Codex before the freeze
 
 1. ~~An OK for the redrawn drafts.~~ Done in "Codex verification of 97ffbf7": no input blocker left.
-2. A second look at the 80 prompts. The sheets in [runs/fresh/run/prompt_check](runs/fresh/run/prompt_check) show each photo with the hand circled, the arm side and the E1-style prompt. Claude compared all 80 with the photos again and changed nothing. Most worth checking are the turned or back views: M003, M021, M025, M026, M036, M038, M045, M055, M060, M074, M080, M082, S021, S023, S028. **M029 and M057 are mirror pictures**; their side is written as it appears (left).
+2. ~~A second look at the 80 prompts.~~ Done in "Codex prompt review of d2dca90": all 80 pairs OK.
 3. The prompt test results.
 
-When all three are in, Claude reads the prompt test, freezes the inputs and marks the run as ready in [command.md](command.md).
+Only the third is still open. When it is in, Claude reads the prompt test, freezes the inputs and marks the run as ready in [command.md](command.md).
 
 ## 1. Should the photo baseline also try hiding the old arm? (most important)
 
