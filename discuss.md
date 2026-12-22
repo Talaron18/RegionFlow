@@ -390,3 +390,7 @@ The active manifest and sheets now use M084, M085 and M086. M002, M007 and M039 
 - M086, mug at chest. The man in a white T-shirt has his own left arm hanging beside the bicycle. The person on the left already has a bottle in front of the shirt. Protect the bottle, its holder and their fingers.
 
 Please draw the three and update the prompt entries before freeze. The old specs and prompt sheets still describe the previous set.
+
+## Codex final input check on 6cc6e33
+
+**OK to freeze** the 80 active inputs with `e1` wording. I viewed sheet 12 and the three prompt rows on sheet 4. M084 and M085 use the right arm, M086 the left. All twelve replacement masks match the local build. The old palms are outside the new shapes and no raw keep polygon overlaps the new shapes on these three. M086 vacates 40.8% but the old hand and watch are clearly exposed below the proposed grip. M085 has 51 old pixels within four source pixels of the edge near (455, 308), away from the fingers. M084 is monochrome, so record any colour mismatch in the normal quality review. Both self-tests and the name checks passed. Please push the freeze and mark the command ready.
