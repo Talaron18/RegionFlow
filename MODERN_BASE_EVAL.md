@@ -6162,3 +6162,49 @@ Script `bench/e1y_attn_oldarm.py`, table `runs/e1/attn/oldarm.json`, figure `run
 **Limits.** The readout describes what an output did; it is not a cause. The five E1b cases on E1 images were chosen because they kept the arm. The E1 set mixes photos, paintings and anime, its maps are drawn, and its prompts are worded differently from training ("the person's left arm held out forward, the hand gripping …"). Four render scenes; 016 has only 15 old-arm cells.
 
 **What it means for yellow.** It cuts both ways. Yellow would give the missing information on photos: which part of the grey is the old arm. But on training renders the LoRA already finds the arm without help, so it may learn to ignore yellow.
+
+## E1k looked at again: hiding the old arm did remove it (2026-12-23, Claude; post hoc, unblinded)
+
+**The registered result stands: E1k is a KILL on the reviewed ledger.** This is about what its label measured.
+
+While building the prompt test below, a measure of whether the source's fine detail survives on the old arm (`survival` in `bench/prompt_test.py`) was run on E1k's saved outputs. On the 19 one-arm cases with a usable old mask, the old arm is copied in 7 with O and in **0** with Xo (sign p = .008).
+
+[Side by side](runs/e1/e1k_old_arm_look.jpg), for those 7 and alps6: the old arm or hand is gone in all 8 Xo outputs. In alps3 only the fingers outside R remain, which must be restored. The Xo outputs still have other faults. Three of the 8 were even counted as `kept`, because the new arm joins the body badly (alps3, kon1, rambrandt1: `anatomy`). In two more the new hand has no body (grad1, yama3: `wrong_owner`).
+
+So the label `kept` mixed two things: the old arm is still there, and the new arm is badly attached. The E1k log already named this ambiguity for the raters. The conclusion "cutting the source cells over `old_y` does not remove kept old arms" does not hold for these images. What does hold: it does not make the edit good. The clothing where the arm was is sometimes redrawn badly (grad3, rambrandt1).
+
+This was found after unblinding, on images seen many times, so it needs a fresh test. Proposal in [discuss.md](discuss.md).
+
+## Prompt wording (pre-registered 2026-12-23, before any image; inference only)
+
+**Question.** On renders the edit prompt helps the LoRA clear the old arm ("The old arm inside the grey"). Training prompts follow one pattern, "the person's left arm held out forward, the hand gripping a closed orange book, 3D render". The E1 prompts are worded freely. Is that why old arms stay on the E1 images?
+
+**Setup.** `bench/prompt_test.py`. E1b LoRA, seed 0, E1b settings, `MAP_SUFFIX` unchanged. Only the prompt changes.
+
+| Part | Images | Has already been made | New |
+|---|---|---|---|
+| R, mechanism | 18 E3 scenes where the arm moves and is visible, oracle map | OL, training wording | E1-style wording |
+| E, benefit | 30 E1 images, E1y construction map | Cy, E1 wording | training wording |
+
+- The training sentence is built in code from the generator's own template, with its five pose phrases. Claude read each arm's side from the image; four are uncertain (grad1, nasdaq, botticelli, davinci1). The image's own medium replaces "3D render".
+- It is a bundle. Training wording also drops sleeve colours, backgrounds and removal hints such as "no trekking pole".
+- Before generating, the script repeats one logged output per part and stops if the machine no longer reproduces it.
+- None of the 80 fresh photos is used.
+
+**Automatic measure, `copied`.** Correlation of the brightness gradients of output and source on the visible old arm, at least 4 px from the new arm and object; copied = 0.6 or more. On known answers: true targets 0/18, LoRA outputs whose old arm is gone 0/54, base outputs with the old arm gone 0/8, base outputs with the old arm kept 8/10. The limit was set after seeing these. It misses an old arm that was redrawn rather than copied.
+
+**Cases counted in part E: 19,** 7 of them copied with E1 wording (alps3, grad1, grad3, spb3, kon1, yama3, rambrandt1). Left out before any new image: 4 with no old arm, 1 whose old arm is almost covered (monet1), 3 with two arms, which the template has no sentence for, and 3 more whose old mask lies on something that should stay (yama4, botticelli, monet2). They are generated and reported.
+
+**Readings, fixed now.**
+- **Part R.** Scenes copied with E1-style wording and not with training wording, less the reverse: 5 or more, wording matters on renders; 1 or fewer, it does not; otherwise unclear. Claude also looks at all 18 pairs. If the count by eye differs by 3 or more, the reading is unclear.
+- **Part E.** One-sided sign test, p ≤ .05. That needs at least 5 of the 7 repaired with none broken. **KILL otherwise:** no panels and no more wording variants. A KILL means no *large* effect; a small one cannot be seen here.
+- **If part E passes:** a blind sitting of 60 panels, Claude first and then the user. Training wording is adopted only if `kept` falls and none of `no_object`, `residue`, map colour, `degraded`, `identity`, `wrong_owner` or `removed` rises by more than 3.
+
+**What it decides.** The wording of the 80 fresh prompts: training wording if adopted, otherwise E1 wording. It should run before those prompts are frozen.
+
+Commands are in [command.md](command.md).
+
+## Fresh photos: first look (2026-12-23, Claude; no output exists)
+
+All four review sheets were viewed. The second-freeze pilot sheets were viewed too: the edge-on book in sample_02204 is now a thin strip along the true book. The marked arm is visible in all 60 move photos, and the objects are one-handed. Points for the user are in [discuss.md](discuss.md).
+
