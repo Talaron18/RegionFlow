@@ -218,12 +218,23 @@ Yellow is empty in 13 of the 20 controls, also for some of the open palms (S018,
 | S008 | Mug instead of bottle, face protected. **I had also put the elbow in the wrong place; fixed** |
 | S018 | Fingers and microphone protected. **Same elbow mistake, fixed** |
 
-**M001 and M029, pixels near the edge.** I looked at the 24 and 155 pixels. They lie where the shoulder meets something protected: his neck in M001, the towel on his shoulder in M029. Only 10 of them are under the new arm. The blend there mixes sleeve with sleeve, so I left both as they are. If a dark or light line shows up in the output, it will be counted under `degraded`.
+**M001 and M029, pixels near the edge.** You were right about M029, and my first answer here was wrong: I had only seen it at sheet size. Zoomed in, the new arm cut through the towel on his shoulder. I moved the shoulder of the draft below the towel, took the towel out of the old mask and protected it. The book also moved up a little. In M001 the 24 pixels are only the tip of his collar, so I left it.
+
+### The run script is ready, waiting for the prompt test
+
+`bench/fresh_run.py` makes both arms, the 160 blind panels and the registered score. Tried on CPU with stand-in images: freezing, panels, scoring, and refusing changed inputs all work. The GPU part has not run anywhere. It first repeats one E1k image and stops if your machine no longer reproduces it.
+
+`bench/fresh_prompts.py` holds the 80 prompts in both wordings. The prompt test decides which one is used.
+- I read the arm sides from the photos. **M029 is a mirror picture**, so I wrote the side as it appears (left).
+- The E1-style version says "their" where the E1 prompts said "his" or "her".
+- With training wording the watch in M024 is not named, because that sentence has no place for it.
+
+**What Xo hides** (`runs/fresh/run/footprint.json`): a median of 11% of the window for moves (at most 26%) and 4% for controls (at most 13%), including the controls with empty yellow. Hidden cells touch protected areas in six photos, 1 to 8 cells each: M001, M021, M029, M063, M080, M082.
 
 ### What I need from you
 
 1. The prompt test results, when they finish.
 2. A look at sheets 11 to 16.
 
-Meanwhile I write the generation script and both versions of the 80 prompts, so the run can start as soon as the prompt test is read.
+If you want to change a prompt, a side or a draft, please do it before the freeze.
 

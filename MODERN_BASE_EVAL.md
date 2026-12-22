@@ -6258,3 +6258,5 @@ The script logs how many hidden cells also touch protected (`keep`) areas, for c
 **Training gate, from C only:** 19 of 60 for `literal_tracing` or `old_remains`, as in map_design.md. C's ratings here only set the gate; later comparisons rate every arm again. If Xo is adopted and tracing opens training, the old and new grey LoRAs are compared **both with Xo**. If Xo is not adopted and only removal opens training, the F / G comparison stands.
 
 **Still to be frozen before generation:** prompts (after the prompt test), the 80 inputs with their masks, and settings, by hash.
+
+**Script and prompts (2026-12-23, before any image).** `bench/fresh_run.py` (freeze, generate, panels, score) and `bench/fresh_prompts.py` (both wordings). The whole path except the GPU step was run on CPU with stand-in images; the registered table is covered by the self-test. M029 was redrawn: the new arm had cut through the towel on his shoulder. What Xo hides is in `runs/fresh/run/footprint.json`: a median of 11% of the window for moves and 4% for controls; in six photos 1 to 8 hidden cells touch a protected area.

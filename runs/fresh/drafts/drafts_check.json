@@ -184,11 +184,11 @@
   "M029": {
    "group": "move",
    "notes": [],
-   "old_px": 60296,
-   "old_vacated": 0.708,
-   "yellow_px": 53961,
+   "old_px": 56049,
+   "old_vacated": 0.717,
+   "yellow_px": 47395,
    "yellow_empty": false,
-   "R_frac": 0.1984
+   "R_frac": 0.1897
   },
   "M033": {
    "group": "move",
