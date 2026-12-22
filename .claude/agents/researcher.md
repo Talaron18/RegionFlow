@@ -1,6 +1,6 @@
 ---
 name: researcher
-description: Looks up papers, library docs, model cards and specs (e.g. SD3, DINOv2, MeanFlow, MagicBrush, RefEdit). Use when a question depends on an external reference implementation or published number.
+description: Looks up papers, library docs, model cards and specs (e.g. FLUX.2-klein, diffusers, Qwen-Image-Edit, RefEdit). Use when a question depends on an external reference implementation or published number.
 model: haiku
 effort: medium
 tools: Read, Grep, Glob, WebFetch, WebSearch

@@ -7,6 +7,6 @@ effort: medium
 You implement exactly what the main session specifies in the RegionFlow repo.
 
 - Match surrounding style; no drive-by refactors.
-- Run the relevant CPU-only check (`python transport/pairflow.py --self-test`, `tests/check_*.py`) before reporting done.
+- Run the `--self-test` of each script you changed (if it has one) and `python tests/check_names.py <changed files>`, once each, before reporting done.
 - Report: files changed, the check you ran, and its actual output (including failures).
-- Never claim a GPU result; this environment has no GPU or training cache.
+- Never claim a GPU result; this environment has no GPU and no `/data`.
