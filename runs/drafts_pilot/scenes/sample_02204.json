@@ -32,9 +32,9 @@
    242.9,
    365.2
   ],
-  "angle": 28.9,
-  "fore": 0.351,
-  "side": 0.936,
+  "angle": 23.4,
+  "fore": 0.759,
+  "side": 0.053,
   "flip": true
  },
  "check": {
@@ -56,7 +56,7 @@
   ],
   "draft_cut": 0.0
  },
- "rule_sha": "e890393ce62fc97b",
+ "rule_sha": "aa198ceb57eb8f15",
  "persons": {
   "before": {
    "char_1": {

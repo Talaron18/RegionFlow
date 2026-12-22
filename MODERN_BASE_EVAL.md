@@ -6091,7 +6091,15 @@ It writes `runs/drafts_pilot/`: `checks.json`, sheets, `audit.json` and the per-
 
 **Check on E3 books that were not used for the fix** (6 other scenes and 13 from `scenes_n`): 2 count as edge-on, e3_123 (.44 → .68) and e3_116 (.45 → .60). The other 17 are unchanged; in 3 of them the book is out of frame. A book seen from its short end stays rough (e3_131, .25), because the rule keeps objects at a readable minimum size.
 
-The pilot has to be rerun on the training scenes, because the per-scene specs and masks in `runs/drafts_pilot` come from the first freeze. The rebuild result (20/20) is not affected.
+### Second-freeze pilot rerun (2026-12-23)
+
+**MATCH 20/20** on the same E1b v2d scenes with the Windows Blender 5.2 installation, original assets and HDRIs. The [checks](runs/drafts_pilot/checks.json) match the first run exactly. All arm, object and R IoUs are 1.0, all visible old-arm pixels match and no training crop cuts the draft. All 20 saved scene specs and the [audit](runs/drafts_pilot/audit.json) carry rule `aa198ceb57eb8f15`. The underlying part masks are unchanged.
+
+Only four scene audit rows changed. In [the two book scenes](runs/drafts_pilot/sheet_4.png), draft object IoU rose from 0.176 to 0.589 for sample_02204 and from 0.459 to 0.560 for sample_02231. The median across 20 objects rose from 0.458 to 0.520. The smaller patch limit added 124 yellow pixels in [sample_00287](runs/drafts_pilot/sheet_1.png) and 326 in [sample_01398](runs/drafts_pilot/sheet_2.png). Yellow now appears in 3/7 fixed poses and all 13 moves. Maximum overlap with the true arm and object remains 10.7% and 10.5% of yellow respectively. These are draft checks on reused scenes. They give no estimate of edit quality on photos.
+
+### Fresh photo inputs (2026-12-23, preparation only)
+
+[Source list and review sheets](runs/fresh/drafts/README.md) cover 60 intended pose changes and 20 fixed-pose controls, reserved from training. Source hand points and possible one-handed edits are provided for annotation. Masks, draft geometry, prompts and settings still require review before the generation freeze. No baseline has been run.
 
 ## Render comparison result (2026-12-23, descriptive)
 
