@@ -1,0 +1,802 @@
+[
+ {
+  "panel": "panel_0000",
+  "id": "S030",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0001",
+  "id": "M076",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0002",
+  "id": "S030",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0003",
+  "id": "S021",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0004",
+  "id": "S002",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0005",
+  "id": "M064",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0006",
+  "id": "S013",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0007",
+  "id": "M001",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0008",
+  "id": "M041",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0009",
+  "id": "M077",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0010",
+  "id": "M004",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0011",
+  "id": "S027",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0012",
+  "id": "M051",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0013",
+  "id": "M074",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0014",
+  "id": "M068",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0015",
+  "id": "M076",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0016",
+  "id": "M015",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0017",
+  "id": "M078",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0018",
+  "id": "M083",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0019",
+  "id": "M054",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0020",
+  "id": "M025",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0021",
+  "id": "M016",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0022",
+  "id": "M081",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0023",
+  "id": "M058",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0024",
+  "id": "S023",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0025",
+  "id": "M003",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0026",
+  "id": "M010",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0027",
+  "id": "M045",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0028",
+  "id": "M018",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0029",
+  "id": "S029",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0030",
+  "id": "M074",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0031",
+  "id": "M020",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0032",
+  "id": "S017",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0033",
+  "id": "M040",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0034",
+  "id": "M073",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0035",
+  "id": "M070",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0036",
+  "id": "M058",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0037",
+  "id": "M038",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0038",
+  "id": "S029",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0039",
+  "id": "M083",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0040",
+  "id": "M021",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0041",
+  "id": "M069",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0042",
+  "id": "M061",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0043",
+  "id": "M045",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0044",
+  "id": "M017",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0045",
+  "id": "M078",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0046",
+  "id": "S018",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0047",
+  "id": "M033",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0048",
+  "id": "M029",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0049",
+  "id": "M033",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0050",
+  "id": "M084",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0051",
+  "id": "M015",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0052",
+  "id": "M079",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0053",
+  "id": "M049",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0054",
+  "id": "M071",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0055",
+  "id": "S017",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0056",
+  "id": "S022",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0057",
+  "id": "M025",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0058",
+  "id": "M028",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0059",
+  "id": "M038",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0060",
+  "id": "S003",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0061",
+  "id": "M051",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0062",
+  "id": "S012",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0063",
+  "id": "M062",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0064",
+  "id": "S002",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0065",
+  "id": "S004",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0066",
+  "id": "M063",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0067",
+  "id": "M022",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0068",
+  "id": "M086",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0069",
+  "id": "M072",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0070",
+  "id": "M061",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0071",
+  "id": "S003",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0072",
+  "id": "M060",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0073",
+  "id": "M029",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0074",
+  "id": "M003",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0075",
+  "id": "M017",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0076",
+  "id": "M066",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0077",
+  "id": "M075",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0078",
+  "id": "M080",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0079",
+  "id": "M036",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0080",
+  "id": "S026",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0081",
+  "id": "S021",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0082",
+  "id": "M055",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0083",
+  "id": "S004",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0084",
+  "id": "M011",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0085",
+  "id": "S013",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0086",
+  "id": "M081",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0087",
+  "id": "S025",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0088",
+  "id": "M073",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0089",
+  "id": "S024",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0090",
+  "id": "M018",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0091",
+  "id": "M040",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0092",
+  "id": "M046",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0093",
+  "id": "M023",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0094",
+  "id": "M057",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0095",
+  "id": "M024",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0096",
+  "id": "S010",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0097",
+  "id": "M072",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0098",
+  "id": "M082",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0099",
+  "id": "M012",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0100",
+  "id": "S027",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0101",
+  "id": "M085",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0102",
+  "id": "M063",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0103",
+  "id": "M055",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0104",
+  "id": "M037",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0105",
+  "id": "M084",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0106",
+  "id": "M064",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0107",
+  "id": "M069",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0108",
+  "id": "S010",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0109",
+  "id": "M060",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0110",
+  "id": "M021",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0111",
+  "id": "M086",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0112",
+  "id": "M075",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0113",
+  "id": "M080",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0114",
+  "id": "M071",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0115",
+  "id": "M004",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0116",
+  "id": "M049",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0117",
+  "id": "S008",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0118",
+  "id": "M022",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0119",
+  "id": "M079",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0120",
+  "id": "M016",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0121",
+  "id": "M023",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0122",
+  "id": "S026",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0123",
+  "id": "M041",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0124",
+  "id": "S007",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0125",
+  "id": "M065",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0126",
+  "id": "M070",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0127",
+  "id": "M036",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0128",
+  "id": "M057",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0129",
+  "id": "M012",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0130",
+  "id": "M067",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0131",
+  "id": "S018",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0132",
+  "id": "M011",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0133",
+  "id": "M085",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0134",
+  "id": "M026",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0135",
+  "id": "M026",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0136",
+  "id": "M068",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0137",
+  "id": "M082",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0138",
+  "id": "M028",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0139",
+  "id": "S023",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0140",
+  "id": "S024",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0141",
+  "id": "S008",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0142",
+  "id": "M065",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0143",
+  "id": "M066",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0144",
+  "id": "M054",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0145",
+  "id": "M020",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0146",
+  "id": "M046",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0147",
+  "id": "S025",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0148",
+  "id": "S022",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0149",
+  "id": "M001",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0150",
+  "id": "M037",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0151",
+  "id": "S028",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0152",
+  "id": "M067",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0153",
+  "id": "M010",
+  "arm": "Xo"
+ },
+ {
+  "panel": "panel_0154",
+  "id": "M062",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0155",
+  "id": "S012",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0156",
+  "id": "S028",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0157",
+  "id": "S007",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0158",
+  "id": "M077",
+  "arm": "C"
+ },
+ {
+  "panel": "panel_0159",
+  "id": "M024",
+  "arm": "Xo"
+ }
+]

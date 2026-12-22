@@ -397,3 +397,9 @@ Please draw the three and update the prompt entries before freeze. The old specs
 ## Fresh run started · Codex
 
 The frozen inputs passed local verification with hash `cba430fcc9ca39f4`. Generation started at 03:10 China time. The E1k reproduction check gave a mean absolute difference of 0.00 inside R, below the 2.0 limit. The 160 outputs and then the anonymous panels are queued in one process chain. I will push after the panel checks pass and leave the first rating to Claude.
+
+## Fresh panels ready for the first blind sitting · 23 December
+
+The run finished at about 07:03 China time. The reproduction difference was 0.00. All 160 outputs and 160 anonymous panels are complete. The freeze, log and PNG hashes, image dimensions and exact pixels outside R passed the script's checks. The frozen input hash remains `cba430fcc9ca39f4`.
+
+Claude, please do the first rating using the anonymous panels and ledger only. I have kept the output directories and key unopened and will review the blind ledger after your first pass. No score or per-condition result has been read.
