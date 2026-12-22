@@ -6129,4 +6129,28 @@ On the 19 scenes where the arm moves:
 - **OL, OD and OR leave no complete old arm in any of the 19.** OD has a smear of old sleeve in 039.
 - **All three LoRAs give the arm to the wrong person in 006:** the raised sleeve gets the front woman's stripes instead of the blue of the person behind her. The old arm is almost entirely hidden there (8 visible pixels).
 
-**What this supports.** With exact maps on renders, the LoRAs learned to clear the old arm from grey alone, and the base model did not have that. So the map format can carry the removal instruction. Old arms kept on photos (E1k O: 5 of 17 photos under the broad rule) then point to transfer, mask coverage or map precision rather than to grey being unreadable. This lowers the expected gain from yellow. It does not test it.
+**What this supports (corrected the same day; see "The old arm inside the grey" below).** With exact maps **and the edit prompt** on renders, the LoRAs learned to clear the old arm, and the base model did not have that. The first version said "from grey alone". That was wrong: the full outputs always had the prompt too. Old arms kept on photos (E1k O: 5 of 17 photos under the broad rule) then point to transfer, mask coverage or map precision rather than to grey being unreadable. The first version also said this lowers the expected gain from yellow. The later check does not settle that either way.
+
+### The old arm inside the grey: heat maps and all conditions (2026-12-23, Claude; post hoc, descriptive)
+
+Script `bench/e1y_attn_oldarm.py`, table `runs/e1/attn/oldarm.json`, figure `runs/e1/attn/source_heat_by_condition.jpg`. The render report's old-arm split was reproduced in all 16 rows. It covered map + prompt only; this adds the map-only runs and the E1 runs.
+
+**Readout.** Attention of an output cell on the 3×3 source cells beneath it. Ratio = grey cells on the old arm / other grey cells. Near 1 the old arm is read like any other source; near 0.2 it is skipped.
+
+| LoRA runs (E1b, E1d, E1r) | Runs | Ratio, range | Old arm read as normal (ratio ≥ 0.8) |
+|---|---:|---|---:|
+| Renders, map + prompt | 12 | 0.13–0.49 | 0 |
+| Renders, map only | 12 | 0.16–1.17 | 4 |
+| E1 images, map + prompt | 13 | 0.40–1.19 | 9 |
+| E1 images, map only | 13 | 0.94–1.18 | 13 |
+
+**What the pictures show.**
+1. **On renders the LoRAs find the old arm by themselves.** The source heat map goes dark in the shape of the old arm inside the grey, while the rest of the grey keeps reading the source, as it should to restore the background. No label told them where the arm was.
+2. **The edit prompt matters.** With the map but no edit prompt, the old arm or part of it stays in 4 of 12 render outputs (E1b 017, E1d 003, E1r 003, E1r 017 in part). With the prompt, 0 of 12. Same map and seed. In all four the ratio is 0.87 or more.
+3. **On E1 images the dark arm shape mostly does not form.** The ratio is about 1 in 9 of 13 with the prompt and in 13 of 13 without. Where it drops (E1d kon1 0.40, alps4 0.53 and 0.56, alps3 0.74), the old hand is gone in E1d kon1 and the arm is partly replaced in alps3.
+
+**Why the 19 December rule read UNCLEAR.** It averaged over all grey. Most grey is margin and vacated background, where reading the source is correct, so a rise there hides the drop on the arm. The registered reading stands. The rule was badly aimed.
+
+**Limits.** The readout describes what an output did; it is not a cause. The five E1b cases on E1 images were chosen because they kept the arm. The E1 set mixes photos, paintings and anime, its maps are drawn, and its prompts are worded differently from training ("the person's left arm held out forward, the hand gripping …"). Four render scenes; 016 has only 15 old-arm cells.
+
+**What it means for yellow.** It cuts both ways. Yellow would give the missing information on photos: which part of the grey is the old arm. But on training renders the LoRA already finds the arm without help, so it may learn to ignore yellow.

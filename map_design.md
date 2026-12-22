@@ -137,6 +137,8 @@ The [matched images and attention report](runs/e1/attn/render_results.md) show t
 
 The planned E1b increase in local source attention under grey was +0.028938, inside the unclear interval. Only 14.3% of grey cells in the four probes covered the visible old arm. An exploratory split found lower mean local source attention there and higher attention elsewhere in grey. One scene accounts for much of the decrease. In future checks, keep the old-arm mask separate from the margin even when both are encoded grey. The runs did not test yellow. Keep the fresh-photo gate below.
 
+A later check covered every condition ([figure](runs/e1/attn/source_heat_by_condition.jpg), [script](bench/e1y_attn_oldarm.py)). On renders with the map and the prompt, the LoRAs stop reading the source exactly along the old arm, without any label. Without the edit prompt the old arm stays in 4 of 12 outputs. On the E1 images that arm shape forms in only 4 of 13 runs. So the failure on photos is that the model does not pick out the old arm inside the grey, and the prompt is part of how it does so.
+
 ## 6. Step 3 — one LoRA, two ways to read a draft
 
 | Arm | Weights | Trained on | Map at test | Purpose |

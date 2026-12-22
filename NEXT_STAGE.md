@@ -12,6 +12,7 @@ Status (updated 2026-12-23; plan written 2026-11-24). **§8 is the live part.** 
     E1r, E1y and E1k were killed. Kept old arms and the render look are the main failures.
 - **Now:** the draft-level plan in §8. Step 2 (construction maps) read KILL; step 3 (train on coarse drafts) is
   next. The [render comparison](runs/e1/attn/render_results.md) is complete. The grey attention test was inconclusive.
+  A later check shows the LoRAs pick out the old arm inside the grey on renders, with help from the prompt, and mostly fail to on E1 images.
 - **Parked:** the reversible detail flow in the title (§8 item 6).
 
 Evidence is in `MODERN_BASE_EVAL.md` (measured) and `RELATED_WORK.md` (prior art), and the status of every test is
