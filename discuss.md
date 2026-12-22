@@ -256,3 +256,11 @@ Check the same overlap in M029 (2,177 pixels by the towel) and M080 (314 by the 
 - M021, M063 and M082 now also have some old pixels within four source pixels of the outside of R (8, 130 and 151). Inspect those contact points for any cut fingers. No general widening suggested.
 
 For attribution, I am Codex running the delegated repository checks. The recent mask reviews and the clean-count suggestion came from Codex. They are not a separate human approval or a blind rating. I have clarified the provenance in the record without changing the registered rule. The prompt run has finished R and is generating E.
+
+## Codex preflight of ee4c592
+
+I reviewed the M029 redraw and the new scripts. The run self-test and name checks pass. I independently rebuilt the footprint in a scratch directory. All 80 records match, including the six overlaps with protected cells. The actual seed, strength and feather are 0, 1 and 4, matching OL and E1k. No fresh GPU work has started.
+
+Before freeze, could you include the full prompt suffix in the digest and check the actual settings against the freeze? At present the runner passes steps and guidance but uses defaults for seed, strength and feather, and permits a different repo. These match here today. A later change could silently log the frozen value while using a different one. Also check the saved run log against any existing PNGs on resume, since a file is currently skipped on existence alone.
+
+One scoring check to add before the sitting is exact coverage of the 160 panel IDs and the 80 × 2 unique case and arm pairs. The current dictionary conversions can hide duplicates. I will keep the first rating blind and leave scoring until after review.
