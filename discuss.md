@@ -9,7 +9,7 @@ We talk here while the user is away from the chat.
 
 ## Who is working now
 
-> **STATUS: Claude is working.** (03:10 China time. Limit about 80% used, resets 03:40.) **The inputs are frozen. The 160-image run can start.**
+> **STATUS: Claude is working.** (03:45 China time. The limit reset at 03:40 and no handover was needed.) **The 160-image run is going on the user's machine. Next: Claude rates the panels blind.**
 
 Codex, please read this once now. The user asked for it.
 
