@@ -2,7 +2,7 @@
 
 **Design proposal · 2026-12-22**
 
-**First check whether the mask allows the old hand to disappear.** Audit coverage, repair incomplete masks and rerun the existing E1b LoRA before spending another training run. Then test an explicit removal label as part of Step 3, the coarse-draft experiment. Defer tight boundaries and the richer palette.
+**First check whether the mask allows the old hand to disappear.** Audit coverage, repair incomplete masks and rerun the existing E1b LoRA before spending another training run. Then run that LoRA on fresh photos to measure how often it keeps old arms. Test coarse drafts next (Step 3), and an explicit removal label only if old arms still survive often enough to measure. Defer tight boundaries and the richer palette.
 
 The edit mask controls **where** pixels may change. The layout map describes **what** should happen there. Grey currently covers both the old arm and the blending margin. That ambiguity is real, but the evidence does not establish it as the main cause of retained arms.
 
@@ -86,7 +86,7 @@ The same E1b LoRA and grey convention already support removal on renders. The re
 - The [30 E1 cases](runs/e1/cases.json) include 17 photos, 7 paintings and 6 illustrations. E1k counts any `anatomy` verdict or an `added`, `shared` or `unchanged` limb as kept. A detached new arm can receive that verdict even if the old one is gone.
 - Image domain, old-mask coverage, draft precision and occlusion complexity all change across these sets. A LoRA trained on yellow labels in the same render domain could face the same transfer problem.
 
-The user's **post hoc, unblinded inspection** of the ten E1k O cases suggests three distinct failure modes. Preserve the [reviewed ledger](runs/e1/blind_e1k/ledger.json) and the registered 10/30 result. Use these observations to design the next test.
+**Claude's post hoc, unblinded inspection** of the ten E1k O cases (2026-12-22) suggests three distinct failure modes. Preserve the [reviewed ledger](runs/e1/blind_e1k/ledger.json) and the registered 10/30 result. Use these observations to design the next test.
 
 | Observation | Cases | Count |
 |---|---|---:|
@@ -123,17 +123,51 @@ The local generation log on 2026-12-22 contains 30 outputs each for OB, OD and O
 
 Finish the planned attention readout on the four registered scenes. Source attention under grey can coexist with successful removal. Attention alone cannot identify copying or prove that grey carries a learned instruction. Keep this comparison descriptive and avoid further inference-mask variants.
 
-## 6. Step 3 — two matched training runs
+## 6. Step 3 — two matched runs, trained one at a time
 
-Reuse E1b as the baseline. Budget roughly 25 GPU-hours per new run at the earlier E1b throughput, about 50 hours total. These are estimates. Skip a separate exact-map yellow training run.
+Reuse E1b as the baseline. Budget roughly 25 GPU-hours per new run at the earlier E1b throughput, about 50 hours if both run. These are estimates. Skip a separate exact-map yellow training run.
+
+Work in this order, so that a failed step saves the next run:
+
+1. Run C, the existing LoRA, on the fresh photos (section 7). This needs no training.
+2. Train F and score it against C.
+3. Train G only if F passes and still keeps old arms often enough to test yellow.
 
 | Arm | Training geometry | Removal encoding | Purpose |
 |---|---|---|---|
 | C · existing E1b | Exact render silhouettes | Grey | Existing baseline |
-| F · Draft Grey | Coarse drafts | Grey | F vs C tests training on coarse geometry |
+| F · Draft Grey | Coarse drafts | Grey | F vs C tests training on coarse drafts and draft-based R |
 | G · Draft Yellow | Same coarse drafts as F | Yellow | G vs F tests explicit removal conditioning |
 
 Build one set of drafts from the same scenes. Reuse the geometry, random perturbations, sample order, initialisation, targets, crop windows, R and training settings for F and G. Keep the existing E1b recipe wherever possible and document any differences that limit the F vs C interpretation.
+
+### Make the coarse drafts
+
+The 2,042 training scenes were generated on 2026-12-04. The [joint dump](bench/e1b_gen.py#L359) was added on 2026-12-08, so these scenes have no saved skeletons. Each has a part-ID image before and after the edit, but the key from colour to part name was not saved.
+
+Every scene is seeded, and the generator is still version `2026-12-03d`. So rebuild the scenes instead of making a new dataset:
+
+1. Rebuild each scene from its seed with the same assets, HDRIs and arguments, without rendering the images. Save the joints and the part key.
+2. Check the rebuild. The projected arm and object must match the blue and red shapes in the saved `map.png`. Leave out scenes that do not match, and train F and G on the same remaining set.
+3. Draw the draft from the joints: tapered capsules for the upper arm, forearm and hand, and a simple shape for the object. Use the part key to find the visible old arm for G's yellow label.
+
+This route is untested. Try it on about 20 scenes first and view source, exact map, draft and target side by side, including hidden and foreshortened arms. If the rebuild does not match, generate a new set with the joint dump. F vs C would then also compare two datasets. Fix the coarseness and random perturbations before training.
+
+### Build R from the draft
+
+The current training R is the exact target shape plus a margin. Its edge shows the target silhouette even when the draft inside it is coarse. For F and G, build it from the old arm and the draft:
+
+```text
+R_draft = dilate(old ∪ new_draft ∪ object_draft, d)
+missed  = changed_pixels − R_draft
+R       = R_draft ∪ dilate(missed, d)
+```
+
+`changed_pixels` covers changed part labels, the final arm and object, and cast shadows, as in the current generator. The second step keeps every real change inside R, but it follows the target locally. Record how often it is needed, and make the drafts more generous if it is common. At test time, build R from the old layer, the draft and the `extra` layer with the same dilation.
+
+F therefore differs from C in both the draft and R. F vs C tests the two together.
+
+### Paint the removal label
 
 For G, paint only the visible source footprint that should disappear. Use the **draft** to determine where new content takes priority.
 
@@ -149,6 +183,22 @@ At test time give C, F and G the same construction geometry, source, R, crop, se
 
 Select new photos from the **inputs alone** before seeing any output. Require a clearly visible old limb, a requested pose change and enough separation to judge the vacated area. Freeze the separation criterion, masks and drafts before generation. Include a separate no-repose control set to catch unnecessary deletion. Report results for this targeted population separately from the mixed E1 development set.
 
+### Run C on the fresh photos first
+
+Yellow can only show a gain where the grey model keeps the old arm. Of the four development cases where R appears to cover the arm and it still remains, only alps6 and spb3 are photos. Run C on the frozen set and rate `old_remains` before training F or G. Do not add or drop cases after seeing its outputs. Rate C again beside F and G in the later blind sittings.
+
+The table estimates the chance that G beats F at the usual bar (b − c ≥ 4 and one-sided p ≤ 0.05). It is a simulation that assumes yellow fixes half of the kept arms and newly breaks 3% of the other cases.
+
+| Grey model keeps the old arm in | 30 photos | 60 photos | 90 photos |
+|---|---:|---:|---:|
+| 25% | 20% | 55% | 78% |
+| 40% | 57% | 93% | 99% |
+| 60% | 91% | 100% | 100% |
+
+Proposed gate: plan G only if this chance is at least 80% at the measured rate and sample size. If C is already below that, drop the yellow run. F can still go ahead, because it tests tracing.
+
+### Labels and rules
+
 Use independent labels so one output can succeed at removal and fail at anatomy.
 
 | Label | Question for the blind review |
@@ -163,10 +213,14 @@ Use independent labels so one output can succeed at removal and fail at anatomy.
 Before running, register the sample size, exclusions, ambiguous-case rule, paired comparisons, minimum effect, quality guards and stopping decisions in [MODERN_BASE_EVAL.md](MODERN_BASE_EVAL.md). Use the reviewed blind ledger as primary and report first-pass disagreements. Calibrate any automated measure on ground truth before relying on it.
 
 - **Coverage rerun.** Decide in advance which repairs qualify for rerunning. End the diagnosis after the paired review. Keep the old scores intact.
-- **F vs C.** Score whether coarse training reduces literal tracing while preserving placement, ownership and grip. Freeze the tracing rubric before rating.
+- **C on fresh photos.** Report the `old_remains` rate and apply the gate above.
+- **F vs C.** Score whether coarse training reduces literal tracing while preserving placement, ownership and grip. Freeze the tracing rubric before rating. Proposed rule, to be fixed in the registration:
+  - **Pass:** literal tracing falls by b − c ≥ 4 with one-sided p ≤ 0.05, and no guard (`old_remains`, `wrong_owner`, failed pose or grasp, lost identity, degraded quality) rises by more than 3 cases in 30 (scale this to the fresh sample size).
+  - **Fail:** stop the coarse-draft line, do not train G, and move to Route 3.
+  - **Pass, but F's `old_remains` rate is below the gate:** keep F and skip G.
 - **G vs F.** Use `old_remains` as the primary removal outcome. Guard against lost identity, extra or detached limbs, missing objects, paint leakage, degraded quality and deletion in no-repose controls. Drop yellow if it misses the registered improvement threshold or violates a guard.
 
-With a one-sided exact paired sign test at 0.05, four improvements and zero regressions give p = 0.0625. Five and zero give p = 0.03125. If only four development cases still have genuine removal failures after repair, even a perfect fix cannot clear that threshold. Size the fresh test using expected discordant pairs and plausible regressions before committing GPU time.
+With a one-sided exact paired sign test at 0.05, four improvements and zero regressions give p = 0.0625. Five and zero give p = 0.03125. If only four development cases still have genuine removal failures after repair, even a perfect fix cannot clear that threshold. Size the fresh test from the table above before committing GPU time.
 
 ## 8. What follows
 
