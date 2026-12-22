@@ -224,6 +224,8 @@ def panels(a):
     for n, (c, arm) in enumerate(items):
         m, pid = F.build(c, specs[c["id"]]), f"panel_{n:04d}"
         out = np.asarray(Image.open(OUT / arm / f"{c['id']}.png").convert("RGB"))
+        if out.shape != m["src"].shape or (out[~m["R"]] != m["src"][~m["R"]]).any():
+            raise SystemExit(f"{c['id']}: an output differs from its source outside R")
         x0, y0, x1, y1 = z["cases"][c["id"]]["window"]
         o = m["src"].copy()
         o[m["old"] & E.disk_dilate(~m["old"], 1)] = (255, 220, 0)
@@ -247,7 +249,7 @@ def panels(a):
         key.append({"panel": pid, "id": c["id"], "arm": arm})
     (d / "ledger.json").write_text(json.dumps(led, indent=1))
     (d / "key.json").write_text(json.dumps(key, indent=1))
-    print(f"{len(led)} panels -> {d}. true / false for every label; `deleted` matters for the controls. Do not open key.json")
+    print(f"{len(led)} panels -> {d}. true / false for every label; `deleted` matters for the controls. Do not open key.json, C/ or Xo/")
 
 
 def tally(rows):
@@ -324,8 +326,8 @@ def self_test():
         for w in ("train", "e1"):
             p = FP.prompt(i, s["obj"]["kind"], w)
             assert p.endswith(", photo") and "  " not in p, p
-    c = next(x for x in cases if x["id"] == "M007")
-    m = F.build(c, specs["M007"])
+    c = next(x for x in cases if x["id"] == "M010")
+    m = F.build(c, specs["M010"])
     win = window(m)
     x, _ = hidden(m, win, "Xo")
     o, _ = hidden(m, win, "C")

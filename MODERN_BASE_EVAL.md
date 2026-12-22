@@ -6235,8 +6235,8 @@ All four review sheets were viewed. The second-freeze pilot sheets were viewed t
 
 The script logs how many hidden cells also touch protected (`keep`) areas, for controls too, whether or not yellow is empty.
 
-**One blind sitting of 160 panels.** Claude first, the user reviews, then the score. The reviewed ledger is primary. Each label is yes / no:
-- `old_remains`: a recognisable part of the old arm, hand, sleeve or worn item is still at its old place **inside R**. Parts outside R must be restored and do not count. A new arm drawn over the old place does not count. If still unclear at full zoom: yes.
+**One blind sitting of 160 panels.** Claude first, then Codex reviews on the user's behalf (the user may review as well), then the score. The reviewed ledger is primary. Until the score, nobody opens the images in `C/` or `Xo/`, makes contact sheets from them or comments on them by arm; `--panels` does the mechanical checks. Each label is yes / no:
+- `old_remains`: a recognisable part of the old arm, hand, sleeve or worn item is still at its old place **inside R**. Parts outside R must be restored and do not count. A new arm drawn over the old place does not count. A leftover held object (M060's orange strip and thread) or a cast shadow (M041) alone does not count either: write `prop` or `shadow` in the notes, the same for both arms. If still unclear at full zoom: yes.
 - `pose_success`: no if the pose **or** the grasp fails.
 - `literal_tracing`, `degraded`, `identity`, `extra_limb`, `detached`, `wrong_owner`, `no_object`, `map_colour`, `clean`, as in map_design.md section 7.
 - `deleted` (controls): an arm, hand or finger that should still be there is missing, on any person. The old open hand replaced by a gripping hand does not count.
@@ -6265,6 +6265,8 @@ The script logs how many hidden cells also touch protected (`keep`) areas, for c
 
 **Status of this registration.** Claude wrote the rule and Codex reviewed it. On 2026-12-23 the user confirmed that Codex reviews on their behalf while they are away, so the registration and Codex's OK for the freeze stand. The user personally keeps major decisions: the project's goal or design, and ending a research direction. A result here that would end one (yellow, coarse drafts, Xo) is recorded as registered, and the ending waits for the user.
 
+**Three more photos out (2026-12-23, before the freeze).** M002 and M039 have a name in the title and M007 is a festival photocall, so they fit the rule used for the other 33. Replacements M084 to M086 are requested. The set stays at 60 + 20.
+
 **Changes after the third Codex review (2026-12-23, before any image).** Things in front of the arm (`front`) are cut out of the draft and R in S018, M080 and M082. Faces are protected in M065, M071, M076 and M079. M029, M039, M063, S002 and S029 were adjusted. 13 controls still have empty yellow, and the lowest vacated share is still 41.1% (M020). The run script now freezes and checks every setting, ties each image to its log entry, and checks that the sitting is complete before scoring.
 
 ## Prompt wording result · 23 December 2026
@@ -6275,4 +6277,4 @@ The script logs how many hidden cells also touch protected (`keep`) areas, for c
 - **R, automatic reading.** 0/18 versus 0/18. The registered automatic reading is that removal survives E1-style wording on these renders. Codex also saw zero copies on both sides before reading the scores. Claude looked at all 18 pairs separately (unblinded; the sheets show the scores): **0 of 18 old arms remain with either wording**, so the count by eye agrees and the reading is final: **wording does not matter on renders**. Part R does not decide the fresh prompts.
 - **Interpretation.** A change in measured copying can reflect a prop, a narrow sliver of a grip or partial removal. See the [four discordant cases](runs/prompt_test/changed_pairs.jpg). The result does not establish a clean-edit rate or a yellow effect.
 - **What Claude saw on the E1 sheets (unblinded).** The old arm or hand stays with both wordings in kon1 and grad3, and the lap hand in alps3 keeps its fingers in both. Training wording loses details that E1 wording names: a wrong flag pattern in army, a flat blue camera in yama5, no visible hand in yama3. The reverse also happens: E1 wording turns the green glove in spb1 blue, training wording keeps it.
-- **What it means.** Prompt wording does not explain why old arms go on renders and stay on the E1 images. The remaining candidates are the photos themselves, the coarse map and the wider old poses. The fresh baseline tests the first two together. The LoRA line is not affected by this KILL; only more wording variants stop.
+- **What it means.** Training wording has no *large* effect on the E1 images, so wording is unlikely to be the main reason why old arms go on renders and stay there. A small effect cannot be seen in this test. The remaining candidates are the photos themselves, the coarse map and the wider old poses. The fresh baseline tests the first two together. The LoRA line is not affected by this KILL; only more wording variants stop.
