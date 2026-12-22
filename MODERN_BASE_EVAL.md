@@ -6070,3 +6070,13 @@ The extra margin was chosen from four values (0, .05/.03, .05/.06, .08/.08) afte
     python bench/drafts_rebuild.py --data <training set folder> --hdri-dir /data/scene --pilot 20
 
 It writes `runs/drafts_pilot/`: `checks.json`, sheets, `audit.json` and the per-scene specs and masks.
+
+### Rebuild pilot — result (2026-12-23; the user's run on the real v2 set, read by Claude)
+
+**MATCH, 20/20.** Every recorded field is equal, IoU is 1.0 for arm, object and R in all 20 scenes, and all of the visible old arm lies on the rebuilt one. No draft is cut by C's training crop. The existing training scenes can be used; no new dataset is needed. The pilot covers 20 of 2,042 scenes, so the full build must run the same checks per scene.
+
+**Drafts on these 20 scenes** (not used for tuning): IoU arm .71, object .46; real geometry widens R in 1/20 (a flag, 5.7% outside); R 1.14× the exact one; yellow in 13/13 scenes where the arm moves and 1/7 where it stays; worst yellow on the true new arm 10.7%, on the true object 10.5%.
+
+**Two faults found by looking at the sheets. Neither is changed yet; the rule is frozen and the change is the user's decision.**
+1. **Books seen edge-on are drawn as wide books** (sample_02204 IoU .18; e3_003). `make_spec` measures the length of the book's width vector on screen, not its extent across the book: e3_003 records 0.86, the true value is 0.42. `make_spec` is not covered by the rule's fingerprint, which was a gap in the freeze. Books are 234 of the 2,042 scenes; how many are edge-on is not known. Tried in scratch: taking the principal axes of the projected face fixes e3_003 but turns a face-on book wrongly (e3_032), so it should apply only when the book is strongly skewed.
+2. **Old fingers often get no yellow when the arm stays.** The smallest-patch limit (0.05 of the arm unit squared), added to drop crumbs, also drops real fingers (sample_00287, sample_01398). At 0.03, yellow appears in 10 instead of 6 of the 18 such scenes in E3 and the pilot, with no more overlap on the true arm or object. In the other 8, little or nothing of the old hand is left outside the draft.
