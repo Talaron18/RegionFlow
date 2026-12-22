@@ -6077,6 +6077,18 @@ It writes `runs/drafts_pilot/`: `checks.json`, sheets, `audit.json` and the per-
 
 **Drafts on these 20 scenes** (not used for tuning): IoU arm .71, object .46; real geometry widens R in 1/20 (a flag, 5.7% outside); R 1.14× the exact one; yellow in 13/13 scenes where the arm moves and 1/7 where it stays; worst yellow on the true new arm 10.7%, on the true object 10.5%.
 
-**Two faults found by looking at the sheets. Neither is changed yet; the rule is frozen and the change is the user's decision.**
+**Two faults found by looking at the sheets. Both fixed the same day at the user's request; see below.**
 1. **Books seen edge-on are drawn as wide books** (sample_02204 IoU .18; e3_003). `make_spec` measures the length of the book's width vector on screen, not its extent across the book: e3_003 records 0.86, the true value is 0.42. `make_spec` is not covered by the rule's fingerprint, which was a gap in the freeze. Books are 234 of the 2,042 scenes; how many are edge-on is not known. Tried in scratch: taking the principal axes of the projected face fixes e3_003 but turns a face-on book wrongly (e3_032), so it should apply only when the book is strongly skewed.
 2. **Old fingers often get no yellow when the arm stays.** The smallest-patch limit (0.05 of the arm unit squared), added to drop crumbs, also drops real fingers (sample_00287, sample_01398). At 0.03, yellow appears in 10 instead of 6 of the 18 such scenes in E3 and the pilot, with no more overlap on the true arm or object. In the other 8, little or nothing of the old hand is left outside the draft.
+
+### Second freeze (2026-12-23, the user's request)
+
+- **Edge-on books:** `book_pose` draws the principal axes of the projected face when the sine between its two projected edges is below 0.7. Other books are untouched.
+- **Smallest yellow patch:** 0.05 → 0.03 of the arm unit squared.
+- **Fingerprint** `aa198ceb57eb8f15`. It now also covers `make_spec` and `book_pose`, the gap in the first freeze. The rebuild script refuses to run if it does not match.
+
+**Effect on the 30 E3 scenes:** only three change. e3_003's book overlaps the true one by .61 instead of .40; e3_018 and e3_019 get yellow on the old hand. The other maps and the photo sheet are identical.
+
+**Check on E3 books that were not used for the fix** (6 other scenes and 13 from `scenes_n`): 2 count as edge-on, e3_123 (.44 → .68) and e3_116 (.45 → .60). The other 17 are unchanged; in 3 of them the book is out of frame. A book seen from its short end stays rough (e3_131, .25), because the rule keeps objects at a readable minimum size.
+
+The pilot has to be rerun on the training scenes, because the per-scene specs and masks in `runs/drafts_pilot` come from the first freeze. The rebuild result (20/20) is not affected.

@@ -49,16 +49,18 @@ REAL_SIZE = {"umbrella": (0.85, {"shaft": 0.72}), "flag": (0.65, {"cloth_w": 0.5
              "branch": (0.50, {}), "basket": (0.40, {})}
 ALIAS = {"microphone": "mic"}
 OLD_CLOSE, OLD_GROW, CLEAR = 0.12, 0.05, 0.08   # yellow: gaps closed, growth, gap kept to the draft (shares of unit)
-OLD_MIN = 0.05                      # smallest yellow patch kept (share of unit squared)
+OLD_MIN = 0.03                      # smallest yellow patch kept (share of unit squared)
 ALLOW_UNIT, ALLOW_SIZE = 0.08, 0.08  # extra margin of R around the draft object and hand: + unit, + object length
 MIN_SEEN = 0.5                      # at least this share of the object stays visible beside the hand and arm
+BOOK_SKEW = 0.7                     # below this sine between its projected edges, a book counts as edge-on
 MIN_FORE, MIN_SIDE = 0.35, 0.3      # an axis pointing at the camera still gets a readable object
 JITTER = {"joint": 0.05, "width_all": 0.15, "width_each": 0.08, "size": 0.15, "aspect": 0.10, "angle": 5.0}
 
 
-# FROZEN 2026-12-22 (the user). rule_sha() covers the code and constants that turn a spec into a map; the self-test
-# fails if any of it changes. A change needs the user's decision, new sheets and a new pilot.
-RULE_SHA = "e890393ce62fc97b"
+# FROZEN 2026-12-22, and again 2026-12-23 after two fixes (the user): edge-on books, OLD_MIN 0.05 -> 0.03.
+# rule_sha() covers the code and constants that turn a posed rig into a spec and a spec into a map; the self-test fails
+# if any of it changes. A change needs the user's decision, new sheets and a new pilot.
+RULE_SHA = "aa198ceb57eb8f15"
 
 
 def rule_sha():
@@ -67,9 +69,9 @@ def rule_sha():
 
     import e1_inpaint as E1  # noqa: PLC0415
     import e1y_maps as Y  # noqa: PLC0415
-    fns = [draft, allowance, region, draft_maps, E1.disk_dilate, E1.layout_map, E1.dilation_radius, Y.ell, Y.rect, Y.seg,
+    fns = [make_spec, book_pose, draft, allowance, region, draft_maps, E1.disk_dilate, E1.layout_map, E1.dilation_radius, Y.ell, Y.rect, Y.seg,
            Y.chain, Y.ring, Y.wave, Y.place, Y.raster, Y.arm_polys] + [Y.KINDS[k] for k in sorted(Y.KINDS)]
-    const = [MAP_YELLOW, UPPER_ARM_M, WIDTHS, HAND_LEN, REAL_SIZE, ALIAS, MIN_SEEN, MIN_FORE, MIN_SIDE, OLD_MIN, OLD_CLOSE,
+    const = [MAP_YELLOW, UPPER_ARM_M, WIDTHS, HAND_LEN, REAL_SIZE, ALIAS, MIN_SEEN, MIN_FORE, MIN_SIDE, OLD_MIN, OLD_CLOSE, BOOK_SKEW,
              OLD_GROW, CLEAR, ALLOW_UNIT, ALLOW_SIZE, JITTER, E1.D_FRAC, E1.MAP_GREY, E1.MAP_OBJ, E1.MAP_ARM, Y.UNIT_N]
     src = "\n".join(inspect.getsource(f) for f in fns) + json.dumps(const, sort_keys=True)
     return hashlib.sha256(src.encode()).hexdigest()[:16]
@@ -174,6 +176,20 @@ def draft_maps(src, R, new, obj, old_visible, unit, protected=None, seed=None):
 
 
 # ---------------------------------------------------------------- specs from the posed rig (Blender) ---
+def book_pose(va, vs):
+    """(angle, fore, side) of an edge-on book. va, vs: its height and width directions in the image (x right, y down),
+    as shares of their length face on. Seen edge-on both point the same way, so the drawn height and width are the
+    principal axes of the projected face, not va and vs themselves. None if the book is not edge-on."""
+    va, vs = np.asarray(va, float), np.asarray(vs, float)
+    na, ns = np.linalg.norm(va), np.linalg.norm(vs)
+    if min(na, ns) > 1e-6 and abs(va[0] * vs[1] - va[1] * vs[0]) / (na * ns) >= BOOK_SKEW:
+        return None
+    h, w = 1.0, 0.72                                             # e1y_maps.k_book
+    U, sv, _ = np.linalg.svd(np.stack([vs * w, va * h], 1))
+    m = U[:, 0] if U[1, 0] < 0 else -U[:, 0]                     # up in the image
+    return math.atan2(m[0], -m[1]), min(1.0, sv[0] / h), min(1.0, sv[1] / w)
+
+
 def make_spec(cam, scene, dg, root, kind, S, J3, J2, camera):
     """The draft's spec from a posed rig: root = the prop root's world matrix, J3 / J2 = the target person's joints in
     the world / in the image (e1b_gen.joint_dump), camera = that dump's camera record."""
@@ -196,9 +212,13 @@ def make_spec(cam, scene, dg, root, kind, S, J3, J2, camera):
     j2 = lambda n: [round(float(v), 1) for v in J2[f"{n}_{S}"]]  # noqa: E731
     r1 = lambda p: [round(float(v), 1) for v in p]  # noqa: E731
     share = lambda v: round(float(min(1, np.linalg.norm(v) / (e * ppm))), 3)  # noqa: E731
+    fore, side = share(va), share(vs) if kind in ("flag", "book") else 1.0
+    flat = book_pose(va / (e * ppm), vs / (e * ppm)) if kind == "book" else None
+    if flat:
+        ang, fore, side = flat[0], round(float(flat[1]), 3), round(float(flat[2]), 3)
     return {"arm": {"pts": [j2("shoulder"), j2("elbow"), j2("wrist")], "hand": r1(px[3]), "unit": round(unit, 1)},
-            "obj": {"kind": kind, "at": r1(px[0]), "angle": round(math.degrees(ang), 1), "fore": share(va),
-                    "side": share(vs) if kind in ("flag", "book") else 1.0, "flip": bool(float(vs @ right) < 0)}}
+            "obj": {"kind": kind, "at": r1(px[0]), "angle": round(math.degrees(ang), 1), "fore": fore,
+                    "side": side, "flip": bool(float(vs @ right) < 0)}}
 
 
 def dump_one(sdir: Path, tmp: Path, out: Path):
@@ -460,6 +480,10 @@ def self_test():
     two = np.zeros(shape, bool)
     two[200:260, 90:120], two[60:64, 60:64] = True, True
     assert not draft_maps(src, np.ones(shape, bool), new, obj, two, 70)[2][50:75, 50:75].any(), "scraps are dropped"
+    assert book_pose([0, -1], [1, 0]) is None and book_pose([0.3, -0.8], [0.8, 0.2]) is None, "face on: left alone"
+    ang, fore, side = book_pose([0.25, -0.43], [0.35, -0.61])     # both edges point up and to the right
+    assert abs(math.degrees(ang) - 30) < 2 and 0.6 < fore < 0.8 and side < 0.05, "edge-on: one thin strip along both"
+    assert abs(math.degrees(book_pose([0.1, -0.2], [0.5, 0.4 - 1.4])[0])) < 40, "a long edge-on width sets the direction"
     import e1b_gen as G  # noqa: PLC0415
     assert set(REAL_SIZE) >= set(G.OBJECTS), "a training object has no real size"
     from e1y_maps import KINDS  # noqa: PLC0415

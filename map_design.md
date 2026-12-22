@@ -154,10 +154,10 @@ Train once. For each training sample, choose the grey map or the yellow map with
 ### Use one drawing rule everywhere
 
 The model must see the same kind of draft in training and in testing. Use one piece of code for the training scenes, the E3 scenes and the fresh photos. Start from [the E1y drawing code](bench/e1y_maps.py#L314), which already draws tapered arms, a mitten hand and most props. 
-**Built and frozen 2026-12-22 (the user):** [bench/drafts.py](bench/drafts.py), with [contact sheets of all 30 E3 scenes and six E1 cases](runs/e3/drafts). It includes usual real sizes for the photo objects. The self-test holds a fingerprint of the rule (`e890393ce62fc97b`) and fails if the code or a constant changes. The rule draws one arm, so two-handed objects are left out of the fresh set.
+**Built and frozen 2026-12-22, frozen again 2026-12-23 after two fixes (the user):** [bench/drafts.py](bench/drafts.py), with [contact sheets of all 30 E3 scenes and six E1 cases](runs/e3/drafts). It includes usual real sizes for the photo objects. The self-test holds a fingerprint of the rule (`aa198ceb57eb8f15`), which now also covers the step from a posed rig to the draft's inputs, and fails if the code or a constant changes. The rule draws one arm, so two-handed objects are left out of the fresh set.
 
 - **Arm:** tapered capsules through shoulder, elbow, wrist and hand end. Widths are fixed shares of the upper-arm length *as if seen side on* (shoulder 0.42, elbow 0.35, wrist 0.23, hand 0.30). The projected length would fail for an arm pointing at the camera. The target's own width never enters.
-- **Object:** the E1y silhouette at its real size, placed at the grip and turned along the object's axis. It must touch the hand, and at least half of it must stay visible.
+- **Object:** the E1y silhouette at its real size, placed at the grip and turned along the object's axis. It must touch the hand, and at least half of it must stay visible. A book seen edge-on is drawn as the thin strip it shows.
 - **Perturbation:** small random changes to joints, widths, object size and angle, fixed by a seed per scene. Photo drafts get none.
 
 Tune the rule on the [E3 scenes](runs/e3/scenes) first. Their `scene.json` stores the joints before and after the edit. The object's axis comes from re-posing the scene in Blender, which runs on CPU and reproduced the saved arm and object masks exactly in 30 of 30. Inspect the source, exact map, draft and target together. **Freeze the rule here.** Every later step uses it unchanged.

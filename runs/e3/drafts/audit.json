@@ -2,9 +2,9 @@
  "summary": {
   "n": 30,
   "seed": 0,
-  "rule_sha": "e890393ce62fc97b",
+  "rule_sha": "aa198ceb57eb8f15",
   "iou_arm": 0.68,
-  "iou_obj": 0.508,
+  "iou_obj": 0.537,
   "corrected_geometry": 2,
   "corrected_other_only": 10,
   "missed_geometry_max": 0.0494,
@@ -12,11 +12,11 @@
   "R_vs_exact_R": 1.255,
   "yellow_nonempty": {
    "True": 18,
-   "False": 5
+   "False": 7
   },
   "repose": 19,
   "obj_seen_min": 0.51,
-  "yellow_on_arm": 0.004,
+  "yellow_on_arm": 0.002,
   "yellow_on_obj": 0.0
  },
  "scenes": [
@@ -44,15 +44,15 @@
    "repose": true,
    "pose": "side_low->forward",
    "iou_arm": 0.646,
-   "iou_obj": 0.402,
+   "iou_obj": 0.613,
    "missed_geometry": 0.0,
    "missed_other_px": 0,
    "corrected_by": null,
    "correction_area": 0.0,
-   "R_vs_exact_R": 1.222,
+   "R_vs_exact_R": 1.105,
    "yellow_px": 3431,
    "old_visible_px": 2898,
-   "obj_seen": 0.66,
+   "obj_seen": 0.83,
    "yellow_on_arm": 0.0,
    "yellow_on_obj": 0.0
   },
@@ -212,11 +212,11 @@
    "corrected_by": null,
    "correction_area": 0.0,
    "R_vs_exact_R": 1.672,
-   "yellow_px": 0,
+   "yellow_px": 150,
    "old_visible_px": 471,
    "obj_seen": 0.99,
-   "yellow_on_arm": null,
-   "yellow_on_obj": null
+   "yellow_on_arm": 0.0,
+   "yellow_on_obj": 0.0
   },
   {
    "id": "e3_019",
@@ -230,11 +230,11 @@
    "corrected_by": null,
    "correction_area": 0.0,
    "R_vs_exact_R": 1.253,
-   "yellow_px": 0,
+   "yellow_px": 173,
    "old_visible_px": 415,
    "obj_seen": 0.63,
-   "yellow_on_arm": null,
-   "yellow_on_obj": null
+   "yellow_on_arm": 0.0,
+   "yellow_on_obj": 0.0
   },
   {
    "id": "e3_023",
