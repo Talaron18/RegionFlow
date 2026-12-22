@@ -6013,3 +6013,31 @@ python bench/e1y_attn.py --render runs/e1/attn/e1r_render
 python bench/e1y_attn.py --compare runs/e1/attn
 python bench/e1y_attn_claims.py base_render e1b_render e1d_render e1r_render base_constr e1b_constr e1d_constr e1r_constr
 ```
+
+## Coarse drafts — the drawing rule on E3 scenes (2026-12-22; built and run on CPU by Claude; not a pre-registration)
+
+**What.** Step 2 of `map_design.md`: one rule that draws coarse layout drafts for training scenes, E3 scenes and photos. Code `bench/drafts.py`; specs, sheets and `audit.json` in `runs/e3/drafts/`. No model was run.
+
+**Inputs.** Each E3 scene was re-posed with the `e3_map.py --truth` path on a temporary copy (`bpy` 5.2.2 wheel) to read the object's axis. The re-posed arm and object masks match the saved ones exactly (IoU 1.0) in 30/30.
+
+**Widths.** Fixed shares of the side-on upper-arm length. The E3 medians (shoulder .42, elbow .36, wrist .21) agree with the 20 arms drawn for E1y photos (.40, .34, .24).
+
+**Audit, 30 scenes, seed 0** (seeds 1–3 in brackets where they differ):
+
+| Check | Value |
+|---|---|
+| IoU of draft vs exact, median | arm .68, object .51 |
+| True arm and object outside R before the correction | median 0, worst 9.9% (12%, 19%, 21%) |
+| Scenes over 5% | 3 (3, 4, 3): flag, balloon and umbrella |
+| Scenes where the correction widened R | 22/30, mostly shadows |
+| R area vs the exact map's R, median | 1.08× |
+| Yellow on the true new arm / object, worst scene | 4.5% / 3.4% (5.4% / 0%) |
+| Least visible object | 51% |
+| Yellow maps | 18 of 19 pose-change scenes; in e3_006 the old arm is hidden. None in the 11 others |
+
+**Fixed after looking at the sheets.** Umbrellas seen from below were drawn side on (48% of the shape missed); a bottle floated off the hand; yellow traced single fingers; the hand hid the mugs; object angles varied too much (sd 8° → 5°).
+
+**Limits.**
+- E3 has no saved after-edit part labels, so changes such as cloth folds are found by brightness difference. The training scenes have both ID images.
+- Photo-only objects (wine glass, guitar, trophy, …) have no real size in the rule yet, and no photo has been drawn with it.
+- The rule was tuned on these 30 scenes, so they cannot test it independently.

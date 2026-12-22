@@ -153,13 +153,14 @@ Train once. For each training sample, choose the grey map or the yellow map with
 
 ### Use one drawing rule everywhere
 
-The model must see the same kind of draft in training and in testing. Use one piece of code for the training scenes, the E3 scenes and the fresh photos. Start from [the E1y drawing code](bench/e1y_maps.py#L314), which already draws tapered arms, a mitten hand and most props. It has no bottle, which is one of the nine training objects, so add one.
+The model must see the same kind of draft in training and in testing. Use one piece of code for the training scenes, the E3 scenes and the fresh photos. Start from [the E1y drawing code](bench/e1y_maps.py#L314), which already draws tapered arms, a mitten hand and most props. 
+**Built 2026-12-22, not frozen yet:** [bench/drafts.py](bench/drafts.py), with [contact sheets of all 30 E3 scenes](runs/e3/drafts). The rule is frozen once the user has viewed the sheets.
 
-- **Arm:** tapered capsules through shoulder, elbow, wrist and hand end. Set the widths as a fixed share of limb length, with random variation. Do not measure them from the target, because the exact width would leak into the draft.
-- **Object:** the simplified prop, placed and scaled from the grip and the object's extent.
-- **Perturbation:** small random changes to joints, widths and object size, fixed by a seed per scene.
+- **Arm:** tapered capsules through shoulder, elbow, wrist and hand end. Widths are fixed shares of the upper-arm length *as if seen side on* (shoulder 0.42, elbow 0.35, wrist 0.23, hand 0.30). The projected length would fail for an arm pointing at the camera. The target's own width never enters.
+- **Object:** the E1y silhouette at its real size, placed at the grip and turned along the object's axis. It must touch the hand, and at least half of it must stay visible.
+- **Perturbation:** small random changes to joints, widths, object size and angle, fixed by a seed per scene. Photo drafts get none.
 
-Tune the rule on the [E3 scenes](runs/e3/scenes) first. Their `scene.json` already stores joints before and after the edit, so this needs neither Blender nor a GPU. Inspect the source, exact map, draft and target together. **Freeze the rule here.** Every later step uses it unchanged.
+Tune the rule on the [E3 scenes](runs/e3/scenes) first. Their `scene.json` stores the joints before and after the edit. The object's axis comes from re-posing the scene in Blender, which runs on CPU and reproduced the saved arm and object masks exactly in 30 of 30. Inspect the source, exact map, draft and target together. **Freeze the rule here.** Every later step uses it unchanged.
 
 ### Rebuild 20 training scenes
 
@@ -207,8 +208,10 @@ Audit this correction before training. Separate missed geometry from shadow-only
 For the yellow map, paint only the visible source footprint that should disappear. Use the **draft** to determine where new content takes priority.
 
 ```text
-yellow = (old_visible ∩ R) − (new_draft ∪ object_draft ∪ protected_foreground)
+yellow = (grow(old_visible) ∩ R) − grow(new_draft ∪ object_draft) − protected_foreground
 ```
+
+`grow(old_visible)` closes the gaps between fingers. A pixel-exact outline would be finer than any hand-drawn photo mask. The gap around the draft keeps yellow off the new shoulder, and small leftover scraps are dropped. Other people are protected.
 
 Use no yellow when nothing must disappear. Keep blue for the proposed arm, red for the object and grey for the remaining editable area. Use the same yellow instruction in training and inference, including when the scene has no yellow. G vs F then measures the label and its instruction together.
 

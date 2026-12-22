@@ -220,6 +220,12 @@ def k_candle(o):
     return [rect(-0.1, -h, 0.1, 0.25), ell(0, -h, 0.1, 0.03), rect(-0.01, -h - 0.06, 0.01, -h), flame]
 
 
+def k_bottle(o):
+    """Bottle; origin = middle of the body (the grip); neck towards -y."""
+    return [rect(-0.17, -0.42, 0.17, 0.5), [(-0.17, -0.42), (0.17, -0.42), (0.065, -0.62), (-0.065, -0.62)],
+            rect(-0.065, -0.95, 0.065, -0.6)]
+
+
 def k_lantern(o):
     """Hand lantern; origin = top of the carrying ring (the grip)."""
     return [ring(0, 0.12, 0.12, 0.07, 180, 360), rect(-0.02, 0.1, 0.02, 0.2),
@@ -282,6 +288,7 @@ def k_basket(o):
 KINDS = {"umbrella": k_umbrella, "flag": k_flag, "mug": k_mug, "teacup": k_teacup, "wineglass": k_wineglass,
          "guitar": k_guitar, "ball": k_ball, "amfootball": k_amfootball, "helmet": k_helmet, "trophy": k_trophy,
          "scroll": k_scroll, "balloon": k_balloon, "bouquet": k_bouquet, "mic": k_mic, "candle": k_candle,
+         "bottle": k_bottle,
          "lantern": k_lantern, "book": k_book, "camera": k_camera, "camera_front": k_camera_front, "icecream": k_icecream, "branch": k_branch,
          "basket": k_basket}
 
