@@ -1,8 +1,21 @@
 # Next stage: two-stage graph editing with a reversible detail flow
 
-Status: **plan, 2026-11-24. Nothing here is built or trained yet.** Evidence behind it is in
-`MODERN_BASE_EVAL.md` (measured) and `RELATED_WORK.md` (prior art). Older plans are in
-`docs/archive/`.
+Status (updated 2026-12-22; plan written 2026-11-24). **§8 is the live part.** Its dated status lines override
+§§1–7, which are the original design.
+- **Built:**
+  - the render pipeline (`bench/e0_render.py`, `bench/e1b_gen.py`);
+  - the map builder and the full pipeline on renders (`bench/e3_*.py`), with Sonnet as the coarse planner (E4j);
+  - three trained map LoRAs: E1b, E1d (gated) and E1r (render-look adapter).
+- **What the evaluation says:**
+  - On renders, the pipeline works with a LoRA (E3r: OL 27/30 edit-right).
+  - On photos, no map or LoRA variant has passed. The zero-shot map (E1b-zero) helped but did not pass; E1b, E1d,
+    E1r, E1y and E1k were killed. Kept old arms and the render look are the main failures.
+- **Now:** the draft-level plan in §8. Step 2 (construction maps) read KILL; step 3 (train on coarse drafts) is
+  next. A descriptive look at all LoRAs and their attention on renders is waiting on the user's GPU run.
+- **Parked:** the reversible detail flow in the title (§8 item 6).
+
+Evidence is in `MODERN_BASE_EVAL.md` (measured) and `RELATED_WORK.md` (prior art), and the status of every test is
+in `RESEARCH_CHECKLIST.md`. Older plans are in `docs/archive/`.
 
 **Objective.** A demo model that works on a small set, used to make the case to the tutor
 (and for compute). It must show that an explicit part graph fixes the failures current
