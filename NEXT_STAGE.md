@@ -1,6 +1,6 @@
 # Next stage: two-stage graph editing with a reversible detail flow
 
-Status (updated 2026-12-22; plan written 2026-11-24). **§8 is the live part.** Its dated status lines override
+Status (updated 2026-12-23; plan written 2026-11-24). **§8 is the live part.** Its dated status lines override
 §§1–7, which are the original design.
 - **Built:**
   - the render pipeline (`bench/e0_render.py`, `bench/e1b_gen.py`);
@@ -11,7 +11,7 @@ Status (updated 2026-12-22; plan written 2026-11-24). **§8 is the live part.** 
   - On photos, no map or LoRA variant has passed. The zero-shot map (E1b-zero) helped but did not pass; E1b, E1d,
     E1r, E1y and E1k were killed. Kept old arms and the render look are the main failures.
 - **Now:** the draft-level plan in §8. Step 2 (construction maps) read KILL; step 3 (train on coarse drafts) is
-  next. A descriptive look at all LoRAs and their attention on renders is waiting on the user's GPU run.
+  next. The [render comparison](runs/e1/attn/render_results.md) is complete. The grey attention test was inconclusive.
 - **Parked:** the reversible detail flow in the title (§8 item 6).
 
 Evidence is in `MODERN_BASE_EVAL.md` (measured) and `RELATED_WORK.md` (prior art), and the status of every test is
@@ -509,7 +509,7 @@ note (MODERN_BASE_EVAL "E3q2 — paint shape"). Rule in MODERN_BASE_EVAL "E3t":
 - **E1b attention run done (2026-12-17, MODERN_BASE_EVAL "E1y-attn — E1b").** With the map present, R reads the source under grey more than with no map (E1b 1.74 → 2.04 per area), and nothing shifts to the source outside R. In the 3 near-copy cases, the old-arm cells' lean on the source beneath them appears or grows when the map is added. That is consistent with the copy hypothesis, but n = 3 vs 2, and the base and E1r models show the same gap where no copy was measured.
 - **E1k pre-registered (2026-12-17, MODERN_BASE_EVAL "E1k").** Inference test of the copy hypothesis: cut the old arm's source tokens off from every other token (Xo) against an open control (O), with all of R cut (XR) as a secondary. KILL drops the copy hypothesis; step 3 then teaches removal without hiding the source.
 - **E1k scored KILL (2026-12-18).** Isolating the old arm's source cells does not remove kept arms (b=4, c=2, p=.344; weak: the unreviewed first pass reads SUPPORTED, b=5, c=0). Hiding all of R does (10 → 4 kept), but identity, residue and map colour fail their guards. Inference-time masking is dropped; step 3 (teach removal in the data) is next.
-- **Renders, all LoRAs + attention (2026-12-19, the user; descriptive; MODERN_BASE_EVAL "Renders: all LoRAs side by side").** Look arms OB / OD / OR (OL with only the model changed), `bench/e3_look.py`, `e1y_attn.py --e3`, and a per-colour readout. Question: does grey read as "remove" on renders, unlike photos? Waiting on the user's GPU run.
+- **[Render comparison completed](runs/e1/attn/render_results.md) (2026-12-23, descriptive).** E1b increased local source attention under grey by +0.028938 on four scenes. The planned reading is UNCLEAR. All three LoRAs reduced image error on vacated arm regions compared with OB. Keep the mask checks and fresh-photo baseline before the training decision in `map_design.md`.
 6. **The bridge flow stays parked.** It doesn't beat conditioning for creating new content inside R, and our pipeline is already a "bridge" outside R. Its only remaining value is reversibility (parsing), which a VLM plus segmentation may cover more cheaply.
 
 **E1q (pre-registered 2026-12-15, MODERN_BASE_EVAL "E1q"; superseded 2026-12-16 by the draft-level plan above: the hand redraw and the checker loop are dropped, and Claude draws the maps):** Inference only.

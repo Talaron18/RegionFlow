@@ -1,0 +1,31 @@
+{
+ "lora": "/data/lora/e1d",
+ "kind": "e1d",
+ "gate": {
+  "gate": "map tokens only, 60 LoRA layers",
+  "attn": {
+   "mode": "mapiso",
+   "double": 5,
+   "single": 20,
+   "diffusers": "0.40.0",
+   "kernel": "split: two unmasked attention calls (same function as the mask)"
+  }
+ },
+ "map": "e3_oracle",
+ "map_text": "suffix",
+ "steps": 28,
+ "guidance": 4.0,
+ "seed": 0,
+ "cfg": true,
+ "diffusers": "0.40.0",
+ "cases": [
+  "e3_003",
+  "e3_017",
+  "e3_016",
+  "e3_027"
+ ],
+ "conds": [
+  "map",
+  "both"
+ ]
+}

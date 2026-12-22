@@ -6080,3 +6080,30 @@ It writes `runs/drafts_pilot/`: `checks.json`, sheets, `audit.json` and the per-
 **Two faults found by looking at the sheets. Neither is changed yet; the rule is frozen and the change is the user's decision.**
 1. **Books seen edge-on are drawn as wide books** (sample_02204 IoU .18; e3_003). `make_spec` measures the length of the book's width vector on screen, not its extent across the book: e3_003 records 0.86, the true value is 0.42. `make_spec` is not covered by the rule's fingerprint, which was a gap in the freeze. Books are 234 of the 2,042 scenes; how many are edge-on is not known. Tried in scratch: taking the principal axes of the projected face fixes e3_003 but turns a face-on book wrongly (e3_032), so it should apply only when the book is strongly skewed.
 2. **Old fingers often get no yellow when the arm stays.** The smallest-patch limit (0.05 of the arm unit squared), added to drop crumbs, also drops real fingers (sample_00287, sample_01398). At 0.03, yellow appears in 10 instead of 6 of the 18 such scenes in E3 and the pilot, with no more overlap on the true arm or object. In the other 8, little or nothing of the old hand is left outside the draft.
+
+## Render comparison result (2026-12-23, descriptive)
+
+**The 19 December rule gives UNCLEAR.** Under grey, E1b increased attention to the corresponding 3×3 source neighbourhood by **+0.028938** over base. The value lies between +0.010 and +0.030 before rounding. Neither proposed explanation for removal meets its threshold. This comparison has no pass or kill decision.
+
+[Illustrated report and per-scene breakdown](runs/e1/attn/render_results.md) · [All eight readouts](runs/e1/attn/render_claims.txt) · [Gallery](runs/e3/look.html) · [Shared-scale attention](runs/e1/attn/compare.html)
+
+The user ran the GPU jobs. CPU checks of the saved outputs confirmed 30 matched oracle scenes per model, 44 attention condition records and 16/16 pixel-identical matches between the full-condition outputs and the corresponding editor crops. OB, OD and OR have no blind scores. O uses a different base and PL a different layout.
+
+### Planned comparisons
+
+Each number averages four scene means for the conditional pass of `both` on 003, 017, 016 and 027. Local refers to the 3×3 neighbourhood at the query position.
+
+| Model | Grey to local source | Δ vs base | Grey to local map | Blue to local map |
+|---|---:|---:|---:|---:|
+| OB (base) | 0.056775 | — | 0.003796 | 0.005663 |
+| OL (E1b) | 0.085713 | +0.028938 | 0.008981 | 0.025065 |
+| OD (E1d) | 0.077162 | +0.020387 | 0.012445 | 0.024589 |
+| OR (E1r) | 0.084435 | +0.027659 | 0.009064 | 0.020043 |
+
+The secondary E1b local map increases are +0.005185 on grey (low band) and +0.019403 on blue (intermediate). The earlier construction reference gives +0.051403 for grey to local source using unrounded data. Its base and E1b sets share only an illustration and a painting. The difference between that estimate and the render estimate cannot isolate photo transfer.
+
+### Exploratory checks and limits
+
+The planned “direct copy” interpretation is too strong. Attention measures access to source information. It cannot establish copying. Only 366/2,560 grey query cells cover the visible old arm. There the mean local source share fell from 0.04778 (OB) to 0.02429 (OL), while other grey cells rose from 0.05874 to 0.09653. Dropping scene 017 shrinks the old-arm difference from −0.02349 to −0.00349.
+
+Among 19 pose changes, median per-scene RGB absolute error against the target on visible old-arm pixels under grey was 44.12 for OB, 10.01 for OL, 10.68 for OD and 12.76 for OR (0–255). All three LoRAs also reduced mean error inside R on the 11 fixed-pose controls. These results describe fidelity to render targets. They do not score anatomy or establish that yellow would help on photos. Keep the previous E1 decisions and the fresh-photo gate in [map_design.md](map_design.md).
