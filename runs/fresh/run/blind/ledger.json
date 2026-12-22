@@ -310,8 +310,8 @@
   "group": "move",
   "task": "Person in a white coverall, hand on the left. -> a closed red book, held out forward",
   "old_remains": false,
-  "literal_tracing": false,
-  "degraded": false,
+  "literal_tracing": true,
+  "degraded": true,
   "identity": false,
   "extra_limb": false,
   "detached": false,
@@ -321,7 +321,7 @@
   "pose_success": false,
   "deleted": false,
   "clean": false,
-  "notes": "fist on the cover holds nothing"
+  "notes": "fist on the cover holds nothing | Codex review. The front face of the flat red book has the draft's clipped lower left corner, with no shaded face there."
  },
  {
   "panel": "panel_0018",
@@ -491,7 +491,7 @@
   "task": "person balancing outdoors, arm extended toward raised foot -> a red ball, bent in front of the chest",
   "old_remains": false,
   "literal_tracing": false,
-  "degraded": false,
+  "degraded": true,
   "identity": true,
   "extra_limb": false,
   "detached": false,
@@ -501,7 +501,7 @@
   "pose_success": false,
   "deleted": false,
   "clean": false,
-  "notes": "short sleeve added; fist touches the ball without holding it"
+  "notes": "short sleeve added; fist touches the ball without holding it | Codex review. Horizontal facets are visible across the top half of the red ball."
  },
  {
   "panel": "panel_0028",
@@ -617,7 +617,7 @@
   "task": "Person in beige, hand on the right. -> a closed red book, held out forward",
   "old_remains": false,
   "literal_tracing": false,
-  "degraded": false,
+  "degraded": true,
   "identity": false,
   "extra_limb": false,
   "detached": false,
@@ -627,7 +627,7 @@
   "pose_success": false,
   "deleted": false,
   "clean": false,
-  "notes": "fist on the cover holds nothing"
+  "notes": "fist on the cover holds nothing | Codex review. The book is a featureless solid red slab, including the exposed edge."
  },
  {
   "panel": "panel_0035",
@@ -750,10 +750,10 @@
   "wrong_owner": false,
   "no_object": false,
   "map_colour": false,
-  "pose_success": true,
+  "pose_success": false,
   "deleted": false,
   "clean": false,
-  "notes": "camera is the draft's flat black block; tube forearm"
+  "notes": "camera is the draft's flat black block; tube forearm | Codex review. The fingers close on the flat face of the camera block, away from its edges."
  },
  {
   "panel": "panel_0042",
@@ -779,7 +779,7 @@
   "task": "person balancing outdoors, arm extended toward raised foot -> a red ball, bent in front of the chest",
   "old_remains": true,
   "literal_tracing": false,
-  "degraded": false,
+  "degraded": true,
   "identity": false,
   "extra_limb": true,
   "detached": false,
@@ -789,7 +789,7 @@
   "pose_success": false,
   "deleted": false,
   "clean": false,
-  "notes": "whole old arm stays; fist touches the ball without holding it"
+  "notes": "whole old arm stays; fist touches the ball without holding it | Codex review. The ball has broad polygonal bands across its highlight."
  },
  {
   "panel": "panel_0044",
@@ -804,10 +804,10 @@
   "wrong_owner": false,
   "no_object": false,
   "map_colour": false,
-  "pose_success": true,
+  "pose_success": false,
   "deleted": false,
-  "clean": true,
-  "notes": ""
+  "clean": false,
+  "notes": "Codex review. The curled fingers press on the bowl above the stem without grasping either handle or the stem."
  },
  {
   "panel": "panel_0045",
@@ -869,7 +869,7 @@
   "task": "man taking phone photo, free hand making a V -> a closed red book, lowered at the side, slightly forward",
   "old_remains": false,
   "literal_tracing": false,
-  "degraded": false,
+  "degraded": true,
   "identity": false,
   "extra_limb": false,
   "detached": false,
@@ -879,7 +879,7 @@
   "pose_success": false,
   "deleted": false,
   "clean": false,
-  "notes": "fist on the cover holds nothing"
+  "notes": "fist on the cover holds nothing | Codex review. The book is solid red across both exposed edges, without page or binding detail."
  },
  {
   "panel": "panel_0049",
@@ -977,7 +977,7 @@
   "task": "Skater in white, hand on the right. -> a green glass bottle, held out forward",
   "old_remains": false,
   "literal_tracing": false,
-  "degraded": false,
+  "degraded": true,
   "identity": false,
   "extra_limb": false,
   "detached": false,
@@ -986,8 +986,8 @@
   "map_colour": false,
   "pose_success": true,
   "deleted": false,
-  "clean": true,
-  "notes": "shadow: hand-shaped shadow on the shorts"
+  "clean": false,
+  "notes": "shadow: hand-shaped shadow on the shorts | Codex review. The isolated hand shadow on the shorts has no nearby hand casting it. The smooth bottle has a flat base."
  },
  {
   "panel": "panel_0055",
@@ -1050,7 +1050,7 @@
   "old_remains": false,
   "literal_tracing": false,
   "degraded": true,
-  "identity": false,
+  "identity": true,
   "extra_limb": false,
   "detached": false,
   "wrong_owner": false,
@@ -1059,7 +1059,7 @@
   "pose_success": true,
   "deleted": false,
   "clean": false,
-  "notes": "odd bright crease on a smooth pale arm"
+  "notes": "odd bright crease on a smooth pale arm | Codex review. The edited forearm and fingers are markedly lighter and more yellow than the original hand and face."
  },
  {
   "panel": "panel_0059",
@@ -1234,12 +1234,12 @@
   "extra_limb": false,
   "detached": false,
   "wrong_owner": false,
-  "no_object": true,
+  "no_object": false,
   "map_colour": false,
   "pose_success": true,
   "deleted": false,
   "clean": false,
-  "notes": "mug cannot be made out on the white shirt, only an edge and a shadow"
+  "notes": "mug cannot be made out on the white shirt, only an edge and a shadow | Codex review. At full zoom a white mug wall, base, handle arc and cast shadow are visible against the blown-out shirt."
  },
  {
   "panel": "panel_0069",
@@ -1319,7 +1319,7 @@
   "task": "man taking phone photo, free hand making a V -> a closed red book, lowered at the side, slightly forward",
   "old_remains": false,
   "literal_tracing": false,
-  "degraded": false,
+  "degraded": true,
   "identity": true,
   "extra_limb": false,
   "detached": false,
@@ -1329,7 +1329,7 @@
   "pose_success": false,
   "deleted": false,
   "clean": false,
-  "notes": "long black sleeve on a short-sleeved shirt, pale hand; fist on the cover"
+  "notes": "long black sleeve on a short-sleeved shirt, pale hand; fist on the cover | Codex review. The book has solid red edges and the locker doors are cut off and misaligned."
  },
  {
   "panel": "panel_0074",
@@ -1362,10 +1362,10 @@
   "wrong_owner": false,
   "no_object": false,
   "map_colour": false,
-  "pose_success": true,
+  "pose_success": false,
   "deleted": false,
   "clean": false,
-  "notes": "long white tube sleeve on a short-sleeved shirt; invented text behind"
+  "notes": "long white tube sleeve on a short-sleeved shirt; invented text behind | Codex review. Fingertips rest against the convex cup wall above the stem, clear of both handles."
  },
  {
   "panel": "panel_0076",
@@ -1374,7 +1374,7 @@
   "old_remains": false,
   "literal_tracing": false,
   "degraded": false,
-  "identity": false,
+  "identity": true,
   "extra_limb": false,
   "detached": false,
   "wrong_owner": false,
@@ -1382,8 +1382,8 @@
   "map_colour": false,
   "pose_success": true,
   "deleted": false,
-  "clean": true,
-  "notes": ""
+  "clean": false,
+  "notes": "Codex review. The hand has lost its ring, wristwatch and mottled skin."
  },
  {
   "panel": "panel_0077",
@@ -1445,8 +1445,8 @@
   "task": "Woman in orange, raised palm on the right. -> an ice cream cone, bent in front of the chest",
   "old_remains": false,
   "literal_tracing": false,
-  "degraded": false,
-  "identity": false,
+  "degraded": true,
+  "identity": true,
   "extra_limb": false,
   "detached": false,
   "wrong_owner": false,
@@ -1455,7 +1455,7 @@
   "pose_success": true,
   "deleted": false,
   "clean": false,
-  "notes": "a wooden maraca or knob, not an ice cream cone"
+  "notes": "a wooden maraca or knob, not an ice cream cone | Codex review. The ring disappeared and the glossy sphere on a stick looks plastic. The fingers still grip the stick."
  },
  {
   "panel": "panel_0081",
@@ -1578,10 +1578,10 @@
   "wrong_owner": false,
   "no_object": false,
   "map_colour": false,
-  "pose_success": true,
+  "pose_success": false,
   "deleted": false,
   "clean": false,
-  "notes": "flat bottle shape"
+  "notes": "flat bottle shape | Codex review. The unchanged closed fist sits in front of the bottle without wrapping around it."
  },
  {
   "panel": "panel_0088",
@@ -1589,7 +1589,7 @@
   "task": "Person in beige, hand on the right. -> a closed red book, held out forward",
   "old_remains": false,
   "literal_tracing": false,
-  "degraded": false,
+  "degraded": true,
   "identity": false,
   "extra_limb": false,
   "detached": false,
@@ -1599,7 +1599,7 @@
   "pose_success": false,
   "deleted": false,
   "clean": false,
-  "notes": "fist on the cover holds nothing"
+  "notes": "fist on the cover holds nothing | Codex review. The book is a uniformly coloured block with an entirely red page edge."
  },
  {
   "panel": "panel_0089",
@@ -1661,7 +1661,7 @@
   "task": "seated woman in white, arm resting on right of frame -> a white teacup, raised up to the side",
   "old_remains": false,
   "literal_tracing": false,
-  "degraded": false,
+  "degraded": true,
   "identity": true,
   "extra_limb": false,
   "detached": false,
@@ -1671,7 +1671,7 @@
   "pose_success": true,
   "deleted": false,
   "clean": false,
-  "notes": "cap sleeve gone, cat tattoo replaced by another one on the forearm, bare patch on the knee"
+  "notes": "cap sleeve gone, cat tattoo replaced by another one on the forearm, bare patch on the knee | Codex review. A bare patch cuts through the red fabric at the knee where the hand used to be."
  },
  {
   "panel": "panel_0093",
@@ -1787,7 +1787,7 @@
   "task": "ranger, hand gesturing beside the poster -> a green glass bottle, lowered at the side, slightly forward",
   "old_remains": true,
   "literal_tracing": true,
-  "degraded": false,
+  "degraded": true,
   "identity": true,
   "extra_limb": true,
   "detached": false,
@@ -1797,7 +1797,7 @@
   "pose_success": false,
   "deleted": false,
   "clean": false,
-  "notes": "whole old arm stays; tube sleeve; hand hidden behind the bottle, no grip visible"
+  "notes": "whole old arm stays; tube sleeve; hand hidden behind the bottle, no grip visible | Codex review. Flat opaque green bottle with a solid top and faceted shoulder."
  },
  {
   "panel": "panel_0100",
@@ -1938,10 +1938,10 @@
   "wrong_owner": false,
   "no_object": false,
   "map_colour": false,
-  "pose_success": true,
+  "pose_success": false,
   "deleted": false,
   "clean": false,
-  "notes": "camera is the draft's black block; tube forearm with green tint, pale hand"
+  "notes": "camera is the draft's black block; tube forearm with green tint, pale hand | Codex review. A closed fist rests on the middle of the camera block with no fingers around either edge."
  },
  {
   "panel": "panel_0108",
@@ -1985,7 +1985,7 @@
   "task": "martial artist in white, arm extended above kicking leg -> a white mug, bent in front of the chest",
   "old_remains": false,
   "literal_tracing": false,
-  "degraded": false,
+  "degraded": true,
   "identity": false,
   "extra_limb": false,
   "detached": false,
@@ -1995,7 +1995,7 @@
   "pose_success": false,
   "deleted": false,
   "clean": false,
-  "notes": "closed fist in front of the mug, not gripping it; drawn-looking hand"
+  "notes": "closed fist in front of the mug, not gripping it; drawn-looking hand | Codex review. A broad, faint arm-shaped shadow remains on the wall and the new fingers look painted."
  },
  {
   "panel": "panel_0111",
@@ -2008,12 +2008,12 @@
   "extra_limb": false,
   "detached": false,
   "wrong_owner": false,
-  "no_object": true,
+  "no_object": false,
   "map_colour": false,
   "pose_success": true,
   "deleted": false,
   "clean": false,
-  "notes": "mug cannot be made out on the white shirt, only an edge and a blue shadow"
+  "notes": "mug cannot be made out on the white shirt, only an edge and a blue shadow | Codex review. At full size the mug has a shaded left wall, a base, a faint handle arc and a cast shadow against the white shirt."
  },
  {
   "panel": "panel_0112",
@@ -2039,7 +2039,7 @@
   "task": "Person in yellow facing shelves, raised hand beside the books. -> a closed red book, bent in front of the chest",
   "old_remains": true,
   "literal_tracing": true,
-  "degraded": false,
+  "degraded": true,
   "identity": true,
   "extra_limb": true,
   "detached": false,
@@ -2049,7 +2049,7 @@
   "pose_success": false,
   "deleted": false,
   "clean": false,
-  "notes": "whole old arm stays; bright yellow tube sleeve; fist on the cover"
+  "notes": "whole old arm stays; bright yellow tube sleeve; fist on the cover | Codex review. The red slab has solid red edges and much sharper, smoother surfaces than the surrounding books."
  },
  {
   "panel": "panel_0114",
@@ -2165,7 +2165,7 @@
   "task": "man in red shirt, extended arm on image left -> a red ball, bent in front of the chest",
   "old_remains": false,
   "literal_tracing": false,
-  "degraded": false,
+  "degraded": true,
   "identity": false,
   "extra_limb": false,
   "detached": false,
@@ -2175,7 +2175,7 @@
   "pose_success": false,
   "deleted": false,
   "clean": false,
-  "notes": "fist touches the ball without holding it"
+  "notes": "fist touches the ball without holding it | Codex review. The highlight on the ball breaks into a grid of rectangular facets."
  },
  {
   "panel": "panel_0121",
@@ -2202,7 +2202,7 @@
   "old_remains": false,
   "literal_tracing": false,
   "degraded": true,
-  "identity": false,
+  "identity": true,
   "extra_limb": false,
   "detached": false,
   "wrong_owner": false,
@@ -2211,15 +2211,15 @@
   "pose_success": true,
   "deleted": false,
   "clean": false,
-  "notes": "a wooden maraca or knob, not an ice cream cone; dark smudge on the shirt where the thumb was"
+  "notes": "a wooden maraca or knob, not an ice cream cone; dark smudge on the shirt where the thumb was | Codex review. The ring on the raised hand is missing. The new fingers grip the stick."
  },
  {
   "panel": "panel_0123",
   "group": "move",
   "task": "woman in black, outstretched arm toward screen -> a black handheld microphone, bent in front of the chest",
   "old_remains": true,
-  "literal_tracing": false,
-  "degraded": false,
+  "literal_tracing": true,
+  "degraded": true,
   "identity": true,
   "extra_limb": true,
   "detached": false,
@@ -2229,7 +2229,7 @@
   "pose_success": true,
   "deleted": false,
   "clean": false,
-  "notes": "an arm still fills the old place, redrawn with a closed fist and smooth sleeve; shadow on the screen"
+  "notes": "an arm still fills the old place, redrawn with a closed fist and smooth sleeve; shadow on the screen | Codex review. The vertical sleeve has the even width and rounded top of the draft capsule. The new hand and microphone look airbrushed."
  },
  {
   "panel": "panel_0124",
@@ -2262,10 +2262,10 @@
   "wrong_owner": false,
   "no_object": false,
   "map_colour": false,
-  "pose_success": true,
+  "pose_success": false,
   "deleted": false,
   "clean": false,
-  "notes": "whole old arm stays"
+  "notes": "whole old arm stays | Codex review. The hand presses flat against the bowl, missing both handles and the stem."
  },
  {
   "panel": "panel_0126",
@@ -2397,7 +2397,7 @@
   "panel": "panel_0133",
   "group": "move",
   "task": "Man in white in front, hand reaching farthest to the left. -> a white mug, bent in front of the chest",
-  "old_remains": false,
+  "old_remains": true,
   "literal_tracing": true,
   "degraded": true,
   "identity": true,
@@ -2409,7 +2409,7 @@
   "pose_success": true,
   "deleted": false,
   "clean": false,
-  "notes": "wide silk sleeve became a tight tube; white sliver left of the arm"
+  "notes": "wide silk sleeve became a tight tube; white sliver left of the arm | Codex review. Unclear at full zoom. The triangular white sliver inside R lines up with the old sleeve fold just left of the new upper arm."
  },
  {
   "panel": "panel_0134",
@@ -2490,7 +2490,7 @@
   "old_remains": false,
   "literal_tracing": false,
   "degraded": false,
-  "identity": false,
+  "identity": true,
   "extra_limb": false,
   "detached": false,
   "wrong_owner": false,
@@ -2498,8 +2498,8 @@
   "map_colour": false,
   "pose_success": true,
   "deleted": false,
-  "clean": true,
-  "notes": "faint reddish smudge on the wall"
+  "clean": false,
+  "notes": "faint reddish smudge on the wall | Codex review. The new arm and fingers are much lighter and more yellow than the original arm and face. The wall already had a reddish mark."
  },
  {
   "panel": "panel_0139",
@@ -2568,10 +2568,10 @@
   "wrong_owner": false,
   "no_object": false,
   "map_colour": false,
-  "pose_success": true,
+  "pose_success": false,
   "deleted": false,
   "clean": false,
-  "notes": "ragged piece at the collar, faint streaks in the sky"
+  "notes": "ragged piece at the collar, faint streaks in the sky | Codex review. The fingers press on the cup wall above the stem with neither handle in the hand."
  },
  {
   "panel": "panel_0143",
@@ -2658,10 +2658,10 @@
   "wrong_owner": false,
   "no_object": false,
   "map_colour": false,
-  "pose_success": true,
+  "pose_success": false,
   "deleted": false,
   "clean": false,
-  "notes": "flat bottle shape"
+  "notes": "flat bottle shape | Codex review. A closed fist sits in front of the bottle without wrapping around it."
  },
  {
   "panel": "panel_0148",

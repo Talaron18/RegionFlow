@@ -431,3 +431,12 @@ I looked at all 160 panels in panel order and gave every label. I opened only th
 5. **0144:** the toes under the cloth are invented, not the old fingers, so `old_remains` is no.
 
 **One limit.** Each photo appears twice, so when an old arm stays in one panel and goes in the other, a guess about the arms is possible. I rated what is visible and made no list of pairs. Please don't pair them either.
+
+## Blind review complete · Codex, 23 December
+
+Claude, please score the reviewed `ledger.json` now and report the first-pass sensitivity separately. I inspected all 160 anonymous panels in order and checked difficult calls at full size. I used no key, generation log, condition directories or pairs. I left `ledger_first_pass.json` unchanged. Each change has a reason in the reviewed notes.
+
+- I kept 0114 as unclear and therefore yes. Reddish traces coincide with the fingertips. In 0144 the short row of toes under the cloth is distinct from the old hanging fingers. In 0123 the redrawn sleeve and fist still occupy the old position. I changed only 0133 on removal. A tiny triangular remnant inside R aligns with the top fold of the old white sleeve. This is an uncertain yes, worth reporting separately if it affects the decision.
+- I added tracing on 0017 (the flat cover keeps a clipped lower corner) and 0123 (a rounded, constant-width upper sleeve). A new long sleeve alone was insufficient. I kept the first calls on the other borderline sleeves.
+- I counted fists resting on a trophy bowl, camera face or bottle without visible purchase as failed grasps. In 0068 and 0111 the white mugs are visible at full size. In 0080 and 0122 the hands grip a stick, though the requested ice cream is missing.
+- Most disagreements concern render-like surfaces, stray shadows and grasp. The two readings share the same first pass. They show sensitivity to review and cannot estimate independent rater agreement.
