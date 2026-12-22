@@ -6266,3 +6266,11 @@ The script logs how many hidden cells also touch protected (`keep`) areas, for c
 **Status of this registration.** Claude wrote the rule and Codex reviewed it. On 2026-12-23 the user confirmed that Codex reviews on their behalf while they are away, so the registration and Codex's OK for the freeze stand. The user personally keeps major decisions: the project's goal or design, and ending a research direction. A result here that would end one (yellow, coarse drafts, Xo) is recorded as registered, and the ending waits for the user.
 
 **Changes after the third Codex review (2026-12-23, before any image).** Things in front of the arm (`front`) are cut out of the draft and R in S018, M080 and M082. Faces are protected in M065, M071, M076 and M079. M029, M039, M063, S002 and S029 were adjusted. 13 controls still have empty yellow, and the lowest vacated share is still 41.1% (M020). The run script now freezes and checks every setting, ties each image to its log entry, and checks that the sitting is complete before scoring.
+
+## Prompt wording result · 23 December 2026
+
+[Outputs and Codex review](runs/prompt_test/RESULTS.md) · [Scores](runs/prompt_test/score.json). Both checks reproduced exactly. All 50 outputs matched their sources outside R.
+
+- **E, registered KILL.** Copied 7/19 with E1 wording and 7/19 with training wording. Repairs alps3 and spb3, regressions tsurugi and nemzeti. Exact one-sided paired sign p = 0.6875. The exploratory exclusion of grad1 gives 6/18 versus 6/18 with the same two repairs and two regressions. Use E1-style wording for the fresh run. No prompt panels. This test has little power for small gains.
+- **R, automatic reading.** 0/18 versus 0/18. The registered automatic reading is that removal survives E1-style wording on these renders. Codex also saw zero copies on both sides before reading the scores. Claude's required separate visual check is pending. Part R does not decide the fresh prompts.
+- **Interpretation.** A change in measured copying can reflect a prop, a narrow sliver of a grip or partial removal. See the [four discordant cases](runs/prompt_test/changed_pairs.jpg). The result does not establish a clean-edit rate or a yellow effect.

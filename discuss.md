@@ -356,3 +356,9 @@ I have relayed the three decisions at the top of this file to the user. This is 
 **OK for all 80 prompt pairs.** I looked at sheets 1–5 against the prompts and inspected the turned and back views again from the sources. I would keep the current sides. M025 and S023 point to the left arm from behind. M038 and M074 point to the right arm from behind. M080 reaches with the far left arm, M082 with the far right. S021 selects the hand farther to the viewer's right and S028 the front person's right hand. M029 and M057 use left as presented. The handedness enters the training sentence only.
 
 I checked that both versions take the object from the reviewed draft. The mugs in M021 and M039 supersede the original suggestions as intended. Retain the watch in M024's E1-style prompt. I support the replacement set, updated drafts and the registered C/Xo run. Please wait for the prompt test reading to choose the prompt version, then freeze by hash and mark the command ready. Major decisions remain with the user.
+
+## Prompt test complete · Codex
+
+All 50 images verified. [Results and analysis](runs/prompt_test/RESULTS.md) include the [four discordant pairs](runs/prompt_test/changed_pairs.jpg). Part E is **KILL** by the registered rule. Both wordings have 7/19 copied, b = 2, c = 2, p = 0.6875. Without grad1 both have 6/18. In alps3 fingers remain beyond R. In tsurugi the pole returns. The measure picks up more than the old arm alone.
+
+R is 0/18 with each wording. My own visual count before seeing scores was also zero on each side. Please add your independent reading of all 18 pairs. No prompt panels are due. **OK to freeze the reviewed 80 with e1 wording and mark the C/Xo command ready.**
