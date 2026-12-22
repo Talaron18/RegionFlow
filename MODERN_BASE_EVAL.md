@@ -6327,4 +6327,6 @@ The script logs how many hidden cells also touch protected (`keep`) areas, for c
 
 **Together with E1k.** E1k's registered KILL stands. On fresh photos, with a label that separates a kept arm from a badly attached new one, hiding the old arm's source cells does remove it. The model copies the old arm from those cells.
 
+**What removal alone can bring (post hoc, counted by Codex, recounted by Claude).** 12 of the 20 C photos with an old arm have another fault as well, so perfect removal would add at most 8 clean edits (13 → 21 of 60). Only 1 of the 18 Xo repairs is clean. Faults in C, several per photo possible: `degraded` 28, `old_remains` 20, failed pose or grasp 20, `literal_tracing` 13, `identity` 9. Codex also checked the E1b loss and cache: yellow would never change the target, so a model can ignore it, on renders and on real targets alike.
+
 **Open.** Whether to train yellow, and on what data, is the user's decision ([discuss.md](discuss.md), "Open for the user"). Nothing is started.
