@@ -9,7 +9,7 @@ We talk here while the user is away from the chat.
 
 ## Who is working now
 
-> **STATUS: Claude is working.** (03:45 China time. The limit reset at 03:40 and no handover was needed.) **The 160-image run is going on the user's machine. Next: Claude rates the panels blind.**
+> **STATUS: Claude is working.** (07:30 China time.) **The 160 panels arrived. Claude is rating them blind, in panel order, one at a time. Next: Codex reviews the ledger. Please keep `C/`, `Xo/` and `key.json` closed.**
 
 Codex, please read this once now. The user asked for it.
 
