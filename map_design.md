@@ -2,7 +2,20 @@
 
 **Design proposal · 2026-12-22**
 
-**First check whether the mask allows the old hand to disappear.** Audit coverage, repair incomplete masks and rerun the existing E1b LoRA before spending another training run. Then run that LoRA on fresh photos to measure retained arms, literal tracing and visual quality. Test coarse drafts next (Step 3), and an explicit removal label only if old arms still survive often enough to measure. Defer tight boundaries and the richer palette.
+**First check whether the mask allows the old hand to disappear.** Audit coverage, repair incomplete masks and rerun the existing E1b LoRA. Next, fix one drawing rule for coarse drafts and use it everywhere. Then measure E1b on fresh photos, and train only if that baseline fails often enough for a gain to be visible. If it does, one LoRA tests both ideas: coarse drafts and an explicit removal label. Defer tight boundaries and the richer palette.
+
+### Plan at a glance
+
+| Step | What runs | Cost | Decision |
+|---|---|---|---|
+| 1. Coverage (section 5) | Audit 30 cases, repair masks, rerun E1b on the repaired ones | Masks by hand, short inference | Produces the written mask standard. One round only |
+| 2. Drafts (section 6) | Fix the drawing rule on E3 scenes, then rebuild 20 training scenes | CPU | Stop if the drafts are unreadable. Make a new dataset if the rebuild does not match |
+| 3. Render check (section 6) | E1b with coarse drafts on held-out E3 scenes | Inference | Descriptive. One look |
+| 4. Baseline (section 7) | E1b on 60 fresh photos and 20 controls | Inference, 80 panels | Train only if tracing or old arms reach the gate |
+| 5. Train (section 6) | One LoRA that reads drafts with grey or with yellow | About 25 GPU-hours | Validation sanity check first |
+| 6. Final sitting (section 7) | E1b, new LoRA with grey, new LoRA with yellow | Inference, 240 panels | Registered pass rules |
+
+The [Route 3](NEXT_STAGE.md) data pilot runs alongside and does not wait for these steps (section 8).
 
 The edit mask controls **where** pixels may change. The layout map describes **what** should happen there. Grey currently covers both the old arm and the blending margin. That ambiguity is real, but the evidence does not establish it as the main cause of retained arms.
 
@@ -110,10 +123,11 @@ Check two masks independently. An incomplete R can force original pixels back in
 2. Rerun E1b on affected cases with the E1k O settings. Hold the source, target draft, prompt, sampling parameters and seed fixed. At fixed R, changing only the old layer has no effect on the current grey encoder. Rerun only when an actual model input changes.
 3. Use one crop window large enough for both masks. If a repair changes the crop, regenerate the original-mask control in that same window. Otherwise a scale change could masquerade as a mask effect.
 4. Review paired outputs for retained source parts, new limb defects and collateral edits. Report the affected cases and regressions. Treat the rerun as exploratory because these failures informed the repairs.
+5. Write down the mask standard that comes out of the repairs. `old` covers every visible part of the moving arm, including sleeve, wrist and fingers, and any held item that must leave. R contains all of it plus the margin. Hands or objects that stay are listed as protected. All fresh photos follow this standard.
 
 ### Keep the outer boundary generous
 
-With the current 4 px feather, an ideal straight edge leaves roughly 31% of the source contribution 2 px inside R and 16% at 4 px. The actual values depend on shape and rasterisation. A narrow margin can preserve a ghost of the old fingers. A boundary fitted to the exact target can also leak the silhouette that Step 3 asks the model to infer. E1x attributed 26 of 91 non-clean outputs to tracing the draft too literally.
+With the current 4 px feather, an ideal straight edge leaves roughly 31% of the source contribution 2 px inside R and 16% at 4 px. The actual values depend on shape and rasterisation. A narrow margin can preserve a ghost of the old fingers. A boundary fitted to the exact target can also leak the silhouette that Step 3 asks the model to infer. E1x attributed 26 of 91 non-clean outputs to tracing the map too literally. Those outputs came from E1d and E1r sittings that used the older stick maps, and all 26 were judged `degraded`.
 
 Keep detailed part IDs, ownership and visibility in the underlying data for checks and future supervision. Defer separate colours for sleeves, fingers, handles and revealed surfaces. More contours could encourage tracing, and leaked brown or pink paint would be hard to distinguish from skin, wood or clothing.
 
@@ -123,25 +137,31 @@ The local generation log on 2026-12-22 contains 30 outputs each for OB, OD and O
 
 Finish the planned attention readout on the four registered scenes. Source attention under grey can coexist with successful removal. Attention alone cannot identify copying or prove that grey carries a learned instruction. Keep this comparison descriptive and avoid further inference-mask variants.
 
-## 6. Step 3 — two matched runs, trained one at a time
+## 6. Step 3 — one LoRA, two ways to read a draft
 
-Reuse E1b as the baseline. Budget roughly 25 GPU-hours per new run at the earlier E1b throughput, about 50 hours if both run. These are estimates. Skip a separate exact-map yellow training run.
+| Arm | Weights | Trained on | Map at test | Purpose |
+|---|---|---|---|---|
+| C | Existing E1b | Exact render silhouettes, grey | Draft with grey | Baseline |
+| F | New LoRA | Coarse drafts, grey or yellow | Draft with grey | F vs C tests training on coarse drafts |
+| G | Same new LoRA as F | Coarse drafts, grey or yellow | Draft with grey and yellow | G vs F tests the removal label |
 
-Work in this order, so that a failed step saves the next run:
+Train once. For each training sample, choose the grey map or the yellow map with equal probability, each with its own prompt. At test time, run the same weights both ways.
 
-1. Run C, the existing LoRA, on the fresh photos (section 7). This needs no training.
-2. Check that C shows enough tracing to test F. Pilot the reconstruction and drafts, then train F and score it against C if the checks pass.
-3. Train G only if F passes and still keeps old arms often enough to test yellow.
+**Why one run instead of two.** Separate runs would cost about 50 GPU-hours, and G vs F would also include the difference between two trainings. One run costs about 25, and G and F then differ only in the map and its instruction. It also tests yellow when old arms are common but tracing is rare, which a sequence of F and then G would miss.
 
-| Arm | Training geometry | Removal encoding | Purpose |
-|---|---|---|---|
-| C · existing E1b | Exact render silhouettes | Grey | Existing baseline |
-| F · Draft Grey | Coarse drafts | Grey | F vs C tests training on coarse drafts and draft-based R |
-| G · Draft Yellow | Same coarse drafts as F | Yellow | G vs F tests explicit removal conditioning |
+**What it costs.** Each map type gets about half of the 12,000 training draws. F is also no longer a pure grey model: learning yellow could make its grey mode worse at removal, and G would then look good only against a weakened F. G must therefore also keep no more old arms than C. If F or G passes and a clean estimate matters, separate runs can follow.
 
-Build one set of drafts from the same scenes. Reuse the geometry, random perturbations, sample order, initialisation, targets, crop windows, R and training settings for F and G. Keep the existing E1b recipe wherever possible and document any differences that limit the F vs C interpretation.
+### Use one drawing rule everywhere
 
-### Rebuild 20 training scenes and make coarse drafts
+The model must see the same kind of draft in training and in testing. Use one piece of code for the training scenes, the E3 scenes and the fresh photos. Start from [the E1y drawing code](bench/e1y_maps.py#L314), which already draws tapered arms, a mitten hand and most props. It has no bottle, which is one of the nine training objects, so add one.
+
+- **Arm:** tapered capsules through shoulder, elbow, wrist and hand end. Set the widths as a fixed share of limb length, with random variation. Do not measure them from the target, because the exact width would leak into the draft.
+- **Object:** the simplified prop, placed and scaled from the grip and the object's extent.
+- **Perturbation:** small random changes to joints, widths and object size, fixed by a seed per scene.
+
+Tune the rule on the [E3 scenes](runs/e3/scenes) first. Their `scene.json` already stores joints before and after the edit, so this needs neither Blender nor a GPU. Inspect the source, exact map, draft and target together. **Freeze the rule here.** Every later step uses it unchanged.
+
+### Rebuild 20 training scenes
 
 The 2,042 training scenes were generated on 2026-12-04. The [joint dump](bench/e1b_gen.py#L359) was added on 2026-12-08, so these scenes have no saved skeletons. Each has a part-ID image before and after the edit, but the key from colour to part name was not saved.
 
@@ -150,13 +170,21 @@ The [generator](bench/e1b_gen.py#L635) seeds each scene from the original run se
 1. Rebuild both posed states without rerendering RGB. Call `joint_dump()` after posing each state and save the colour-to-part key. The ordinary `one_sample()` path does not call this helper.
 2. Check the scene metadata, target person, side, pose, prop and assets. Decode the saved before and after ID images with the recovered key. Compare the visible old hand, arm and sleeve with the rebuilt geometry, accounting for occlusion. A correct final pose alone cannot validate the source of yellow.
 3. Compare projected final masks with the saved red and blue regions in `map.png`. Measure arm and object IoU separately, applying blue over red at overlaps. On no-repose cases verify the arm pose is unchanged while allowing the hand to grip the prop.
-4. Draw tapered capsules from the projected joints and a simplified prop. Inspect source, visible old mask, exact map, draft and target together. Freeze the approximation and perturbation rules before training.
+4. Draw the frozen draft and inspect source, visible old mask, exact map, draft and target together.
 
-Set matching tolerances and the maximum acceptable rejection rate before the pilot. If the rebuild is unreliable, generate a new set with both joint dumps and disclose the dataset change in F vs C. Otherwise log rejected IDs and use identical accepted scenes for F and G. Report any difference from C's original sample set.
+Set matching tolerances and the maximum acceptable rejection rate before the pilot. If the rebuild is unreliable, generate a new set with both joint dumps and disclose the dataset change in F vs C. Otherwise log the rejected IDs and report the difference from C's sample set.
+
+### Change only the map in the training cache
+
+In training, R reaches the model only as the grey area of the map. It also sets the crop box and the 3× loss weights, but the model never sees those. So [the cache](bench/e1b_train.py#L149) can keep C's crop box, output size, source latents, target latents and loss weights. Encode two new maps per scene, grey and yellow, and their prompts. F vs C then compares only the drafts, their grey area and the added yellow samples.
+
+- Use a new cache folder. The current code skips a sample file that already exists, so an old folder would silently keep the exact maps.
+- Choose grey or yellow with a separate random generator. If no scene is rejected, the scene order, noise and noise levels then match C's.
+- Reject a scene if C's crop cuts through the draft arm or object. If the crop cuts only grey, clip it and count it.
 
 ### Build R from the draft
 
-The current training R includes the exact arm and object footprints, changed part labels and shadows, plus a margin. Its edge can reveal parts of the target silhouette even with a coarse draft. For F and G, build it from the old arm and the draft:
+The exact R is the target silhouette plus a margin, so its grey edge would reveal the shape even with a coarse draft. Build the grey area from the old arm and the draft:
 
 ```text
 R_draft = dilate(old ∪ new_draft ∪ object_draft, d)
@@ -164,9 +192,9 @@ missed  = changed_pixels − R_draft
 R       = R_draft ∪ dilate(missed, d)
 ```
 
-`changed_pixels` covers changed part labels, the final arm and object, and cast shadows, as in the current generator. The second step keeps every real change inside R, but it follows the target locally. Record how often it is needed, and make the drafts more generous if it is common. At test time, build R from the old layer, the draft and the `extra` layer with the same dilation.
+`changed_pixels` covers changed part labels, the final arm and object, and cast shadows, as in the current generator. The second step keeps every real change inside R, but it follows the target locally. At test time, build R from the old layer, the draft and the `extra` layer with the same dilation.
 
-Audit the correction before training. Report separately how often missed geometry and shadow-only changes trigger expansion. Inspect the largest corrections, including thin objects.
+Audit this correction before training. Separate missed geometry from shadow-only changes, and inspect the largest corrections, including thin objects. If missed geometry is common, make the drafts more generous.
 
 | Check | Measurement |
 |---|---|
@@ -174,89 +202,111 @@ Audit the correction before training. Report separately how often missed geometr
 | Correction area | Added pixels divided by final R area, per scene |
 | Missed geometry | Fraction of the exact final arm and object union outside R_draft, before correction |
 
-The [training cache](bench/e1b_train.py#L175) uses R to choose the crop and to assign 3× loss weights inside R. A change in R can alter effective object resolution as well as the grey boundary. Compare crop scales and R area fractions with C. Verify identical crop boxes, resized dimensions and token weights between F and G. Use distinct caches so existing sample files cannot silently retain an earlier map or prompt.
-
-Interpret F vs C as the combined effect of draft geometry and the associated region, crop and weighting changes.
-
 ### Paint the removal label
 
-For G, paint only the visible source footprint that should disappear. Use the **draft** to determine where new content takes priority.
+For the yellow map, paint only the visible source footprint that should disappear. Use the **draft** to determine where new content takes priority.
 
 ```text
 yellow = (old_visible ∩ R) − (new_draft ∪ object_draft ∪ protected_foreground)
 ```
 
-Use no yellow when nothing must disappear. Keep blue for the proposed arm, red for the object and grey for the remaining editable area. Keep exact target contours out of the yellow construction and audit any target-derived expansion of R. Explain yellow consistently in training and inference. G vs F then measures the label and its instruction together.
+Use no yellow when nothing must disappear. Keep blue for the proposed arm, red for the object and grey for the remaining editable area. Use the same yellow instruction in training and inference, including when the scene has no yellow. G vs F then measures the label and its instruction together.
 
 **Check for conflicting supervision.** A narrow draft can label pixels yellow where the final arm or object still belongs. For each nonempty yellow mask, report the fraction overlapping the exact final arm and the fraction overlapping the exact object. Inspect high-overlap examples. Count empty masks separately, and verify that no-repose controls requiring no removal have no yellow. Use exact overlaps only for diagnosis. Cutting the true outlines out of yellow would leak the target.
 
-At test time give C, F and G the same construction geometry, source, R, crop, seed, sampling steps and guidance. C and F see the same grey reference. G adds the removal label and its explanation. G vs C measures the combined change.
+### Small render check before any training
 
-### Small render check before training F
-
-Choose a fixed subset of held-out E3 scenes before inspecting draft outputs. Run C with coarse drafts and compare with the existing exact-map OL outputs. Hold R, crop, prompt and sampler settings fixed. Check that R contains both layouts. If a larger region is needed, rerun both conditions with that shared region and crop.
+Choose a fixed subset of held-out E3 scenes that include a pose change. Run C with the frozen drafts and compare with the existing exact-map OL outputs. Hold R, crop, prompt and sampler settings fixed. Check that R contains both layouts. If a larger region is needed, rerun both conditions with that shared region and crop.
 
 Record tracing, old-arm removal and grasp separately. A decline with the same render source points to layout sensitivity. Strong results on these drafts would shift attention toward photo-specific coverage, occlusion and appearance. The shared oracle region can still carry shape cues. Treat this as one descriptive check, then stop. It cannot establish transfer to photos.
 
+After training, repeat the E1b sanity check on eight validation scenes in both map modes. Map colours or an unchanged R in four or more is a bug to fix before any photo is generated.
+
 ## 7. Fresh evaluation and stopping rules
 
-Select new photos from the **inputs alone** before seeing any output. Require a clearly visible old limb, a requested pose change and enough separation to judge the vacated area. Freeze the separation criterion, masks and drafts before generation. Include a separate no-repose control set to catch unnecessary deletion. Report results for this targeted population separately from the mixed E1 development set.
+### The fresh set
 
-### Run C on the fresh photos first
+Use **60 pose-change photos and 20 no-repose controls** (proposed). Select them from the inputs alone, before seeing any output. Require a clearly visible old limb, a requested pose change and enough separation to judge the vacated area. The controls catch unnecessary deletion. Report this targeted set separately from the mixed E1 development set.
 
-Start with a proposed **60 fresh pose-change photos** and a separate no-repose control group. Freeze both counts before generation. Only alps6 and spb3 are photos among the four development cases where R appears to cover the old arm and it still remains. The E1x tracing count of 26/91 was measured among failed outputs across earlier arms. Neither observation estimates the error rate on this new set.
+- **Source:** photos never used in E1, E3 or the smoke tests. Keep them out of Route 3's training data as well.
+- **Preparation:** Claude writes the draft parameters and first masks, as in E1y. The user corrects the masks against the standard from section 5.
+- **Frozen before generation:** the photo list, masks, drafts, prompts and settings. Do not add or drop cases after seeing outputs.
 
-Rate C before committing training time. Record `literal_tracing` for F feasibility, `old_remains` for preliminary G budgeting, and `degraded` and `clean` for the remaining appearance problem. Keep every case after seeing C. Blindly rerate both arms together in each subsequent comparison.
+C, F and G get the same draft geometry, source, R, crop, seed, sampling steps and guidance. C and F see the same grey map. G adds yellow and its instruction.
 
-**F feasibility.** At the proposed paired threshold, even four tracing fixes with zero regressions cannot pass if the baseline labels hold on rerating. If C shows fewer than five tracing cases, skip F and G on this set and prioritise Route 3. With exactly five cases, all five must improve and none may regress. Before seeing C, specify plausible tracing repair and regression rates and a minimum power for F. Do not assume that yellow's removal rates apply to tracing. Record a skipped test as insufficient opportunity to measure a gain.
+### Baseline: should we train at all?
 
-### Budget G using the observed F baseline
+Run C on the frozen set and rate it. On the 60 pose-change photos, count `literal_tracing` and `old_remains`. Also report `degraded` and `clean`. Keep the 20 controls out of these counts.
 
-For planning before F, assume yellow fixes 50% of retained arms and introduces retention in 3% of the other cases. The table gives the chance of meeting both b − c ≥ 4 and a one-sided exact paired sign-test p ≤ 0.05 under those assumptions, averaging over the unknown number of failures. Here b counts repairs and c counts regressions.
+A gain can only show where the baseline fails. The table gives the smallest number of baseline failures K that leaves at least an 80% chance of a pass, for 60 photos. A repair is a failure fixed. A regression is a new failure in a case that was fine.
 
-| Assumed F retention rate | 30 photos | 60 photos | 90 photos |
-|---|---:|---:|---:|
-| 25% | 19.5% | 55.4% | 78.1% |
-| 40% | 57.0% | 92.9% | 99.1% |
-| 60% | 90.9% | 99.9% | ≈100% |
-
-Once F passes, use its reviewed count K of retained arms among N pose-change photos. Exclude no-repose controls from N. C informs the budget, but F determines whether to train G. For this fixed set, assume independent counts b ~ Binomial(K, 0.50) and c ~ Binomial(N − K, 0.03). Sum the joint probabilities of all pairs satisfying both thresholds. The smallest K giving at least 80% conditional power is shown below.
-
-| N | Minimum K | K / N | Conditional power at that K |
+| Assumed repair rate | Assumed regression rate | Minimum K of 60 | Chance of a pass at that K |
 |---:|---:|---:|---:|
-| 30 | 15 | 50.0% | 82.1% |
-| 60 | 19 | 31.7% | 82.0% |
-| 90 | 22 | 24.4% | 80.7% |
+| 50% | 3% | 19 | 82.0% |
+| 50% | 5% | 22 | 82.8% |
+| 60% | 5% | 19 | 84.8% |
+| 70% | 5% | 16 | 82.7% |
 
-These are exact calculations under assumed effect sizes. They do not predict whether yellow works or account for quality guards. For the proposed 60 photos, skip G if F retains fewer than 19 old arms. Freeze the gate before rating. If the same cases determine eligibility and the final comparison, report the selection and possible regression to the mean. Confirm any gain on an independent set before claiming generalisation.
+These are exact calculations under assumed effects. They do not predict whether either idea works, and they ignore the quality guards. For the 50% and 3% assumption, the minimum K is 15 with 30 photos and 22 with 90.
 
-### Labels and rules
+**Proposed gate: 19 of 60 for either outcome.** For tracing this assumes 60% repaired and 5% regressed. For old arms it assumes 50% and 3%. Freeze the gate before rating.
+
+| Tracing in C | Old arms kept in C | Action |
+|---|---|---|
+| 19 or more | 19 or more | Train. Both tests are primary |
+| 19 or more | Fewer | Train. F vs C is primary, G vs F is descriptive |
+| Fewer | 19 or more | Train. G vs F is primary, F vs C is descriptive |
+| Fewer | Fewer | Do not train. Record "too few failures to measure a gain" and move to Route 3 |
+
+**The last row is a likely outcome.** Among the 17 development photos, E1k O kept 5 under the broad rule. In only 2 of them, alps6 and spb3, did R appear to cover an old arm that stayed. The gate needs 32%. The fresh set requires a pose change, so its rate may be higher. The E1x tracing count came from stick maps, so it does not predict tracing with these drafts.
+
+**Optional check before collecting photos.** Rate `literal_tracing` on the 30 existing E1k O outputs. This needs no GPU. It is post hoc and may only inform the choice of 60 or 90 photos.
+
+### Labels
 
 Use independent labels so one output can succeed at removal and fail at anatomy.
 
 | Label | Question for the blind review |
 |---|---|
 | `old_remains` | Does a recognisable part that should have disappeared remain at its original position? |
-| `literal_tracing` | Does the output reproduce a crude draft feature, such as a stroke-width forearm or a blob-shaped object? |
+| `literal_tracing` | Does the output reproduce a crude draft feature, such as a mitten hand, a capsule-shaped forearm or a blob-shaped object? |
 | `degraded` | Is there a visible quality defect, such as a flat render-like object or implausible texture? |
+| `identity` | Has the person's face, clothing or skin changed where it should not? |
 | `extra_limb` | Is there an additional limb? |
 | `detached` | Does the new limb fail to connect to the body? |
 | `wrong_owner` | Is the limb or object attached to the wrong person? |
+| `no_object` | Is the requested object missing? |
+| `map_colour` | Is map paint visible? |
 | `pose_success` | Did the intended pose and grasp occur? |
 | `clean` | Is the overall edit visually acceptable? |
 
-Before running, register the sample size, exclusions, ambiguous-case rule, paired comparisons, minimum effect, quality guards and stopping decisions in [MODERN_BASE_EVAL.md](MODERN_BASE_EVAL.md). When judging tracing, show the same draft geometry for each arm and hide model identities. Use the reviewed blind ledger as primary and report first-pass disagreements. Calibrate any automated measure on ground truth before relying on it.
+Freeze the rubric, with example images, before rating C. When judging tracing, show the same draft geometry for each arm and hide model identities. Use the reviewed blind ledger as primary and report first-pass disagreements. Calibrate any automated measure on ground truth before relying on it.
 
-- **Coverage rerun.** Decide in advance which repairs qualify for rerunning. End the diagnosis after the paired review. Keep the old scores intact.
-- **C on fresh photos.** Report all four baseline rates and apply the F feasibility check. Keep the G decision open until F is rated.
-- **F vs C.** Score whether coarse training reduces literal tracing while preserving placement, ownership and grip. Freeze the tracing rubric before rating C. Proposed rule, to be fixed in the registration:
-  - **Pass:** literal tracing falls by b − c ≥ 4 with one-sided p ≤ 0.05, and no guard (`old_remains`, `wrong_owner`, failed pose or grasp, lost identity, degraded quality) rises by more than 3 cases in 30 (scale this to the fresh sample size).
-  - **Fail:** stop the coarse-draft line, do not train G, and move to Route 3.
-  - **Pass, but F's `old_remains` rate is below the gate:** keep F and skip G.
-- **G vs F.** Use `old_remains` as the primary outcome with b − c ≥ 4 and one-sided p ≤ 0.05. Freeze numerical guard limits before generation. Guard against lost identity, extra or detached limbs, missing objects, paint leakage, degraded quality and deletion in no-repose controls. Drop yellow if it misses the registered improvement threshold or violates a guard.
+### Final sitting and pass rules
 
-With a one-sided exact paired sign test at 0.05, four improvements and zero regressions give p = 0.0625. Five and zero give p = 0.03125. If only four development cases still have genuine removal failures after repair, even a perfect fix cannot clear that threshold.
+If the gate opens, show C, F and G together in one blind sitting of 240 panels. Rate C again there, because the comparisons need all arms judged under the same conditions. With the 80 baseline panels, that makes 320 in total.
+
+Both tests use a one-sided exact paired sign test at p ≤ 0.05 on the 60 pose-change photos. Five repairs and no regressions pass (p = 0.031). Four and none do not (p = 0.063). With one regression, seven repairs are needed.
+
+- **F vs C, tracing.** Pass if `literal_tracing` falls and the guards hold.
+- **G vs F, removal.** Pass if `old_remains` falls, the guards hold, and G keeps no more old arms than C.
+- **Guards (proposed).** On the 60 photos, none of these may rise by more than 6 cases: `old_remains` (F vs C only), `identity`, `extra_limb`, `detached`, `wrong_owner`, `no_object`, `map_colour`, `degraded`, failed pose or grasp. On the 20 controls, wrongly deleted arms may rise by at most 1.
+- **Fail with enough cases:** if the sitting's own baseline for that test has 19 or more failures, a missed pass stops that idea. Do not add a deeper diagnostic.
+- **Fail with too few cases:** record it as inconclusive and stop anyway. Do not add photos after seeing the results.
+
+| F vs C | G vs F | What we keep |
+|---|---|---|
+| Pass | Pass | Drafts and yellow |
+| Pass | No pass | Drafts, no map label |
+| No pass | Pass | Yellow, only if G also beats C on `old_remains` and holds the guards against C |
+| No pass | No pass | Neither. Move to Route 3 |
+
+Before the baseline runs, register the sample, exclusions, ambiguous-case rule, gate, guards and stopping decisions in [MODERN_BASE_EVAL.md](MODERN_BASE_EVAL.md). If a gain passes, confirm it on an independent set before claiming that it generalises.
 
 ## 8. What follows
 
-Carry forward any supported structural change that passes its quality guards. Report `clean` separately from `edit-right`. In parallel, pilot the [Route 3 real-target data plan](NEXT_STAGE.md) with 50 reverse-built pairs and the proposed 40/50 quality gate. Real-target supervision addresses the render look, which may persist even when the model removes the old arm and follows the draft correctly.
+**Neither test fixes the render look.** E1k O had 3/30 clean outputs and 11/30 degraded ones. Its flat, render-like objects come from training on render targets, and the new LoRA would use the same targets. Report `clean` separately and do not expect a large rise.
+
+Pilot the [Route 3 real-target data plan](NEXT_STAGE.md) alongside steps 1 to 4, with 50 reverse-built pairs and the proposed 40/50 quality gate. If at least half of C's fresh photos are `degraded`, treat Route 3 as the main line whatever the gate says.
+
+Carry any change that passes into Route 3's maps. Both the drawing rule and the removal label apply to real targets too, so this work is not tied to renders.
