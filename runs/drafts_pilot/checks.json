@@ -1,0 +1,393 @@
+{
+ "accepted": 20,
+ "n": 20,
+ "verdict": "MATCH",
+ "limits": [
+  0.98,
+  0.98,
+  0.05
+ ],
+ "draft_cut_by_crop": [],
+ "scenes": [
+  {
+   "id": "sample_00287",
+   "object": "candle",
+   "repose": false,
+   "record_differs": [],
+   "iou_arm": 1.0,
+   "iou_obj": 1.0,
+   "iou_R": 1.0,
+   "old_visible_px": 2249,
+   "old_on_rebuilt": 1.0,
+   "accepted": true,
+   "box": [
+    125,
+    97,
+    400,
+    625
+   ],
+   "draft_cut": 0.0
+  },
+  {
+   "id": "sample_00497",
+   "object": "microphone",
+   "repose": false,
+   "record_differs": [],
+   "iou_arm": 1.0,
+   "iou_obj": 1.0,
+   "iou_R": 1.0,
+   "old_visible_px": 1569,
+   "old_on_rebuilt": 1.0,
+   "accepted": true,
+   "box": [
+    266,
+    125,
+    492,
+    503
+   ],
+   "draft_cut": 0.0
+  },
+  {
+   "id": "sample_00763",
+   "object": "flag",
+   "repose": false,
+   "record_differs": [],
+   "iou_arm": 1.0,
+   "iou_obj": 1.0,
+   "iou_R": 1.0,
+   "old_visible_px": 1751,
+   "old_on_rebuilt": 1.0,
+   "accepted": true,
+   "box": [
+    286,
+    95,
+    530,
+    439
+   ],
+   "draft_cut": 0.0
+  },
+  {
+   "id": "sample_00876",
+   "object": "bottle",
+   "repose": true,
+   "record_differs": [],
+   "iou_arm": 1.0,
+   "iou_obj": 1.0,
+   "iou_R": 1.0,
+   "old_visible_px": 2934,
+   "old_on_rebuilt": 1.0,
+   "accepted": true,
+   "box": [
+    208,
+    9,
+    485,
+    768
+   ],
+   "draft_cut": 0.0
+  },
+  {
+   "id": "sample_00908",
+   "object": "mug",
+   "repose": true,
+   "record_differs": [],
+   "iou_arm": 1.0,
+   "iou_obj": 1.0,
+   "iou_R": 1.0,
+   "old_visible_px": 1849,
+   "old_on_rebuilt": 1.0,
+   "accepted": true,
+   "box": [
+    77,
+    244,
+    363,
+    709
+   ],
+   "draft_cut": 0.0
+  },
+  {
+   "id": "sample_00924",
+   "object": "mug",
+   "repose": false,
+   "record_differs": [],
+   "iou_arm": 1.0,
+   "iou_obj": 1.0,
+   "iou_R": 1.0,
+   "old_visible_px": 1930,
+   "old_on_rebuilt": 1.0,
+   "accepted": true,
+   "box": [
+    71,
+    359,
+    517,
+    576
+   ],
+   "draft_cut": 0.0
+  },
+  {
+   "id": "sample_00926",
+   "object": "balloon",
+   "repose": true,
+   "record_differs": [],
+   "iou_arm": 1.0,
+   "iou_obj": 1.0,
+   "iou_R": 1.0,
+   "old_visible_px": 4566,
+   "old_on_rebuilt": 1.0,
+   "accepted": true,
+   "box": [
+    332,
+    0,
+    702,
+    576
+   ],
+   "draft_cut": 0.0
+  },
+  {
+   "id": "sample_01398",
+   "object": "bottle",
+   "repose": false,
+   "record_differs": [],
+   "iou_arm": 1.0,
+   "iou_obj": 1.0,
+   "iou_R": 1.0,
+   "old_visible_px": 4311,
+   "old_on_rebuilt": 1.0,
+   "accepted": true,
+   "box": [
+    353,
+    0,
+    650,
+    576
+   ],
+   "draft_cut": 0.0
+  },
+  {
+   "id": "sample_01470",
+   "object": "candle",
+   "repose": true,
+   "record_differs": [],
+   "iou_arm": 1.0,
+   "iou_obj": 1.0,
+   "iou_R": 1.0,
+   "old_visible_px": 1224,
+   "old_on_rebuilt": 1.0,
+   "accepted": true,
+   "box": [
+    217,
+    33,
+    548,
+    490
+   ],
+   "draft_cut": 0.0
+  },
+  {
+   "id": "sample_01520",
+   "object": "umbrella",
+   "repose": true,
+   "record_differs": [],
+   "iou_arm": 1.0,
+   "iou_obj": 1.0,
+   "iou_R": 1.0,
+   "old_visible_px": 2318,
+   "old_on_rebuilt": 1.0,
+   "accepted": true,
+   "box": [
+    0,
+    0,
+    626,
+    576
+   ],
+   "draft_cut": 0.0
+  },
+  {
+   "id": "sample_01676",
+   "object": "ball",
+   "repose": true,
+   "record_differs": [],
+   "iou_arm": 1.0,
+   "iou_obj": 1.0,
+   "iou_R": 1.0,
+   "old_visible_px": 1183,
+   "old_on_rebuilt": 1.0,
+   "accepted": true,
+   "box": [
+    0,
+    119,
+    450,
+    522
+   ],
+   "draft_cut": 0.0
+  },
+  {
+   "id": "sample_01715",
+   "object": "balloon",
+   "repose": true,
+   "record_differs": [],
+   "iou_arm": 1.0,
+   "iou_obj": 1.0,
+   "iou_R": 1.0,
+   "old_visible_px": 851,
+   "old_on_rebuilt": 1.0,
+   "accepted": true,
+   "box": [
+    239,
+    0,
+    555,
+    576
+   ],
+   "draft_cut": 0.0
+  },
+  {
+   "id": "sample_01742",
+   "object": "ball",
+   "repose": true,
+   "record_differs": [],
+   "iou_arm": 1.0,
+   "iou_obj": 1.0,
+   "iou_R": 1.0,
+   "old_visible_px": 3191,
+   "old_on_rebuilt": 1.0,
+   "accepted": true,
+   "box": [
+    297,
+    0,
+    701,
+    576
+   ],
+   "draft_cut": 0.0
+  },
+  {
+   "id": "sample_01811",
+   "object": "flag",
+   "repose": true,
+   "record_differs": [],
+   "iou_arm": 1.0,
+   "iou_obj": 1.0,
+   "iou_R": 1.0,
+   "old_visible_px": 2494,
+   "old_on_rebuilt": 1.0,
+   "accepted": true,
+   "box": [
+    216,
+    0,
+    622,
+    576
+   ],
+   "draft_cut": 0.0
+  },
+  {
+   "id": "sample_01982",
+   "object": "microphone",
+   "repose": true,
+   "record_differs": [],
+   "iou_arm": 1.0,
+   "iou_obj": 1.0,
+   "iou_R": 1.0,
+   "old_visible_px": 2834,
+   "old_on_rebuilt": 1.0,
+   "accepted": true,
+   "box": [
+    194,
+    0,
+    547,
+    576
+   ],
+   "draft_cut": 0.0
+  },
+  {
+   "id": "sample_02109",
+   "object": "microphone",
+   "repose": true,
+   "record_differs": [],
+   "iou_arm": 1.0,
+   "iou_obj": 1.0,
+   "iou_R": 1.0,
+   "old_visible_px": 4879,
+   "old_on_rebuilt": 1.0,
+   "accepted": true,
+   "box": [
+    194,
+    64,
+    470,
+    506
+   ],
+   "draft_cut": 0.0
+  },
+  {
+   "id": "sample_02204",
+   "object": "book",
+   "repose": false,
+   "record_differs": [],
+   "iou_arm": 1.0,
+   "iou_obj": 1.0,
+   "iou_R": 1.0,
+   "old_visible_px": 1014,
+   "old_on_rebuilt": 1.0,
+   "accepted": true,
+   "box": [
+    183,
+    249,
+    324,
+    481
+   ],
+   "draft_cut": 0.0
+  },
+  {
+   "id": "sample_02231",
+   "object": "book",
+   "repose": true,
+   "record_differs": [],
+   "iou_arm": 1.0,
+   "iou_obj": 1.0,
+   "iou_R": 1.0,
+   "old_visible_px": 3337,
+   "old_on_rebuilt": 1.0,
+   "accepted": true,
+   "box": [
+    280,
+    0,
+    721,
+    576
+   ],
+   "draft_cut": 0.0
+  },
+  {
+   "id": "sample_02332",
+   "object": "umbrella",
+   "repose": true,
+   "record_differs": [],
+   "iou_arm": 1.0,
+   "iou_obj": 1.0,
+   "iou_R": 1.0,
+   "old_visible_px": 3794,
+   "old_on_rebuilt": 1.0,
+   "accepted": true,
+   "box": [
+    0,
+    0,
+    576,
+    768
+   ],
+   "draft_cut": 0.0
+  },
+  {
+   "id": "sample_02336",
+   "object": "bottle",
+   "repose": false,
+   "record_differs": [],
+   "iou_arm": 1.0,
+   "iou_obj": 1.0,
+   "iou_R": 1.0,
+   "old_visible_px": 2366,
+   "old_on_rebuilt": 1.0,
+   "accepted": true,
+   "box": [
+    171,
+    122,
+    393,
+    529
+   ],
+   "draft_cut": 0.0
+  }
+ ]
+}
