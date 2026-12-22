@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import random
 import sys
@@ -43,6 +44,15 @@ def load():
     if miss:
         raise SystemExit(f"no draft or prompt: {miss}")
     return cases, specs
+
+
+def used():
+    """What E.inpaint really uses: these are module constants there, not arguments."""
+    return {"strength": E.STRENGTH, "seed": E.SEED, "feather": E.FEATHER, "model_area": E.MODEL_AREA, "suffix": E.MAP_SUFFIX}
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()[:16]
 
 
 def window(m):
@@ -78,9 +88,11 @@ def freeze(a):
         raise SystemExit("the frozen drawing rule changed")
     cases, specs = load()
     ol = json.loads(next(x for x in (D.E3 / "generate.jsonl").read_text().splitlines() if '"arm": "OL"' in x))["settings"]
-    keep = ("steps", "guidance", "strength", "seed", "feather", "lora_sha")
+    bad = [k for k in ("strength", "seed", "feather") if ol[k] != used()[k]]
+    if bad:
+        raise SystemExit(f"the code no longer uses the logged OL settings: {bad}")
     OUT.mkdir(parents=True, exist_ok=True)
-    FREEZE.write_text(json.dumps({"wording": a.wording, "rule_sha": D.RULE_SHA, "settings": {k: ol[k] for k in keep},
+    FREEZE.write_text(json.dumps({"wording": a.wording, "rule_sha": D.RULE_SHA, "settings": {**{k: ol[k] for k in ("steps", "guidance", "lora_sha")}, **used()},
                                   "repo": ol["repo"], "cases": digest(cases, specs, a.wording)}, indent=1))
     print(f"{len(cases)} inputs frozen with '{a.wording}' prompts -> {FREEZE}")
 
@@ -91,6 +103,9 @@ def frozen():
     z = json.loads(FREEZE.read_text())
     cases, specs = load()
     now = json.loads(json.dumps(digest(cases, specs, z["wording"])))
+    diff = [k for k, v in used().items() if z["settings"].get(k) != v]
+    if diff:
+        raise SystemExit(f"the code uses other settings than the frozen ones: {diff}")
     bad = [i for i in set(now) | set(z["cases"]) if now.get(i) != z["cases"].get(i)]
     if bad or D.rule_sha() != z["rule_sha"]:
         raise SystemExit(f"changed since the freeze: {sorted(bad)[:8]} ({len(bad)})")
@@ -116,6 +131,21 @@ def footprint(a=None):
           {i: f"{v['hidden_protected']}/{v['hidden']}" for i, v in rows.items() if v["hidden_protected"]})
 
 
+def logged(z, cases):
+    """{(id, arm): record}, last one wins. Stops if a saved image does not belong to this freeze or was changed."""
+    f, fz = OUT / "generate.jsonl", sha(FREEZE.read_bytes())
+    recs = {(e["id"], e["arm"]): e for e in map(json.loads, f.read_text().splitlines())} if f.exists() else {}
+    bad = []
+    for c in cases:
+        for arm in ARMS:
+            p, e = OUT / arm / f"{c['id']}.png", recs.get((c["id"], arm))
+            if p.exists() and (e is None or e["freeze"] != fz or e["png"] != sha(p.read_bytes())):
+                bad.append(str(p))
+    if bad:
+        raise SystemExit(f"saved images without a matching log entry: {bad[:4]} ({len(bad)}). Look at them, move them away, rerun")
+    return recs
+
+
 def generate(a):
     from PIL import Image  # noqa: PLC0415
 
@@ -127,7 +157,11 @@ def generate(a):
     s = z["settings"]
     if not a.lora or is_gated(a.lora) or ra.is_e1r(a.lora) or ra.is_adapter(a.lora) or lora_sha(a.lora) != s["lora_sha"]:
         raise SystemExit(f"--generate needs --lora <the E1b map LoRA, sha {s['lora_sha']}>")
-    pipe = E.load_pipe(a.repo or z["repo"], a.offload)
+    repo = a.repo or z["repo"]
+    if Path(repo).name != Path(z["repo"]).name:
+        raise SystemExit(f"other base model: {Path(repo).name}, frozen {Path(z['repo']).name}")
+    logged(z, cases)
+    pipe = E.load_pipe(repo, a.offload)
     pipe.load_lora_weights(a.lora)
     st = e1k_isolate.install(pipe.transformer)
     blocks = len(pipe.transformer.transformer_blocks) + len(pipe.transformer.single_transformer_blocks)
@@ -135,7 +169,7 @@ def generate(a):
 
     def run(src, R, win, prompt, ref, cells):
         st.set_cells(cells)
-        img = E.inpaint(pipe, src, R, win, prompt + E.MAP_SUFFIX, s["steps"], s["guidance"], ref_map=ref)
+        img = E.inpaint(pipe, src, R, win, prompt + s["suffix"], s["steps"], s["guidance"], seed=s["seed"], ref_map=ref)
         if st.calls != want:
             raise SystemExit(f"mask applied in {st.calls} attention calls, expected {want}")
         return img
@@ -162,11 +196,14 @@ def generate(a):
             m = m or F.build(c, specs[c["id"]])
             path.parent.mkdir(parents=True, exist_ok=True)
             x, k = hidden(m, win, arm)
-            Image.fromarray(run(m["src"], m["R"], win, z["cases"][c["id"]]["prompt"], m["grey"], x)).save(path)
+            buf = io.BytesIO()
+            Image.fromarray(run(m["src"], m["R"], win, z["cases"][c["id"]]["prompt"], m["grey"], x)).save(buf, "PNG")
             log.write(json.dumps({"id": c["id"], "arm": arm, "prompt": z["cases"][c["id"]]["prompt"], "settings": s,
                                   "hidden": int(x.sum()), "hidden_protected": int((x & k).sum()), "window": win,
-                                  "script_sha": me}) + "\n")
+                                  "script_sha": me, "repo": repo, "freeze": sha(FREEZE.read_bytes()),
+                                  "png": sha(buf.getvalue())}) + "\n")
             log.flush()
+            path.write_bytes(buf.getvalue())                   # after the log line, so no image exists without one
             print(f"  {c['id']} {arm}: done")
 
 
@@ -180,6 +217,7 @@ def panels(a):
     miss = [f"{c['id']} {arm}" for c, arm in items if not (OUT / arm / f"{c['id']}.png").exists()]
     if miss:
         raise SystemExit(f"missing outputs: {miss[:4]} ... ({len(miss)})")
+    logged(z, cases)
     random.Random(SEED_PANELS).shuffle(items)
     d.mkdir(parents=True, exist_ok=True)
     led, key = [], []
@@ -251,13 +289,25 @@ def reading(t):
     return xo, yellow, train
 
 
+def coverage(led, key, ids):
+    """Every photo x arm exactly once, every panel exactly once in both files."""
+    a, b = [e["panel"] for e in led], [k["panel"] for k in key]
+    pairs = [(k["id"], k["arm"]) for k in key]
+    if len(set(a)) != len(a) or len(set(b)) != len(b) or set(a) != set(b):
+        raise SystemExit("ledger and key do not hold the same panels, each once")
+    if len(set(pairs)) != len(pairs) or set(pairs) != {(i, x) for i in ids for x in ARMS}:
+        raise SystemExit("the key does not hold every photo and arm exactly once")
+
+
 def score(a):
     d = OUT / "blind"
-    led = {e["panel"]: e for e in json.loads((d / "ledger.json").read_text())}
+    rows, key = json.loads((d / "ledger.json").read_text()), json.loads((d / "key.json").read_text())
+    coverage(rows, key, [c["id"] for c in load()[0]])
+    led = {e["panel"]: e for e in rows}
     bad = [p for p, e in led.items() if any(not isinstance(e[k], bool) for k in LABELS)]
     if bad:
         raise SystemExit(f"labels missing in {len(bad)} panels: {bad[:4]}")
-    rows = {(k["id"], k["arm"]): led[k["panel"]] for k in json.loads((d / "key.json").read_text())}
+    rows = {(k["id"], k["arm"]): led[k["panel"]] for k in key}
     t = tally(rows)
     print(json.dumps(t, indent=1))
     for k, v in zip(("Xo", "yellow", "training"), reading(t)):
@@ -307,6 +357,15 @@ def self_test():
     assert f()[0] == "ADOPTED" and f()[1] == "not trained"
     rows["S000", "Xo"]["deleted"] = rows["S001", "Xo"]["deleted"] = True
     assert "deleted" in f()[0]
+    key = [{"panel": f"p{n}", "id": i, "arm": x} for n, (i, x) in enumerate(rows)]
+    led, ids = [{"panel": k["panel"]} for k in key], {i for i, _ in rows}
+    coverage(led, key, ids)
+    for x, y in ((led[:-1] + led[:1], key), (led[:-1], key[:-1]), (led, key[:-1] + [{**key[0], "panel": key[-1]["panel"]}])):
+        try:
+            coverage(x, y, ids)
+        except SystemExit:
+            continue
+        raise AssertionError("coverage let a bad sitting through")
     print("fresh_run self-test OK")
 
 
