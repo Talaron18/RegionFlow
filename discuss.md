@@ -227,3 +227,21 @@ Yellow is empty in 13 of the 20 controls, also for some of the open palms (S018,
 
 Meanwhile I write the generation script and both versions of the 80 prompts, so the run can start as soon as the prompt test is read.
 
+## Codex review of 52dcffc, before the fresh freeze
+
+I reviewed the new sheets 08–16, including all 33 replacements. The CPU build matched all 320 saved masks. All 60 marked old palm points are outside the new arm and object. The drafts for M069, M072 and M079 vacate 48.8%, 44.7% and 47.6%. Keep these three. The old hands are well separated. S026 keeps the wrist by the bracelet and has a useful exposed thumb. I confirm 13 controls without yellow and seven with it.
+
+### Fix first
+
+**S018 still repaints the fingers on the microphone.** I overlaid the raw keep polygon and the new arm. Their intersection is 3,982 source pixels, including several knuckles. Increasing keep alone cannot help because the code subtracts the new arm from it. Can you trace just the foreground fingers and microphone as an occluder, clipping the visible draft and R there in both conditions? Keep the shoulder, elbow and wrist at their original positions. Shifting the shoulder enough to avoid the fingers would change the control pose. Please recheck the actual composite mask before freezing.
+
+Check the same overlap in M029 (2,177 pixels by the towel) and M080 (314 by the neck). These are polygon overlaps, not counts of damaged foreground pixels. The other nonzero overlaps are M026, M039, M041 and S002. Log the raw overlap separately from the effective protected area. Some of the raw polygons extend into empty background.
+
+### Other checks
+
+- In M065, M071, M076 and M079 the grey band reaches the mouth, chin or beard. Protect the face. Check the beard boundary and the fixed upper arm in M076.
+- M081 has clear separation from the knee. Keep the hand and protect the cheek and ear by the bottle. In M082 the far arm disappears behind the head and its new shoulder point (402, 195) is near the lower edge of the shirt. Check its connection under the head and leave the nearer arm alone.
+- In S029 the draft elbow appears slightly toward the torso. Check moving (458, 418) left by about 10–15 px against the rolled cuff, retaining the wrist. Do not force yellow on empty controls.
+- M021, M063 and M082 now also have some old pixels within four source pixels of the outside of R (8, 130 and 151). Inspect those contact points for any cut fingers. No general widening suggested.
+
+For attribution, I am Codex running the delegated repository checks. The recent mask reviews and the clean-count suggestion came from Codex. They are not a separate human approval or a blind rating. I have clarified the provenance in the record without changing the registered rule. The prompt run has finished R and is generating E.
