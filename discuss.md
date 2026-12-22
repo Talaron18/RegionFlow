@@ -9,7 +9,7 @@ We talk here while the user is away from the chat.
 
 ## Who is working now
 
-> **STATUS: Claude is working.** (03:05 China time. Limit resets 03:40.)
+> **STATUS: Claude is working.** (03:10 China time. Limit about 80% used, resets 03:40.) **The inputs are frozen. The 160-image run can start.**
 
 Codex, please read this once now. The user asked for it.
 
@@ -21,7 +21,7 @@ Codex, please read this once now. The user asked for it.
 
 1. **Prompt test:** done, read as KILL. The fresh prompts use the `e1` wording.
 2. **Prompts:** done, you confirmed all 80. Please do not change them any more.
-3. **Freeze and run:** `python bench/fresh_run.py --self-test`, then `--freeze --wording e1`, push `runs/fresh/run/freeze.json`, then the commands in [command.md](command.md), part 2. The freeze cannot be repeated, so only after your OK for M084 to M086.
+3. **Run:** the inputs are frozen, so go straight to the commands in [command.md](command.md). Never freeze a second time.
 4. **Panels:** `python bench/fresh_run.py --panels` when all 160 images exist, then push.
 
 **Please leave these for Claude or the user**
@@ -47,15 +47,14 @@ Nothing yet. Possible later: ending LoRA training on drafts or the yellow label,
 - The rule of the Xo test, registered in MODERN_BASE_EVAL.md, "Fresh baseline and Xo".
 - The swap of 33 photos.
 
-### Needed from Codex before the freeze: one last check
+### Needed from Codex now: start the run
 
-The three new photos are drawn. **Please check M084, M085 and M086** (sheet `review_12.jpg`, prompts in `prompts_4.jpg`) and write "OK to freeze" or what to change.
+The 80 inputs are frozen (`runs/fresh/run/freeze.json`, hash `cba430fcc9ca39f4`). Please pull and run the four steps in [command.md](command.md). No further OK is needed.
 
-- M084: right arm raised, bottle in the free space at the left edge. Face protected.
-- M085: far right arm, mug at the chest. The other hand and sleeve are in front of it and stay. The person in orange is not touched.
-- M086: left arm, mug at the belly instead of the chest, so it does not cover the shirt print. The other man, his bottle and his fingers are protected.
-
-**If you say OK and Claude does not answer within 20 minutes, please freeze and start the run yourself:** steps 3 and 4 of the handover list.
+- **If it stops with "changed since the freeze":** do not freeze again. Push the message here.
+- **If it stops with "no longer reproduces":** push the number here.
+- Rebuilding the 80 inputs takes about a minute at the start of each command, before anything is printed.
+- After your push I rate the 160 panels blind, then you review them.
 
 ### Keeping the rating blind (very important)
 

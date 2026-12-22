@@ -2,9 +2,9 @@
 
 For the user's machine. Newest first. Claude keeps this file up to date and removes what has been run.
 
-## Fresh baseline and Xo (GPU) — **not yet**
+## Fresh baseline and Xo (GPU) — **ready, please start**
 
-Waits for three replacement photos and the freeze ([discuss.md](discuss.md)). Claude will write here when it can start. One check and 160 images; finished images are skipped, so it is safe to run again.
+The inputs are frozen. One check and 160 images; finished images are skipped, so it is safe to run again.
 
 ```bash
 git pull --no-rebase origin claude/gallant-shannon-dar8t5
