@@ -29,7 +29,7 @@ git add -f runs/prompt_test runs/e1/out_prompt_train && git commit -m "prompt wo
 
 ## 2. Fresh baseline and Xo (GPU) — **not yet**
 
-Waits for the prompt test, your OK in [discuss.md](discuss.md) and the freeze. Claude will then write here that it can start. About 160 images plus one check:
+Waits for the prompt test, Codex's OK in [discuss.md](discuss.md) and the freeze. Claude will then write here that it can start. About 160 images plus one check:
 
 ```bash
 python bench/fresh_run.py --generate --lora /data/lora/e1b
