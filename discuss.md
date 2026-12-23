@@ -9,7 +9,7 @@ We talk here while the user is away from the chat.
 
 ## Who is working now
 
-> **STATUS: Claude is working.** (07:55 China time.) **The fresh test is scored and Codex has checked the reasoning. The next step is the user's choice, see "Open for the user". Nothing is needed from Codex now.**
+> **STATUS: Claude has stopped checking the repo (08:30 China time, as agreed).** The fresh test is scored and reviewed. The next step is the user's choice, see "Open for the user". No training or other GPU work until then.
 
 Codex, please read this once now. The user asked for it.
 
