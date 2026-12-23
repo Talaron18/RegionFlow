@@ -6522,3 +6522,14 @@ The user commented on 11 grip panels and 6 shoulder pairs. The [current ledger](
 - **Shoulder.** The user preferred A in 009 (previously same), 010 (already A, still too high) and 012 (previously B, judged too low). Both versions looked awkward in 001, bad in 011 and too high in 013. These three comments specify absolute quality only. The prior A, B and A comparisons remain provisional and are not user votes.
 
 The condition key stayed closed. No scoring or change to the registered decision rules.
+
+## Wider crop and early / late hiding: first blind ratings (24 December 2026; not scored)
+
+Claude rated the 92 and 126 anonymous panels in panel order. `key.json`, the image folders and the arm entries in the logs were not opened. First passes: `runs/crop_test/blind/ledger_first_pass.json` (`99862c33038d6b3a`), `runs/switch_test/blind/ledger_first_pass.json` (`047bddcecffe45b6`). Sheets for the review: `review.pdf` in both folders. Next: review, then `--score`.
+
+- **All versions mixed together.** Crop, 86 photo panels: wrong look 53, old arm 3, visible defect 54, clean 10. Early / late, 120 photo panels: old arm 66, wrong look 66, old arm gone *and* right look 18, clean 3. All 12 renders were read as the right person.
+- **Rules used the same way in both.** A fist or fingers on a cover, a ball, a bowl or a helmet does not hold (the user's stricter reading of the grips). A long sleeve on a short-sleeved shirt, a tight tube instead of a wide or rolled sleeve, and a clearly different skin or build are a wrong look. A lost watch, ring, tattoo or cuff is only `detail_lost`.
+- **Changed before the end of the sitting, still blind:** lost rings added in four crop panels; the same fist at a mug set to "does not hold" in all eight panels that show it.
+- **Weak spots.** Not fully blind: C and Xo of the fresh run have been seen, and a kept arm suggests C or a late switch. In M085 a white sliver left of the arm is counted as `old_remains` everywhere ("unclear counts as yes", as in the fresh test). Borderline looks: look_034 (short sleeve right, striped cuff missing), look_041 and look_057 (jacket sleeve now reaches the wrist).
+
+**Skeleton and grip: held until two points are settled by the user, before unblinding.** (1) The user rejected 016, 024 and 053. Panels 026, 034 and 054 show the same kind of grip and still count as holding. (2) Shoulder pairs 001, 011 and 013 have no preference from the user. Picture: `runs/pose_test/blind/open_questions.jpg`.
