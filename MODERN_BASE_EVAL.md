@@ -6450,4 +6450,44 @@ Run here on the saved records of the E1b LoRA. Number: how strongly grey cells o
 - So the fate of the old arm seems to be settled early. This is a correlation on eight images, not proof. In all five E1 cases the old arm stayed, and on all renders it went, so outcome and image type cannot be separated. A fourth render (e3_016) is left out of the table because only 15 cells of its old arm are free: 0.57, 0.44, 0.35. In all these runs the arm was visible throughout, so they do not show what a switch would do.
 - **Expectation, early visible and then hidden:** the old arm is likely to stay, because its place is already in the picture when it gets hidden, and the later steps lose the detail.
 - **Expectation, early hidden and then visible:** the arm is likely to go, and the later steps can read sleeve, skin and tattoos. Two risks: sleeve length may also be settled early, and the old arm may come back when it becomes visible.
+- **Weaker than first written (added the same day).** The records show how much the model *reads* the arm early, not that the picture is *fixed* early. After step 10 it is still 94% noise, so the later steps can still change a lot. With a switch at step 10 the later part may simply win: early visible then looks like Xo, early hidden looks like C. The next section tests an early and a late switch for that reason.
 - Neither order has been run. A test would run both orders from the same switch step, so that the expectation can be wrong.
+
+## Hiding the old arm only early or only late (pre-registered 2026-12-23, before any image; the user's idea)
+
+**Question.** C sees the old arm all the time and often keeps it. Xo never sees it and loses the person's look. Does hiding it during only a part of the denoising give both: no old arm and the right look?
+
+**Arms.** E1b LoRA. Draft, R, crop, prompt, seed and settings are those of the fresh run, so the starting noise is the same in all six. Only the steps in which the old arm is hidden differ (28 steps).
+
+| Arm | Old arm hidden in steps | Noise left at the switch | |
+|---|---|---|---|
+| C | never | | last night's image |
+| EL10 | 11–28 | 94% | the user's order: seen early, hidden late |
+| EL20 | 21–28 | about 78% | the user's order, later switch |
+| LE20 | 1–20 | about 78% | reverse: hidden early, seen late |
+| LE24 | 1–24 | about 59% | reverse, later switch |
+| Xo | always | | last night's image |
+
+The switch points were chosen by the noise that is left, before any image. Our schedule keeps the noise high for long: 94% after step 10, 78% after 20, 59% after 24. Each order gets the point where it has its best chance: *seen first* needs a short look at the arm, *hidden first* needs a long time without it. Step 20 is shared, so the two orders can be compared directly. No other points will be tried.
+
+**Photos, stage 1:** the 20 moves where C kept the old arm in the reviewed ledger. Only there can a kept arm show. They are chosen by last night's result on purpose. That is safe here for two reasons: C and Xo are the same stored images, and both are rated again. The result speaks for these 20 photos only.
+
+**Blind sitting.** 126 single panels: 20 x 6, and 6 rendered scenes in which the same person really moved the arm. Labels as in "Wider crop for Xo": `old_remains`, `look_wrong`, `detail_lost`, `degraded`, `pose_ok`, `clean`. Claude first, then review, then `--score`. **Good** = no `old_remains` and no `look_wrong`.
+
+**Reading, fixed now.** Each new arm against Xo on *good*; b = only the new arm is good, c = only Xo.
+- **Pass:** one-sided sign p ≤ .05, b − c ≥ 5, and compared with Xo neither `old_remains` nor `degraded` up by more than 3, nor `pose_ok` down by more than 3. If several pass, the one with the most good photos goes on. Four arms are tried without a correction, so a pass by luck is possible; stage 2 and new photos are there to catch it.
+- **No pass (kill):** no large gain, the line stops, with no other switch points. This would not prove that timing has no effect.
+- **Undecided:** Xo leaves fewer than 5 of the 20 photos to repair.
+- Fewer than 5 of the 6 real people accepted: the look label is not reliable and the reading is void.
+
+**Stage 2, only after a pass.** The winning arm on the other 40 moves. Over all 60 it must have more good photos than C (one-sided sign p ≤ .05) and at most 6 more `degraded`. After that it still needs new photos before it is adopted.
+
+**Also reported, no decision:** `old_remains` in the order C, EL20, EL10 and Xo, LE24, LE20. It shows in which steps the old arm gets into the picture. `detail_lost` shows whether a watch or tattoo returns, which a wider crop cannot do.
+
+**What each outcome would mean.** EL like C and LE like Xo: the first steps decide. EL like Xo and LE like C: the last steps decide. Claude does not predict which.
+
+**Limits.** With 20 photos only a large gain can pass: 5 repairs without a loss, or 9 with 2. In the reviewed ledger Xo had a changed look in 12 of these 20. Last night's images have been seen, so the sitting is not fully blind for C and Xo.
+
+**Checks run here (CPU).** On a small random transformer, called twice per step as the pipeline does, the output in each step equals the fully hidden or the fully visible one as planned. The run stops if the number of hidden attention calls is wrong, or if *never* and *always* no longer give last night's C and Xo. Freeze, resume, panels, score and the refusal of a changed image were tried with stand-in images.
+
+**FROZEN 2026-12-23:** `runs/switch_test/freeze.json`, hash `c2a83108dd0ebd67`, 20 photos x 4 arms. The drafts are those of the fresh run, unchanged. No image existed.

@@ -9,7 +9,7 @@ We talk here while the user is away from the chat.
 
 ## Who is working now
 
-> **STATUS: both tests are frozen and ready to run** (skeleton and grip, 78 images; wider crop for Xo, 43 images). Steps in [command.md](command.md). The user approved the drafts. Claude rates the panels blind after the push.
+> **STATUS: three tests are frozen and ready to run** (skeleton and grip, 78 images; wider crop for Xo, 43; early / late hiding, 80). Steps in [command.md](command.md). Claude rates the panels blind after the push.
 
 Codex, please read this once now. The user asked for it.
 
@@ -599,5 +599,5 @@ Both models found 27/27 clean wrists on visible E3 arms and kept all 27 with a b
 **2. The user's idea: early denoising steps see the old arm, later ones do not.** Details in `MODERN_BASE_EVAL.md`, "When does the model decide about the old arm?".
 
 - In the saved attention records the old arm is already treated as "keep" or "skip" in the first third of the steps, when the picture is still 94-100% noise.
-- I therefore expect this order to keep the old arm, and the reverse (hidden early, visible later) to be the better bet: no old arm, and the later steps can read sleeve, skin and tattoos.
-- This is an expectation. A fair test runs both orders with one switch after step 10, against last night's C (always visible) and Xo (always hidden), judged on `old_remains` and `identity` together. Not registered; the user decides.
+- **Corrected the same day.** I first concluded that the old arm is settled early and that the reverse order (hidden early, visible later) is the better bet. That was too strong. The records show that the model *reads* the arm differently early on. They do not show that the picture is *fixed* by then: after step 10 it is still 94% noise. I no longer predict which order wins.
+- **The test is registered and frozen** (`MODERN_BASE_EVAL.md`, "Hiding the old arm only early or only late", hash `c2a83108dd0ebd67`): seen first with a switch after step 10 or 20, hidden first with a switch after step 20 or 24, on the 20 photos where C kept the arm. Compared with last night's C and Xo, 80 new images.
