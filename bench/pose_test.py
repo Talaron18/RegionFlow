@@ -38,7 +38,7 @@ import pose_rule as P  # noqa: E402
 OUT, FIX = Path("runs/pose_test"), Path("bench/pose_fix.json")
 MIN_SHIFT, MAX_OFF, MAX_ERR = 0.10, 0.25, 1.0
 SHOULDER, GRIP = ("W", "S"), ("C", "G", "G2")
-SEED_PANELS, N_SAME, N_TRUTH = 20261225, 3, 8
+SEED_PANELS, N_AGAIN, N_TRUTH = 20261225, 3, 8
 GLAB = ("grasp_ok", "object_ok", "old_remains", "degraded", "identity", "clean")
 G_REPAIR, G_HARM, S_MIN = 8, 3, 6
 TRUTH = ("e3_003", "e3_010", "e3_032", "e3_043", "e3_005", "e3_008", "e3_011", "e3_017")     # held books and balls, rendered
@@ -371,7 +371,7 @@ def panels(a):
             s = Path("runs/e3/scenes") / i
             src, o, q = img(s / "source.png"), img(s / "target.png"), img(s / "map.png").astype(int)
             hit = (q[..., 0] > 170) & (q[..., 1] < 90) & (q[..., 2] < 90)
-            w, task = E.crop_window([hit], hit.shape), "a rendered scene"
+            w, task = E.crop_window([hit], hit.shape), "person holding a book" if i in TRUTH[:4] else "person holding a ball"
         else:
             src, o, w = L[i]["G"]["src"], out[i, arm], R0.window(L[i]["G"])
             task = f"{todo[i]['case']['target']} -> {FP.OBJ[todo[i]['spec']['obj']['kind']]}"
@@ -380,12 +380,13 @@ def panels(a):
         led["grip"].append({"panel": pid, "task": task, **{k: None for k in GLAB}, "notes": ""})
         key["grip"].append({"panel": pid, "id": i, "arm": arm})
     S = [i for i, e in todo.items() if e["shoulder"]]
-    T = [(i, "S") for i in S] + [(i, "W") for i in rng.sample(S, N_SAME)]          # the last ones show W twice
+    first = {i: rng.sample(["W", "S"], 2) for i in S}
+    T = [(i, first[i], False) for i in S]
     rng.shuffle(T)
-    for n, (i, other) in enumerate(T):
+    T += [(i, first[i][::-1], True) for i, _, _ in rng.sample(T[:len(T) // 2], N_AGAIN)]    # again, A and B swapped, at the end
+    for n, (i, ab, again) in enumerate(T):
         pid, m, u = f"shoulder_{n:03d}", L[i]["W"], todo[i]["spec"]["arm"]["unit"]
-        ab = [("W", out[i, "W"]), (other, out[i, other])]
-        rng.shuffle(ab)
+        ab = [(x, out[i, x]) for x in ab]
         p, (H, W) = todo[i]["spec"]["arm"]["pts"][0], m["R"].shape
         x0, x1 = max(0, int(p[0] - 1.7 * u)), min(W, int(p[0] + 1.7 * u))
         y0, y1 = max(0, int(p[1] - 1.5 * u)), min(H, int(p[1] + 1.9 * u))
@@ -393,7 +394,7 @@ def panels(a):
                rowim([q[y0:y1, x0:x1] for q in (m["src"], ab[0][1], ab[1][1])], "shoulder: source, A, B", 640)], d / f"{pid}.jpg")
         led["shoulder"].append({"panel": pid, "better": None, "A_identity": None, "B_identity": None, "A_degraded": None,
                                 "B_degraded": None, "notes": ""})
-        key["shoulder"].append({"panel": pid, "id": i, "A": ab[0][0], "B": ab[1][0]})
+        key["shoulder"].append({"panel": pid, "id": i, "A": ab[0][0], "B": ab[1][0], "again": again})
     (d / "ledger.json").write_text(json.dumps(led, indent=1))
     (d / "key.json").write_text(json.dumps(key, indent=1))
     print(f"{len(G)} grip and {len(T)} shoulder panels -> {d}. Grip labels: true / false. better: \"A\", \"B\" or \"same\"")
@@ -414,13 +415,13 @@ def read_grip(r):
             f"PASS, NOT ADOPTED: {', '.join(harm)}" if harm else "PASS"}
 
 
-def read_shoulder(v, same=(), harm=None):
-    """v: list of "S" / "W" / "same", one per photo; same: answers on the panels that show W twice."""
+def read_shoulder(v, again="", harm=None):
+    """v: list of "S" / "W" / "same", one per photo (first showing); again: how many repeated pairs got the same answer."""
     s, w = v.count("S"), v.count("W")
     p = E.sign_p(s, w)
     bad = [k for k, (a, b) in (harm or {}).items() if b - a > G_HARM]
     ok = s + w >= S_MIN and p <= 0.05 and s >= 2 * w
-    return {"S": s, "W": w, "same": v.count("same"), "p": p, "check_same": list(same), "harm_W_S": harm,
+    return {"S": s, "W": w, "same": v.count("same"), "p": p, "repeated_pairs_agree": again, "harm_W_S": harm,
             "reading": ("UNDECIDED: too few visible differences" if s + w < S_MIN else "NO PASS: moving the shoulder in the draft is not enough")
             if not ok else f"PASS, NOT ADOPTED: {', '.join(bad)}" if bad else "PASS"}
 
@@ -442,16 +443,17 @@ def score(a):
     g["truth_grasp_ok"] = f"{sum(truth)}/{len(truth)}"
     if sum(truth) < len(truth) - 1:
         g["reading"] = "LABEL NOT RELIABLE: real contact grips were rejected. " + g["reading"]
-    v, same, harm = [], [], {"identity": [0, 0], "degraded": [0, 0]}
+    v, rep, harm = {}, [], {"identity": [0, 0], "degraded": [0, 0]}
     for e, k in zip(led["shoulder"], key["shoulder"]):
-        if k["A"] == k["B"]:
-            same.append(e["better"])
+        ans = "same" if e["better"] == "same" else k[e["better"]]
+        if k["again"]:                                         # shown after all first showings
+            rep.append(ans == v[k["id"]])
             continue
-        v.append("same" if e["better"] == "same" else k[e["better"]])
+        v[k["id"]] = ans
         for x in "AB":
             for h in harm:
                 harm[h][k[x] == "S"] += e[f"{x}_{h}"]
-    out = {"grip": g, "shoulder": read_shoulder(v, same, harm)}
+    out = {"grip": g, "shoulder": read_shoulder(list(v.values()), f"{sum(rep)}/{len(rep)}", harm)}
     (OUT / "score.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
@@ -481,7 +483,7 @@ def self_test():
     assert read_shoulder(["same"] * 14 + ["S"] * 5)["reading"].startswith("UNDECIDED")
     assert read_shoulder(["S"] * 6 + ["same"] * 8)["reading"] == "PASS"
     assert read_shoulder(["S"] * 8 + ["W"] * 6)["reading"].startswith("NO PASS")
-    assert "identity" in read_shoulder(["S"] * 9, (), {"identity": [1, 5]})["reading"]
+    assert "identity" in read_shoulder(["S"] * 9, "", {"identity": [1, 5]})["reading"]
     print("pose_test self-test OK")
 
 

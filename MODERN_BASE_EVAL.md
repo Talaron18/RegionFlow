@@ -6365,8 +6365,8 @@ The user went through [the 68 faulty Xo results](runs/fresh/run/xo_faults.pdf). 
 - **G2 is a cue the LoRA never saw.** In its training maps blue is always on top, also where the hand is really behind the book. So a G2 failure says nothing about a model trained with such maps. M029 is set by hand (`bench/pose_fix.json`): its book would leave the frame.
 
 **Blind sitting.** Claude first, then review, then `--score`. The panels do not show the draft, because it would give the arm away.
-- *Grip:* 56 single panels (16 x C, G, G2 and 8 rendered scenes with a real contact grip as ground truth). `grasp_ok`: the hand could really hold the object like this; a fist on a surface is no. `object_ok`: the right object, whole and recognisable. Also `old_remains`, `degraded`, `identity`, `clean` as in the fresh test. C is rated again.
-- *Shoulder:* 18 panels with source, A and B. `better`: in which picture do shoulder, neck and arm fit together better for a real person, "A", "B" or "same". Three panels show W twice; "A" or "B" there shows how much of the answer is noise. `identity` and `degraded` for A and B.
+- *Grip:* 56 single panels (16 x C, G, G2 and 8 rendered scenes with a real contact grip as ground truth). `grasp_ok` is yes if a finger or thumb visibly goes round an edge, handle or bar, or fingertips show at the edge with the hand behind, or the fingers are spread on a ball, or the hand supports the object from below. It is no for a closed fist, over the cover **or over the edge**, and if no contact can be seen. The renders only check that this definition accepts contact grips; they look like renders, so they do not test the rater. `object_ok`: the right object, whole and recognisable. Also `old_remains`, `degraded`, `identity`, `clean` as in the fresh test. C is rated again.
+- *Shoulder:* 18 panels with source, A and B. `better`: in which picture do shoulder, neck and arm fit together better for a real person, "A", "B" or "same". Three pairs come back at the end with A and B swapped; only the first answer counts, and the agreement is reported. This label has no ground truth. `identity` and `degraded` for A and B.
 
 **Reading, fixed now**
 
@@ -6375,7 +6375,7 @@ The user went through [the 68 faulty Xo results](runs/fresh/run/xo_faults.pdf). 
 | Grip, G against C | net repairs of at least 8 of 16 and one-sided sign p ≤ .05 | `old_remains`, `degraded` or `identity` up by more than 3; `object_ok` down by more than 1; `clean` lower | **Kill:** no more redrawing of grips at inference. Grips are left to training on real photos |
 | Shoulder, S against W | at least 6 photos with a difference, p ≤ .05, S at least twice as often as W | `identity` or `degraded` up by more than 3 | **Kill:** moving the shoulder in the draft is not enough; left to training. Fewer than 6 differences: undecided, and the line stops |
 
-If fewer than 7 of the 8 real grips are accepted, the grip label is not reliable and the grip reading is void. S and G are combined only if each passes alone.
+If fewer than 7 of the 8 real grips are accepted, the grip label is not reliable and the grip reading is void. S and G are combined only if each passes alone. S is tested with the old arm hidden, which is not adopted, so a shoulder pass only earns a test on new photos without hiding.
 
 **Codex's proposals of the same day** ([discuss.md](discuss.md), "How much should the editor trust the map?"). Taken over: one shared R and crop for all grip versions. Not taken over: a separate development set. The fresh photos have all been seen and discussed, so they serve as that set. Left for later, not part of this test: how strongly the output follows arm width and joints, spine and lower-edge book grips side by side, and extra appearance references.
 
