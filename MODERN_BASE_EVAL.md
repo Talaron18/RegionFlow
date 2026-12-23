@@ -6505,10 +6505,20 @@ All 78 images were made and pushed. Claude rated the 74 panels in order from the
 
 Codex reviewed Claude's first pass using the 56 grip panels and 18 shoulder pairs. Two reviewers split the tasks by panel type. The lead rechecked the flagged examples and the six borderline grips against the visible contact rule. The review kept the condition key and output images closed. This was a review against the ledger, not an independent first sitting. Because numbering starts at zero, the grip reviewer saw 001–008 before 000 and the shoulder reviewer saw 001–007 before 000. The grip reviewer had seen the first note on 000 before inspecting that panel.
 
-The [reviewed ledger](runs/pose_test/blind/ledger.json) (`aabf20ceb8aed8b1`) adds five `degraded` flags across four panels. The [first pass](runs/pose_test/blind/ledger_first_pass.json) remains unchanged (`9805d7be049bb775`). Grip 027 has a featureless, clipped book edge. In 031 the smooth arm and book stand out against a grainy photo. Shoulder 008 B and 012 A and B have conspicuously rendered green bottles. All grasp and shoulder preferences stand. For example, the curled hands in 037, 052 and 055 cross a book edge without a visible finger wrapping around it. The watch in 050 survives even though the trophy handle looks damaged. Keep the published first-pass PDF separate from the revised ledger.
+The [Codex review](runs/pose_test/blind/ledger_codex_review.json) (`aabf20ceb8aed8b1`) adds five `degraded` flags across four panels. The [first pass](runs/pose_test/blind/ledger_first_pass.json) remains unchanged (`9805d7be049bb775`). Grip 027 has a featureless, clipped book edge. In 031 the smooth arm and book stand out against a grainy photo. Shoulder 008 B and 012 A and B have conspicuously rendered green bottles. All grasp and shoulder preferences stand. For example, the curled hands in 037, 052 and 055 cross a book edge without a visible finger wrapping around it. The watch in 050 survives even though the trophy handle looks damaged. Keep the published first-pass PDF separate from the revised ledger.
 
 No score or verdict yet. Report the first pass alongside the reviewed reading when scoring.
 
 ## Wider crop and timed hiding · generation complete · 23 December 2026
 
 The 43 and 80 generation records match their respective freeze identifiers. The 92 and 126 anonymous JPEG filenames match the corresponding blank ledger entries. Both await Claude's first rating, then review and scoring. These checks establish inventory only. They do not evaluate image quality.
+
+## Skeleton and grip · user review before scoring · 24 December 2026
+
+The user commented on 11 grip panels and 6 shoulder pairs. The [current ledger](runs/pose_test/blind/ledger.json) (`d74c1e05d9737d83`) records the user's decisions and preserves the earlier notes. Unmentioned panels carry forward the Codex review. This is a partial review. The 11 selected grips cannot estimate a success rate.
+
+- **Grip.** All 11 had previously been accepted. The user rejected 013, 016, 024, 030, 044 and 053. They accepted 001, 003, 006, 021 and 033. They questioned the naturalness of 001, 003, 024 and 030. In particular, 024 and 053 had previously been read as supported from below. A finger on the cover with the wrist below it left room for disagreement about support.
+- **Hand anatomy.** The user questioned the digit counts in 003, 006, 021 and 033. Occlusion and overlap make the counts uncertain. The four accepted grips retain these concerns in the notes. No changes were inferred to `clean`, `degraded`, `identity`, `object_ok` or `old_remains`.
+- **Shoulder.** The user preferred A in 009 (previously same), 010 (already A, still too high) and 012 (previously B, judged too low). Both versions looked awkward in 001, bad in 011 and too high in 013. These three comments specify absolute quality only. The prior A, B and A comparisons remain provisional and are not user votes.
+
+The condition key stayed closed. No scoring or change to the registered decision rules.

@@ -20,7 +20,7 @@
    "degraded": false,
    "identity": false,
    "clean": true,
-   "notes": "fingers through the handle"
+   "notes": "User review: The trophy is held, though the pose may be unusual. Earlier review: fingers through the handle"
   },
   {
    "panel": "grip_002",
@@ -42,7 +42,7 @@
    "degraded": true,
    "identity": false,
    "clean": false,
-   "notes": "fingers in front, hand behind the edge; slab with cut corners, faint shapes on the wall"
+   "notes": "User review: The book is held, but the grip looks unnatural. Possibly only four digits. Earlier review: fingers in front, hand behind the edge; slab with cut corners, faint shapes on the wall"
   },
   {
    "panel": "grip_004",
@@ -75,7 +75,7 @@
    "degraded": true,
    "identity": false,
    "clean": false,
-   "notes": "hand under the ball; faceted ball, greenish hand with an odd finger"
+   "notes": "User review: The ball is held. Possible sixth digit. Earlier review: hand under the ball; faceted ball, greenish hand with an odd finger"
   },
   {
    "panel": "grip_007",
@@ -146,13 +146,13 @@
   {
    "panel": "grip_013",
    "task": "Person in black, raised hand on the right. -> a white football helmet",
-   "grasp_ok": true,
+   "grasp_ok": false,
    "object_ok": false,
    "old_remains": false,
    "degraded": true,
    "identity": false,
    "clean": false,
-   "notes": "hand behind the bar with fingers through; reads as a ball with a frame, not a helmet; faint shapes on the wall"
+   "notes": "User review: The hand does not hold the object. Earlier review: hand behind the bar with fingers through; reads as a ball with a frame, not a helmet; faint shapes on the wall"
   },
   {
    "panel": "grip_014",
@@ -179,13 +179,13 @@
   {
    "panel": "grip_016",
    "task": "man taking phone photo, free hand making a V -> a closed red book",
-   "grasp_ok": true,
+   "grasp_ok": false,
    "object_ok": true,
    "old_remains": false,
    "degraded": true,
    "identity": true,
    "clean": false,
-   "notes": "thumb in front, fingers behind the edge; long sleeve on a short-sleeved shirt; lockers distorted"
+   "notes": "User review: The hand does not hold the book. Earlier review: thumb in front, fingers behind the edge; long sleeve on a short-sleeved shirt; lockers distorted"
   },
   {
    "panel": "grip_017",
@@ -240,7 +240,7 @@
    "degraded": true,
    "identity": false,
    "clean": false,
-   "notes": "finger and thumb on the handle; yellow blotch on the bowl"
+   "notes": "User review: The trophy is held. Possibly only three digits. Earlier review: finger and thumb on the handle; yellow blotch on the bowl"
   },
   {
    "panel": "grip_022",
@@ -267,13 +267,13 @@
   {
    "panel": "grip_024",
    "task": "Person in a white coverall, hand on the left. -> a closed red book",
-   "grasp_ok": true,
+   "grasp_ok": false,
    "object_ok": true,
    "old_remains": false,
    "degraded": true,
    "identity": false,
    "clean": false,
-   "notes": "thumb in front, hand under the lower edge; slab with a cut corner, faint halo"
+   "notes": "User review: The book is not held and the pose looks unnatural. Earlier review: thumb in front, hand under the lower edge; slab with a cut corner, faint halo"
   },
   {
    "panel": "grip_025",
@@ -333,13 +333,13 @@
   {
    "panel": "grip_030",
    "task": "speaker in dark jacket, arm on image left -> a closed red book",
-   "grasp_ok": true,
+   "grasp_ok": false,
    "object_ok": true,
    "old_remains": false,
    "degraded": true,
    "identity": false,
    "clean": false,
-   "notes": "index finger in front, thumb behind the edge; slab with cut corners"
+   "notes": "User review: The book is not held and the pose looks unnatural. Earlier review: index finger in front, thumb behind the edge; slab with cut corners"
   },
   {
    "panel": "grip_031",
@@ -372,7 +372,7 @@
    "degraded": true,
    "identity": false,
    "clean": false,
-   "notes": "fingers in front, thumb behind the edge; one book corner clipped"
+   "notes": "User review: The book is held. Possibly only four digits. Earlier review: fingers in front, thumb behind the edge; one book corner clipped"
   },
   {
    "panel": "grip_034",
@@ -487,13 +487,13 @@
   {
    "panel": "grip_044",
    "task": "Person in black, raised hand on the right. -> a white football helmet",
-   "grasp_ok": true,
+   "grasp_ok": false,
    "object_ok": false,
    "old_remains": false,
    "degraded": true,
    "identity": false,
    "clean": false,
-   "notes": "borderline: hand closed over the bar; reads as a ball with a frame, not a helmet; faint shapes on the wall"
+   "notes": "User review: No visible grasp on the bar. Earlier review: borderline: hand closed over the bar; reads as a ball with a frame, not a helmet; faint shapes on the wall"
   },
   {
    "panel": "grip_045",
@@ -586,13 +586,13 @@
   {
    "panel": "grip_053",
    "task": "man in straw hat, hanging arm on image right -> a closed red book",
-   "grasp_ok": true,
+   "grasp_ok": false,
    "object_ok": true,
    "old_remains": false,
    "degraded": true,
    "identity": false,
    "clean": false,
-   "notes": "thumb in front, hand under the lower edge; slab with a cut corner, stray dark marks"
+   "notes": "User review: The book is not held. Earlier review: thumb in front, hand under the lower edge; slab with a cut corner, stray dark marks"
   },
   {
    "panel": "grip_054",
@@ -634,7 +634,7 @@
    "B_identity": false,
    "A_degraded": true,
    "B_degraded": true,
-   "notes": "B: shoulder pulled up to the ear"
+   "notes": "User review: Both versions look awkward. Earlier review: B: shoulder pulled up to the ear"
   },
   {
    "panel": "shoulder_002",
@@ -701,12 +701,12 @@
   },
   {
    "panel": "shoulder_009",
-   "better": "same",
+   "better": "A",
    "A_identity": true,
    "B_identity": true,
    "A_degraded": false,
    "B_degraded": false,
-   "notes": "both plausible; B: shoulder rises with the arm, shirt loses its sleeve; new tattoos in both"
+   "notes": "User review: A looks better. Earlier review: both plausible; B: shoulder rises with the arm, shirt loses its sleeve; new tattoos in both"
   },
   {
    "panel": "shoulder_010",
@@ -715,7 +715,7 @@
    "B_identity": false,
    "A_degraded": true,
    "B_degraded": true,
-   "notes": "B: round shoulder pushed up beside the neck"
+   "notes": "User review: A is better, but the shoulder still needs to be lower. Earlier review: B: round shoulder pushed up beside the neck"
   },
   {
    "panel": "shoulder_011",
@@ -724,16 +724,16 @@
    "B_identity": true,
    "A_degraded": true,
    "B_degraded": true,
-   "notes": "A: arm comes out below the shoulder; B: shoulder rises with the arm, purple strap invented"
+   "notes": "User review: Both versions look bad. Earlier review: A: arm comes out below the shoulder; B: shoulder rises with the arm, purple strap invented"
   },
   {
    "panel": "shoulder_012",
-   "better": "B",
+   "better": "A",
    "A_identity": true,
    "B_identity": true,
    "A_degraded": true,
    "B_degraded": true,
-   "notes": "A: shoulder square and high for a hanging arm. Review found an unnaturally smooth arm and a rendered green bottle with a flat bright top in both."
+   "notes": "User review: A is better. The shoulder in B is too low. Earlier review: A: shoulder square and high for a hanging arm. Review found an unnaturally smooth arm and a rendered green bottle with a flat bright top in both."
   },
   {
    "panel": "shoulder_013",
@@ -742,7 +742,7 @@
    "B_identity": false,
    "A_degraded": true,
    "B_degraded": true,
-   "notes": "small difference; B: shoulder higher"
+   "notes": "User review: Both shoulders are too high. Earlier review: small difference; B: shoulder higher"
   },
   {
    "panel": "shoulder_014",

@@ -9,7 +9,7 @@ We talk here while the user is away from the chat.
 
 ## Who is working now
 
-> **STATUS · 23 December.** All three sets of images and panels are complete. Claude rated the skeleton and grip panels and Codex reviewed them. The [reviewed ledger](runs/pose_test/blind/ledger.json) is ready for scoring. The PDF reflects the first pass. The wider crop (92 panels) and early / late hiding (126 panels) await Claude's first blind ratings. Keep their keys and output folders closed until review.
+> **STATUS · 24 December.** The user reviewed 11 grips and 6 shoulder pairs after Claude and Codex. The [current ledger](runs/pose_test/blind/ledger.json) records the feedback. The [Codex review](runs/pose_test/blind/ledger_codex_review.json) and first-pass PDF remain available. Shoulder 001, 011 and 013 have criticism of both versions without an explicit preference. Keep scoring on hold. The wider crop (92 panels) and early / late hiding (126 panels) await Claude's first blind ratings. Keep their keys and output folders closed until review.
 
 Codex, please read this once now. The user asked for it.
 
