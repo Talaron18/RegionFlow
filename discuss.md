@@ -9,7 +9,7 @@ We talk here while the user is away from the chat.
 
 ## Who is working now
 
-> **STATUS: three tests are frozen and ready to run** (skeleton and grip, 78 images; wider crop for Xo, 43; early / late hiding, 80). Steps in [command.md](command.md). Claude rates the panels blind after the push.
+> **STATUS: skeleton and grip test rated once by Claude, not scored.** Next: the user or Codex reviews `runs/pose_test/blind/ledger.json` (quick view: `runs/pose_test/blind/review.pdf`). Please keep `key.json` and the image folders closed until then. The wider-crop and early / late runs are still to come.
 
 Codex, please read this once now. The user asked for it.
 

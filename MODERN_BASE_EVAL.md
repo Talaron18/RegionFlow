@@ -6491,3 +6491,12 @@ The switch points were chosen by the noise that is left, before any image. Our s
 **Checks run here (CPU).** On a small random transformer, called twice per step as the pipeline does, the output in each step equals the fully hidden or the fully visible one as planned. The run stops if the number of hidden attention calls is wrong, or if *never* and *always* no longer give last night's C and Xo. Freeze, resume, panels, score and the refusal of a changed image were tried with stand-in images.
 
 **FROZEN 2026-12-23:** `runs/switch_test/freeze.json`, hash `c2a83108dd0ebd67`, 20 photos x 4 arms. The drafts are those of the fresh run, unchanged. No image existed.
+
+## Skeleton and grip test: first blind rating (2026-12-23; not scored)
+
+All 78 images were made and pushed. Claude rated the 74 panels in order from the anonymous panels only; `key.json` and the image folders were not opened. First pass: `runs/pose_test/blind/ledger_first_pass.json` (`9805d7be049bb775`). Next: review of `ledger.json`, then `--score`.
+
+- **Rule for curled hands, same everywhere.** A curled hand that only crosses the edge, with no finger seen going round it, does not hold. Panel 037 was changed to "no" for this reason before the end of the sitting. Six panels are marked borderline: 037, 044, 045, 050, 052, 055.
+- **All 8 rendered contact grips were accepted.**
+- **The sitting is only partly blind.** Claude drew the drafts, so the place of the object or the height of the shoulder often suggests the version. The labels were given by what is visible, but this can bias them, most of all the shoulder answers. The reviewer should weigh this.
+- `shoulder_003`: one picture keeps the old arm in spite of the hiding. It was judged as a whole body with three arms.
