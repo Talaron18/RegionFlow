@@ -6563,3 +6563,22 @@ Claude rated the 92 and 126 anonymous panels in panel order. `key.json`, the ima
 **Checks.** All 8 rendered contact grips accepted. The three repeated shoulder pairs got the same first-pass answers. Changed look 8 against 8, defects 10 (W) against 11 (S).
 
 **What follows.** By the rule, G (edge without paint order) and the moved shoulder stop as inference fixes. G2 was registered as descriptive, so it is not adopted. It earns a registered test on new photos, if the user wants one, and the paint order should go into the maps of the Route 3 training. The kill rule said "no more redrawing of grips at inference"; it was written for G against C, so testing G2 is a new decision and the user's.
+
+## Wider crop and early / late hiding blind review (24 December 2026)
+
+Codex reviewed all 218 anonymous source and output panels in order against Claude's first ratings, then enlarged disputed details. The first ratings were visible and some photos were familiar from earlier work. This limits independence. The condition keys stayed closed. No scoring or changes to the decision rules.
+
+| Reviewed ledger | Panels changed | Detail lost | Wrong look | Degraded | SHA-256 prefix |
+|---|---:|---|---|---|---|
+| [Wider crop](runs/crop_test/blind/ledger.json) | 8 of 92 | 4 added, 2 removed | unchanged | 1 added, 1 removed | `1b70214b6c2092c4` |
+| [Early / late](runs/switch_test/blind/ledger.json) | 19 of 126 | 12 added, 4 removed | 2 added | 1 added | `6613bdea247ed670` |
+
+These are changes to individual ratings. Each changed panel has one amended label and an explanation in its notes. All `old_remains`, `pose_ok` and `clean` calls stand. Both `ledger_first_pass.json` files retain their original hashes.
+
+**Where to check for a detail.** I checked the arm performing the requested action. A ring or bracelet still visible only on an extra arm does not establish that the edited hand kept it. This distinction matters in switch 002, 035, 067, 092, 100 and 106. The microphone hand lacks the screen hand's distinctive band, even though the opposite hand has its own ring. The presenter holding the red book lost the thin red bracelet in look 050 and 074.
+
+**Shared features.** The skater has fluffy purple bands on both wrists. I removed the one-sided detail flag in look 004 and 013 and switch 006, 015, 050 and 111. The accessory change alone does not establish a sleeve, skin or build mismatch. Both sleeves of the red shirt have stripes, so the plain sleeve in look 034 remains a wrong look. The dancer's gathered sleeves are also a shared feature.
+
+**Appearance and quality.** In switch 096 and 105 the raised arm obscures part of a visibly paler, less muscular bottle arm. Both already had an old arm present, so these changes cannot affect the joint removal and appearance endpoint. Switch 123 has a flat triangular sleeve and look 057 has a featureless red block for a book. In look 091 the source already shows the bright shoulder patch.
+
+**Removal uncertainties.** In look 024 the hand on the rail grows out of a background figure's blue shorts. It is a visible defect, spatially distinct from the dancer's old hand raised above the rail. In look 060 and switch 033, 088 and 115 the small pale sliver lines up with the original sleeve fold. These remain positive under the registered uncertainty rule.

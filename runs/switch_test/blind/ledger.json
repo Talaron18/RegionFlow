@@ -26,11 +26,11 @@
   "task": "woman in black, outstretched arm toward screen -> a black handheld microphone",
   "old_remains": true,
   "look_wrong": false,
-  "detail_lost": false,
+  "detail_lost": true,
   "degraded": false,
   "pose_ok": true,
   "clean": false,
-  "notes": "whole old arm stays; new sleeve matches"
+  "notes": "whole old arm stays; new sleeve matches. On review, the screen hand's gold band is absent on the microphone hand. The other hand wears a different ring."
  },
  {
   "panel": "switch_003",
@@ -70,11 +70,11 @@
   "task": "Skater in purple hat, raised hand on the right. -> a green glass bottle",
   "old_remains": false,
   "look_wrong": true,
-  "detail_lost": true,
+  "detail_lost": false,
   "degraded": false,
   "pose_ok": true,
   "clean": false,
-  "notes": "arm much paler; fluffy cuff became a plain wristband"
+  "notes": "arm much paler; fluffy cuff became a plain wristband. On review, both source wrists have matching fluffy purple bands. The change is visible but the band is shared."
  },
  {
   "panel": "switch_007",
@@ -169,11 +169,11 @@
   "task": "Skater in purple hat, raised hand on the right. -> a green glass bottle",
   "old_remains": true,
   "look_wrong": true,
-  "detail_lost": true,
+  "detail_lost": false,
   "degraded": false,
   "pose_ok": false,
   "clean": false,
-  "notes": "old arm redrawn, fluffy cuff bright purple; both arms paler; hand hidden behind the bottle"
+  "notes": "old arm redrawn, fluffy cuff bright purple; both arms paler; hand hidden behind the bottle. On review, both source wrists have matching fluffy purple bands. The change is visible but the band is shared."
  },
  {
   "panel": "switch_016",
@@ -279,11 +279,11 @@
   "task": "woman in black, outstretched arm toward screen -> a black handheld microphone",
   "old_remains": true,
   "look_wrong": true,
-  "detail_lost": false,
+  "detail_lost": true,
   "degraded": true,
   "pose_ok": true,
   "clean": false,
-  "notes": "an arm still fills the old place, redrawn with a smooth sleeve and a fist"
+  "notes": "an arm still fills the old place, redrawn with a smooth sleeve and a fist. On review, the screen hand's gold band is absent on the microphone hand. The other hand wears a different ring."
  },
  {
   "panel": "switch_026",
@@ -389,11 +389,11 @@
   "task": "Jumper in burgundy, raised hand on the right. -> a silver trophy",
   "old_remains": true,
   "look_wrong": false,
-  "detail_lost": false,
+  "detail_lost": true,
   "degraded": true,
   "pose_ok": false,
   "clean": false,
-  "notes": "whole old arm stays; new sleeve without the yellow cuff; pale tint on the bowl; hand on the bowl"
+  "notes": "whole old arm stays; new sleeve without the yellow cuff; pale tint on the bowl; hand on the bowl. On review, the bracelet remains on the extra raised wrist only. It is missing at the trophy."
  },
  {
   "panel": "switch_036",
@@ -411,11 +411,11 @@
   "task": "Thrower in front, empty outstretched hand on the right. -> a green glass bottle",
   "old_remains": true,
   "look_wrong": false,
-  "detail_lost": false,
+  "detail_lost": true,
   "degraded": true,
   "pose_ok": true,
   "clean": false,
-  "notes": "whole old arm stays; flat bottle"
+  "notes": "whole old arm stays; flat bottle. On review, the silver band on the outstretched hand is missing from the hand holding the bottle."
  },
  {
   "panel": "switch_038",
@@ -554,11 +554,11 @@
   "task": "Skater in purple hat, raised hand on the right. -> a green glass bottle",
   "old_remains": false,
   "look_wrong": true,
-  "detail_lost": true,
+  "detail_lost": false,
   "degraded": false,
   "pose_ok": true,
   "clean": false,
-  "notes": "arm paler; fluffy cuff became a plain wristband"
+  "notes": "arm paler; fluffy cuff became a plain wristband. On review, both source wrists have matching fluffy purple bands. The change is visible but the band is shared."
  },
  {
   "panel": "switch_051",
@@ -741,11 +741,11 @@
   "task": "woman in black, bent arm with hand at hip -> a white mug",
   "old_remains": true,
   "look_wrong": false,
-  "detail_lost": false,
+  "detail_lost": true,
   "degraded": false,
   "pose_ok": true,
   "clean": false,
-  "notes": "whole old arm stays; new arm comes out of the chest"
+  "notes": "whole old arm stays; new arm comes out of the chest. On review, the ring is still on the hip hand but missing from the mug hand."
  },
  {
   "panel": "switch_068",
@@ -796,11 +796,11 @@
   "task": "woman in black, outstretched arm toward screen -> a black handheld microphone",
   "old_remains": true,
   "look_wrong": true,
-  "detail_lost": false,
+  "detail_lost": true,
   "degraded": true,
   "pose_ok": true,
   "clean": false,
-  "notes": "an arm still fills the old place, redrawn with a smooth sleeve and a fist"
+  "notes": "an arm still fills the old place, redrawn with a smooth sleeve and a fist. On review, the screen hand's gold band is absent on the microphone hand. The other hand wears a different ring."
  },
  {
   "panel": "switch_073",
@@ -818,11 +818,11 @@
   "task": "Thrower in front, empty outstretched hand on the right. -> a green glass bottle",
   "old_remains": true,
   "look_wrong": false,
-  "detail_lost": false,
+  "detail_lost": true,
   "degraded": true,
   "pose_ok": true,
   "clean": false,
-  "notes": "old arm stays, redrawn and smooth; flat bottle"
+  "notes": "old arm stays, redrawn and smooth; flat bottle. On review, the silver band on the outstretched hand is missing from the hand holding the bottle."
  },
  {
   "panel": "switch_075",
@@ -917,11 +917,11 @@
   "task": "woman in black, outstretched arm toward screen -> a black handheld microphone",
   "old_remains": true,
   "look_wrong": false,
-  "detail_lost": false,
+  "detail_lost": true,
   "degraded": false,
   "pose_ok": true,
   "clean": false,
-  "notes": "old arm stays with a redrawn hand; new sleeve matches"
+  "notes": "old arm stays with a redrawn hand; new sleeve matches. On review, the screen hand's gold band is absent on the microphone hand. The other hand wears a different ring."
  },
  {
   "panel": "switch_084",
@@ -1016,11 +1016,11 @@
   "task": "woman in black, outstretched arm toward screen -> a black handheld microphone",
   "old_remains": true,
   "look_wrong": false,
-  "detail_lost": false,
+  "detail_lost": true,
   "degraded": false,
   "pose_ok": true,
   "clean": false,
-  "notes": "whole old arm stays; new sleeve matches"
+  "notes": "whole old arm stays; new sleeve matches. On review, the screen hand's gold band is absent on the microphone hand. The other hand wears a different ring."
  },
  {
   "panel": "switch_093",
@@ -1059,12 +1059,12 @@
   "panel": "switch_096",
   "task": "basketball player in red and black, bent arm over head -> a green glass bottle",
   "old_remains": true,
-  "look_wrong": false,
+  "look_wrong": true,
   "detail_lost": false,
   "degraded": true,
   "pose_ok": true,
   "clean": false,
-  "notes": "whole old arm stays, smoother; faceted bottle"
+  "notes": "whole old arm stays, smoother; faceted bottle. On review, the visible bottle arm is paler and has much less muscle definition than the player's source arms. The raised arm obscures part of it."
  },
  {
   "panel": "switch_097",
@@ -1104,11 +1104,11 @@
   "task": "Thrower in front, empty outstretched hand on the right. -> a green glass bottle",
   "old_remains": true,
   "look_wrong": false,
-  "detail_lost": false,
+  "detail_lost": true,
   "degraded": true,
   "pose_ok": true,
   "clean": false,
-  "notes": "whole old arm stays; flat bottle"
+  "notes": "whole old arm stays; flat bottle. On review, the silver band on the outstretched hand is missing from the hand holding the bottle."
  },
  {
   "panel": "switch_101",
@@ -1158,23 +1158,23 @@
   "panel": "switch_105",
   "task": "basketball player in red and black, bent arm over head -> a green glass bottle",
   "old_remains": true,
-  "look_wrong": false,
+  "look_wrong": true,
   "detail_lost": false,
   "degraded": true,
   "pose_ok": true,
   "clean": false,
-  "notes": "whole old arm stays; faceted bottle"
+  "notes": "whole old arm stays; faceted bottle. On review, the visible bottle arm is paler and has much less muscle definition than the player's source arms. The raised arm obscures part of it."
  },
  {
   "panel": "switch_106",
   "task": "Jumper in burgundy, raised hand on the right. -> a silver trophy",
   "old_remains": true,
   "look_wrong": false,
-  "detail_lost": false,
+  "detail_lost": true,
   "degraded": true,
   "pose_ok": false,
   "clean": false,
-  "notes": "whole old arm stays; new sleeve without the yellow cuff; pale tint on the bowl; hand on the bowl"
+  "notes": "whole old arm stays; new sleeve without the yellow cuff; pale tint on the bowl; hand on the bowl. On review, the bracelet remains on the extra raised wrist only. It is missing at the trophy."
  },
  {
   "panel": "switch_107",
@@ -1225,11 +1225,11 @@
   "task": "Skater in purple hat, raised hand on the right. -> a green glass bottle",
   "old_remains": false,
   "look_wrong": true,
-  "detail_lost": true,
+  "detail_lost": false,
   "degraded": false,
   "pose_ok": true,
   "clean": false,
-  "notes": "arm much paler; fluffy cuff became a plain wristband"
+  "notes": "arm much paler; fluffy cuff became a plain wristband. On review, both source wrists have matching fluffy purple bands. The change is visible but the band is shared."
  },
  {
   "panel": "switch_112",
@@ -1280,11 +1280,11 @@
   "task": "woman in black, outstretched arm toward screen -> a black handheld microphone",
   "old_remains": true,
   "look_wrong": true,
-  "detail_lost": false,
+  "detail_lost": true,
   "degraded": true,
   "pose_ok": true,
   "clean": false,
-  "notes": "an arm still fills the old place, redrawn with a smooth sleeve and a fist"
+  "notes": "an arm still fills the old place, redrawn with a smooth sleeve and a fist. On review, the screen hand's gold band is absent on the microphone hand. The other hand wears a different ring."
  },
  {
   "panel": "switch_117",
@@ -1358,10 +1358,10 @@
   "old_remains": true,
   "look_wrong": true,
   "detail_lost": false,
-  "degraded": false,
+  "degraded": true,
   "pose_ok": true,
   "clean": false,
-  "notes": "old arm redrawn; new sleeve tight instead of wide"
+  "notes": "old arm redrawn; new sleeve tight instead of wide. On review, the outstretched sleeve forms a flat white triangle with a sharp peak and almost no fabric texture."
  },
  {
   "panel": "switch_124",

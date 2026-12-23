@@ -47,12 +47,12 @@
   "panel": "look_004",
   "task": "Skater in purple hat, raised hand on the right. -> a green glass bottle",
   "look_wrong": false,
-  "detail_lost": true,
+  "detail_lost": false,
   "old_remains": false,
   "degraded": true,
   "pose_ok": true,
   "clean": false,
-  "notes": "fluffy cuff gone; plastic bottle, light rim at the shoulder"
+  "notes": "fluffy cuff gone; plastic bottle, light rim at the shoulder. On review, both source wrists have matching fluffy purple bands. The change is visible but the band is shared."
  },
  {
   "panel": "look_005",
@@ -146,12 +146,12 @@
   "panel": "look_013",
   "task": "Skater in purple hat, raised hand on the right. -> a green glass bottle",
   "look_wrong": true,
-  "detail_lost": true,
+  "detail_lost": false,
   "old_remains": false,
   "degraded": false,
   "pose_ok": true,
   "clean": false,
-  "notes": "arm much paler; fluffy cuff became a plain wristband"
+  "notes": "arm much paler; fluffy cuff became a plain wristband. On review, both source wrists have matching fluffy purple bands. The change is visible but the band is shared."
  },
  {
   "panel": "look_014",
@@ -201,12 +201,12 @@
   "panel": "look_018",
   "task": "woman in black, outstretched arm toward screen -> a black handheld microphone",
   "look_wrong": true,
-  "detail_lost": false,
+  "detail_lost": true,
   "old_remains": true,
   "degraded": true,
   "pose_ok": true,
   "clean": false,
-  "notes": "an arm still fills the old place with a blue satin sleeve"
+  "notes": "an arm still fills the old place with a blue satin sleeve. On review, the screen hand's gold band is absent on the microphone hand. The other hand wears a different ring."
  },
  {
   "panel": "look_019",
@@ -388,12 +388,12 @@
   "panel": "look_035",
   "task": "woman in black, outstretched arm toward screen -> a black handheld microphone",
   "look_wrong": true,
-  "detail_lost": false,
+  "detail_lost": true,
   "old_remains": true,
   "degraded": true,
   "pose_ok": true,
   "clean": false,
-  "notes": "an arm still fills the old place, redrawn with a smooth sleeve and a fist"
+  "notes": "an arm still fills the old place, redrawn with a smooth sleeve and a fist. On review, the screen hand's gold band is absent on the microphone hand. The other hand wears a different ring."
  },
  {
   "panel": "look_036",
@@ -553,12 +553,12 @@
   "panel": "look_050",
   "task": "Presenter in stripes, raised hand on the left. -> a closed red book",
   "look_wrong": true,
-  "detail_lost": false,
+  "detail_lost": true,
   "old_remains": false,
   "degraded": true,
   "pose_ok": false,
   "clean": false,
-  "notes": "striped long sleeve on a short-sleeved shirt; odd shadow on the book; hand on the cover"
+  "notes": "striped long sleeve on a short-sleeved shirt; odd shadow on the book; hand on the cover. On review, the thin red bracelet on the raised wrist is absent at the book."
  },
  {
   "panel": "look_051",
@@ -632,10 +632,10 @@
   "look_wrong": true,
   "detail_lost": false,
   "old_remains": false,
-  "degraded": false,
+  "degraded": true,
   "pose_ok": false,
   "clean": false,
-  "notes": "jacket sleeve now reaches the wrist, white cuff almost gone; hand on the cover"
+  "notes": "jacket sleeve now reaches the wrist, white cuff almost gone; hand on the cover. On review, the book looks like a flat red block with a solid red edge and no page texture."
  },
  {
   "panel": "look_058",
@@ -817,12 +817,12 @@
   "panel": "look_074",
   "task": "Presenter in stripes, raised hand on the left. -> a closed red book",
   "look_wrong": true,
-  "detail_lost": false,
+  "detail_lost": true,
   "old_remains": false,
   "degraded": true,
   "pose_ok": false,
   "clean": false,
-  "notes": "striped long sleeve on a short-sleeved shirt; big arm-shaped shadow where the old arm was; fist on the cover"
+  "notes": "striped long sleeve on a short-sleeved shirt; big arm-shaped shadow where the old arm was; fist on the cover. On review, the thin red bracelet on the raised wrist is absent at the book."
  },
  {
   "panel": "look_075",
@@ -1006,9 +1006,9 @@
   "look_wrong": true,
   "detail_lost": false,
   "old_remains": false,
-  "degraded": true,
+  "degraded": false,
   "pose_ok": true,
   "clean": false,
-  "notes": "sleeve pushed up to the elbow now reaches the wrist; stray grey patch on the shoulder"
+  "notes": "sleeve pushed up to the elbow now reaches the wrist; stray grey patch on the shoulder. On review, the angular highlight was already on the same shoulder in the source. Its change in size is plausible in sunlight."
  }
 ]
