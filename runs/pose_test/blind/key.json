@@ -1,0 +1,412 @@
+{
+ "grip": [
+  {
+   "panel": "grip_000",
+   "id": "M068",
+   "arm": "G"
+  },
+  {
+   "panel": "grip_001",
+   "id": "M017",
+   "arm": "G2"
+  },
+  {
+   "panel": "grip_002",
+   "id": "M045",
+   "arm": "C"
+  },
+  {
+   "panel": "grip_003",
+   "id": "M060",
+   "arm": "G2"
+  },
+  {
+   "panel": "grip_004",
+   "id": "M011",
+   "arm": "G2"
+  },
+  {
+   "panel": "grip_005",
+   "id": "e3_043",
+   "arm": "truth"
+  },
+  {
+   "panel": "grip_006",
+   "id": "M016",
+   "arm": "G2"
+  },
+  {
+   "panel": "grip_007",
+   "id": "M015",
+   "arm": "C"
+  },
+  {
+   "panel": "grip_008",
+   "id": "M015",
+   "arm": "G"
+  },
+  {
+   "panel": "grip_009",
+   "id": "e3_010",
+   "arm": "truth"
+  },
+  {
+   "panel": "grip_010",
+   "id": "M045",
+   "arm": "G2"
+  },
+  {
+   "panel": "grip_011",
+   "id": "M011",
+   "arm": "G"
+  },
+  {
+   "panel": "grip_012",
+   "id": "M065",
+   "arm": "G"
+  },
+  {
+   "panel": "grip_013",
+   "id": "M070",
+   "arm": "G2"
+  },
+  {
+   "panel": "grip_014",
+   "id": "M020",
+   "arm": "G"
+  },
+  {
+   "panel": "grip_015",
+   "id": "M060",
+   "arm": "C"
+  },
+  {
+   "panel": "grip_016",
+   "id": "M029",
+   "arm": "G2"
+  },
+  {
+   "panel": "grip_017",
+   "id": "M078",
+   "arm": "G"
+  },
+  {
+   "panel": "grip_018",
+   "id": "M068",
+   "arm": "C"
+  },
+  {
+   "panel": "grip_019",
+   "id": "M070",
+   "arm": "C"
+  },
+  {
+   "panel": "grip_020",
+   "id": "M017",
+   "arm": "C"
+  },
+  {
+   "panel": "grip_021",
+   "id": "M065",
+   "arm": "G2"
+  },
+  {
+   "panel": "grip_022",
+   "id": "M016",
+   "arm": "G"
+  },
+  {
+   "panel": "grip_023",
+   "id": "M073",
+   "arm": "C"
+  },
+  {
+   "panel": "grip_024",
+   "id": "M078",
+   "arm": "G2"
+  },
+  {
+   "panel": "grip_025",
+   "id": "M029",
+   "arm": "C"
+  },
+  {
+   "panel": "grip_026",
+   "id": "M073",
+   "arm": "G2"
+  },
+  {
+   "panel": "grip_027",
+   "id": "M051",
+   "arm": "C"
+  },
+  {
+   "panel": "grip_028",
+   "id": "M065",
+   "arm": "C"
+  },
+  {
+   "panel": "grip_029",
+   "id": "M016",
+   "arm": "C"
+  },
+  {
+   "panel": "grip_030",
+   "id": "M020",
+   "arm": "G2"
+  },
+  {
+   "panel": "grip_031",
+   "id": "M080",
+   "arm": "C"
+  },
+  {
+   "panel": "grip_032",
+   "id": "e3_017",
+   "arm": "truth"
+  },
+  {
+   "panel": "grip_033",
+   "id": "M026",
+   "arm": "G2"
+  },
+  {
+   "panel": "grip_034",
+   "id": "M068",
+   "arm": "G2"
+  },
+  {
+   "panel": "grip_035",
+   "id": "M020",
+   "arm": "C"
+  },
+  {
+   "panel": "grip_036",
+   "id": "M026",
+   "arm": "C"
+  },
+  {
+   "panel": "grip_037",
+   "id": "M080",
+   "arm": "G"
+  },
+  {
+   "panel": "grip_038",
+   "id": "M078",
+   "arm": "C"
+  },
+  {
+   "panel": "grip_039",
+   "id": "M060",
+   "arm": "G"
+  },
+  {
+   "panel": "grip_040",
+   "id": "M051",
+   "arm": "G2"
+  },
+  {
+   "panel": "grip_041",
+   "id": "M011",
+   "arm": "C"
+  },
+  {
+   "panel": "grip_042",
+   "id": "e3_011",
+   "arm": "truth"
+  },
+  {
+   "panel": "grip_043",
+   "id": "e3_005",
+   "arm": "truth"
+  },
+  {
+   "panel": "grip_044",
+   "id": "M070",
+   "arm": "G"
+  },
+  {
+   "panel": "grip_045",
+   "id": "M045",
+   "arm": "G"
+  },
+  {
+   "panel": "grip_046",
+   "id": "e3_008",
+   "arm": "truth"
+  },
+  {
+   "panel": "grip_047",
+   "id": "M073",
+   "arm": "G"
+  },
+  {
+   "panel": "grip_048",
+   "id": "e3_032",
+   "arm": "truth"
+  },
+  {
+   "panel": "grip_049",
+   "id": "M029",
+   "arm": "G"
+  },
+  {
+   "panel": "grip_050",
+   "id": "M017",
+   "arm": "G"
+  },
+  {
+   "panel": "grip_051",
+   "id": "e3_003",
+   "arm": "truth"
+  },
+  {
+   "panel": "grip_052",
+   "id": "M026",
+   "arm": "G"
+  },
+  {
+   "panel": "grip_053",
+   "id": "M015",
+   "arm": "G2"
+  },
+  {
+   "panel": "grip_054",
+   "id": "M080",
+   "arm": "G2"
+  },
+  {
+   "panel": "grip_055",
+   "id": "M051",
+   "arm": "G"
+  }
+ ],
+ "shoulder": [
+  {
+   "panel": "shoulder_000",
+   "id": "M036",
+   "A": "S",
+   "B": "W",
+   "again": false
+  },
+  {
+   "panel": "shoulder_001",
+   "id": "M063",
+   "A": "S",
+   "B": "W",
+   "again": false
+  },
+  {
+   "panel": "shoulder_002",
+   "id": "M070",
+   "A": "S",
+   "B": "W",
+   "again": false
+  },
+  {
+   "panel": "shoulder_003",
+   "id": "M065",
+   "A": "W",
+   "B": "S",
+   "again": false
+  },
+  {
+   "panel": "shoulder_004",
+   "id": "M003",
+   "A": "S",
+   "B": "W",
+   "again": false
+  },
+  {
+   "panel": "shoulder_005",
+   "id": "M040",
+   "A": "W",
+   "B": "S",
+   "again": false
+  },
+  {
+   "panel": "shoulder_006",
+   "id": "M026",
+   "A": "S",
+   "B": "W",
+   "again": false
+  },
+  {
+   "panel": "shoulder_007",
+   "id": "M023",
+   "A": "S",
+   "B": "W",
+   "again": false
+  },
+  {
+   "panel": "shoulder_008",
+   "id": "M074",
+   "A": "S",
+   "B": "W",
+   "again": false
+  },
+  {
+   "panel": "shoulder_009",
+   "id": "M046",
+   "A": "W",
+   "B": "S",
+   "again": false
+  },
+  {
+   "panel": "shoulder_010",
+   "id": "M025",
+   "A": "S",
+   "B": "W",
+   "again": false
+  },
+  {
+   "panel": "shoulder_011",
+   "id": "M022",
+   "A": "W",
+   "B": "S",
+   "again": false
+  },
+  {
+   "panel": "shoulder_012",
+   "id": "M075",
+   "A": "W",
+   "B": "S",
+   "again": false
+  },
+  {
+   "panel": "shoulder_013",
+   "id": "M011",
+   "A": "S",
+   "B": "W",
+   "again": false
+  },
+  {
+   "panel": "shoulder_014",
+   "id": "M067",
+   "A": "S",
+   "B": "W",
+   "again": false
+  },
+  {
+   "panel": "shoulder_015",
+   "id": "M070",
+   "A": "W",
+   "B": "S",
+   "again": true
+  },
+  {
+   "panel": "shoulder_016",
+   "id": "M026",
+   "A": "W",
+   "B": "S",
+   "again": true
+  },
+  {
+   "panel": "shoulder_017",
+   "id": "M040",
+   "A": "S",
+   "B": "W",
+   "again": true
+  }
+ ]
+}
