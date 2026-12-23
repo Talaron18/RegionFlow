@@ -183,3 +183,6 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
   reference are the same (E1w: 21/30 near-identical).
 - Claude's first-pass judging misses kept old arms (3/90 third arms): check every edited
   person for a remaining old arm before `clean`.
+
+## Source arm under occlusion
+- [ ] Exploratory pose probe, rule in MODERN_BASE_EVAL.md §Pose probe. E3, COCO and PoPArt only.
