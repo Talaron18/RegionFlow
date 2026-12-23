@@ -295,7 +295,7 @@
    "degraded": false,
    "identity": false,
    "clean": true,
-   "notes": "thumb in front, hand under the lower edge"
+   "notes": "User, 24 December: keep as holding. Earlier review: thumb in front, hand under the lower edge"
   },
   {
    "panel": "grip_027",
@@ -383,7 +383,7 @@
    "degraded": true,
    "identity": false,
    "clean": false,
-   "notes": "thumb in front, hand behind the edge; odd hard shadow on the screen"
+   "notes": "User, 24 December: keep as holding. Earlier review: thumb in front, hand behind the edge; odd hard shadow on the screen"
   },
   {
    "panel": "grip_035",
@@ -603,7 +603,7 @@
    "degraded": true,
    "identity": false,
    "clean": false,
-   "notes": "thumb in front, hand behind the edge; flat slab with cut corners"
+   "notes": "User, 24 December: keep as holding. Earlier review: thumb in front, hand behind the edge; flat slab with cut corners"
   },
   {
    "panel": "grip_055",
@@ -629,12 +629,12 @@
   },
   {
    "panel": "shoulder_001",
-   "better": "A",
+   "better": "same",
    "A_identity": false,
    "B_identity": false,
    "A_degraded": true,
    "B_degraded": true,
-   "notes": "User review: Both versions look awkward. Earlier review: B: shoulder pulled up to the ear"
+   "notes": "User, 24 December: same. User review: Both versions look awkward. Earlier review: B: shoulder pulled up to the ear"
   },
   {
    "panel": "shoulder_002",
@@ -719,12 +719,12 @@
   },
   {
    "panel": "shoulder_011",
-   "better": "B",
+   "better": "same",
    "A_identity": false,
    "B_identity": true,
    "A_degraded": true,
    "B_degraded": true,
-   "notes": "User review: Both versions look bad. Earlier review: A: arm comes out below the shoulder; B: shoulder rises with the arm, purple strap invented"
+   "notes": "User, 24 December: same. User review: Both versions look bad. Earlier review: A: arm comes out below the shoulder; B: shoulder rises with the arm, purple strap invented"
   },
   {
    "panel": "shoulder_012",
@@ -737,12 +737,12 @@
   },
   {
    "panel": "shoulder_013",
-   "better": "A",
+   "better": "same",
    "A_identity": false,
    "B_identity": false,
    "A_degraded": true,
    "B_degraded": true,
-   "notes": "User review: Both shoulders are too high. Earlier review: small difference; B: shoulder higher"
+   "notes": "User, 24 December: same. User review: Both shoulders are too high. Earlier review: small difference; B: shoulder higher"
   },
   {
    "panel": "shoulder_014",

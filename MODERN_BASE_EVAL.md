@@ -6533,3 +6533,8 @@ Claude rated the 92 and 126 anonymous panels in panel order. `key.json`, the ima
 - **Weak spots.** Not fully blind: C and Xo of the fresh run have been seen, and a kept arm suggests C or a late switch. In M085 a white sliver left of the arm is counted as `old_remains` everywhere ("unclear counts as yes", as in the fresh test). Borderline looks: look_034 (short sleeve right, striped cuff missing), look_041 and look_057 (jacket sleeve now reaches the wrist).
 
 **Skeleton and grip: held until two points are settled by the user, before unblinding.** (1) The user rejected 016, 024 and 053. Panels 026, 034 and 054 show the same kind of grip and still count as holding. (2) Shoulder pairs 001, 011 and 013 have no preference from the user. Picture: `runs/pose_test/blind/open_questions.jpg`.
+
+## Skeleton and grip: last decisions before unblinding (24 December 2026)
+
+- **The user:** grips 026, 034 and 054 stay "holding". Shoulder pairs 001, 011 and 013 are "same". Ledger `26fe4acf6f7573f0`.
+- **Objects pressed against the body.** The user is not sure whether these count: they may work, but the hand does not really hold. Fixed now, before the key is opened: the registered count stays strict (they do not hold). A second count, reported beside it, takes these 14 panels as holding: 011, 014, 020, 022, 027, 028, 029, 030, 035, 036, 041, 045, 052, 055 (`pressed_to_body.json`). It cannot change the registered reading. 030 is among them although the user had rejected it.
