@@ -55,7 +55,9 @@ The result: the current LoRA keeps the old arm in 20 of 60 fresh photos. The gat
 
 **Claude recommends B, mainly for the real targets and less for yellow.** Codex agrees that the risk in A is real and leaves the choice open; its details are at the end of this file. Nothing is started until you choose.
 
-**2. Training on coarse drafts alone does not open.** Tracing appears in 13 of 60, the gate was 19. By the rule we would not train for that. Ending it is your decision.
+**2. Training on coarse drafts alone does not open.** Tracing appears in 13 of 60, the gate was 19. By the rule we would not train for that. Ending it is your decision. **Changed on 23 December after the user's review:** the label only counts visible draft shapes, not following the draft's shoulder or hand too strictly. Claude no longer advises dropping rough maps; they should be part of the Route 3 training. A separate render training only for this stays closed.
+
+**3. How does the rest of the body move with the arm?** (raised by the user) Drafts keep the old shoulder, everything outside R is frozen, and the training renders move only the arm. See `MODERN_BASE_EVAL.md`, "What the user saw in the fresh results".
 
 ### Settled by Codex's review
 

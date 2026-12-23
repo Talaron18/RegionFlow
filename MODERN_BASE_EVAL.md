@@ -6330,3 +6330,18 @@ The script logs how many hidden cells also touch protected (`keep`) areas, for c
 **What removal alone can bring (post hoc, counted by Codex, recounted by Claude).** 12 of the 20 C photos with an old arm have another fault as well, so perfect removal would add at most 8 clean edits (13 → 21 of 60). Only 1 of the 18 Xo repairs is clean. Faults in C, several per photo possible: `degraded` 28, `old_remains` 20, failed pose or grasp 20, `literal_tracing` 13, `identity` 9. Codex also checked the E1b loss and cache: yellow would never change the target, so a model can ignore it, on renders and on real targets alike.
 
 **Open.** Whether to train yellow, and on what data, is the user's decision ([discuss.md](discuss.md), "Open for the user"). Nothing is started.
+
+### What the user saw in the fresh results (2026-12-23; post hoc, unblinded, reviewed ledger)
+
+The user went through [the 68 faulty Xo results](runs/fresh/run/xo_faults.pdf). Their points, with what the ratings and code show:
+
+- **Xo keeps C's good results but loses the look.** All 13 clean C photos have the arm removed and a good pose in Xo as well. 10 of them lose `identity`, 3 stay clean.
+- **The other arm is not used as a guide.** In M003, M040 and M067 the other arm is in plain view, bare and short-sleeved, and not hidden. Xo still draws a long sleeve. Possible reason, not tested: in training the old arm was always readable, so the model never had to look at the other one. A watch or tattoo cannot be read from the other arm.
+- **C and Xo make the same mistakes.** Failed pose or grasp: both 18, only C 2, only Xo 1. `degraded`: both 28, only Xo 13. Both use the same map, prompt and noise.
+- **The body does not move with the arm.** Three places in our own design cause this:
+  1. The drafts start at the shoulder of the *old* pose (M003, M011: a lowered arm hangs from a raised shoulder).
+  2. Everything outside R is restored from the source, so neck, chest and head cannot move.
+  3. In the training renders `pose_arm` turns only the upper arm and forearm. Collarbone, spine and head never move, so no target shows it.
+- **Grasps follow the draft.** By object, failed pose or grasp in C: book 10/10, ball 3/3, trophy 2/2, helmet 1/1, **together 16/16**; all other objects 4/44. The drafts put the hand on the middle of large objects, and `layout_map` always paints the hand on top, so "fingers behind, thumb in front" cannot be drawn. The held books and balls in ten E3 render targets look plausibly gripped.
+- **Faceted balls come from the training props:** the render balls have the same facets (e3_011).
+- **`literal_tracing` does not measure this.** It counts visible draft shapes (13/60). Following the draft's joints or hand position too strictly is not counted, so 13 < 19 does not show that the map is used as a loose reference.
