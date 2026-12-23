@@ -5,8 +5,8 @@ with the same E1b LoRA and no training? Photos: the 60 fresh moves, now developm
                  both arms, as a tool: a kept old arm would cover the shoulder.
      W : last night's draft        S : shoulder moved, arm follows (pose_rule).  Same wider R, prompt, seed.
   grip set     : all 16 photos with a book, ball, trophy or helmet. Nothing hidden.
-     C : last night's output       G : the object moved so that the hand holds an edge, handle or bar
-     G2: as G, but the map shows the object in front of the hand and only a thumb on top (descriptive)
+     C : last night's draft, made again       G : the object moved so that the hand holds an edge, handle or bar
+     G2: as G, but the map shows the object in front of the hand and only a thumb on top (descriptive).  All three: same R, crop, prompt, seed.
 
     python bench/pose_test.py --self-test
     python bench/pose_test.py --drafts                                # CPU: runs/pose_test/review_*.jpg, facts.json
@@ -37,7 +37,7 @@ import pose_rule as P  # noqa: E402
 
 OUT, FIX = Path("runs/pose_test"), Path("bench/pose_fix.json")
 MIN_SHIFT, MAX_OFF, MAX_ERR = 0.10, 0.25, 1.0
-SHOULDER, GRIP = ("W", "S"), ("G", "G2")
+SHOULDER, GRIP = ("W", "S"), ("C", "G", "G2")
 SEED_PANELS, N_SAME, N_TRUTH = 20261225, 3, 8
 GLAB = ("grasp_ok", "object_ok", "old_remains", "degraded", "identity", "clean")
 G_REPAIR, G_HARM, S_MIN = 8, 3, 6
@@ -108,14 +108,18 @@ def grip_layers(e, fix=None):
     if fix:
         spec["obj"]["at"] = [spec["obj"]["at"][k] + fix.get("move", [0, 0])[k] for k in (0, 1)]
         spec["obj"].update({k: v for k, v in fix.items() if k in ("angle", "flip")})
-    g = F.build(e["case"], spec)
-    g["map"] = g["grey"]
-    a, h = spec["arm"], dict(g)
+    c0, g, a = F.build(e["case"], e["spec"]), F.build(e["case"], spec), spec["arm"]
+    keep = c0["keep"] & g["keep"]
+    R = (c0["R"] | g["R"]) & ~keep
+    for q in (c0, g):
+        q["R"] = R
+        q["map"] = D.draft_maps(q["src"], R, q["new"], q["obj"], q["old"], a["unit"], keep)[0]
+    h = dict(g)
     W, H, u = np.array(a["pts"][2], float), np.array(a["hand"], float), a["unit"]
     n = (H - W) / max(1e-6, np.linalg.norm(H - W))
     hand = capsule(W + n * 0.10 * u, H, 0.30 * u, g["R"].shape)
     front = g["obj"] & g["new"] & hand
-    mp = g["grey"].copy()
+    mp = g["map"].copy()
     mp[front & g["R"]] = E.MAP_OBJ
     o = np.array(spec["obj"]["at"], float) - P.hand_middle(spec)
     o = o / max(1e-6, np.linalg.norm(o))
@@ -123,7 +127,7 @@ def grip_layers(e, fix=None):
     thumb = capsule(c - o * 0.05 * u, c + o * 0.16 * u, 0.045 * u, g["R"].shape)
     mp[thumb & g["R"]] = E.MAP_ARM
     h["map"] = mp
-    return {"G": g, "G2": h}
+    return {"C": c0, "G": g, "G2": h}
 
 
 def layers(e):
@@ -144,14 +148,13 @@ def jobs():
 
 
 def one_layers(i):
-    e = plan()[0][i]
-    return i, layers(e), F.build(e["case"], e["spec"])["R"] if e["grip"] else None
+    return i, layers(plan()[0][i])
 
 
 def all_layers(todo):
     from multiprocessing import Pool  # noqa: PLC0415
     with Pool(4) as p:
-        return {i: (m, r) for i, m, r in p.map(one_layers, list(todo), chunksize=1)}
+        return dict(p.map(one_layers, list(todo), chunksize=1))
 
 
 def one_digest(i):
@@ -303,17 +306,16 @@ def stack(rows, path):
 def draft_row(i):
     e = plan()[0][i]
     L, rows = layers(e), []
-    ref = F.build(e["case"], e["spec"])
     for name, arms in (("shoulder", SHOULDER), ("grip", GRIP)):
         if arms[0] not in L:
             continue
         x0, y0, x1, y1 = R0.window(L[arms[0]])
         f = e["shoulder"]
         lab = f"{i} {name}   " + (f"upper arm {f['old_elevation']} -> {f['new_elevation']} deg, shoulder moved {f['shift']:+.2f} upper-arm "
-                                  f"lengths, {'the whole arm moves' if f['arm'] == 'whole' else 'the hand stays'}   source | W | S" if name == "shoulder" else "source | last night | G | G2")
-        ims = [L[arms[0]]["src"]] + ([ref["grey"]] if name == "grip" else []) + [L[k]["map"] for k in arms]
+                                  f"lengths, {'the whole arm moves' if f['arm'] == 'whole' else 'the hand stays'}   source | W | S" if name == "shoulder" else "source | C | G | G2")
+        ims = [L[arms[0]]["src"]] + [L[k]["map"] for k in arms]
         prob = []
-        for k in arms[:1] if name == "grip" else arms:
+        for k in ("G",) if name == "grip" else arms:
             sp = P.move_shoulder(e["spec"], e["joints"])[0] if k == "S" else e["spec"]
             prob += F.problems({**e["case"], "repose": False}, sp, L[k])
         rows.append((name, rowim([q[y0:y1, x0:x1] for q in ims], lab + ("   " + "; ".join(sorted(set(prob))) if prob else ""), 380), prob))
@@ -350,8 +352,7 @@ def panels(a):
     if miss:
         raise SystemExit(f"missing outputs: {miss[:4]} ... ({len(miss)})")
     todo, _ = plan()
-    A = all_layers(todo)
-    L = {i: m for i, (m, _) in A.items()}
+    L = all_layers(todo)
     img = lambda p: np.asarray(Image.open(p).convert("RGB"))  # noqa: E731
     out = {}
     for k in z["jobs"]:
@@ -362,7 +363,7 @@ def panels(a):
     rng = random.Random(SEED_PANELS)
     d.mkdir(parents=True, exist_ok=True)
     led, key = {"grip": [], "shoulder": []}, {"grip": [], "shoulder": []}
-    G = [(i, arm) for i, e in todo.items() if e["grip"] for arm in ("C",) + GRIP] + [(t, "truth") for t in TRUTH]
+    G = [(i, arm) for i, e in todo.items() if e["grip"] for arm in GRIP] + [(t, "truth") for t in TRUTH]
     rng.shuffle(G)
     for n, (i, arm) in enumerate(G):
         pid = f"grip_{n:03d}"
@@ -372,8 +373,7 @@ def panels(a):
             hit = (q[..., 0] > 170) & (q[..., 1] < 90) & (q[..., 2] < 90)
             w, task = E.crop_window([hit], hit.shape), "a rendered scene"
         else:
-            src, o = L[i]["G"]["src"], img(R0.OUT / "C" / f"{i}.png") if arm == "C" else out[i, arm]
-            w = E.crop_window([L[i]["G"]["R"] | A[i][1]], src.shape[:2])
+            src, o, w = L[i]["G"]["src"], out[i, arm], R0.window(L[i]["G"])
             task = f"{todo[i]['case']['target']} -> {FP.OBJ[todo[i]['spec']['obj']['kind']]}"
         x0, y0, x1, y1 = (int(v) for v in w)
         stack([rowim([src, o], f"{pid}   {task}      source, output", 480), rowim([q[y0:y1, x0:x1] for q in (src, o)], "crop", 640)], d / f"{pid}.jpg")
@@ -409,7 +409,7 @@ def read_grip(r):
     harm = [k for k in ("old_remains", "degraded", "identity") if n(k, "G") - n(k, "C") > G_HARM]
     harm += [k for k in ("object_ok", "clean") if n(k, "C") - n(k, "G") > (1 if k == "object_ok" else 0)]
     ok = b - c >= G_REPAIR and p <= 0.05
-    return {"b": b, "c": c, "p": p, "counts": {k: {a: n(k, a) for a in ("C",) + GRIP} for k in GLAB},
+    return {"b": b, "c": c, "p": p, "counts": {k: {a: n(k, a) for a in GRIP} for k in GLAB},
             "reading": "NO PASS: grips are left to training on real photos" if not ok else
             f"PASS, NOT ADOPTED: {', '.join(harm)}" if harm else "PASS"}
 
@@ -462,13 +462,13 @@ def self_test():
     assert sum(e["grip"] for e in todo.values()) == 16 and all(t for t in TRUTH) and len(TRUTH) == N_TRUTH
     e = todo["M011"]
     L = layers(e)
-    assert set(L) == {"W", "S", "G", "G2"} and (L["W"]["R"] == L["S"]["R"]).all() and (L["G"]["R"] == L["G2"]["R"]).all()
+    assert set(L) == {"W", "S", "C", "G", "G2"} and (L["C"]["R"] == L["G"]["R"]).all() and (L["W"]["R"] == L["S"]["R"]).all() and (L["G"]["R"] == L["G2"]["R"]).all()
     for m in L.values():
         assert (m["map"][~m["R"]] == m["src"][~m["R"]]).all() and (m["old"] & ~m["R"]).sum() == 0
     assert (L["W"]["map"] != L["S"]["map"]).any() and (L["G"]["map"] != L["G2"]["map"]).any()
     assert (L["W"]["new"] == F.build(e["case"], e["spec"])["new"]).all() and (L["G"]["new"] == L["W"]["new"]).all()
     lab = {k: False for k in GLAB} | {"object_ok": True}
-    r = {(n, x): dict(lab) for n in range(16) for x in ("C",) + GRIP}
+    r = {(n, x): dict(lab) for n in range(16) for x in GRIP}
     assert read_grip(r)["reading"].startswith("NO PASS")
     for n in range(7):
         r[n, "G"]["grasp_ok"] = True

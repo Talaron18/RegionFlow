@@ -6336,7 +6336,7 @@ The script logs how many hidden cells also touch protected (`keep`) areas, for c
 The user went through [the 68 faulty Xo results](runs/fresh/run/xo_faults.pdf). Their points, with what the ratings and code show:
 
 - **Xo keeps C's good results but loses the look.** All 13 clean C photos have the arm removed and a good pose in Xo as well. 10 of them lose `identity`, 3 stay clean.
-- **The other arm is not used as a guide.** In M003, M040 and M067 the other arm is in plain view, bare and short-sleeved, and not hidden. Xo still draws a long sleeve. Possible reason, not tested: in training the old arm was always readable, so the model never had to look at the other one. A watch or tattoo cannot be read from the other arm.
+- **The other arm is not used as a guide: shown in one case, open in general.** *Corrected 23 December after Codex's note:* the first version named M003, M040 and M067, but the model sees only the crop, and there the crop cuts off most of the other arm. Its shoulder, elbow and wrist are all inside the crop in only 7 of 59 photos (measured joints; M086 not measured). Of those, M077 is the clear case: bare arm and short sleeve in view, and Xo still draws a long sleeve. In M061 the other glove is light blue and Xo draws a darker one. So a larger crop, or the other arm as an extra picture, is an untested and cheap alternative. Possible reason, not tested: in training the old arm was always readable, so the model never had to look at the other one. A watch or tattoo cannot be read from the other arm.
 - **C and Xo make the same mistakes.** Failed pose or grasp: both 18, only C 2, only Xo 1. `degraded`: both 28, only Xo 13. Both use the same map, prompt and noise.
 - **The body does not move with the arm.** Three places in our own design cause this:
   1. The drafts start at the shoulder of the *old* pose (M003, M011: a lowered arm hangs from a raised shoulder).
@@ -6357,7 +6357,7 @@ The user went through [the 68 faulty Xo results](runs/fresh/run/xo_faults.pdf). 
 | Part | Photos | Arms |
 |---|---|---|
 | Shoulder | 15, chosen by rule: the skeleton moves the shoulder by at least 0.10 upper-arm lengths | W: last night's draft. S: shoulder moved with the arm. Both: same wider R (shoulder and upper chest), prompt and seed |
-| Grip | all 16 with a book, ball, trophy or helmet | C: last night's output. G: the object moved so that the hand holds its edge, handle or bar, or lies under the ball. G2 (descriptive): as G, but the map shows the object in front of the hand and a thumb on top |
+| Grip | all 16 with a book, ball, trophy or helmet | C: last night's draft, made again. All three get the same R, crop, prompt and seed (Codex's advice), so C is not last night's image. G: the object moved so that the hand holds its edge, handle or bar, or lies under the ball. G2 (descriptive): as G, but the map shows the object in front of the hand and a thumb on top |
 
 - **Skeleton rule.** Shoulder height against arm elevation, measured on people in COCO train2017 (joint labels only, run here). One arm up, other hanging: 0.28 upper-arm lengths at 100–120 degrees (192 arms). Both arms up, from the ear height: 0.13 (33 people). The first includes leaning, the second has few people. The rule takes the mean of both; the spread is a factor of two. A bent arm keeps its hand and the elbow comes from two-bone IK. A nearly straight arm moves as a whole.
 - **Joints of the source** are measured with MediaPipe (run here), because hand-placed joints were a known weakness. Two photos are left out because the measured and drawn shoulder disagree by more than 0.25 (M080, M082).
@@ -6376,6 +6376,8 @@ The user went through [the 68 faulty Xo results](runs/fresh/run/xo_faults.pdf). 
 | Shoulder, S against W | at least 6 photos with a difference, p ≤ .05, S at least twice as often as W | `identity` or `degraded` up by more than 3 | **Kill:** moving the shoulder in the draft is not enough; left to training. Fewer than 6 differences: undecided, and the line stops |
 
 If fewer than 7 of the 8 real grips are accepted, the grip label is not reliable and the grip reading is void. S and G are combined only if each passes alone.
+
+**Codex's proposals of the same day** ([discuss.md](discuss.md), "How much should the editor trust the map?"). Taken over: one shared R and crop for all grip versions. Not taken over: a separate development set. The fresh photos have all been seen and discussed, so they serve as that set. Left for later, not part of this test: how strongly the output follows arm width and joints, spine and lower-edge book grips side by side, and extra appearance references.
 
 **What this cannot show.** Neck, spine and head still do not move. The training renders never moved the shoulder, so a failure can come from the LoRA and not from the draft. The numbers are small: a real but modest gain will be missed.
 
