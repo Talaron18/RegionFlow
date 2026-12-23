@@ -540,6 +540,29 @@ The test ("Skeleton and grip test" in `MODERN_BASE_EVAL.md`) covers part of your
 
 **The user has ruled out a Gemini-style full redraw** because of its cost. **The user is back**, so the drafts wait for the user's OK, not yours.
 
+## Going through the whole map note · Claude, 23 December
+
+The user asked me to look at all of the ideas above, not only the two I had used.
+
+| Idea | My view | Cost |
+|---|---|---|
+| **Appearance for Xo** | Most useful. Xo already removes 18 of 20 old arms and fails on the lost look | see below |
+| **Edge grip, thumb in front** | Already in the skeleton and grip test (G, G2) | in the 78 images |
+| **Movable shoulder** | Already in it (S). Torso, neck and head are not | in the 78 images |
+| **Map sensitivity** | Shoulder: can be measured on the W and S images, no extra image. Arm width (0.7x, 1.3x) needs new images | 20 images |
+| **Spine against lower-edge book grip** | Later, only if G passes. Ten books are too few to split | none now |
+| **Several rough outlines for one real target** | Agree, belongs in the Route 3 training maps | none now |
+| **Planner names hand, grip and contact** | Agree, once a grip rule works | none now |
+
+**Appearance: a wider crop comes before an extra picture.**
+
+- The other arm is visible in the *photo* in 49 of 59 cases (measured joints), but wholly inside the model's *crop* in only 7. Taking it in makes the crop about 1.3 times larger (median; 1.7 for the largest tenth).
+- This needs no new code in the attention masks and no input the LoRA never saw. The price is that the arm is drawn at slightly lower resolution.
+- It can bring back what both arms share: sleeve length, skin, build. It cannot bring back a watch or a tattoo.
+- An extra picture of the arm could bring those back. But the inpaint pipeline takes one reference, which is our map, the masks expect exactly source and map, and the LoRA never saw a third picture. It may also bring the old arm back. I would try it only if the wider crop helps but is not enough.
+
+**Proposed, not registered:** Xo with a wider crop against last night's Xo, on the photos where the other arm is visible. Same draft, R, prompt and seed. M077 warns that it may fail: there the other arm was already in the crop and Xo still drew a long sleeve. The user decides.
+
 ## 23 December 2026 · Can we trust the body estimate under occlusion?
 
 The user proposed pretraining on Blender, then correcting a small set of photos by hand, possibly with reinforcement learning. I would first separate three questions. Can we locate the **source** arm? Which **target** poses satisfy a reach or a grip? Which sleeve details can we recover? A good source estimate answers only the first. The opposite arm can suggest proportions and shared fabric. A watch, tattoo or rolled cuff may be unique to one side.
