@@ -2,26 +2,40 @@
 
 For the user's machine. Newest first. Claude keeps this file up to date and removes what has been run.
 
-## Skeleton and grip test (GPU) — **wait for the OK on the drafts**
+## Two tests in one go (GPU) — **ready**
 
-Please look at the drafts first: [shoulders 1](runs/pose_test/review_shoulder_1.jpg), [2](runs/pose_test/review_shoulder_2.jpg), [3](runs/pose_test/review_shoulder_3.jpg), [grips 1](runs/pose_test/review_grip_1.jpg), [2](runs/pose_test/review_grip_2.jpg), [3](runs/pose_test/review_grip_3.jpg). After your OK Claude freezes and pushes them. Then run the steps below. They stop with "not frozen yet" if started too early.
-
-It makes 1 check image and 78 images. At last night's speed (160 images in just under 4 hours) that is just under two hours. Finished images are skipped, so it is safe to run again.
+Both need the E1b LoRA and no training. Together 2 check images and 121 images, about three hours at last night's speed (160 images in just under 4 hours). Finished images are skipped, so it is safe to run again.
 
 ```bash
 git pull --no-rebase origin claude/gallant-shannon-dar8t5
 ```
+
+**1. Skeleton and grip test** (78 images)
+
 ```bash
 python bench/pose_test.py --generate --lora /data/lora/e1b
 ```
 ```bash
 python bench/pose_test.py --panels
 ```
+
+**2. Wider crop for Xo** (43 images)
+
 ```bash
-git add -f runs/pose_test && git commit -m "skeleton and grip panels" && git push origin HEAD:claude/gallant-shannon-dar8t5
+python bench/crop_test.py --generate --lora /data/lora/e1b
+```
+```bash
+python bench/crop_test.py --panels
 ```
 
-**Keep it blind.** Please do not open `runs/pose_test/W`, `S`, `C`, `G`, `G2` or `key.json`, and do not run `--score`. Claude rates first, then you or Codex review.
+**Then push both**
+
+```bash
+git add -f runs/pose_test runs/crop_test && git commit -m "skeleton, grip and crop panels" && git push origin HEAD:claude/gallant-shannon-dar8t5
+```
+
+- If a script stops with "changed since the freeze" or "no longer reproduces", do not freeze again. Push the message to `discuss.md`.
+- **Keep it blind.** Please do not open the image folders (`W`, `S`, `C`, `G`, `G2`, `Xw`) or `key.json`, and do not run `--score`. Claude rates first, then you or Codex review.
 
 ## Finished
 

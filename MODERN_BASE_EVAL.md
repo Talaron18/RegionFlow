@@ -6383,6 +6383,8 @@ If fewer than 7 of the 8 real grips are accepted, the grip label is not reliable
 
 **Checks run here (CPU, no real image).** Self-tests of both scripts. The whole path (freeze, generate, resume, panels, score, refusal of a changed image) with stand-in images in place of the model.
 
+**FROZEN 2026-12-23 after the user's OK on the drafts:** `runs/pose_test/freeze.json`, hash `8f39e2409ff63159`, 78 images. No image existed. (Frozen twice before any push: the first version hashed decoded JPEG pixels, which can differ between machines and would have stopped the run. The inputs are the same.) The later pose probe does not change it: the joints here were read from the uncovered source photos, and all 15 shoulder drafts were checked by eye.
+
 **Decision by the user, 23 December 2026: no Gemini-style route.** A strong model that reasons and redraws the whole picture is ruled out because of its cost. Repainting only a region stays.
 
 ## Pose probe · 23 December 2026 · exploratory rule before inference
@@ -6405,3 +6407,47 @@ Exploratory run complete. [Report and overlays](runs/pose_probe/RESULTS.md) · [
 | PoPArt (30) | 24 → 13 → 9 | 9 → 2 → 1 |
 
 Each large-cover comparison crossed the five-net-loss rule. No gains offset the losses. Background controls kept 27/27 for both. Natural E3 occlusions (3) stay descriptive. On clean paintings 18/30 MediaPipe calls missed detection. On clean visible E3, median absolute MediaPipe 3D elbow angle error was 15.32° despite 27/27 hits at each 2D joint. Both pipelines need independent checks under realistic occlusion. This leaves the skeleton and grip protocol unchanged. No SMPL-X fit or editor was run.
+
+## Wider crop for Xo (pre-registered 2026-12-23, before any image)
+
+**Question.** Xo removes the old arm but loses the person's look. In most photos the model's crop did not show the other arm. If it does, does the look come back?
+
+**Photos: 43 of the 60 fresh moves (development photos), by rule from the source alone.** The other arm's shoulder, elbow and wrist are measured, visible (score at least 0.5), not already all inside the old crop, and the crop grows by at most a factor of 2. The 59 photos with measured joints were also checked by eye. Left out: other arm already inside (M016, M055, M060, M061, M066, M069, M077), hidden or not measured (M010, M023, M025, M026, M036, M063, M081, M086), crop too large (M018, M029). The crop grows by a median of about 1.4. Photos were not chosen by how Xo looked last night, because failures alone would look better after any second try.
+
+| Arm | |
+|---|---|
+| Xo | last night's image |
+| Xw | same draft, R, hidden arm, prompt, seed and settings; only the crop is larger, so that it holds the other arm |
+
+**Blind sitting.** 92 single panels: 43 x 2 and 6 rendered scenes in which the same person really moved the arm (ground truth). All panels show the same wide crop. No draft is shown. Claude first, then review, then `--score`.
+- `look_wrong` (primary): on the edited arm, sleeve length, sleeve cut or fabric, skin tone or arm build is clearly not that of this person. Compare with the source, both arms.
+- `detail_lost`: a watch, ring, tattoo, glove or cuff that was only on the old arm is gone or different. A wider crop cannot repair this, so it does not count as `look_wrong`.
+- `old_remains`, `degraded`, `clean` as in the fresh test; `pose_ok` = pose and grasp.
+
+**Reading, fixed now.** K = photos where Xo looks wrong, b = only Xo, c = only Xw.
+- **Pass:** one-sided sign p ≤ .05 and 2(b − c) ≥ K.
+- **Pass with harm:** `old_remains` or `degraded` up by more than 4, `pose_ok` down by more than 4, or fewer `clean`.
+- **No pass (kill):** a wider crop is not the fix; no more crop variants. K < 5: undecided.
+- If fewer than 5 of the 6 real people are accepted, the label is not reliable and the reading is void.
+- A pass does not adopt Xo. It earns a comparison with C on new photos.
+
+**Limits.** Last night's Xo images have been seen and discussed, so they may be recognised; the sitting is not fully blind for them. A larger crop also changes the noise and draws the arm at a lower resolution. M077 warns that it may fail: there the other arm was inside the crop and Xo still drew a long sleeve.
+
+**FROZEN 2026-12-23:** `runs/crop_test/freeze.json`, hash `b689a815eca60391`, 43 images. No image existed.
+
+## When does the model decide about the old arm? (2026-12-23, saved attention records, post hoc)
+
+**The user's question:** what if early denoising steps see the old arm and later ones do not?
+
+Run here on the saved records of the E1b LoRA. Number: how strongly grey cells on the old arm read the source right beneath them, divided by the same for other grey cells. About 1 = read like everything else, about 0.2 = skipped.
+
+| | Early third (steps 1–10) | Middle | Late |
+|---|---|---|---|
+| Renders, old arm goes (3 scenes with at least 80 cells) | 0.23, 0.18, 0.25 | 0.16, 0.12, 0.19 | 0.12, 0.11, 0.16 |
+| Photo and artworks from E1 (5) | 0.73–1.10 | 0.75–1.22 | 0.74–1.25 |
+
+- The split is there in the first third. With our schedule (28 steps, 1024 px) the picture is still 94–100% noise in those steps.
+- So the fate of the old arm seems to be settled early. This is a correlation on eight images, not proof. In all five E1 cases the old arm stayed, and on all renders it went, so outcome and image type cannot be separated. A fourth render (e3_016) is left out of the table because only 15 cells of its old arm are free: 0.57, 0.44, 0.35. In all these runs the arm was visible throughout, so they do not show what a switch would do.
+- **Expectation, early visible and then hidden:** the old arm is likely to stay, because its place is already in the picture when it gets hidden, and the later steps lose the detail.
+- **Expectation, early hidden and then visible:** the arm is likely to go, and the later steps can read sleeve, skin and tattoos. Two risks: sleeve length may also be settled early, and the old arm may come back when it becomes visible.
+- Neither order has been run. A test would run both orders from the same switch step, so that the expectation can be wrong.

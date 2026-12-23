@@ -163,7 +163,7 @@ def one_digest(i):
         win = R0.window(m)
         cells = R0.hidden(m, win, "Xo" if arm in SHOULDER else "C")[0]
         h = hashlib.sha256(Path(e["case"]["image"]).read_bytes())
-        for q in (m["map"], np.packbits(m["R"]), np.packbits(cells)):
+        for q in (m["map"][m["R"]], np.packbits(m["R"]), np.packbits(cells)):    # inside R only: JPEG pixels differ by library
             h.update(q.tobytes())
         out[f"{i} {arm}"] = {"inputs": h.hexdigest()[:16], "window": win, "hidden": int(cells.sum()),
                              "prompt": FP.prompt(i, e["spec"]["obj"]["kind"], "e1")}
