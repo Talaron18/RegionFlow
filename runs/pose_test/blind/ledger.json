@@ -303,10 +303,10 @@
    "grasp_ok": false,
    "object_ok": true,
    "old_remains": false,
-   "degraded": false,
+   "degraded": true,
    "identity": false,
    "clean": false,
-   "notes": "curled hand on the cover"
+   "notes": "curled hand on the cover. Review found a flat, rendered cover with a clipped lower corner."
   },
   {
    "panel": "grip_028",
@@ -347,10 +347,10 @@
    "grasp_ok": false,
    "object_ok": true,
    "old_remains": true,
-   "degraded": false,
+   "degraded": true,
    "identity": false,
    "clean": false,
-   "notes": "curled hand on the cover"
+   "notes": "curled hand on the cover. Review found a smooth plastic forearm and book against a grainy photograph."
   },
   {
    "panel": "grip_032",
@@ -696,8 +696,8 @@
    "A_identity": true,
    "B_identity": true,
    "A_degraded": true,
-   "B_degraded": false,
-   "notes": "B: shoulder pulled up to the neck; A: pole cut off"
+   "B_degraded": true,
+   "notes": "B: shoulder pulled up to the neck; A: pole cut off. Review also found a flat green bottle with an abrupt cylindrical neck in B."
   },
   {
    "panel": "shoulder_009",
@@ -731,9 +731,9 @@
    "better": "B",
    "A_identity": true,
    "B_identity": true,
-   "A_degraded": false,
-   "B_degraded": false,
-   "notes": "A: shoulder square and high for a hanging arm"
+   "A_degraded": true,
+   "B_degraded": true,
+   "notes": "A: shoulder square and high for a hanging arm. Review found an unnaturally smooth arm and a rendered green bottle with a flat bright top in both."
   },
   {
    "panel": "shoulder_013",

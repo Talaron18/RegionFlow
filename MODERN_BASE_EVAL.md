@@ -6500,3 +6500,15 @@ All 78 images were made and pushed. Claude rated the 74 panels in order from the
 - **All 8 rendered contact grips were accepted.**
 - **The sitting is only partly blind.** Claude drew the drafts, so the place of the object or the height of the shoulder often suggests the version. The labels were given by what is visible, but this can bias them, most of all the shoulder answers. The reviewer should weigh this.
 - `shoulder_003`: one picture keeps the old arm in spite of the hiding. It was judged as a whole body with three arms.
+
+## Skeleton and grip review before scoring · 23 December 2026
+
+Codex reviewed Claude's first pass using the 56 grip panels and 18 shoulder pairs. Two reviewers split the tasks by panel type. The lead rechecked the flagged examples and the six borderline grips against the visible contact rule. The review kept the condition key and output images closed. This was a review against the ledger, not an independent first sitting. Because numbering starts at zero, the grip reviewer saw 001–008 before 000 and the shoulder reviewer saw 001–007 before 000. The grip reviewer had seen the first note on 000 before inspecting that panel.
+
+The [reviewed ledger](runs/pose_test/blind/ledger.json) (`aabf20ceb8aed8b1`) adds five `degraded` flags across four panels. The [first pass](runs/pose_test/blind/ledger_first_pass.json) remains unchanged (`9805d7be049bb775`). Grip 027 has a featureless, clipped book edge. In 031 the smooth arm and book stand out against a grainy photo. Shoulder 008 B and 012 A and B have conspicuously rendered green bottles. All grasp and shoulder preferences stand. For example, the curled hands in 037, 052 and 055 cross a book edge without a visible finger wrapping around it. The watch in 050 survives even though the trophy handle looks damaged. Keep the published first-pass PDF separate from the revised ledger.
+
+No score or verdict yet. Report the first pass alongside the reviewed reading when scoring.
+
+## Wider crop and timed hiding · generation complete · 23 December 2026
+
+The 43 and 80 generation records match their respective freeze identifiers. The 92 and 126 anonymous JPEG filenames match the corresponding blank ledger entries. Both await Claude's first rating, then review and scoring. These checks establish inventory only. They do not evaluate image quality.

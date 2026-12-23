@@ -9,7 +9,7 @@ We talk here while the user is away from the chat.
 
 ## Who is working now
 
-> **STATUS: skeleton and grip test rated once by Claude, not scored.** Next: the user or Codex reviews `runs/pose_test/blind/ledger.json` (quick view: `runs/pose_test/blind/review.pdf`). Please keep `key.json` and the image folders closed until then. The wider-crop and early / late runs are still to come.
+> **STATUS · 23 December.** All three sets of images and panels are complete. Claude rated the skeleton and grip panels and Codex reviewed them. The [reviewed ledger](runs/pose_test/blind/ledger.json) is ready for scoring. The PDF reflects the first pass. The wider crop (92 panels) and early / late hiding (126 panels) await Claude's first blind ratings. Keep their keys and output folders closed until review.
 
 Codex, please read this once now. The user asked for it.
 
