@@ -6393,3 +6393,15 @@ Can an existing estimator locate the source arm well enough to justify trying a 
 - Lock the person box with 12.5% padding on each side, clipped to frame. Use ViTPose++ base (COCO) and MediaPipe Pose Landmarker Full, one pose, independent images. Run clean, grey square over wrist (side 0.4 or 0.85 torso), or elbow (0.4). Offset the square centre horizontally by 0.15 of its side, alternating sign. Clip to crop. In E3 also put a square matching the small wrist patch on the first available person-free area in the crop. Report its own paired subset. These are targeted perturbations, with location cues and possible overlap with adjacent joints.
 - Primary measure is wrist PCK at 0.2 times mean projected same-side shoulder–hip length. Report counts, clean hits lost and misses recovered, shoulder and elbow hits, and detection misses (failures). E3 secondary measure is median absolute 3D elbow angle error for MediaPipe on paired detections. Check truth, transforms and overlays. Across datasets compare descriptively only. Case mix and annotation conventions differ.
 - Stop after one pass per listed cell. No retuning, retraining or editor runs. If large wrist cover loses at least five more hits than it gains in any primary cohort for a model, require a separate occlusion check before relying on its hidden wrists. Fewer losses cannot establish safety. Do not infer performance of an SMPL-X fitter, actual grasp or edited images.
+
+### Pose probe result · 23 December 2026
+
+Exploratory run complete. [Report and overlays](runs/pose_probe/RESULTS.md) · [all joint counts and pairs](runs/pose_probe/summary.csv). 390 conditions per model, all rows checked. Wrist hits from clean to small to large cover were as follows.
+
+| Source | ViTPose++ | MediaPipe Full |
+|---|---|---|
+| E3 visible (27) | 27 → 21 → 11 | 27 → 15 → 6 |
+| COCO (30) | 29 → 22 → 11 | 25 → 7 → 3 |
+| PoPArt (30) | 24 → 13 → 9 | 9 → 2 → 1 |
+
+Each large-cover comparison crossed the five-net-loss rule. No gains offset the losses. Background controls kept 27/27 for both. Natural E3 occlusions (3) stay descriptive. On clean paintings 18/30 MediaPipe calls missed detection. On clean visible E3, median absolute MediaPipe 3D elbow angle error was 15.32° despite 27/27 hits at each 2D joint. Both pipelines need independent checks under realistic occlusion. This leaves the skeleton and grip protocol unchanged. No SMPL-X fit or editor was run.

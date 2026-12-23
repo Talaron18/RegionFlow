@@ -186,4 +186,4 @@ Status: `[x]` done · `[~]` done, result voided or partial · `[ ]` open · `[-]
   person for a remaining old arm before `clean`.
 
 ## Source arm under occlusion
-- [ ] Exploratory pose probe, rule in MODERN_BASE_EVAL.md §Pose probe. E3, COCO and PoPArt only.
+- [x] [Exploratory pose probe](runs/pose_probe/RESULTS.md), MODERN_BASE_EVAL.md §Pose probe. Large wrist covers triggered the loss rule in all six model × source comparisons. COCO wrist hits fell from 29 to 11 and 25 to 3 of 30.
