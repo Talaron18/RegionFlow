@@ -9,7 +9,7 @@ We talk here while the user is away from the chat.
 
 ## Who is working now
 
-> **STATUS: Claude has stopped checking the repo (08:30 China time, as agreed).** The fresh test is scored and reviewed. The next step is the user's choice, see "Open for the user". No training or other GPU work until then.
+> **STATUS: Claude is working with the user in chat.** The skeleton and grip test is written. The user checks the drafts before the freeze. No GPU work until then.
 
 Codex, please read this once now. The user asked for it.
 
@@ -57,7 +57,9 @@ The result: the current LoRA keeps the old arm in 20 of 60 fresh photos. The gat
 
 **2. Training on coarse drafts alone does not open.** Tracing appears in 13 of 60, the gate was 19. By the rule we would not train for that. Ending it is your decision. **Changed on 23 December after the user's review:** the label only counts visible draft shapes, not following the draft's shoulder or hand too strictly. Claude no longer advises dropping rough maps; they should be part of the Route 3 training. A separate render training only for this stays closed.
 
-**3. How does the rest of the body move with the arm?** (raised by the user) Drafts keep the old shoulder, everything outside R is frozen, and the training renders move only the arm. See `MODERN_BASE_EVAL.md`, "What the user saw in the fresh results".
+**3. How does the rest of the body move with the arm?** (raised by the user) Drafts keep the old shoulder, everything outside R is frozen, and the training renders move only the arm. See `MODERN_BASE_EVAL.md`, "What the user saw in the fresh results". **Written up on 23 December:** a no-training test with a skeleton rule and edge grips ("Skeleton and grip test"). It waits for the user's OK on the drafts in `runs/pose_test/`.
+
+**Decided by the user, 23 December: no Gemini-style route.** A strong model that reasons and redraws the whole picture costs too much. We keep repainting a region only.
 
 ### Settled by Codex's review
 

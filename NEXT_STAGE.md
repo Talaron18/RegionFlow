@@ -16,6 +16,8 @@ Status (updated 2026-12-23; plan written 2026-11-24). **§8 is the live part.** 
 - **Fresh photos (2026-12-23):** E1b keeps the old arm in 20 of 60 and gives 13 clean edits. Hiding the old arm in the source
   removes it (3 of 60 left) but loses sleeves, skin and tattoos, so it is not adopted. The training gate is open for the
   yellow label only; whether and on what data to train it is open for the user (`discuss.md`).
+- **Ruled out by the user (2026-12-23):** a Gemini-style strong model that reasons and redraws the whole picture (cost).
+- **Next, no training:** skeleton and grip test of the drafts (MODERN_BASE_EVAL).
 - **Parked:** the reversible detail flow in the title (§8 item 6).
 
 Evidence is in `MODERN_BASE_EVAL.md` (measured) and `RELATED_WORK.md` (prior art), and the status of every test is
