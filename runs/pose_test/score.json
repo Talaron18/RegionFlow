@@ -1,0 +1,59 @@
+{
+ "grip": {
+  "b": 2,
+  "c": 0,
+  "p": 0.25,
+  "counts": {
+   "grasp_ok": {
+    "C": 0,
+    "G": 2,
+    "G2": 11
+   },
+   "object_ok": {
+    "C": 16,
+    "G": 15,
+    "G2": 15
+   },
+   "old_remains": {
+    "C": 5,
+    "G": 5,
+    "G2": 5
+   },
+   "degraded": {
+    "C": 13,
+    "G": 15,
+    "G2": 14
+   },
+   "identity": {
+    "C": 0,
+    "G": 1,
+    "G2": 1
+   },
+   "clean": {
+    "C": 0,
+    "G": 0,
+    "G2": 2
+   }
+  },
+  "reading": "NO PASS: grips are left to training on real photos",
+  "truth_grasp_ok": "8/8"
+ },
+ "shoulder": {
+  "S": 8,
+  "W": 3,
+  "same": 4,
+  "p": 0.11328125,
+  "repeated_pairs_agree": "3/3",
+  "harm_W_S": {
+   "identity": [
+    8,
+    8
+   ],
+   "degraded": [
+    10,
+    11
+   ]
+  },
+  "reading": "NO PASS: moving the shoulder in the draft is not enough"
+ }
+}

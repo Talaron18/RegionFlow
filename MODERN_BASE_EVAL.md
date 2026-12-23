@@ -6538,3 +6538,28 @@ Claude rated the 92 and 126 anonymous panels in panel order. `key.json`, the ima
 
 - **The user:** grips 026, 034 and 054 stay "holding". Shoulder pairs 001, 011 and 013 are "same". Ledger `26fe4acf6f7573f0`.
 - **Objects pressed against the body.** The user is not sure whether these count: they may work, but the hand does not really hold. Fixed now, before the key is opened: the registered count stays strict (they do not hold). A second count, reported beside it, takes these 14 panels as holding: 011, 014, 020, 022, 027, 028, 029, 030, 035, 036, 041, 045, 052, 055 (`pressed_to_body.json`). It cannot change the registered reading. 030 is among them although the user had rejected it.
+
+## Skeleton and grip test: result (24 December 2026, scored here on CPU)
+
+`python bench/pose_test.py --score` on the ledger with the user's decisions. Numbers: `runs/pose_test/score.json`. Picture: [all 16 grips](runs/pose_test/grips.jpg).
+
+**Registered readings (primary: the reviewed ledger)**
+
+| Part | Result | Reading |
+|---|---|---|
+| Grip, G against C | holds 2 of 16 against 0 of 16; b = 2, c = 0, p = .25 | **NO PASS.** Moving the hand to the edge alone does not repair the grip |
+| Shoulder, S against W | S better 8, W better 3, same 4; p = .11 | **NO PASS.** Moving the shoulder in the draft is not enough |
+
+**First pass beside it.** Grip: same reading (3 against 0). **Shoulder: the reading flips.** Claude's first pass and Codex's review had S 12, W 1, same 2, p = .002, a pass. The user changed five pairs: three to "same", two to W. The user's view is primary, as agreed, because Claude drew the drafts. So the shoulder result depends on the rater. Even the better version was often called too high or awkward.
+
+**G2, descriptive: the hand really holds in 11 of 16** (C 0, G 2; 11 repairs, no loss; one-sided sign p = .0005, not a registered test). In the first pass it was 16 of 16.
+- G and G2 have the same hand, object, region, prompt and seed. Only the map differs: in G2 the object covers the hand and a small thumb lies on top. So the paint order alone turns a fist into a hand that goes round the edge.
+- This supports the reason logged on 23 December: our maps always paint the hand on top, so "fingers behind, thumb in front" could not be drawn, and the model drew a fist, as shown. It works although the LoRA never saw such a map in training.
+- By object, G2: balls 3 of 3, trophies 2 of 2, books 6 of 10, helmet 0 of 1.
+- **Limits.** Not blind enough: a thumb on top suggests the version. Development photos. Visible defects stay (G2 14, C 13 of 16), clean edits 2 against 0. The user doubts the naturalness or the finger count in several accepted grips.
+
+**Objects pressed against the body** (fixed before unblinding): if they count, C has 7, G 8 and G2 12 of 16. The reading for G stays NO PASS.
+
+**Checks.** All 8 rendered contact grips accepted. The three repeated shoulder pairs got the same first-pass answers. Changed look 8 against 8, defects 10 (W) against 11 (S).
+
+**What follows.** By the rule, G (edge without paint order) and the moved shoulder stop as inference fixes. G2 was registered as descriptive, so it is not adopted. It earns a registered test on new photos, if the user wants one, and the paint order should go into the maps of the Route 3 training. The kill rule said "no more redrawing of grips at inference"; it was written for G against C, so testing G2 is a new decision and the user's.
