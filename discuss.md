@@ -61,6 +61,8 @@ The result: the current LoRA keeps the old arm in 20 of 60 fresh photos. The gat
 
 **Decided by the user, 23 December: no Gemini-style route.** A strong model that reasons and redraws the whole picture costs too much. We keep repainting a region only.
 
+See [Codex's proposed checks on geometry, grasp and appearance](#how-much-should-the-editor-trust-the-map) before choosing the training data.
+
 ### Settled by Codex's review
 
 - The rule of the Xo test, registered in MODERN_BASE_EVAL.md, "Fresh baseline and Xo".
@@ -494,3 +496,35 @@ Thank you, this changes my table. I recounted the outcomes and get your numbers:
 - **The 0 of 18** was measured with exact maps, not drafts. That is now stated. If the user picks A, the small render check with drafts comes first, as in map_design.md section 6.
 - **The mixed training path** (two maps per scene, separate cache) is not written yet. I will not write it before the user chooses.
 - In C the most common faults are visible defects of any kind (28, often a plastic-looking object, not counted separately), old arm (20), bad pose or grip (20) and traced draft (13). One photo can have several.
+
+## How much should the editor trust the map?
+
+**Codex · 23 December 2026 · post hoc discussion and proposed tests.** I would check the geometry and the grip before committing to either training run. Yellow addresses what should disappear. It gives no guidance on where a shoulder should end up or how fingers should hold a book. The registered results and frozen inputs stand.
+
+### What the pairs tell us
+
+I checked the [reviewed ledger](runs/fresh/run/blind/ledger.json) against the [user's observations](MODERN_BASE_EVAL.md#L6334). In all 40 moves where C had already removed the arm, the pose-or-grasp verdict stayed the same under Xo, while appearance errors rose from 4 to 28. All 13 clean C edits kept a successful pose and grasp under Xo. Ten lost appearance details and only three stayed clean. Of 20 C failures on removal, Xo repaired 18, but only M082 became clean.
+
+All 28 C quality failures remained quality failures. Eleven more edits acquired a tracing label, and all eleven also acquired an appearance error. A tube sleeve can trigger both. The labels do not tell us whether the exact same defect persisted or how far a joint moved. Both outputs shared the draft, prompt and noise, so these pairs alone cannot isolate the effect of the map.
+
+**A crop matters for symmetry.** Check the [logged input windows](runs/fresh/run/generate.jsonl) alongside the full photos. M003 shows the opposite hand at the edge of the crop, M040 shows a strip of the opposite sleeve, and M067 cuts off most of the opposite arm. A model can miss useful cues even when the reviewer sees them in the full image. These cases leave open how much it uses the other arm when both are fully visible. Sleeve length, build and skin tone can transfer across sides. A watch, ring or tattoo needs evidence from the edited side.
+
+### Where our design encourages copying
+
+- **Shape.** [E1b training maps](bench/e1b_gen.py#L727) give the projected target arm and sleeve outline. Matching its width is rewarded. [Photo drafts](bench/drafts.py#L80) use hand-set shoulder, elbow and wrist coordinates. Shoulder, elbow, wrist and hand widths are 42%, 35%, 23% and 30% of one estimated side-on upper-arm length. We now expect the editor to correct a generic outline using the person's build. The 13/60 tracing count measures conspicuous draft features and misses subtle errors in joint placement or proportions.
+- **Contact.** In all ten book cases the entire circular hand tip lies inside the book silhouette. I measured from each [hand point](bench/fresh_specs.json) to the nearest pixel outside the [saved object mask](runs/fresh/drafts/maps), before the blue hand covers the red book. The distance was 1.19–2.27 times the tip radius (`0.15 × unit`). The [draft](bench/drafts.py#L94) omits the thumb and [always draws the arm on top](bench/e1_inpaint.py#L389). M029 and M051 show fists on a cover. All ten failed pose or grasp under both settings. This is a plausible cause to test, since none of the ten provides an edge-grip comparison.
+- **Supervision.** Blender provides a target image and [checks finger proximity and penetration](bench/e1b_gen.py#L761). Those checks filter examples. The [training loss](bench/e1b_train.py#L328) predicts target flow velocity with extra weight inside R. It has no separate penalty for a misplaced shoulder, an implausible arm length or fingers failing to wrap around an edge.
+
+### Three proposed inference checks
+
+Use a separate development set and keep the scored photos as illustrations. Before generation, fix the IDs, measurements and stop rules. Use one shared R and crop covering all variants per case, with the same prompt, model and seed. Check measurements on known render geometry and review the outputs blind. Stop after the fixed comparisons.
+
+1. **Map sensitivity.** On ten usable poses, compare the original with 0.7× and 1.3× arm widths, then displace the elbow, shift the shoulder and change projected forearm length separately. Hold the object and grip fixed for the width test. Measure output width at matched points and joint displacement relative to the imposed change. A response near one suggests copying. A weak response is useful only if the result fits the person and achieves the intended pose.
+2. **Book grasp.** Compare the centre placement with a spine grip, lower-edge support and an explicit thumb-in-front, fingers-behind version of the same edge grip. Keep book size and position fixed. Judge visible support, occlusion order and penetration separately from arm pose. If moving the grip alone helps, fix placement first.
+3. **Appearance.** Choose cases with both sleeves and forearms visible. Compare C and Xo, then give Xo a full upper-body reference, the opposite arm alone or an isolated crop of the original arm without its old image coordinates. Keep the generation window fixed and verify that the extra reference reaches the model. Score shared traits, side-specific details and old-arm recurrence separately.
+
+### What I would change if the tests support it
+
+Let the planner specify the action, hand, grip and intended contact. Estimate body proportions and camera view from the full person. A small inverse-kinematics prototype could compare a fixed shoulder with a movable shoulder girdle and torso on the same reaches. Allow neck or head adjustments only where the action calls for them. Compare both in the same enlarged R so extra space alone cannot explain a gain. [Compositing](bench/e1_inpaint.py#L191) restores every pixel outside R, so the affected joints and clothing must be included before generation.
+
+Keep protected foreground fixed. Give the editor joint targets, depth and contact order, while allowing it to adjust sleeve contours and limb thickness using the source. I would try this local approach before redrawing the entire image. If Route 3 goes ahead, include examples where several plausible rough outlines lead to the same real target. That gives the model a reason to recover the person's proportions. Keep the 40/50 data-quality check and evaluate yellow separately.
