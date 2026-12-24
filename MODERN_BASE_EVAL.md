@@ -6582,3 +6582,45 @@ These are changes to individual ratings. Each changed panel has one amended labe
 **Appearance and quality.** In switch 096 and 105 the raised arm obscures part of a visibly paler, less muscular bottle arm. Both already had an old arm present, so these changes cannot affect the joint removal and appearance endpoint. Switch 123 has a flat triangular sleeve and look 057 has a featureless red block for a book. In look 091 the source already shows the bright shoulder patch.
 
 **Removal uncertainties.** In look 024 the hand on the rail grows out of a background figure's blue shorts. It is a visible defect, spatially distinct from the dancer's old hand raised above the rail. In look 060 and switch 033, 088 and 115 the small pale sliver lines up with the original sleeve fold. These remain positive under the registered uncertainty rule.
+
+## Wider crop for Xo: result (24 December 2026, scored here on CPU)
+
+Reviewed ledger `1b70214b6c2092c4`. Numbers: `runs/crop_test/score.json`. Picture: [looks](runs/crop_test/looks.jpg).
+
+**Reading: NO PASS.** Wrong look 31 → 22 of 43; b = 10, c = 1, p = .006. The gain is too small for the registered rule: 2(b − c) = 18, needed 31. By the rule: no more crop variants. The first pass reads the same with the same numbers.
+
+| 43 photos | Xo | Xw |
+|---|---:|---:|
+| `look_wrong` | 31 | 22 |
+| `detail_lost` | 10 | 10 |
+| `old_remains` | 2 | 1 |
+| `degraded` | 27 | 27 |
+| `pose_ok` | 30 | 29 |
+| `clean` | 4 | 6 |
+
+- **A real but partial effect.** The p value is clear; the size is not enough. So the model does use the other arm sometimes when it is in the crop. This corrects the general statement of 23 December that it does not use it.
+- Post hoc, sorted by the notes: a short sleeve or bare arm that became long is repaired in 6 of 15; the other wrong looks (tight instead of wide sleeves, build, skin) in 4 of 16.
+- No measured harm: nothing else moved by more than 2 photos.
+- The renders were all accepted (6 of 6).
+
+## Hiding the old arm only early or only late: result (24 December 2026, scored here on CPU)
+
+Reviewed ledger `6613bdea247ed670`. Numbers: `runs/switch_test/score.json`. Picture: [order](runs/switch_test/order.jpg).
+
+**Reading: NO PASS for all four arms.** By the rule hiding by time stops, no other switch points.
+
+| 20 photos | C always seen | EL20 seen 1–20 | EL10 seen 1–10 | LE24 hidden 1–24 | LE20 hidden 1–20 | Xo always hidden |
+|---|---:|---:|---:|---:|---:|---:|
+| old arm stays | 20 | 20 | 20 | 2 | 2 | 2 |
+| wrong look | 8 | 8 | 10 | 14 | 14 | 14 |
+| **good** (arm gone and right look) | 0 | 0 | 0 | 6 | 6 | 6 |
+
+- **Seen first (the user's order):** the old arm stays in 20 of 20, even if it is seen in the first 10 steps only. Later hiding redraws it a little, but does not remove it.
+- **Hidden first (the reverse):** the same as Xo in 20 of 20 photos on both labels. Seeing the arm in the last 4 or 8 steps brings nothing back.
+- **Pixels agree** (median over photos of the mean absolute difference inside R, 0–255; C against Xo is 25.5): EL20 to C 5.8, EL10 to C 13.8, LE20 to Xo 3.0, LE24 to Xo 1.7.
+- **So the order matters, and the early steps decide.** Ten steps with the arm visible are enough to keep it, although the picture is still 94% noise then. Sleeve and look are settled by step 20 at the latest.
+- **Claude's predictions.** The first guess (the arm is settled early) was right. Its second half (the reverse order brings the look back) was wrong for these switch points. The correction made before the run withdrew both.
+- **Not tested:** hiding in fewer than 20 steps and showing the arm afterwards. It was considered (LE10) and dropped before the run. The registered rule allows no more switch points, so trying it would be a new decision of the user.
+- First pass: same reading, same counts of kept arms and good photos.
+
+**Both results together.** At inference, hiding, timing and cropping do not give "old arm gone and right look" often enough. Removing the arm and keeping the look have to be learned together. This supports training on pairs where the source shows the old arm and the target does not, as in Route 3.
