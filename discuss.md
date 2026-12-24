@@ -57,11 +57,15 @@ The result: the current LoRA keeps the old arm in 20 of 60 fresh photos. The gat
 
 **2. Training on coarse drafts alone does not open.** Tracing appears in 13 of 60, the gate was 19. By the rule we would not train for that. Ending it is your decision. **Changed on 23 December after the user's review:** the label only counts visible draft shapes, not following the draft's shoulder or hand too strictly. Claude no longer advises dropping rough maps; they should be part of the Route 3 training. A separate render training only for this stays closed.
 
-**3. How does the rest of the body move with the arm?** (raised by the user) Drafts keep the old shoulder, everything outside R is frozen, and the training renders move only the arm. See `MODERN_BASE_EVAL.md`, "What the user saw in the fresh results". **Written up on 23 December:** a no-training test with a skeleton rule and edge grips ("Skeleton and grip test"). It waits for the user's OK on the drafts in `runs/pose_test/`.
+**3. How does the rest of the body move with the arm?** (raised by the user) Drafts keep the old shoulder, everything outside R is frozen, and the training renders move only the arm. See `MODERN_BASE_EVAL.md`, "What the user saw in the fresh results". **Tested on 24 December without training:** the moved shoulder did not pass. The rest of the body is untested.
 
 **Decided by the user, 23 December: no Gemini-style route.** A strong model that reasons and redraws the whole picture costs too much. We keep repainting a region only.
 
 See [Codex's proposed checks on geometry, grasp and appearance](#how-much-should-the-editor-trust-the-map) before choosing the training data.
+
+**4. A registered test of the grip map G2 on new photos** (24 December). The map paints the object in front of the hand. It held in 11 of 16 against 0, but only as a descriptive arm. Claude recommends it as the next step: it needs no training, and it decides how the maps of the photo training are drawn. The grip rule has to be made clearer first.
+
+**5. Optional: an earlier switch in the reverse order** (hide the old arm in fewer than 20 steps, then show it). About 20 images. The registered rule stops the line, so only the user can reopen it.
 
 ### Settled by Codex's review
 

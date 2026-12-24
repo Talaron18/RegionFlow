@@ -6557,6 +6557,7 @@ Claude rated the 92 and 126 anonymous panels in panel order. `key.json`, the ima
 - This supports the reason logged on 23 December: our maps always paint the hand on top, so "fingers behind, thumb in front" could not be drawn, and the model drew a fist, as shown. It works although the LoRA never saw such a map in training.
 - By object, G2: balls 3 of 3, trophies 2 of 2, books 6 of 10, helmet 0 of 1.
 - **Limits.** Not blind enough: a thumb on top suggests the version. Development photos. Visible defects stay (G2 14, C 13 of 16), clean edits 2 against 0. The user doubts the naturalness or the finger count in several accepted grips.
+- **The grip rule is not sharp enough.** The user rejected 016, 024 and 053 and kept 026, 034 and 054, which look like the same kind of grip; all six are G2. Treated alike, G2 would hold in 8 or 14 of 16, against 0 for C. The lead stays either way, but a next test needs a clearer rule, agreed with the user first.
 
 **Objects pressed against the body** (fixed before unblinding): if they count, C has 7, G 8 and G2 12 of 16. The reading for G stays NO PASS.
 
@@ -6598,7 +6599,7 @@ Reviewed ledger `1b70214b6c2092c4`. Numbers: `runs/crop_test/score.json`. Pictur
 | `pose_ok` | 30 | 29 |
 | `clean` | 4 | 6 |
 
-- **A real but partial effect.** The p value is clear; the size is not enough. So the model does use the other arm sometimes when it is in the crop. This corrects the general statement of 23 December that it does not use it.
+- **A real but partial effect.** The p value is clear; the size is not enough. A larger crop helps somewhat. The other arm is a likely reason, not a tested one: the crop also changes the noise, the resolution and how much of the shirt and body is visible.
 - Post hoc, sorted by the notes: a short sleeve or bare arm that became long is repaired in 6 of 15; the other wrong looks (tight instead of wide sleeves, build, skin) in 4 of 16.
 - No measured harm: nothing else moved by more than 2 photos.
 - The renders were all accepted (6 of 6).
@@ -6620,7 +6621,8 @@ Reviewed ledger `6613bdea247ed670`. Numbers: `runs/switch_test/score.json`. Pict
 - **Pixels agree** (median over photos of the mean absolute difference inside R, 0–255; C against Xo is 25.5): EL20 to C 5.8, EL10 to C 13.8, LE20 to Xo 3.0, LE24 to Xo 1.7.
 - **So the order matters, and the early steps decide.** Ten steps with the arm visible are enough to keep it, although the picture is still 94% noise then. Sleeve and look are settled by step 20 at the latest.
 - **Claude's predictions.** The first guess (the arm is settled early) was right. Its second half (the reverse order brings the look back) was wrong for these switch points. The correction made before the run withdrew both.
-- **Not tested:** hiding in fewer than 20 steps and showing the arm afterwards. It was considered (LE10) and dropped before the run. The registered rule allows no more switch points, so trying it would be a new decision of the user.
+- **Seen on photos chosen because C kept the arm.** "Ten visible steps are enough to keep it" holds for these 20, not for photos in general.
+- **Not tested:** hiding in fewer than 20 steps and showing the arm afterwards. The reverse order was only tried with late switches. LE10 was considered and replaced by LE24 before the run; in hindsight a poor choice, since LE20 and LE24 both equal Xo. It would take 20 images. The registered rule allows no more switch points, so trying it would be a new decision of the user.
 - First pass: same reading, same counts of kept arms and good photos.
 
-**Both results together.** At inference, hiding, timing and cropping do not give "old arm gone and right look" often enough. Removing the arm and keeping the look have to be learned together. This supports training on pairs where the source shows the old arm and the target does not, as in Route 3.
+**Both results together.** The no-training fixes tried so far (hiding, timing, a larger crop) do not give "old arm gone and right look" often enough. That is a reason to try Route 3, not proof that it works. The kind of pair is not what is missing: the E1b renders already have the old arm in the source and not in the target, and on renders removal works (0 of 18 kept). What Route 3 adds is real photos, where it fails.
