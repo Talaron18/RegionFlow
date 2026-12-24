@@ -6626,3 +6626,36 @@ Reviewed ledger `6613bdea247ed670`. Numbers: `runs/switch_test/score.json`. Pict
 - First pass: same reading, same counts of kept arms and good photos.
 
 **Both results together.** The no-training fixes tried so far (hiding, timing, a larger crop) do not give "old arm gone and right look" often enough. That is a reason to try Route 3, not proof that it works. The kind of pair is not what is missing: the E1b renders already have the old arm in the source and not in the target, and on renders removal works (0 of 18 kept). What Route 3 adds is real photos, where it fails.
+
+## Step split: treating early and late steps differently (pre-registered 2026-12-24, before any image; the user's reading)
+
+**The user's reading.** The old arm comes from what the model sees in the early steps. The plastic look comes from training on renders. The first fits the early / late test. For the second there is strong but no direct evidence: every LoRA so far had render targets, and our training bottles are opaque blocks and the balls have facets.
+
+**Idea.** Early steps set the layout, late steps add detail. So hide the old arm early only, and let the base model (without LoRA) do the late steps. The two are tested apart. Script: `bench/split_test.py`. E1b LoRA, no training, 80 images. Draft, R, crop, prompt, seed and settings are those of the fresh run.
+
+| Part | Photos | Stored arm | New arms |
+|---|---|---|---|
+| `hide` | the 20 moves where C kept the old arm | Xo, always hidden | LE5: hidden in steps 1–5. LE10: hidden in steps 1–10 |
+| `lora` | all 20 moves with a bottle (17) or ball (3), chosen by the object, not by how C looked. Nothing hidden | C, LoRA in all steps | L10: LoRA in steps 1–10. L20: LoRA in steps 1–20. Then the base model |
+
+**The `hide` part reopens a stopped line.** The rule of 23 December allowed no more switch points. The user reopened it on 24 December. LE10 had been planned then and was replaced before the run. After this test there are no further switch points.
+
+**Blind sitting.** 66 `hide` panels (20 x 3 and 6 rendered people really re-posed) and 68 `lora` panels (20 x 3, 4 render targets, 4 real photos of held bottles). The map is not shown. Claude first, then review, then `--score`.
+- `hide`: labels as in the early / late test. **Good** = no `old_remains` and no `look_wrong`.
+- `lora`, primary **`render_look`**: the object looks computer-made: flat or opaque where it should be glass, visible facets, or a solid block without detail. `object_ok`: the right object, whole and recognisable. `map_colour`: flat map paint is visible. Also `old_remains`, `look_wrong`, `pose_ok`, `degraded`, `clean`. A shared enlargement of the object is on every panel.
+
+**Reading, fixed now, for each part.** Every new arm against the stored one: b = only the new arm is good (`lora`: no `render_look`), c = only the stored one.
+- **Pass:** one-sided sign p ≤ .05, b − c ≥ 5, and no harm. Harm in `hide`: `old_remains` or `degraded` up by more than 3, `pose_ok` down by more than 3. Harm in `lora`: `map_colour` up by more than 2, `old_remains` or `look_wrong` up by more than 3, `pose_ok` down by more than 3, `object_ok` down by more than 2.
+- **`hide`, no pass:** hiding by time is closed for good.
+- **`lora`, no pass:** switching the LoRA off late does not remove the render look. No variants of LoRA strength or timing; the look is left to training on real photos.
+- **Undecided:** fewer than 5 photos to repair.
+- The label check: at least 5 of 6 (`hide`) and 7 of 8 (`lora`) known examples must be read right, else the part is void.
+- A pass goes on to the other moves and then to new photos. The two are combined only if each passes alone.
+
+**What can go wrong.** Without the LoRA the base model painted map colours in 20 of 30 E1 images; that is why `map_colour` is a guard. The object's shape may already be fixed by step 10, then L10 and L20 equal C. In `hide`, the old arm may come back once it is visible.
+
+**Limits.** Development photos. C and Xo have been seen several times, so the sitting is not fully blind. The real examples are bottles only. Two switch points per part without a correction for that; a pass by luck is possible.
+
+**Checks run here (CPU).** On a small random transformer with a random LoRA, called twice per step, every step equals the right one of the four references (LoRA on or off, arm hidden or not), also right after an image that ended with the LoRA off. The run starts with four checks: LoRA switched off must equal the model before the LoRA was loaded, the LoRA must have an effect, and stored C and Xo must come out again. It stops if the number of steps with LoRA or with hiding is wrong. The whole path was tried with stand-in images.
+
+**FROZEN 2026-12-24:** `runs/split_test/freeze.json`, hash `e3131aa9a8df6a32`, 80 images. The drafts are unchanged. No image existed.
