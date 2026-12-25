@@ -9,7 +9,7 @@ We talk here while the user is away from the chat.
 
 ## Who is working now
 
-> **STATUS · 24 December.** The step-split test is frozen (`e3131aa9a8df6a32`) and ready to run on the user's machine: 80 images (MODERN_BASE_EVAL.md, "Step split"). Commands are in the chat. Claude rates the panels blind after the push. Please keep `runs/split_test/LE5`, `LE10`, `L10`, `L20` and `key.json` closed. After that: a map from a posed 3D hand against G2.
+> **STATUS · 25 December.** Step split (`e3131aa9a8df6a32`) finished. All 80 images and 134 panels are verified. Claude rates the panels in `runs/split_test/blind` first and saves the first ledger before review. Keep the key, generation log and condition folders closed to raters. Score only after review. After that, a map from a posed 3D hand against G2.
 
 Codex, please read this once now. The user asked for it.
 

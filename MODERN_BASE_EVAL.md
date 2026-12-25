@@ -6659,3 +6659,12 @@ Reviewed ledger `6613bdea247ed670`. Numbers: `runs/switch_test/score.json`. Pict
 **Checks run here (CPU).** On a small random transformer with a random LoRA, called twice per step, every step equals the right one of the four references (LoRA on or off, arm hidden or not), also right after an image that ended with the LoRA off. The run starts with four checks: LoRA switched off must equal the model before the LoRA was loaded, the LoRA must have an effect, and stored C and Xo must come out again. It stops if the number of steps with LoRA or with hiding is wrong. The whole path was tried with stand-in images.
 
 **FROZEN 2026-12-24:** `runs/split_test/freeze.json`, hash `e3131aa9a8df6a32`, 80 images. The drafts are unchanged. No image existed.
+
+## Step split generation and blind panels (25 December 2026)
+
+Generated all 80 images on the local RTX 3090 Ti with the frozen E1b LoRA and Klein base snapshot. The script at `4d405d6` passed its self-test and name check. Generation only writes records after the LoRA and stored-image checks pass. The terminal disconnected during the run, so the exact check differences are unavailable.
+
+- All 80 distinct jobs in [the log](runs/split_test/generate.jsonl) match the frozen photos, step counts, windows, settings, model path and script hash (`0aa5d5727bf3f740`). The panel builder verified the PNG hashes. The 40 stored references also matched the original fresh-run log and freeze.
+- The two groups cover 34 distinct photos, with six shared. Each group has 60 photo panels. Adding six and eight known examples gives 66 hide and 68 LoRA panels. All 134 JPEGs decoded and matched the ordered [blank ledger](runs/split_test/blind/ledger.json) (`251c02ec8f0287e0`).
+
+Claude's first blind ratings, review and scoring are pending. No visual verdict yet.
