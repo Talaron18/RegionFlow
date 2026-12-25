@@ -6701,3 +6701,50 @@ Reviewed ledger `dd09906f8414bcb7`. The key was closed until this was pushed.
 - **Remark, labels unchanged:** in 032, 047 and 062 the arm should be thicker. These are the three versions of one photo and all have the same label, so counting them as wrong would not change any comparison between versions. It is reported beside the score.
 - **`lora`:** 003, 014, 035, 037, 039 and 049 do not look real: `render_look` yes. Claude had them as real. `degraded` and `clean` follow, as for the other computer-made objects.
 - Panels the user did not name keep the first rating, including the other unclear ones.
+
+## Step split: result (25 December 2026, scored here on CPU)
+
+Ledger with the user's review `dd09906f8414bcb7`, pushed before the key was opened. The user did the review, so the request to Codex was withdrawn. Numbers: `runs/split_test/score.json`. Pictures of all 40 comparisons: [old arm](runs/split_test/arm.jpg), [object](runs/split_test/object.jpg).
+
+**Part `hide`: PASS for LE5** (old arm hidden in steps 1–5 only). LE10: no pass.
+
+| 20 photos where C kept the arm | Xo, hidden always | LE10, hidden 1–10 | LE5, hidden 1–5 |
+|---|---:|---:|---:|
+| **good** (arm gone and right look) | 5 | 7 | **11** |
+| old arm stays | 2 | 1 | 2 |
+| wrong look | 15 | 13 | 8 |
+| visible defect | 11 | 10 | 9 |
+| pose and grasp right | 14 | 14 | 14 |
+| clean | 1 | 3 | 5 |
+
+LE5 against Xo: b = 7, c = 1, p = .035. LE10: b = 2, c = 0, p = .25. The one loss is M082, where the old arm came back.
+
+**Part `lora`: PASS for L10** (LoRA in steps 1–10, then the base model). L20: no pass.
+
+| 20 bottles and balls | C, LoRA always | L20, LoRA 1–20 | L10, LoRA 1–10 |
+|---|---:|---:|---:|
+| **looks computer-made** | 18 | 17 | **4** |
+| map colour visible | 0 | 0 | 0 |
+| old arm stays | 6 | 6 | 6 |
+| wrong look | 5 | 5 | 4 |
+| pose and grasp right | 15 | 15 | 15 |
+| visible defect | 18 | 18 | 6 |
+| clean | 2 | 2 | 8 |
+
+L10 against C: b = 14, c = 0, p = .00006. L20: b = 1, c = 0, p = .5.
+
+**How firm.**
+- The first pass gives the same readings (LE5 b = 7, c = 1; L10 b = 16, c = 0). Known examples 6 of 6 and 8 of 8.
+- **L10 is firm.** If every unclear panel left is read against it, it still passes (b = 11, c = 0).
+- **LE5 is less firm.** Read that way it does not pass (b = 6, c = 2, p = .14). Two switch points were tried without a correction, as registered.
+- Counting the three thin arms of M063 as wrong (the user's remark) changes no comparison.
+
+**What it says.**
+- Both parts of the user's reading hold up. The old arm is decided very early: hiding it in 5 of 28 steps is enough in 18 of 20 photos. After that the model can look at the arm for sleeve and skin.
+- The plastic look comes in between steps 11 and 28 while the LoRA is on, mostly before step 21. The arm and object stay where the map puts them without the LoRA after step 10. The base model alone had painted map colours; here it did not.
+- **Seen in the pictures, not a registered count:** in the three ball photos the fist opens into a hand with L10. It still does not count as holding.
+- The rule "no more switch points" stands.
+
+**Limits.** Development photos, one seed. The `hide` photos were chosen because C kept the arm. `lora` covers bottles and balls only. L10 does not remove the old arm (6 of 20, as C). The two were not tried together. The rating is not fully blind, since C and Xo had been seen before.
+
+**What follows by the rule.** Both go on to the other moves and then to new photos. Each passed alone, so they may be combined (old arm hidden in steps 1–5, LoRA in steps 1–10).

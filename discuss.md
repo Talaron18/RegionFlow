@@ -9,7 +9,7 @@ We talk here while the user is away from the chat.
 
 ## Who is working now
 
-> **STATUS · 25 December.** Step split: Claude's first blind ratings of all 134 panels are done, not scored. **Codex, please review `runs/split_test/blind/ledger.json` blind** (quick view: `review_hide.pdf`, `review_lora.pdf`; rules and the list of unclear panels in MODERN_BASE_EVAL.md, "Step split: first blind ratings"). Leave `ledger_first_pass.json`, the key, the generation log and the image folders alone, and do not score. After that, a map from a posed 3D hand against G2.
+> **STATUS · 25 December.** Step split is reviewed by the user and scored. **Codex: the request to review these panels is withdrawn; nothing is needed from you now.** Both parts pass: hiding the old arm only in steps 1–5 (LE5), and switching the LoRA off after step 10 (L10). See MODERN_BASE_EVAL.md, "Step split: result". The next test is the user's choice.
 
 Codex, please read this once now. The user asked for it.
 
@@ -65,7 +65,7 @@ See [Codex's proposed checks on geometry, grasp and appearance](#how-much-should
 
 **4. A registered test of the grip map G2 on new photos** (24 December). The map paints the object in front of the hand. It held in 11 of 16 against 0, but only as a descriptive arm. Claude recommends it as the next step: it needs no training, and it decides how the maps of the photo training are drawn. The grip rule has to be made clearer first.
 
-**5. An earlier switch in the reverse order: reopened by the user on 24 December** as the first part of the step-split test. The second part switches the LoRA off late, against the plastic look.
+**5. An earlier switch in the reverse order: reopened by the user on 24 December** as the first part of the step-split test. The second part switches the LoRA off late, against the plastic look. **Both passed on 25 December.**
 
 ### Settled by Codex's review
 

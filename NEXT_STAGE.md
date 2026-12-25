@@ -19,6 +19,7 @@ Status (updated 2026-12-23; plan written 2026-11-24). **§8 is the live part.** 
 - **Ruled out by the user (2026-12-23):** a Gemini-style strong model that reasons and redraws the whole picture (cost).
 - **Tried without training (2026-12-24), none passed:** moved shoulder, hand at the edge, wider crop, hiding the old arm early or
   late. One lead: a map that paints the object in front of the hand gives real grips (11 of 16 against 0, descriptive).
+- **Passed without training (2026-12-25), development photos:** old arm hidden in steps 1–5 only, and LoRA off after step 10. Next: both together.
 - **Parked:** the reversible detail flow in the title (§8 item 6).
 
 Evidence is in `MODERN_BASE_EVAL.md` (measured) and `RELATED_WORK.md` (prior art), and the status of every test is
