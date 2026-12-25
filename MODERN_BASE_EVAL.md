@@ -6736,12 +6736,12 @@ L10 against C: b = 14, c = 0, p = .00006. L20: b = 1, c = 0, p = .5.
 **How firm.**
 - The first pass gives the same readings (LE5 b = 7, c = 1; L10 b = 16, c = 0). Known examples 6 of 6 and 8 of 8.
 - **L10 is firm.** If every unclear panel left is read against it, it still passes (b = 11, c = 0).
-- **LE5 is less firm.** Read that way it does not pass (b = 6, c = 2, p = .14). Two switch points were tried without a correction, as registered.
+- **LE5 passes narrowly: one different rating would undo it** (6 to 1 gives p = .0625). One of the seven repairs is M054 (hide_061), which Claude first read as "old arm stays" and changed while still blind, before the first pass was saved. The first pass is therefore no independent support, and its seven repairs are not the same photos (M049 there, M021 after the review). With the unclear panels read against it: b = 6, c = 2, p = .14. A lead to confirm. Two switch points were tried without a correction, as registered.
 - Counting the three thin arms of M063 as wrong (the user's remark) changes no comparison.
 
 **What it says.**
 - Both parts of the user's reading hold up. The old arm is decided very early: hiding it in 5 of 28 steps is enough in 18 of 20 photos. After that the model can look at the arm for sleeve and skin.
-- The plastic look comes in between steps 11 and 28 while the LoRA is on, mostly before step 21. The arm and object stay where the map puts them without the LoRA after step 10. The base model alone had painted map colours; here it did not.
+- The LoRA brings in the plastic look, mostly in steps 11–20. That its render training is the reason is very likely, but not tested separately. The arm and object stay where the map puts them without the LoRA after step 10. The base model alone had painted map colours; here it did not.
 - **Seen in the pictures, not a registered count:** in the three ball photos the fist opens into a hand with L10. It still does not count as holding.
 - The rule "no more switch points" stands.
 

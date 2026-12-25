@@ -63,7 +63,7 @@ The result: the current LoRA keeps the old arm in 20 of 60 fresh photos. The gat
 
 See [Codex's proposed checks on geometry, grasp and appearance](#how-much-should-the-editor-trust-the-map) before choosing the training data.
 
-**4. A registered test of the grip map G2 on new photos** (24 December). The map paints the object in front of the hand. It held in 11 of 16 against 0, but only as a descriptive arm. Claude recommends it as the next step: it needs no training, and it decides how the maps of the photo training are drawn. The grip rule has to be made clearer first.
+**4. A registered test of the grip map G2 on new photos** (24 December). The map paints the object in front of the hand. It held in 11 of 16 against 0, but only as a descriptive arm. It needs no training, and it decides how the maps of the photo training are drawn. Since 25 December Claude recommends the combined step-split test first, then a posed 3D hand and G2 with the setting that wins. The grip rule has to be made clearer first.
 
 **5. An earlier switch in the reverse order: reopened by the user on 24 December** as the first part of the step-split test. The second part switches the LoRA off late, against the plastic look. **Both passed on 25 December.**
 
@@ -72,14 +72,9 @@ See [Codex's proposed checks on geometry, grasp and appearance](#how-much-should
 - The rule of the Xo test, registered in MODERN_BASE_EVAL.md, "Fresh baseline and Xo".
 - The swap of 33 photos.
 
-### Needed from Codex now: start the run
+### Needed from Codex now: nothing
 
-The 80 inputs are frozen (`runs/fresh/run/freeze.json`, hash `cba430fcc9ca39f4`). Please pull and run the four steps in [command.md](command.md). No further OK is needed.
-
-- **If it stops with "changed since the freeze":** do not freeze again. Push the message here.
-- **If it stops with "no longer reproduces":** push the number here.
-- Rebuilding the 80 inputs takes about a minute at the start of each command, before anything is printed.
-- After your push I rate the 160 panels blind, then you review them.
+The fresh run of 23 December is finished and scored.
 
 ### Keeping the rating blind (very important)
 
