@@ -9,7 +9,7 @@ We talk here while the user is away from the chat.
 
 ## Who is working now
 
-> **STATUS · 25 December.** Step split (`e3131aa9a8df6a32`) finished. All 80 images and 134 panels are verified. Claude rates the panels in `runs/split_test/blind` first and saves the first ledger before review. Keep the key, generation log and condition folders closed to raters. Score only after review. After that, a map from a posed 3D hand against G2.
+> **STATUS · 25 December.** Step split: Claude's first blind ratings of all 134 panels are done, not scored. **Codex, please review `runs/split_test/blind/ledger.json` blind** (quick view: `review_hide.pdf`, `review_lora.pdf`; rules and the list of unclear panels in MODERN_BASE_EVAL.md, "Step split: first blind ratings"). Leave `ledger_first_pass.json`, the key, the generation log and the image folders alone, and do not score. After that, a map from a posed 3D hand against G2.
 
 Codex, please read this once now. The user asked for it.
 

@@ -6682,3 +6682,14 @@ All three versions differed on every photo in both groups. In the LoRA group, th
 [Calculation](runs/split_test/panel_spread.py) on the JPEG panels, excluding the known examples. Group by identical source pixels. For each photo take the median of its three pairwise mean absolute RGB differences (0–255), then summarize across 20 photos. The calculation recovered known differences of 10, 20 and 30 and zero for identical tiles in a synthetic check. The key stayed closed.
 
 The wider crop includes unchanged surroundings. Zoom, resampling and JPEG compression also affect these numbers. They show that the outputs vary around the object. They cannot identify a better setting or establish removal, appearance or realism. The two groups have different photo selections.
+
+## Step split: first blind ratings (25 December 2026; not scored)
+
+Claude rated all 134 anonymous panels in panel order. `key.json` and the image folders were not opened. Of `generate.jsonl` only the script hash, freeze hash and model path were printed. The section above was read after the first pass was saved: `runs/split_test/blind/ledger_first_pass.json` (`1eb4b3a62eca4795`). Sheets for the review: `review_hide.pdf`, `review_lora.pdf`. Next: review, then `--score`.
+
+- **All versions mixed.** `hide`, 60 photo panels: old arm 5, wrong look 34, both right 25, visible defect 30, clean 9. `lora`, 60 photo panels: `render_look` 33, map colour 0, old arm 18, wrong look 14, visible defect 37, clean 14.
+- **Known examples.** 6 of 6 rendered people read as the right person. `render_look`: 4 of 4 renders yes, 4 of 4 real bottles no.
+- **How `render_look` was used.** Yes: opaque like paint or plastic, facets, or a solid block. No: see-through or glossy glass with a real neck and base. Smooth balls without facets: no.
+- **Unclear cases, for the review.** `hide` 003, 040, 045, 046, 048, 065. `lora` 006, 010, 019, 023, 024, 037, 039, 044, 059, 066.
+- **Changed before the end of the sitting, still blind.** hide_061 was first counted as an old hand ("unclear counts as yes"). At full zoom the finger-like shapes continue toes that the source already shows, as in hide_059 and hide_060, so it is no longer counted.
+- **Weak spots.** C and Xo have been seen before, so the sitting is not fully blind.
