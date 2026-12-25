@@ -6668,3 +6668,17 @@ Generated all 80 images on the local RTX 3090 Ti with the frozen E1b LoRA and Kl
 - The two groups cover 34 distinct photos, with six shared. Each group has 60 photo panels. Adding six and eight known examples gives 66 hide and 68 LoRA panels. All 134 JPEGs decoded and matched the ordered [blank ledger](runs/split_test/blind/ledger.json) (`251c02ec8f0287e0`).
 
 Claude's first blind ratings, review and scoring are pending. No visual verdict yet.
+
+### Exploratory pixel differences before rating (25 December 2026)
+
+All three versions differed on every photo in both groups. In the LoRA group, the object close-up varied more than the full crop on **20 of 20 photos**. The median within-photo increase was 3.29 RGB levels.
+
+| Anonymous panel region | Median distance | Middle 50% of photos |
+|---|---:|---:|
+| Hide output crop | 2.86 | 1.81–4.07 |
+| LoRA output crop | 3.35 | 2.88–4.33 |
+| LoRA object close-up | 6.90 | 5.75–8.78 |
+
+[Calculation](runs/split_test/panel_spread.py) on the JPEG panels, excluding the known examples. Group by identical source pixels. For each photo take the median of its three pairwise mean absolute RGB differences (0–255), then summarize across 20 photos. The calculation recovered known differences of 10, 20 and 30 and zero for identical tiles in a synthetic check. The key stayed closed.
+
+The wider crop includes unchanged surroundings. Zoom, resampling and JPEG compression also affect these numbers. They show that the outputs vary around the object. They cannot identify a better setting or establish removal, appearance or realism. The two groups have different photo selections.
