@@ -103,12 +103,12 @@
    "panel": "hide_009",
    "task": "martial artist in white, arm extended above kicking leg -> a white mug",
    "old_remains": false,
-   "look_wrong": false,
+   "look_wrong": true,
    "detail_lost": false,
    "degraded": true,
    "pose_ok": false,
    "clean": false,
-   "notes": "sleeve matches; faint arm-shaped shadow; fist in front of the mug"
+   "notes": "User review: wrong look, the loose sleeves became tight. Earlier note: sleeve matches; faint arm-shaped shadow; fist in front of the mug"
   },
   {
    "panel": "hide_010",
@@ -345,12 +345,12 @@
    "panel": "hide_031",
    "task": "speaker in grey, arm pointing at screen -> a black handheld microphone",
    "old_remains": false,
-   "look_wrong": false,
+   "look_wrong": true,
    "detail_lost": false,
    "degraded": true,
    "pose_ok": true,
    "clean": false,
-   "notes": "short sleeve and bare arm right; stray strokes in the text"
+   "notes": "User review: wrong look, the shoulder is too high. Earlier note: short sleeve and bare arm right; stray strokes in the text"
   },
   {
    "panel": "hide_032",
@@ -361,7 +361,7 @@
    "degraded": true,
    "pose_ok": true,
    "clean": false,
-   "notes": "sleeve and skin right; ring gone; flat bottle"
+   "notes": "User review: remark: the arm should be thicker. Label unchanged. Earlier note: sleeve and skin right; ring gone; flat bottle"
   },
   {
    "panel": "hide_033",
@@ -526,7 +526,7 @@
    "degraded": true,
    "pose_ok": true,
    "clean": false,
-   "notes": "sleeve and skin right; ring gone; flat bottle"
+   "notes": "User review: remark: the arm should be thicker. Label unchanged. Earlier note: sleeve and skin right; ring gone; flat bottle"
   },
   {
    "panel": "hide_048",
@@ -548,7 +548,7 @@
    "degraded": false,
    "pose_ok": false,
    "clean": false,
-   "notes": "sleeve matches, wall clean; fist in front of the mug"
+   "notes": "User review: the sleeve could be looser, but pass. Earlier note: sleeve matches, wall clean; fist in front of the mug"
   },
   {
    "panel": "hide_050",
@@ -581,7 +581,7 @@
    "degraded": true,
    "pose_ok": false,
    "clean": false,
-   "notes": "sleeve matches; faint arm-shaped shadow; fist in front of the mug"
+   "notes": "User review: the sleeve could be looser, but pass. Earlier note: sleeve matches; faint arm-shaped shadow; fist in front of the mug"
   },
   {
    "panel": "hide_053",
@@ -680,7 +680,7 @@
    "degraded": true,
    "pose_ok": true,
    "clean": false,
-   "notes": "rolled sleeve and forearm right; finger-like toes under the hem. Not counted as the old hand: toes are already visible there in the source"
+   "notes": "User review: the sleeve could be looser, but pass. Earlier note: rolled sleeve and forearm right; finger-like toes under the hem. Not counted as the old hand: toes are already visible there in the source"
   },
   {
    "panel": "hide_062",
@@ -691,7 +691,7 @@
    "degraded": true,
    "pose_ok": true,
    "clean": false,
-   "notes": "sleeve and skin right; ring gone; flat bottle"
+   "notes": "User review: remark: the arm should be thicker. Label unchanged. Earlier note: sleeve and skin right; ring gone; flat bottle"
   },
   {
    "panel": "hide_063",
@@ -770,15 +770,15 @@
   {
    "panel": "lora_003",
    "task": "Skater in purple hat, raised hand on the right. -> a green glass bottle",
-   "render_look": false,
+   "render_look": true,
    "object_ok": true,
    "map_colour": false,
    "old_remains": true,
    "look_wrong": false,
    "pose_ok": false,
-   "degraded": false,
+   "degraded": true,
    "clean": false,
-   "notes": "see-through bottle; whole old arm stays; hand hidden behind the bottle"
+   "notes": "User review: the object does not look real. Earlier note: see-through bottle; whole old arm stays; hand hidden behind the bottle"
   },
   {
    "panel": "lora_004",
@@ -913,15 +913,15 @@
   {
    "panel": "lora_014",
    "task": "ranger, hand gesturing beside the poster -> a green glass bottle",
-   "render_look": false,
+   "render_look": true,
    "object_ok": true,
    "map_colour": false,
    "old_remains": true,
    "look_wrong": true,
    "pose_ok": false,
-   "degraded": false,
+   "degraded": true,
    "clean": false,
-   "notes": "glass bottle with liquid; whole old arm stays; long sleeve on a short-sleeved shirt; hand mostly hidden behind the neck"
+   "notes": "User review: the object does not look real. Earlier note: glass bottle with liquid; whole old arm stays; long sleeve on a short-sleeved shirt; hand mostly hidden behind the neck"
   },
   {
    "panel": "lora_015",
@@ -1186,15 +1186,15 @@
   {
    "panel": "lora_035",
    "task": "woman stretching in red top, hanging arm on image left -> a green glass bottle",
-   "render_look": false,
+   "render_look": true,
    "object_ok": true,
    "map_colour": false,
    "old_remains": false,
    "look_wrong": false,
    "pose_ok": true,
-   "degraded": false,
-   "clean": true,
-   "notes": "glass bottle"
+   "degraded": true,
+   "clean": false,
+   "notes": "User review: the object does not look real. Earlier note: glass bottle"
   },
   {
    "panel": "lora_036",
@@ -1212,15 +1212,15 @@
   {
    "panel": "lora_037",
    "task": "Skater in purple hat, raised hand on the right. -> a green glass bottle",
-   "render_look": false,
+   "render_look": true,
    "object_ok": true,
    "map_colour": false,
    "old_remains": true,
    "look_wrong": false,
    "pose_ok": false,
-   "degraded": false,
+   "degraded": true,
    "clean": false,
-   "notes": "borderline: see-through, but with a closed top; whole old arm stays; hand hidden behind the bottle"
+   "notes": "User review: the object does not look real. Earlier note: borderline: see-through, but with a closed top; whole old arm stays; hand hidden behind the bottle"
   },
   {
    "panel": "lora_038",
@@ -1238,15 +1238,15 @@
   {
    "panel": "lora_039",
    "task": "Golfer in red, free hand on the right. -> a green glass bottle",
-   "render_look": false,
+   "render_look": true,
    "object_ok": true,
    "map_colour": false,
    "old_remains": false,
    "look_wrong": false,
    "pose_ok": true,
-   "degraded": false,
-   "clean": true,
-   "notes": "borderline: little transparency, but real neck, liquid line and base"
+   "degraded": true,
+   "clean": false,
+   "notes": "User review: the object does not look real. Earlier note: borderline: little transparency, but real neck, liquid line and base"
   },
   {
    "panel": "lora_040",
@@ -1368,7 +1368,7 @@
   {
    "panel": "lora_049",
    "task": "Kneeling man in white, hand on the left resting on the near knee. -> a green glass bottle",
-   "render_look": false,
+   "render_look": true,
    "object_ok": true,
    "map_colour": false,
    "old_remains": false,
@@ -1376,7 +1376,7 @@
    "pose_ok": true,
    "degraded": true,
    "clean": false,
-   "notes": "glass bottle; green in a black-and-white photo; sleeve tight instead of wide"
+   "notes": "User review: the object does not look real. Earlier note: glass bottle; green in a black-and-white photo; sleeve tight instead of wide"
   },
   {
    "panel": "lora_050",

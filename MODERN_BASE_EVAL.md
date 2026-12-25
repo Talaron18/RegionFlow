@@ -6693,3 +6693,11 @@ Claude rated all 134 anonymous panels in panel order. `key.json` and the image f
 - **Unclear cases, for the review.** `hide` 003, 040, 045, 046, 048, 065. `lora` 006, 010, 019, 023, 024, 037, 039, 044, 059, 066.
 - **Changed before the end of the sitting, still blind.** hide_061 was first counted as an old hand ("unclear counts as yes"). At full zoom the finger-like shapes continue toes that the source already shows, as in hide_059 and hide_060, so it is no longer counted.
 - **Weak spots.** C and Xo have been seen before, so the sitting is not fully blind.
+
+## Step split: the user's review (25 December 2026, before unblinding)
+
+Reviewed ledger `dd09906f8414bcb7`. The key was closed until this was pushed.
+- **`hide`:** 009 is a wrong look (loose sleeves became tight). 031 is a wrong look (shoulder too high). 049, 052 and 061 could be looser but pass.
+- **Remark, labels unchanged:** in 032, 047 and 062 the arm should be thicker. These are the three versions of one photo and all have the same label, so counting them as wrong would not change any comparison between versions. It is reported beside the score.
+- **`lora`:** 003, 014, 035, 037, 039 and 049 do not look real: `render_look` yes. Claude had them as real. `degraded` and `clean` follow, as for the other computer-made objects.
+- Panels the user did not name keep the first rating, including the other unclear ones.
