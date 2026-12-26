@@ -6905,3 +6905,12 @@ All ten book maps were rebuilt; this replaces the book grips and the thumb-gap n
 - The cup now stands above the hand; in M065 its rim reaches the chin.
 - The repaint area of all three maps of these two photos changed with it. The other 14 photos are pixel for pixel as in the second version.
 - In the grip rule "handle" becomes "handle or stem".
+
+### 3D hand maps, fourth version: nothing cuts through (27 December 2026)
+
+**The user's correction:** on the helmet (M070) the hand cut through the bars. True, and hidden by the check: it allowed 11 mm of overlap for the bars because they are drawn thick, and it never looked at the palm or the arm.
+- **Helmet.** The cross bar lies in the crook of the fingers; index and middle finger pass on one side of the middle upright, ring and little finger on the other. The special allowance is gone.
+- **Check.** Palm and arm are now checked in all maps, too. Allowed: 5 mm for fingers and thumb, 6 mm for the palm (skin gives way).
+- **Palm.** It had been 6 to 12 mm inside most books and all balls. The object is now moved out of the palm before the fingers close. In the flat maps this shifts the object by a few pixels.
+- **Trophies.** A small search finds the place with the least overlap. All five fingers are free now (before: little finger 15 to 16 mm). The ball of the thumb is still 12 mm inside the cup, because the stem is 6 cm and a fist 7.5; it lies in front there and does not change the map.
+- **Result:** 13 of 16 maps have no remark. The others: M017 and M065 (above), M029 (book leaves the picture).

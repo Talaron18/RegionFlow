@@ -39,11 +39,13 @@ WRAP_DEPTH, WRAP_AT = 62, 0.102                                             # de
 FLEX_MAX = (85, 95, 60)
 ROLL_MAX = {"supination": 90, "pronation": 80}                              # forearm alone; a hanging straight arm adds the shoulder
 HANG_EXTRA, BEND_MAX, PEN_TOL = 60, 45, 0.004
+SKIN = 0.004                                                                # the palm may give way this much
 LOW = 0.572                                                                 # the drawn book reaches this far below its centre (its edge is drawn)
 FOREARM = 0.90                                                              # forearm / upper arm of an adult
 PARTS = ("arm", "palm", *FINGERS, "thumb", "object")
 # thumb segment directions in the hand frame (f, r, n): open, closed
 THUMB = {"slab": (((.42, .38, .82), (.80, .10, .60), (.93, -.10, .25)), ((.48, .30, .80), (.90, -.10, .15), (.95, -.20, -.10))),
+         "hook": (((.75, .62, -.05), (.97, .10, -.15), (.97, -.05, -.10)), ((.75, .62, .05), (.97, .10, .05), (.97, -.05, .10))),
          "wrap": (((.45, .80, .40), (.30, .60, .74), (.15, .35, .92)), ((.50, .62, .60), (.30, .20, .93), (.20, -.05, .98))),
          "under": (((.35, .88, .32), (.25, .62, .74), (.22, .35, .91)), ((.42, .74, .52), (.30, .20, .93), (.25, -.05, .97))),
          "ball": (((.45, .85, .28), (.40, .75, .53), (.30, .55, .78)), ((.45, .75, .48), (.40, .45, .80), (.25, .05, .97))),
@@ -71,12 +73,12 @@ def skeleton(fr, flex, thumb):
     M = np.array(fr).T
     w = lambda a, b, c: M @ np.array([a, b, c], float)  # noqa: E731
     out = {"palm": [(w(0.004, k[1] * 0.45, 0), w(*k, 0), 0.0135, 0.0115) for k, _, _ in FINGERS.values()]}
-    out["palm"] += [(w(0.012, 0.016, 0.006), w(0.052, 0.034, 0.012), 0.015, 0.013), (w(0.030, 0.026, 0.004), w(0.088, 0.026, 0.0), 0.011, 0.010),
+    out["palm"] += [(w(0.012, 0.016, 0.004), w(0.052, 0.034, 0.009), 0.0135, 0.0120), (w(0.030, 0.026, 0.004), w(0.088, 0.026, 0.0), 0.011, 0.010),
                     (w(0.012, -0.014, 0.004), w(0.060, -0.028, 0.004), 0.014, 0.012)]
     for name, (k, L, (r0, r1)) in FINGERS.items():
         p, ang, seg = w(*k, 0), 0.0, []
         close = min(1.0, flex[name][0] / 60)                               # spread fingers come together as they bend
-        d0 = rot(fr[0], np.cross(fr[0], fr[1]), SPREAD[name] * (1 - close))
+        d0 = rot(fr[0], np.cross(fr[0], fr[1]), flex[name][3] if len(flex[name]) > 3 else SPREAD[name] * (1 - close))
         side = np.cross(d0, fr[2])
         for j in range(3):
             ang += flex[name][j]
@@ -137,7 +139,7 @@ def deepest(segs, obj):
 
 def close_hand(fr, obj, grip, start, limit, tol=PEN_TOL, back_thumb=False, open_first=False):
     """Bend every finger joint by joint, and the thumb from open to closed, until it touches the object."""
-    flex = {k: list(start) for k in FINGERS}
+    flex = {k: list(start[k] if isinstance(start, dict) else start) for k in FINGERS}
     th = [np.array(q, float) for q in THUMB[grip]]
     mix = lambda t: [unit(th[0][j] * (1 - t) + th[1][j] * t) for j in range(3)]  # noqa: E731
     touch = {}
@@ -171,7 +173,7 @@ def close_hand(fr, obj, grip, start, limit, tol=PEN_TOL, back_thumb=False, open_
                 if best is None or cost < best[0]:
                     best = (cost, q, gap)
     touch = {k: max(obj.depth(p, r + 0.004) for sg in skeleton(fr, flex, best[1])[k] for p, r in balls(sg, 1.0)) > 0 for k in FINGERS}
-    touch["thumb"] = bool(best[2] <= 0.006)
+    touch["thumb"] = bool(best[2] <= 0.006) or max(obj.depth(p, r + 0.004) for sg in skeleton(fr, flex, best[1])["thumb"][1:] for p, r in balls(sg, 1.0)) > 0
     return flex, best[1], touch
 
 
@@ -241,7 +243,7 @@ def pose(spec, side, grip, lean=0.0, hold=None):
         g, t = rot(f0, z, lean), math.radians(TIP)
         f, n = g * math.cos(t) - z * math.sin(t), z * math.cos(t) + g * math.sin(t)
     else:
-        f, n = (rot(f0, z, lean) if grip == "bars" else flat), -z
+        f, n = (np.array([-0.04, -0.34, 0]) if grip == "bars" else flat), -z     # bars: along the face-mask bars
     fr = frame(f, n, side)
     if grip == "wrap":
         turn, lim, _ = posture(fr, spec, side, True)
@@ -275,14 +277,30 @@ def pose(spec, side, grip, lean=0.0, hold=None):
         style, start, limit = "bar", (45, 45, 20), (85, 100, 60)
         b = fr[0] * 0.078 + fr[2] * 0.030
         at_, zo = at(b + np.array([0, (hold or STEM_Y) * size, 0])), b[2]
+    elif grip == "bars":                               # the cross bar in the crook of the fingers, the middle upright between middle and ring finger
+        style, limit = "hook", (20, 105, 60)
+        start = {"index": (0, 80, 5, 11), "middle": (0, 80, 5, 13), "ring": (0, 80, 5, -13), "pinky": (0, 65, 5, -14)}
+        b = fr[0] * 0.114 + fr[1] * -0.002 + fr[2] * 0.0225
+        at_, zo = at(b - np.array([0.26 * size, 0.73 * size, 0])), b[2]
     else:                                              # a bar through the closed hand
         style, start, limit = "bar", (65, 75, 30), (80, 100, 55)
-        b = fr[0] * 0.080 + fr[2] * 0.030                                  # in the crook of the fingers
-        rel = (-0.57 * sx, 0.15) if grip == "handle" else (0.26, 0.73)
-        at_, zo = at(b - np.array([rel[0] * size, rel[1] * size, 0])), b[2]
+        b = fr[0] * 0.080 + fr[2] * 0.030
+        at_, zo = at(b - np.array([-0.57 * sx * size, 0.15 * size, 0])), b[2]
     shape = spec["shape"]
-    obj = Object3D(kind, at_, ang, flip, px, wrist, shape, zo)
-    flex, th, touch = close_hand(fr, obj, style, start, limit, 0.011 if grip == "bars" else PEN_TOL, grip in ("wrap", "stem"), grip == "stem")     # the drawn bars are 2 cm thick
+    make = lambda q: Object3D(kind, [at_[0] + q[0] * px, at_[1] - q[1] * px], ang, flip, px, wrist, shape, zo + q[2])  # noqa: E731
+    first = {k: (start[k] if isinstance(start, dict) else start) for k in FINGERS}
+    base, bent = make(np.zeros(3)), skeleton(fr, first, [(1, 0, 0)] * 3)                # moving the hand by -q is the same as the object by q
+    sunk = lambda q, ks=("palm",): sum(max(0, deepest([(a_ - q, b_ - q, ra, rb) for a_, b_, ra, rb in bent[k]], base) - SKIN) for k in ks)  # noqa: E731
+    shift = np.zeros(3)
+    if grip == "stem":                                 # no room to be free everywhere: the place along and out of the palm with the least overlap
+        tries = [fr[0] * f_ + fr[2] * n_ + np.array([0, h_, 0]) for f_ in (0, 0.01, 0.02) for n_ in (0, 0.006, 0.012, 0.018) for h_ in (-0.009, -0.006, -0.003, 0, 0.003, 0.006, 0.009)]
+        shift = min(tries, key=lambda q: sunk(q, ("palm", *FINGERS)))
+    else:                                              # out of the palm (skin gives way a little)
+        while sunk(shift) > 0 and np.linalg.norm(shift) < 0.02:
+            shift = shift + fr[2] * 0.001
+    obj = make(shift)
+    at_ = [at_[0] + shift[0] * px, at_[1] - shift[1] * px]
+    flex, th, touch = close_hand(fr, obj, style, start, limit, PEN_TOL, grip in ("wrap", "stem"), grip == "stem")
     parts = skeleton(fr, flex, [unit(t) for t in th])
     w = {k: v * a["unit"] / px / 2 for k, v in D.WIDTHS.items()}
     to = lambda p, zz: np.array([(p[0] - wrist[0]) / px, (wrist[1] - p[1]) / px, zz])  # noqa: E731
@@ -290,9 +308,9 @@ def pose(spec, side, grip, lean=0.0, hold=None):
     parts = {"arm": [(S, El, w["shoulder"], w["elbow"]), (El, np.zeros(3), w["elbow"], w["wrist"])], **parts}
     lab, dep, shade = render(parts, obj, px, wrist, shape)
     roll, lim, bend = posture(fr, spec, side, grip in ("wrap", "stem"))
-    pen = {k: deepest(parts[k], obj) for k in (*FINGERS, "thumb")}
+    pen = {k: deepest(parts[k], obj) for k in ("arm", "palm", *FINGERS, "thumb")}
     return {"lab": lab, "shade": shade, "obj": obj, "at": [round(q, 1) for q in at_], "frame": fr, "parts": parts,
-            "facts": {"side": side, "grip": grip, "turn": roll, "turn_limit": lim, "bend": bend, "inside_mm": {k: round(v * 1000, 1) for k, v in pen.items() if v > (0.011 if grip == "bars" else PEN_TOL) + 0.001},
+            "facts": {"side": side, "grip": grip, "turn": roll, "turn_limit": lim, "bend": bend, "inside_mm": {k: round(v * 1000, 1) for k, v in pen.items() if v > PEN_TOL + (0.002 if k == "palm" else 0.001)},
                       "touching": sorted(k for k, v in touch.items() if v), "seen": {k: int((lab == PARTS.index(k) + 1).sum()) for k in PARTS}}}
 
 
@@ -302,7 +320,7 @@ GRIPS = {"M011": ("ball",), "M016": ("ball",), "M045": ("ball",), "M017": ("stem
          "M015": ("lower",), "M073": ("lower",), "M078": ("lower", 0, 0.16), "M080": ("lower", 0, -0.25),
          "M068": ("upper",), "M029": ("upper",)}
 WORDS = {"stem": "hand closed round the stem, fingers in front, thumb behind", "wrap": "lower edge deep in the hand, fingers bent round onto the front cover, thumb behind", "under": "book stands on the open palm, thumb in front", "lower": "lower edge deep in the hand, thumb in front, fingers bent round behind",
-         "upper": "upper edge deep in the hand, thumb in front, fingers bent round behind", "ball": "ball rests on the open palm, thumb in front", "handle": "fingers closed round the near handle", "bars": "fingers hooked round the face-mask bar"}
+         "upper": "upper edge deep in the hand, thumb in front, fingers bent round behind", "ball": "ball rests on the open palm, thumb in front", "handle": "fingers closed round the near handle", "bars": "fingers hooked over the cross bar, between the uprights"}
 
 
 def layers(i, plan):
@@ -317,7 +335,7 @@ def layers(i, plan):
     arm = Y.raster(Y.arm_polys({"pts": spec["arm"]["pts"], "w": [w["shoulder"], w["elbow"], w["wrist"]]}), shape)   # the draft's own arm
     front = F.polys(spec.get("front"), shape)
     red = (m["lab"] == PARTS.index("object") + 1) & ~front
-    if GRIPS[i][0] == "stem":                          # fingers of a closed hand lie against each other: no slits between them
+    if GRIPS[i][0] in ("stem", "bars"):                          # fingers of a closed hand lie against each other: no slits between them
         from scipy import ndimage  # noqa: PLC0415
         hand = np.isin(m["lab"], [PARTS.index(k) + 1 for k in ("palm", *FINGERS)])
         red &= ~ndimage.binary_closing(hand, iterations=max(1, round(0.004 * u / D.UPPER_ARM_M)))
