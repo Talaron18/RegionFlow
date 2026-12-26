@@ -6870,3 +6870,18 @@ One plausible contributor is the representation. [The draft](bench/drafts.py#L94
 These are likely causes, not tested ones. Every map in this test had the same mitten.
 
 **For the 3D hand test:** the hand comes from the correct side of the body, with a visible thumb; the fingers open to the object's size and close on its edge or handle; the wrist stays within a natural range, the forearm and elbow turn instead. New labels: fist on the object, twisted wrist, wrong hand, finger count.
+
+## 3D hand maps: built for review (27 December 2026; no test registered, nothing generated)
+
+Asked for by the user. `bench/hand_map.py` draws a third map for the 16 books, balls, trophies and the helmet. Sheet: `runs/hand_map/hand_maps.pdf`; maps: `runs/hand_map/maps/`; numbers: `runs/hand_map/facts.json`. CPU, numpy, no outside hand model.
+
+- **The hand.** Palm, four fingers with three joints, thumb, at adult size (scaled by the draft's arm). Left or right comes from the measured body side. Fingers close until they touch the object; the thumb looks for a free path; a depth test decides what is seen.
+- **Same for all three maps:** shoulder, elbow, wrist, object shape and size, colours, prompt, and the repaint area R (the union of the three).
+- **Different:** the hand's shape, what covers what, and where the object sits. A hand can only hold a book at the chest from below, so the book stands higher than in G2.
+- **Grip by pose.** Book at the chest: stands on the open palm, thumb in front (M020, M026, M051, M060). Book held up: lower edge between thumb and fingers (M015, M073, M078, M080). Arm hanging: upper edge (M029, M068). Ball: rests on the open palm. Trophy: closed round the near handle. Helmet: hooked round the face-mask bar.
+- **Limits kept.** Forearm turn at most 90 degrees outwards, 80 inwards (60 more for a straight hanging arm, from the shoulder); wrist bend at most 45. Largest used: 90 and 31. The seven palm-up grips need the full quarter turn, the end of the forearm's natural range; the three hanging arms share it with the shoulder.
+- **Found on the way.** For a hand coming to the chest from the side, G2 puts the thumb in front at the book's side edge. With the correct hand, that needs the forearm turned by 180 degrees and the thumb pointing down. So G2 itself asked for a twisted hand there.
+
+**Known weak points.** On the four palm-up books the thumb tip stays 8 mm in front of the cover; in M026 and M051 its base overlaps the edge by 6 to 7 mm. Both are in depth and do not show in the map. The trophy handle is drawn too small for four fingers (overlap up to 14 mm). In M029 the lower part of the book leaves the picture. In M026 the book reaches the chin. In M065 and M070 the thumb is about 14 px wide at the model's size, less than one 16 px cell. The hand is made of simple rounded parts, so palm and back of the hand look the same in the flat map; only the thumb side and what is hidden tell them apart.
+
+**Open for the user:** the maps, and one sentence for the grip rule: *it holds if the object is between thumb and fingers, rests on the open hand, or the fingers close round a handle; a fist or a flat hand on the front does not.* After that the test is registered and frozen.
