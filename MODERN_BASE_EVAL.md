@@ -6915,6 +6915,24 @@ All ten book maps were rebuilt; this replaces the book grips and the thumb-gap n
 - **Trophies.** A small search finds the place with the least overlap. All five fingers are free now (before: little finger 15 to 16 mm). The ball of the thumb is still 12 mm inside the cup, because the stem is 6 cm and a fist 7.5; it lies in front there and does not change the map.
 - **Result:** 13 of 16 maps have no remark. The others: M017 and M065 (above), M029 (book leaves the picture).
 
+### CPU verification of hand maps at 1ccab07 (27 December 2026, before registration)
+
+The self-test and name check passed. Rebuilding the sheet in a temporary directory reproduced all 48 PNG maps, all four JPEG pages and `facts.json` byte for byte. The PDF bytes differed. All three maps match the source outside their shared R, and the rebuilt R includes every pixel of the prior C/G2 union on all 16 cases.
+
+**The reported bend and the rendered bend use different forearms.** In [hand_map.py](bench/hand_map.py), `arm_axes` uses projected joints for most grips and infers depth from forearm length for wrap and stem. In `pose`, rendering and collision checks put the elbow 60 mm behind the wrist for every grip. I measured the angle between the hand axis and the actual elbow-to-wrist vector in the returned capsules. For a returned pose `m`, the cosine is `m["frame"][0] @ unit(-m["parts"]["arm"][-1][0])` because the wrist is the origin. A straight synthetic continuation gives 0°, perpendicular axes 90°.
+
+| Book grip | Photo IDs in order | Reported bend (°) | Rendered bend (°) |
+|---|---|---|---|
+| Lower | M015, M073, M078, M080 | 35, 35, 35, 35 | 53.62, 49.57, 49.58, 54.84 |
+| Upper | M029, M068 | 35, 35 | 62.99, 49.00 |
+| Wrap | M020, M026, M051, M060 | 40, 25, 37, 35 | 49.21, 46.65, 50.32, 48.81 |
+
+All ten book rigs exceed the script's 45° limit under the rendered geometry. The other six span 24.74° to 38.50°. This discrepancy concerns the modelled joints. Real wrist depth cannot be inferred from these maps alone. Use one forearm vector for posture, rendering and collision checks before relying on the limit.
+
+**Foreground accounting.** The two nonzero `hidden_by_foreground` entries (M026, 2,510 pixels and M065, 819) are intersections with the earlier C protection mask. All these pixels lie inside the final shared R and none intersects `front`. The count does not measure final foreground occlusion.
+
+**What the warnings cover.** The 13 unflagged cases passed the implemented checks. Contact allows a 4 mm radius expansion or a thumb gap up to 6 mm. The two trophy palms still exceed the 6 mm allowance (M017 12.4 mm, M065 12.3 mm), and M029 is cropped. On the review sheets the helmet bar and individual digits are more distinct in the shaded view than in the two-colour map. No grip success rate is available before inference and review.
+
 ## Hand map test: blob, G2 or posed 3D hand (pre-registered 27 December 2026, before any image; maps and grip rule approved by the user)
 
 **Question.** The user's reading: the model fills in what the map leaves out, so the map has to carry the grip. Does a map with a posed 3D hand give better hands than today's rounded hand (blob) and than G2 (object in front, simple thumb)? Script: `bench/hand_test.py`. No training.
