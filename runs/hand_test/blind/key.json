@@ -1,0 +1,312 @@
+[
+ {
+  "panel": "hand_000",
+  "id": "M029",
+  "arm": "G2"
+ },
+ {
+  "panel": "hand_001",
+  "id": "M015",
+  "arm": "G3"
+ },
+ {
+  "panel": "hand_002",
+  "id": "M060",
+  "arm": "G2"
+ },
+ {
+  "panel": "hand_003",
+  "id": "M070",
+  "arm": "G2"
+ },
+ {
+  "panel": "hand_004",
+  "id": "M018",
+  "arm": "flagged"
+ },
+ {
+  "panel": "hand_005",
+  "id": "M015",
+  "arm": "G2"
+ },
+ {
+  "panel": "hand_006",
+  "id": "e3_017",
+  "arm": "render"
+ },
+ {
+  "panel": "hand_007",
+  "id": "e3_005",
+  "arm": "render"
+ },
+ {
+  "panel": "hand_008",
+  "id": "M016",
+  "arm": "G2"
+ },
+ {
+  "panel": "hand_009",
+  "id": "M078",
+  "arm": "blob"
+ },
+ {
+  "panel": "hand_010",
+  "id": "M045",
+  "arm": "G3"
+ },
+ {
+  "panel": "hand_011",
+  "id": "M051",
+  "arm": "G3"
+ },
+ {
+  "panel": "hand_012",
+  "id": "M075",
+  "arm": "flagged"
+ },
+ {
+  "panel": "hand_013",
+  "id": "M026",
+  "arm": "G3"
+ },
+ {
+  "panel": "hand_014",
+  "id": "M016",
+  "arm": "G3"
+ },
+ {
+  "panel": "hand_015",
+  "id": "M011",
+  "arm": "G3"
+ },
+ {
+  "panel": "hand_016",
+  "id": "M051",
+  "arm": "blob"
+ },
+ {
+  "panel": "hand_017",
+  "id": "M029",
+  "arm": "G3"
+ },
+ {
+  "panel": "hand_018",
+  "id": "M065",
+  "arm": "G2"
+ },
+ {
+  "panel": "hand_019",
+  "id": "M073",
+  "arm": "G3"
+ },
+ {
+  "panel": "hand_020",
+  "id": "M051",
+  "arm": "G2"
+ },
+ {
+  "panel": "hand_021",
+  "id": "M080",
+  "arm": "G3"
+ },
+ {
+  "panel": "hand_022",
+  "id": "M017",
+  "arm": "blob"
+ },
+ {
+  "panel": "hand_023",
+  "id": "M020",
+  "arm": "G2"
+ },
+ {
+  "panel": "hand_024",
+  "id": "M017",
+  "arm": "G3"
+ },
+ {
+  "panel": "hand_025",
+  "id": "M015",
+  "arm": "blob"
+ },
+ {
+  "panel": "hand_026",
+  "id": "M011",
+  "arm": "G2"
+ },
+ {
+  "panel": "hand_027",
+  "id": "M011",
+  "arm": "blob"
+ },
+ {
+  "panel": "hand_028",
+  "id": "e3_032",
+  "arm": "render"
+ },
+ {
+  "panel": "hand_029",
+  "id": "M065",
+  "arm": "blob"
+ },
+ {
+  "panel": "hand_030",
+  "id": "M068",
+  "arm": "blob"
+ },
+ {
+  "panel": "hand_031",
+  "id": "M065",
+  "arm": "G3"
+ },
+ {
+  "panel": "hand_032",
+  "id": "M073",
+  "arm": "blob"
+ },
+ {
+  "panel": "hand_033",
+  "id": "M028",
+  "arm": "flagged"
+ },
+ {
+  "panel": "hand_034",
+  "id": "M073",
+  "arm": "G2"
+ },
+ {
+  "panel": "hand_035",
+  "id": "M029",
+  "arm": "blob"
+ },
+ {
+  "panel": "hand_036",
+  "id": "M060",
+  "arm": "blob"
+ },
+ {
+  "panel": "hand_037",
+  "id": "M051",
+  "arm": "flagged"
+ },
+ {
+  "panel": "hand_038",
+  "id": "M026",
+  "arm": "G2"
+ },
+ {
+  "panel": "hand_039",
+  "id": "M045",
+  "arm": "G2"
+ },
+ {
+  "panel": "hand_040",
+  "id": "e3_043",
+  "arm": "render"
+ },
+ {
+  "panel": "hand_041",
+  "id": "M070",
+  "arm": "G3"
+ },
+ {
+  "panel": "hand_042",
+  "id": "e3_003",
+  "arm": "render"
+ },
+ {
+  "panel": "hand_043",
+  "id": "M045",
+  "arm": "blob"
+ },
+ {
+  "panel": "hand_044",
+  "id": "M020",
+  "arm": "G3"
+ },
+ {
+  "panel": "hand_045",
+  "id": "M016",
+  "arm": "blob"
+ },
+ {
+  "panel": "hand_046",
+  "id": "M068",
+  "arm": "G2"
+ },
+ {
+  "panel": "hand_047",
+  "id": "M074",
+  "arm": "flagged"
+ },
+ {
+  "panel": "hand_048",
+  "id": "M070",
+  "arm": "flagged"
+ },
+ {
+  "panel": "hand_049",
+  "id": "M060",
+  "arm": "G3"
+ },
+ {
+  "panel": "hand_050",
+  "id": "M080",
+  "arm": "blob"
+ },
+ {
+  "panel": "hand_051",
+  "id": "e3_010",
+  "arm": "render"
+ },
+ {
+  "panel": "hand_052",
+  "id": "M017",
+  "arm": "G2"
+ },
+ {
+  "panel": "hand_053",
+  "id": "M078",
+  "arm": "G2"
+ },
+ {
+  "panel": "hand_054",
+  "id": "M026",
+  "arm": "blob"
+ },
+ {
+  "panel": "hand_055",
+  "id": "M078",
+  "arm": "G3"
+ },
+ {
+  "panel": "hand_056",
+  "id": "e3_008",
+  "arm": "render"
+ },
+ {
+  "panel": "hand_057",
+  "id": "M068",
+  "arm": "G3"
+ },
+ {
+  "panel": "hand_058",
+  "id": "e3_011",
+  "arm": "render"
+ },
+ {
+  "panel": "hand_059",
+  "id": "M070",
+  "arm": "blob"
+ },
+ {
+  "panel": "hand_060",
+  "id": "M020",
+  "arm": "blob"
+ },
+ {
+  "panel": "hand_061",
+  "id": "M080",
+  "arm": "G2"
+ }
+]

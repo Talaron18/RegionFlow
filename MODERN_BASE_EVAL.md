@@ -6975,3 +6975,13 @@ The verification at `5b33041` is right: the wrist angle was measured against one
 - **The maps hold:** at most 12 pixels differ per map, all from the arm drawing. The approved maps are the frozen ones, unchanged.
 - **What stays open:** a photo does not show how far a forearm points towards the camera. For the held-up and hanging books the forearm is taken as lying in the picture plane. If it pointed towards the camera as strongly as its length allows, the wrist would bend 77 degrees in M015, 97 in M029 and 81 in M080, 51 in M073 and M078; if away, 7 to 27. M016 would reach 58. These photos are watched for `twisted_wrist`.
 - The count `hidden_by_foreground` in `facts.json` is not a measure of final occlusion, as the verification says. Nothing uses it.
+
+### Hand map test generation and blind panels (27 December 2026)
+
+Ran `bench/hand_test.py` (script `a6bd23339b458c6f`, freeze `6c754305092fe679`) on the local RTX 3090 Ti. The name checks and the hand map, hand test and step split self-tests passed. Each of the 48 frozen label maps reconstructed the approved image exactly. All three versions shared the repaint area, old-arm mask and protected pixels for each photo. All 14 control assets were readable.
+
+- [M075 reproduction](runs/hand_test/checks.jsonl) gave mean absolute RGB difference 0.000 inside R against the stored combined setting (limit 2.0).
+- All 48 generations passed the step-count checks. The [log](runs/hand_test/generate.jsonl) (`cca85cc50ea81734`) contains exactly one entry for each photo and map. Settings, model, window, freeze, script and saved PNG hashes matched. All 48 hashes are distinct.
+- The 48 outputs, eight known holds and six known faults gave 62 readable anonymous panels matching the ordered [blank ledger](runs/hand_test/blind/ledger.json) (`347698199192f89a`). The condition key stayed closed.
+
+These checks establish complete generation. Grip quality awaits Claude's first blind ratings of the hands and then the remaining labels, followed by the user's review of all 48 generated hands. Preserve the first pass and score only after review.
