@@ -6852,3 +6852,21 @@ One plausible contributor is the representation. [The draft](bench/drafts.py#L94
 - **Old arm.** On the 20 photos where C kept it, B keeps it in 2 (M041, M082) and is fully right in 12.
 - **Right and also holding** (not registered): C 6, B 27 of 60.
 - **What is still wrong in B, 24 photos:** wrong look 13 (mostly a long sleeve on a bare forearm), computer-made object 11, old arm 2; two photos have two faults. Look is the only count that did not improve (C 11, B 13).
+
+## Hands in the combined setting: the user's observation and what our code says (27 December 2026, after unblinding, exploratory)
+
+**The user:** many hands are closed like a fist; the hand twists when the person tries to hold; sometimes the edited hand is the wrong one (two left or two right hands). Claude looked at all 60 B outputs again, by eye and not blind.
+
+- **Fists.** Of the 16 books, balls, trophies and the helmet: 6 clear fists (M020, M026, M029, M051, M060, M070), 3 half curled (M015, M017, M078), 7 open or flat. Around bottles, stems and microphones closed fingers are right.
+- **Twisted wrists.** Flagged by the user: M004, M074, M075. Claude's first pass had missed them.
+- **Wrong hand.** Flagged by the user: M028 (B), M071 (C). Claude cannot give a reliable count of the others by eye.
+
+**Read in the code.**
+- **The draft asks for a closed hand.** `bench/drafts.py`: the hand length is that of a "closed hand" and the thumb is switched off (`thumb: 0`). The shape is a rounded mitten, painted on top of the object.
+- **Nothing says which hand it is.** The mitten looks the same for left and right. Only 2 of the 60 prompts contain "left" or "right", none mentions fingers or a thumb.
+- **Training favours closed hands.** 6 of the 9 object types are held as a pole through a closed hand (`e1b_gen.OBJECTS`).
+- **Training may teach twisted wrists.** For poles, `roll_hand_upright` turns the hand bone alone until the knuckle line points up. It has no limit and does not turn the forearm. How often this gives an unnatural wrist in the training images has not been measured.
+
+These are likely causes, not tested ones. Every map in this test had the same mitten.
+
+**For the 3D hand test:** the hand comes from the correct side of the body, with a visible thumb; the fingers open to the object's size and close on its edge or handle; the wrist stays within a natural range, the forearm and elbow turn instead. New labels: fist on the object, twisted wrist, wrong hand, finger count.
