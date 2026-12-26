@@ -33,13 +33,17 @@ FINGERS = {  # knuckle (f, r) and the three segment lengths, metres; first radiu
     "ring": ((0.089, -0.012), (0.046, 0.028, 0.021), (0.0095, 0.0072)), "pinky": ((0.080, -0.030), (0.036, 0.021, 0.019), (0.0085, 0.0064))}
 SPREAD = {"index": 5.0, "middle": 0.0, "ring": -5.0, "pinky": -11.0}      # degrees towards the thumb side, open hand
 THUMB_AT, THUMB_LEN, THUMB_R = (0.026, 0.028, 0.008), (0.045, 0.034, 0.028), (0.0125, 0.0088)
+TIP, SEAT = 35, 0.066                                                       # hand tipped back, degrees; the edge this far along the hand
+WRAP_DEPTH, WRAP_AT = 62, 0.102                                             # degrees towards the viewer; place along the hand, metres
 FLEX_MAX = (85, 95, 60)
 ROLL_MAX = {"supination": 90, "pronation": 80}                              # forearm alone; a hanging straight arm adds the shoulder
 HANG_EXTRA, BEND_MAX, PEN_TOL = 60, 45, 0.004
 LOW = 0.572                                                                 # the drawn book reaches this far below its centre (its edge is drawn)
+FOREARM = 0.90                                                              # forearm / upper arm of an adult
 PARTS = ("arm", "palm", *FINGERS, "thumb", "object")
 # thumb segment directions in the hand frame (f, r, n): open, closed
 THUMB = {"slab": (((.42, .38, .82), (.80, .10, .60), (.93, -.10, .25)), ((.48, .30, .80), (.90, -.10, .15), (.95, -.20, -.10))),
+         "wrap": (((.45, .80, .40), (.30, .60, .74), (.15, .35, .92)), ((.50, .62, .60), (.30, .20, .93), (.20, -.05, .98))),
          "under": (((.35, .88, .32), (.25, .62, .74), (.22, .35, .91)), ((.42, .74, .52), (.30, .20, .93), (.25, -.05, .97))),
          "ball": (((.45, .85, .28), (.40, .75, .53), (.30, .55, .78)), ((.45, .75, .48), (.40, .45, .80), (.25, .05, .97))),
          "bar": (((.55, .50, .67), (.70, .20, .68), (.60, -.10, .79)), ((.50, .42, .76), (.70, .05, .71), (.68, -.25, .69)))}
@@ -150,7 +154,8 @@ def close_hand(fr, obj, grip, start, limit, tol=PEN_TOL):
             if not moved:
                 break
     # the thumb: between open and closed, lifted towards the viewer as far as needed, never through the object, its tip as near as possible
-    lift, best = np.array([fr[k][2] for k in range(3)]), None
+    way = -1.0 if grip == "wrap" else 1.0
+    lift, best = way * np.array([fr[k][2] for k in range(3)]), None
     for t in np.linspace(0, 1, 9):
         for up in np.linspace(0, 1.6, 9):
             for back in (0.0, 0.5, 1.0, 1.5, 2.0):
@@ -158,7 +163,7 @@ def close_hand(fr, obj, grip, start, limit, tol=PEN_TOL):
                 seg = skeleton(fr, flex, q)["thumb"]
                 deep = deepest(seg, obj)
                 tip = seg[2][1]
-                gap = next((g for g in np.arange(0, 0.05, 0.002) if obj.depth(tip - np.array([0, 0, g]), THUMB_R[1]) > 0), 0.06)
+                gap = next((g for g in np.arange(0, 0.05, 0.002) if obj.depth(tip - np.array([0, 0, way * g]), THUMB_R[1]) > 0), 0.06)
                 cost = 100 * max(0, deep - PEN_TOL) + gap + 0.004 * up + 0.003 * back
                 if best is None or cost < best[0]:
                     best = (cost, q, gap)
@@ -188,18 +193,21 @@ def render(parts, obj, px, wrist, shape):
     return lab, dep, shade
 
 
-def arm_axes(spec):
+def arm_axes(spec, deep=False):
     S, E_, W = (np.array(p, float) for p in spec["arm"]["pts"])
     f0 = unit([W[0] - E_[0], E_[1] - W[1], 0])
+    if deep:
+        seen = min(1.0, np.linalg.norm(W - E_) / (FOREARM * spec["arm"]["unit"]))
+        f0 = f0 * seen + np.array([0, 0, math.sqrt(1 - seen ** 2)])
     up = np.array([S[0] - E_[0], E_[1] - S[1], 0], float)
     straight = math.degrees(math.acos(np.clip(unit(up) @ f0, -1, 1))) > 150
     neutral = np.array([0, 0, 1.0]) if straight else unit(up - f0 * (up @ f0))   # the thumb side when the forearm is not turned
     return f0, neutral, straight
 
 
-def posture(fr, spec, side):
+def posture(fr, spec, side, deep=False):
     """Forearm turn (signed, + = supination), its limit, and the wrist bend, in degrees."""
-    f0, neutral, straight = arm_axes(spec)
+    f0, neutral, straight = arm_axes(spec, deep)
     r = unit(fr[1] - f0 * (fr[1] @ f0))
     a = math.degrees(math.atan2(np.cross(neutral, r) @ f0, neutral @ r)) * (1 if side == "r" else -1)
     lim = ROLL_MAX["supination" if a >= 0 else "pronation"] + (HANG_EXTRA if straight else 0)
@@ -217,13 +225,21 @@ def pose(spec, side, grip, lean=0.0, hold=None):
     z = np.array([0, 0, 1.0])
     ang = 0.0 if kind in ("trophy", "book") else -90.0 if kind == "helmet" else 0.0
     flat = rot(np.array([sx, 0, 0.0]), z, lean * sx)
-    if grip in ("under", "ball"):
+    if grip == "wrap":                                 # as the user showed: the edge deep in the hand, fingers bent round onto the front cover
+        f = flat * math.cos(math.radians(WRAP_DEPTH)) + z * math.sin(math.radians(WRAP_DEPTH))
+        n = np.array([0, 1.0, 0]) - f * f[1]
+    elif grip in ("under", "ball"):
         f, n = flat, np.array([0, 1.0, 0])
-    elif grip in ("lower", "upper"):
-        f, n = rot(f0, z, lean), z
+    elif grip in ("lower", "upper"):                   # palm towards the viewer; the hand tips back so the edge sits deep in it
+        g, t = rot(f0, z, lean), math.radians(TIP)
+        f, n = g * math.cos(t) - z * math.sin(t), z * math.cos(t) + g * math.sin(t)
     else:
         f, n = (rot(f0, z, lean) if grip == "bars" else flat), -z
     fr = frame(f, n, side)
+    if grip == "wrap":
+        turn, lim, _ = posture(fr, spec, side, True)
+        over = max(0, abs(turn) - lim) * (1 if turn > 0 else -1) * (1 if side == "r" else -1)
+        fr = tuple(rot(v, fr[0], -over) for v in fr)
     start, limit, style, flip = (0, 5, 5), FLEX_MAX, "slab", False
     at = lambda q: [wrist[0] + q[0] * px, wrist[1] - q[1] * px]  # noqa: E731
     half = 0.06 * size
@@ -231,10 +247,18 @@ def pose(spec, side, grip, lean=0.0, hold=None):
         style, start, limit = "under", (0, 4, 4), {k: (6, 8, 6) if k in ("index", "middle") else (75, 60, 35) for k in FINGERS}   # two below, two behind
         c = fr[0] * (0.098 + (0.028 if sx < 0 else 0) + (hold or 0) * size) + fr[2] * 0.0115 + np.array([0, LOW * size, 0])
         at_, zo = at(c), fr[1][2] * 0.015
+    elif grip == "wrap":
+        style, start, limit = "wrap", (0, 5, 5), (70, 80, 45)
+        front = WRAP_AT * fr[0][2]                     # depth of the front cover, met by the fingers just past the knuckles
+        c = fr[0] * WRAP_AT + fr[2] * 0.0115 + np.array([-sx * (0.012 + (0.013 if sx > 0 else 0)) + sx * (hold or 0) * size, LOW * size, 0])   # centred over the hand (the drawn edge is on the right)
+        at_, zo = at(c), front - half
     elif grip in ("lower", "upper", "side"):
-        grab = fr[0] * (0.058 if grip == "upper" else 0.068) + fr[2] * (0.012 + half)
+        if grip == "side":
+            grab, limit = fr[0] * 0.068 + fr[2] * (0.012 + half), (25, 25, 20)
+        else:
+            grab, start, limit = fr[0] * SEAT + fr[2] * 0.0125 + np.array([0, 0.012 if grip == "lower" else -0.012, 0]), (0, 5, 5), (70, 80, 45)
         u = {"lower": (hold or 0, -LOW), "upper": (hold or 0, 0.5), "side": (-0.36 * sx, hold or 0)}[grip]
-        at_, zo, limit = at(grab - np.array([u[0] * size, u[1] * size, 0])), grab[2], (25, 25, 20)
+        at_, zo = at(grab - np.array([u[0] * size, u[1] * size, 0])), grab[2]
         flip = grip == "side" and sx < 0
     elif grip == "ball":
         style, start = "ball", (0, 5, 5)
@@ -254,7 +278,7 @@ def pose(spec, side, grip, lean=0.0, hold=None):
     S, El = to(a["pts"][0], -0.10), to(a["pts"][1], -0.06)
     parts = {"arm": [(S, El, w["shoulder"], w["elbow"]), (El, np.zeros(3), w["elbow"], w["wrist"])], **parts}
     lab, dep, shade = render(parts, obj, px, wrist, shape)
-    roll, lim, bend = posture(fr, spec, side)
+    roll, lim, bend = posture(fr, spec, side, grip == "wrap")
     pen = {k: deepest(parts[k], obj) for k in (*FINGERS, "thumb")}
     return {"lab": lab, "shade": shade, "obj": obj, "at": [round(q, 1) for q in at_], "frame": fr, "parts": parts,
             "facts": {"side": side, "grip": grip, "turn": roll, "turn_limit": lim, "bend": bend, "inside_mm": {k: round(v * 1000, 1) for k, v in pen.items() if v > (0.011 if grip == "bars" else PEN_TOL) + 0.001},
@@ -263,11 +287,11 @@ def pose(spec, side, grip, lean=0.0, hold=None):
 
 # the grip of each photo: by its pose and object, not by how an output looked (lean: degrees in the picture; hold: along the edge)
 GRIPS = {"M011": ("ball",), "M016": ("ball",), "M045": ("ball",), "M017": ("handle",), "M065": ("handle",), "M070": ("bars",),
-         "M020": ("under",), "M026": ("under",), "M051": ("under",), "M060": ("under",),
+         "M020": ("wrap",), "M026": ("wrap",), "M051": ("wrap",), "M060": ("wrap",),
          "M015": ("lower",), "M073": ("lower",), "M078": ("lower", 0, 0.16), "M080": ("lower", 0, -0.25),
          "M068": ("upper",), "M029": ("upper",)}
-WORDS = {"under": "book stands on the open palm, thumb in front", "lower": "lower edge between thumb (front) and fingers (behind)",
-         "upper": "upper edge between thumb (front) and fingers (behind)", "ball": "ball rests on the open palm, thumb in front", "handle": "fingers closed round the near handle", "bars": "fingers hooked round the face-mask bar"}
+WORDS = {"wrap": "lower edge deep in the hand, fingers bent round onto the front cover, thumb behind", "under": "book stands on the open palm, thumb in front", "lower": "lower edge deep in the hand, thumb in front, fingers bent round behind",
+         "upper": "upper edge deep in the hand, thumb in front, fingers bent round behind", "ball": "ball rests on the open palm, thumb in front", "handle": "fingers closed round the near handle", "bars": "fingers hooked round the face-mask bar"}
 
 
 def layers(i, plan):

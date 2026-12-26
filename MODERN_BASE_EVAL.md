@@ -6885,3 +6885,15 @@ Asked for by the user. `bench/hand_map.py` draws a third map for the 16 books, b
 **Known weak points.** On the four palm-up books the thumb tip stays 8 mm in front of the cover; in M026 and M051 its base overlaps the edge by 6 to 7 mm. Both are in depth and do not show in the map. The trophy handle is drawn too small for four fingers (overlap up to 14 mm). In M029 the lower part of the book leaves the picture. In M026 the book reaches the chin. In M065 and M070 the thumb is about 14 px wide at the model's size, less than one 16 px cell. The hand is made of simple rounded parts, so palm and back of the hand look the same in the flat map; only the thumb side and what is hidden tell them apart.
 
 **Open for the user:** the maps, and one sentence for the grip rule: *it holds if the object is between thumb and fingers, rests on the open hand, or the fingers close round a handle; a fist or a flat hand on the front does not.* After that the test is registered and frozen.
+
+### 3D hand maps, second version: books held as people hold them (27 December 2026)
+
+**The user's correction**, with a photo of their own hand (not stored here): nobody holds a book on four stretched fingers unless it is too thick to grab. The usual hold: the edge sits deep in the hand, the thumb runs up one cover, the fingers bend round onto the other.
+
+All ten book maps were rebuilt; this replaces the book grips and the thumb-gap note above. Balls, trophies and the helmet are unchanged.
+- **Book at the chest (M020, M026, M051, M060):** four bent fingers on the lower front cover, thumb behind. Reason: the drafts' forearm is shorter than a real one, so it is taken to point towards the camera (assumed forearm length 0.90 of the upper arm), and then the fingers come round the front.
+- **Book held up (M015, M073, M078, M080) and arm hanging (M029, M068):** thumb on the front, fingers bent round behind, the hand tipped back by 35 degrees so the edge sits deep in it.
+- **Checks:** in all ten the thumb and all four fingers touch the book and none goes into it. Forearm turn at most 90, wrist bend at most 40 (limit 45).
+- **Still open:** M029 leaves the picture below. In M020, M026 and M051 the book comes close to the chin. The trophy handles are drawn too small for four fingers.
+
+**Grip rule, new proposal:** *it holds if thumb and fingers are on opposite sides of the object, or the fingers close round a handle; a ball may also rest on the open hand. A fist, a flat hand on the front, or a book balanced on stretched fingers does not count.*
