@@ -6844,3 +6844,11 @@ Of B's 36 primary successes, 18 were clean. Of the remaining 18, nine failed pos
 [All 16 paired examples with the shared draft](runs/combo_test/grips.jpg) cover ten books, three balls, two trophies and one helmet. Pose and grasp passed on **0/16 in both settings**. These account for 16 of B's 18 pose failures. In 136 the book gained visible pages while the fist stayed on the cover. In 063 the fist rests against the helmet shell. All three ball hands opened with B, but the registered rule still rejects a hand pressing on the front of the ball.
 
 One plausible contributor is the representation. [The draft](bench/drafts.py#L94) supplies a rounded hand without a separate thumb, [the shape builder](bench/e1y_maps.py#L328) merges palm and fingers, and [the map](bench/e1_inpaint.py) paints that entire hand over the object. It gives no explicit finger contacts or thumb side. This comparison held the map fixed, so it cannot identify the cause. In the planned hand test, check which fingers wrap behind the object, where the thumb opposes them and whether the wrist fits the correct arm.
+
+### Check of the score by Claude (27 December 2026, after unblinding, on CPU)
+
+- **Reproduced.** `python bench/combo_test.py --score` on the reviewed ledger (`d59e96cca2c42583`) gives the pushed `score.json` byte for byte. Only the labels described in the review differ from the first pass, in 17 panels.
+- **Unclear panels.** All 22 panels marked unclear in the first pass read against B (B computer-made, C real and right look): still PASS, right 9 → 30, b = 23, c = 2, p = .00001. On the 26 photos outside the step split this reading gives b = 5, c = 2, p = .23. So the main result is firm; on those 26 photos alone it depends on the unclear panels.
+- **Old arm.** On the 20 photos where C kept it, B keeps it in 2 (M041, M082) and is fully right in 12.
+- **Right and also holding** (not registered): C 6, B 27 of 60.
+- **What is still wrong in B, 24 photos:** wrong look 13 (mostly a long sleeve on a bare forearm), computer-made object 11, old arm 2; two photos have two faults. Look is the only count that did not improve (C 11, B 13).
