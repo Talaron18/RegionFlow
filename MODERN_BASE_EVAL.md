@@ -6812,3 +6812,35 @@ How the comments were mapped to labels, fixed before scoring:
 - 031 fails grasp because the fingers curl up against the cup. 097 does not hold the mug. The fists against the helmet in 063 and the book in 136 already failed.
 
 The mapping adds nine `degraded` flags and removes four `pose_ok` calls. Nine edits lose `clean` and one gains it. Only 016 changes the registered primary endpoint. The review is selective, so the frequency of the comments cannot estimate the prevalence of hand defects. Report first-pass and reviewed counts separately.
+
+## Combined step test result (26 December 2026)
+
+**PASS on the 60 development photos.** Use B for the next test on new photos and the posed 3D hand comparison. B hides the old arm for steps 1–5 and uses the LoRA for steps 1–10 of 28. C keeps the arm visible and uses the LoRA throughout. No further step variants.
+
+The [review](runs/combo_test/blind/ledger.json) was pushed in `33fbe81` before unblinding. The [registered score](runs/combo_test/score.json) covers 60 complete pairs and 17 known examples. The frozen inputs and all 120 output hashes matched. The known labels passed at 6/6 for appearance and 17/17 for objects.
+
+| Count out of 60 | C first | B first | C reviewed | B reviewed |
+|---|---:|---:|---:|---:|
+| **Right by the registered rule** | 7 | 35 | **7** | **36** |
+| Old arm present | 20 | 2 | 20 | 2 |
+| Computer-made object | 48 | 11 | 48 | 11 |
+| Wrong look | 11 | 13 | 11 | 13 |
+| Misplaced shoulder | 0 | 1 | 0 | 0 |
+| Detail lost | 2 | 4 | 2 | 4 |
+| Object OK | 59 | 60 | 59 | 60 |
+| Map colour | 0 | 0 | 0 | 0 |
+| Pose and grasp OK | 41 | 44 | 39 | 42 |
+| Visible defect | 48 | 14 | 48 | 23 |
+| Clean | 7 | 25 | 6 | 18 |
+
+- **Primary comparison.** B alone was right on 30 photos and C alone on one. Net +29, one-sided exact sign p = 1.49 × 10⁻⁸ (rounded to 0.0 in the JSON). Both error counts more than halved and all four harm checks passed. The first pass also passed, 29 wins to one loss.
+- **26 photos outside the step split.** Right rose from 5 to 15, with 11 wins and one loss (p = .00317). C had no old arms left on these 26. Confirmation of removal on unseen photos remains open. All 60 are development photos with one seed.
+- **Review sensitivity.** The user flagged hand defects that the first pass missed. Only the accepted shoulder in 016 changed the primary count. Counting the three twisted wrists as failed poses gives 39 vs 39 for pose and grasp, still a pass. The user selected 14 B panels and three C panels for comment. The review cannot measure how often either version has a hand defect.
+
+### Where the grasp fails (exploratory)
+
+Of B's 36 primary successes, 18 were clean. Of the remaining 18, nine failed pose or grasp, seven passed pose with a visible defect and two lost a detail. On all 60, pose and grasp improved in five photos and worsened in two. The large primary gain does not establish a comparable grasp gain.
+
+[All 16 paired examples with the shared draft](runs/combo_test/grips.jpg) cover ten books, three balls, two trophies and one helmet. Pose and grasp passed on **0/16 in both settings**. These account for 16 of B's 18 pose failures. In 136 the book gained visible pages while the fist stayed on the cover. In 063 the fist rests against the helmet shell. All three ball hands opened with B, but the registered rule still rejects a hand pressing on the front of the ball.
+
+One plausible contributor is the representation. [The draft](bench/drafts.py#L94) supplies a rounded hand without a separate thumb, [the shape builder](bench/e1y_maps.py#L328) merges palm and fingers, and [the map](bench/e1_inpaint.py) paints that entire hand over the object. It gives no explicit finger contacts or thumb side. This comparison held the map fixed, so it cannot identify the cause. In the planned hand test, check which fingers wrap behind the object, where the thumb opposes them and whether the wrist fits the correct arm.

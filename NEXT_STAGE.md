@@ -1,6 +1,6 @@
 # Next stage: two-stage graph editing with a reversible detail flow
 
-Status (updated 2026-12-23; plan written 2026-11-24). **§8 is the live part.** Its dated status lines override
+Status (updated 2026-12-26; plan written 2026-11-24). **§8 is the live part.** Its dated status lines override
 §§1–7, which are the original design.
 - **Built:**
   - the render pipeline (`bench/e0_render.py`, `bench/e1b_gen.py`);
@@ -19,7 +19,8 @@ Status (updated 2026-12-23; plan written 2026-11-24). **§8 is the live part.** 
 - **Ruled out by the user (2026-12-23):** a Gemini-style strong model that reasons and redraws the whole picture (cost).
 - **Tried without training (2026-12-24), none passed:** moved shoulder, hand at the edge, wider crop, hiding the old arm early or
   late. One lead: a map that paints the object in front of the hand gives real grips (11 of 16 against 0, descriptive).
-- **Passed without training (2026-12-25), development photos:** old arm hidden in steps 1–5 only, and LoRA off after step 10. Next: both together.
+- **Passed without training (2026-12-25), development photos:** old arm hidden in steps 1–5 only, and LoRA off after step 10.
+- **Combined setting B passed (2026-12-26).** Use B on new photos and for the posed 3D hand test. See §8.
 - **Parked:** the reversible detail flow in the title (§8 item 6).
 
 Evidence is in `MODERN_BASE_EVAL.md` (measured) and `RELATED_WORK.md` (prior art), and the status of every test is
@@ -397,6 +398,11 @@ editing through a part graph with attachment edges, or rendered multi-person han
 pairs with per-part labels.
 
 ## 8. Immediate next step
+
+**26 December 2026.** On 60 development photos, hiding the old arm for steps 1–5 and using the LoRA for steps 1–10
+together raised the registered right count from 7 to 36 and clean edits from 6 to 18. Use this setting (B) for new photos
+and the posed 3D hand comparison. No further timing variants. [The same 16 grasps failed in both settings](runs/combo_test/grips.jpg).
+The hand test still needs a registered grip rule. See MODERN_BASE_EVAL “Combined step test result”.
 
 **E4j built (2026-12-08):** scenes, harness and the rule are in (MODERN_BASE_EVAL.md "E4j").
 The rule changed before any data. The first plan's "after" poses were the generator's 5 canonical
