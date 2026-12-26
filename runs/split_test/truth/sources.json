@@ -1,0 +1,46 @@
+{
+ "real_359139": {
+  "box": [
+   1,
+   332,
+   297,
+   472
+  ],
+  "source": "http://farm3.staticflickr.com/2424/3654601006_a1299bb51e_z.jpg",
+  "dataset": "COCO train2017",
+  "licence": "CC BY 2.0"
+ },
+ "real_340535": {
+  "box": [
+   267,
+   248,
+   325,
+   483
+  ],
+  "source": "http://farm4.staticflickr.com/3159/2785838648_4621300bf9_z.jpg",
+  "dataset": "COCO train2017",
+  "licence": "CC BY 2.0"
+ },
+ "real_116133": {
+  "box": [
+   98,
+   199,
+   280,
+   276
+  ],
+  "source": "http://farm4.staticflickr.com/3200/2957435414_c1bc6f916b_z.jpg",
+  "dataset": "COCO train2017",
+  "licence": "CC BY 2.0"
+ },
+ "real_480536": {
+  "box": [
+   416,
+   240,
+   489,
+   385
+  ],
+  "source": "http://farm6.staticflickr.com/5522/9309791152_c35e82a195_z.jpg",
+  "dataset": "COCO train2017",
+  "licence": "CC BY 2.0"
+ }
+}

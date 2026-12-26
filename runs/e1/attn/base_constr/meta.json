@@ -1,0 +1,21 @@
+{
+ "lora": null,
+ "map": "constr",
+ "map_text": "suffix",
+ "steps": 28,
+ "guidance": 4.0,
+ "seed": 0,
+ "cfg": true,
+ "diffusers": "0.40.0",
+ "cases": [
+  "T-alps4-flag",
+  "T-byern-trophy",
+  "T-kon1-tea",
+  "T-rambrandt1-lantern"
+ ],
+ "conds": [
+  "prompt",
+  "map",
+  "both"
+ ]
+}

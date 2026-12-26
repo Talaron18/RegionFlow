@@ -1,0 +1,362 @@
+[
+ {
+  "map": "map_00",
+  "who": "front-centre soldier",
+  "hand": "right",
+  "object": "flag"
+ },
+ {
+  "map": "map_01",
+  "who": "girl on the right in yellow jacket",
+  "hand": "right",
+  "object": "flag"
+ },
+ {
+  "map": "map_02",
+  "who": "curly-haired woman in black vest and red sleeves, right of group",
+  "hand": "left",
+  "object": "umbrella"
+ },
+ {
+  "map": "map_03",
+  "who": "girl in lavender jacket holding camera, centre front",
+  "hand": "left",
+  "object": "camera"
+ },
+ {
+  "map": "map_04",
+  "who": "man in green jacket, centre",
+  "hand": "left",
+  "object": "ball"
+ },
+ {
+  "map": "map_05",
+  "who": "football player in navy #81 jersey, far left",
+  "hand": "right",
+  "object": "football"
+ },
+ {
+  "map": "map_06",
+  "who": "bearded man in dark coat and hat, left side",
+  "hand": "right",
+  "object": "bouquet of flowers"
+ },
+ {
+  "map": "map_07",
+  "who": "man in black hat and coat, right side of the painting",
+  "hand": "right",
+  "object": "book"
+ },
+ {
+  "map": "map_08",
+  "who": "young man in blue fleece, centre of seated group",
+  "hand": "both",
+  "object": "ball"
+ },
+ {
+  "map": "map_09",
+  "who": "climber in green jacket and orange helmet, right",
+  "hand": "left",
+  "object": "flag"
+ },
+ {
+  "map": "map_10",
+  "who": "woman in white floral dress on the right (Flora)",
+  "hand": "left",
+  "object": "basket"
+ },
+ {
+  "map": "map_11",
+  "who": "graduate woman looking up, front centre",
+  "hand": "left",
+  "object": "rolled diploma"
+ },
+ {
+  "map": "map_12",
+  "who": "long black-haired girl in school uniform, centre-left",
+  "hand": "right",
+  "object": "teacup"
+ },
+ {
+  "map": "map_13",
+  "who": "woman in pink jacket seated at right with long dark hair",
+  "hand": "both",
+  "object": "book"
+ },
+ {
+  "map": "map_14",
+  "who": "man in black hat and coat, right side of the painting",
+  "hand": "right",
+  "object": "book"
+ },
+ {
+  "map": "map_15",
+  "who": "young man in blue fleece, centre of seated group",
+  "hand": "both",
+  "object": "guitar"
+ },
+ {
+  "map": "map_16",
+  "who": "kneeling man in white robe, bottom right",
+  "hand": "left",
+  "object": "staff"
+ },
+ {
+  "map": "map_17",
+  "who": "football player #42 at right with green glove",
+  "hand": "left",
+  "object": "helmet"
+ },
+ {
+  "map": "map_18",
+  "who": "brown-haired girl in centre, seen from below",
+  "hand": "right",
+  "object": "branch with red berries"
+ },
+ {
+  "map": "map_19",
+  "who": "girl in orange jacket and striped shirt",
+  "hand": "right",
+  "object": "sign board"
+ },
+ {
+  "map": "map_20",
+  "who": "tall man in dark suit at far right",
+  "hand": "right",
+  "object": "microphone"
+ },
+ {
+  "map": "map_21",
+  "who": "Bayern player #9 (Harry Kane), centre",
+  "hand": "both",
+  "object": "banner"
+ },
+ {
+  "map": "map_22",
+  "who": "tall man in dark suit at far right",
+  "hand": "right",
+  "object": "cup"
+ },
+ {
+  "map": "map_23",
+  "who": "hiker in blue jacket with backpack, centre",
+  "hand": "right",
+  "object": "umbrella"
+ },
+ {
+  "map": "map_24",
+  "who": "grey-haired girl in green sailor uniform at far left",
+  "hand": "right",
+  "object": "umbrella"
+ },
+ {
+  "map": "map_25",
+  "who": "girl in lavender jacket holding camera, centre front",
+  "hand": "left",
+  "object": "microphone"
+ },
+ {
+  "map": "map_26",
+  "who": "white-uniformed soldier at far left",
+  "hand": "right",
+  "object": "flag"
+ },
+ {
+  "map": "map_27",
+  "who": "kneeling man in white robe, bottom right",
+  "hand": "left",
+  "object": "candle"
+ },
+ {
+  "map": "map_28",
+  "who": "captain in black with red sash, centre-left",
+  "hand": "left",
+  "object": "bottle"
+ },
+ {
+  "map": "map_29",
+  "who": "white-uniformed soldier at far left",
+  "hand": "right",
+  "object": "flag"
+ },
+ {
+  "map": "map_30",
+  "who": "girl in orange jacket and striped shirt",
+  "hand": "right",
+  "object": "camera"
+ },
+ {
+  "map": "map_31",
+  "who": "boy in hat, lower left",
+  "hand": "right",
+  "object": "red balloon"
+ },
+ {
+  "map": "map_32",
+  "who": "front-centre soldier",
+  "hand": "right",
+  "object": "red banner"
+ },
+ {
+  "map": "map_33",
+  "who": "grey-haired girl in green sailor uniform at far left",
+  "hand": "right",
+  "object": "umbrella"
+ },
+ {
+  "map": "map_34",
+  "who": "Bayern player #9 (Harry Kane), centre",
+  "hand": "left",
+  "object": "ball"
+ },
+ {
+  "map": "map_35",
+  "who": "hiker in blue jacket with backpack, centre",
+  "hand": "right",
+  "object": "umbrella"
+ },
+ {
+  "map": "map_36",
+  "who": "football player #42 at right with green glove",
+  "hand": "left",
+  "object": "ball"
+ },
+ {
+  "map": "map_37",
+  "who": "captain in black with red sash, centre-left",
+  "hand": "left",
+  "object": "scroll"
+ },
+ {
+  "map": "map_38",
+  "who": "woman in pink jacket seated at right with long dark hair",
+  "hand": "both",
+  "object": "mug"
+ },
+ {
+  "map": "map_39",
+  "who": "Bayern player #9 (Harry Kane), centre",
+  "hand": "both",
+  "object": "trophy"
+ },
+ {
+  "map": "map_40",
+  "who": "girl on the right in yellow jacket",
+  "hand": "right",
+  "object": "flag"
+ },
+ {
+  "map": "map_41",
+  "who": "Bayern player #9 (Harry Kane), centre",
+  "hand": "left",
+  "object": "ball"
+ },
+ {
+  "map": "map_42",
+  "who": "long black-haired girl in school uniform, centre-left",
+  "hand": "right",
+  "object": "book"
+ },
+ {
+  "map": "map_43",
+  "who": "climber in green jacket and orange helmet, right",
+  "hand": "left",
+  "object": "flag"
+ },
+ {
+  "map": "map_44",
+  "who": "boy in hat, lower left",
+  "hand": "right",
+  "object": "red balloon"
+ },
+ {
+  "map": "map_45",
+  "who": "football player in navy #81 jersey, far left",
+  "hand": "right",
+  "object": "football"
+ },
+ {
+  "map": "map_46",
+  "who": "man in green jacket, centre",
+  "hand": "left",
+  "object": "balloon"
+ },
+ {
+  "map": "map_47",
+  "who": "young man in black patterned shirt and cap, right of group",
+  "hand": "left",
+  "object": "flag"
+ },
+ {
+  "map": "map_48",
+  "who": "bearded man in dark coat and hat, left side",
+  "hand": "right",
+  "object": "balloon"
+ },
+ {
+  "map": "map_49",
+  "who": "graduate man looking up, centre",
+  "hand": "left",
+  "object": "rolled diploma"
+ },
+ {
+  "map": "map_50",
+  "who": "girl in dark USC shirt, bottom right",
+  "hand": "right",
+  "object": "book"
+ },
+ {
+  "map": "map_51",
+  "who": "woman in white floral dress on the right (Flora)",
+  "hand": "left",
+  "object": "basket"
+ },
+ {
+  "map": "map_52",
+  "who": "curly-haired woman in black vest and red sleeves, right of group",
+  "hand": "left",
+  "object": "umbrella"
+ },
+ {
+  "map": "map_53",
+  "who": "girl in brown top, centre",
+  "hand": "right",
+  "object": "ball"
+ },
+ {
+  "map": "map_54",
+  "who": "graduate woman looking up, front centre",
+  "hand": "left",
+  "object": "rolled diploma"
+ },
+ {
+  "map": "map_55",
+  "who": "girl in dark USC shirt, bottom right",
+  "hand": "left",
+  "object": "wine glass"
+ },
+ {
+  "map": "map_56",
+  "who": "girl in brown top, centre",
+  "hand": "right",
+  "object": "bouquet of flowers"
+ },
+ {
+  "map": "map_57",
+  "who": "graduate man looking up, centre",
+  "hand": "left",
+  "object": "rolled diploma"
+ },
+ {
+  "map": "map_58",
+  "who": "brown-haired girl in centre, seen from below",
+  "hand": "right",
+  "object": "lollipop"
+ },
+ {
+  "map": "map_59",
+  "who": "young man in black patterned shirt and cap, right of group",
+  "hand": "left",
+  "object": "flag"
+ }
+]

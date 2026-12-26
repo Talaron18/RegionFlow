@@ -1,0 +1,322 @@
+{
+ "e4j_000": {
+  "arm_ok": true,
+  "wrist_err": 1.192,
+  "elbow_err": 1.0235,
+  "elbow_angle_err": 5.6,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_001": {
+  "arm_ok": true,
+  "wrist_err": 0.3875,
+  "elbow_err": 0.3668,
+  "elbow_angle_err": 70.8,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_002": {
+  "arm_ok": true,
+  "wrist_err": 1.9126,
+  "elbow_err": 0.9939,
+  "elbow_angle_err": 7.1,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_003": {
+  "arm_ok": true,
+  "wrist_err": 1.5928,
+  "elbow_err": 0.9772,
+  "elbow_angle_err": 24.8,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_004": {
+  "arm_ok": true,
+  "wrist_err": 0.6869,
+  "elbow_err": 0.6643,
+  "elbow_angle_err": 12.8,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_005": {
+  "arm_ok": true,
+  "wrist_err": 1.2062,
+  "elbow_err": 0.6757,
+  "elbow_angle_err": 23.8,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_006": {
+  "arm_ok": true,
+  "wrist_err": 0.786,
+  "elbow_err": 0.1403,
+  "elbow_angle_err": 81.6,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_007": {
+  "arm_ok": true,
+  "wrist_err": 1.3453,
+  "elbow_err": 0.7122,
+  "elbow_angle_err": 36.1,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_008": {
+  "arm_ok": true,
+  "wrist_err": 1.237,
+  "elbow_err": 0.4329,
+  "elbow_angle_err": 86.0,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_009": {
+  "arm_ok": true,
+  "wrist_err": 1.6449,
+  "elbow_err": 0.9976,
+  "elbow_angle_err": 86.8,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_010": {
+  "arm_ok": true,
+  "wrist_err": 1.6972,
+  "elbow_err": 0.9766,
+  "elbow_angle_err": 60.2,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_011": {
+  "arm_ok": true,
+  "wrist_err": 1.5281,
+  "elbow_err": 0.6298,
+  "elbow_angle_err": 70.0,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_012": {
+  "arm_ok": true,
+  "wrist_err": 1.53,
+  "elbow_err": 0.5833,
+  "elbow_angle_err": 13.5,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_013": {
+  "arm_ok": true,
+  "wrist_err": 1.3732,
+  "elbow_err": 0.4506,
+  "elbow_angle_err": 12.3,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_014": {
+  "arm_ok": true,
+  "wrist_err": 1.0139,
+  "elbow_err": 0.8665,
+  "elbow_angle_err": 111.3,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_015": {
+  "arm_ok": true,
+  "wrist_err": 1.7354,
+  "elbow_err": 0.846,
+  "elbow_angle_err": 57.5,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_016": {
+  "arm_ok": true,
+  "wrist_err": 0.7736,
+  "elbow_err": 0.5311,
+  "elbow_angle_err": 44.7,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_017": {
+  "arm_ok": true,
+  "wrist_err": 1.6606,
+  "elbow_err": 1.0035,
+  "elbow_angle_err": 51.3,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_018": {
+  "arm_ok": true,
+  "wrist_err": 0.5282,
+  "elbow_err": 0.4343,
+  "elbow_angle_err": 11.6,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_019": {
+  "arm_ok": true,
+  "wrist_err": 0.737,
+  "elbow_err": 0.8585,
+  "elbow_angle_err": 20.6,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_020": {
+  "arm_ok": true,
+  "wrist_err": 1.5061,
+  "elbow_err": 0.6961,
+  "elbow_angle_err": 11.6,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_021": {
+  "arm_ok": true,
+  "wrist_err": 1.0051,
+  "elbow_err": 0.5573,
+  "elbow_angle_err": 88.9,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_022": {
+  "arm_ok": true,
+  "wrist_err": 1.3356,
+  "elbow_err": 0.917,
+  "elbow_angle_err": 7.9,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_023": {
+  "arm_ok": true,
+  "wrist_err": 0.7026,
+  "elbow_err": 0.6114,
+  "elbow_angle_err": 33.9,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_024": {
+  "arm_ok": true,
+  "wrist_err": 0.9616,
+  "elbow_err": 0.2937,
+  "elbow_angle_err": 67.3,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_025": {
+  "arm_ok": true,
+  "wrist_err": 0.3482,
+  "elbow_err": 0.5693,
+  "elbow_angle_err": 55.7,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_026": {
+  "arm_ok": true,
+  "wrist_err": 1.6609,
+  "elbow_err": 1.0104,
+  "elbow_angle_err": 78.5,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_027": {
+  "arm_ok": true,
+  "wrist_err": 1.7426,
+  "elbow_err": 0.9314,
+  "elbow_angle_err": 28.3,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_028": {
+  "arm_ok": true,
+  "wrist_err": 0.6262,
+  "elbow_err": 0.1969,
+  "elbow_angle_err": 42.2,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_029": {
+  "arm_ok": true,
+  "wrist_err": 1.4567,
+  "elbow_err": 1.0126,
+  "elbow_angle_err": 51.5,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_030": {
+  "arm_ok": true,
+  "wrist_err": 1.3309,
+  "elbow_err": 0.5046,
+  "elbow_angle_err": 72.2,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_031": {
+  "arm_ok": true,
+  "wrist_err": 1.6173,
+  "elbow_err": 0.752,
+  "elbow_angle_err": 47.7,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_032": {
+  "arm_ok": true,
+  "wrist_err": 1.7644,
+  "elbow_err": 0.9722,
+  "elbow_angle_err": 56.2,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_033": {
+  "arm_ok": true,
+  "wrist_err": 1.2779,
+  "elbow_err": 0.602,
+  "elbow_angle_err": 7.1,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_034": {
+  "arm_ok": true,
+  "wrist_err": 1.2677,
+  "elbow_err": 0.441,
+  "elbow_angle_err": 84.0,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_035": {
+  "arm_ok": true,
+  "wrist_err": 1.5061,
+  "elbow_err": 0.6872,
+  "elbow_angle_err": 19.4,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_036": {
+  "arm_ok": true,
+  "wrist_err": 0.8569,
+  "elbow_err": 0.4267,
+  "elbow_angle_err": 9.3,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_037": {
+  "arm_ok": true,
+  "wrist_err": 1.7086,
+  "elbow_err": 0.9853,
+  "elbow_angle_err": 7.3,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_038": {
+  "arm_ok": true,
+  "wrist_err": 0.2965,
+  "elbow_err": 0.3893,
+  "elbow_angle_err": 75.3,
+  "pass": false,
+  "parsed": true
+ },
+ "e4j_039": {
+  "arm_ok": true,
+  "wrist_err": 1.4417,
+  "elbow_err": 0.9652,
+  "elbow_angle_err": 85.3,
+  "pass": false,
+  "parsed": true
+ }
+}

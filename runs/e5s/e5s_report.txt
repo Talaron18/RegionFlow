@@ -1,0 +1,10 @@
+E5s (group S, shared maps, K = 4, n = 30)
+A: top-1 28/30, p = 0.0000 vs 1/4 -> USABLE
+C: top-1 30/30, p = 0.0000 vs 1/4 -> USABLE
+D: top-1 30/30, p = 0.0000 vs 1/4 -> USABLE
+C vs A: C only 2, A only 0, sign p = 0.2500
+D vs A: D only 2, A only 0, sign p = 0.2500
+A (descriptive): T beats M 29/30, U 28/30, W 29/30; group P: T beats P 29/30; own-map variant top-1 13/30
+C (descriptive): T beats M 30/30, U 30/30, W 30/30; group P: T beats P 30/30; own-map variant top-1 30/30
+D (descriptive): T beats M 30/30, U 30/30, W 30/30; group P: T beats P 30/30; own-map variant top-1 30/30
+VERDICT: ROUTE S SURVIVES

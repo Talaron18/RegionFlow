@@ -1,0 +1,489 @@
+{
+ "rule_sha": "aa198ceb57eb8f15",
+ "settings": {
+  "steps": 28,
+  "guidance": 4.0,
+  "lora_sha": "fa7c9bcb0ac5",
+  "strength": 1.0,
+  "seed": 0,
+  "feather": 4.0,
+  "model_area": 1048576,
+  "suffix": " The second image is a layout map: the blue shape is where the person's arm and hand go, the red shape is where the object goes, held in that hand. Follow the layout, but draw everything in the style of the first image; do not copy the flat colours of the map."
+ },
+ "repo": "/data/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d",
+ "jobs": {
+  "M001": {
+   "inputs": "a8ba8155868c3545",
+   "window": [
+    45,
+    239,
+    866,
+    773
+   ],
+   "hidden": 176,
+   "prompt": "their arm in a loose white shirt sleeve bent up in front of the body, their hand holding a bouquet of pink flowers, striped vest and black background behind, photo"
+  },
+  "M003": {
+   "inputs": "1e7ac37c51c23295",
+   "window": [
+    311,
+    34,
+    847,
+    633
+   ],
+   "hidden": 215,
+   "prompt": "their arm in a short striped sleeve held low beside the body, their hand holding a white mug, stubble field behind, photo"
+  },
+  "M004": {
+   "inputs": "e7f02b288a5ca931",
+   "window": [
+    52,
+    161,
+    643,
+    725
+   ],
+   "hidden": 379,
+   "prompt": "their bare arm bent up in front of the body, their hand holding a white mug, white tank top behind, photo"
+  },
+  "M011": {
+   "inputs": "d1f73ed1630d578f",
+   "window": [
+    0,
+    0,
+    1024,
+    767
+   ],
+   "hidden": 274,
+   "prompt": "their bare arm bent up in front of the body, their hand holding a red ball, bare chest behind, photo"
+  },
+  "M012": {
+   "inputs": "50e3024671a34506",
+   "window": [
+    105,
+    92,
+    740,
+    793
+   ],
+   "hidden": 266,
+   "prompt": "their arm in a short grey uniform sleeve held low beside the body, their hand holding a green glass bottle, dark forest behind, photo"
+  },
+  "M015": {
+   "inputs": "d3e2b42784311110",
+   "window": [
+    102,
+    88,
+    677,
+    699
+   ],
+   "hidden": 237,
+   "prompt": "their bare arm reaching out, their hand holding a closed red book, grey road behind, photo"
+  },
+  "M017": {
+   "inputs": "a0da8b64a7f53fbf",
+   "window": [
+    376,
+    176,
+    778,
+    560
+   ],
+   "hidden": 278,
+   "prompt": "their arm in a short white sleeve bent up in front of the body, their hand holding a silver trophy, white T-shirt behind, photo"
+  },
+  "M020": {
+   "inputs": "70f605dbaa4d04d1",
+   "window": [
+    182,
+    299,
+    993,
+    717
+   ],
+   "hidden": 204,
+   "prompt": "their arm in a black jacket sleeve bent up in front of the body, their hand holding a closed red book, black jacket behind, photo"
+  },
+  "M021": {
+   "inputs": "344b304b93a46535",
+   "window": [
+    0,
+    167,
+    752,
+    481
+   ],
+   "hidden": 188,
+   "prompt": "their arm in a white martial arts sleeve bent up in front of the body, their hand holding a white mug, white uniform behind, photo"
+  },
+  "M022": {
+   "inputs": "eda827dbcbc99f43",
+   "window": [
+    342,
+    55,
+    746,
+    671
+   ],
+   "hidden": 117,
+   "prompt": "their bare arm lifted beside the shoulders, their hand holding a white mug, green plants behind, photo"
+  },
+  "M024": {
+   "inputs": "9a8c2c700a557de9",
+   "window": [
+    310,
+    109,
+    1024,
+    768
+   ],
+   "hidden": 401,
+   "prompt": "their arm in a black sleeve with a silver watch on the wrist bent up in front of the body, their hand holding a white mug, black shirt behind, photo"
+  },
+  "M028": {
+   "inputs": "397b8f5abb2e4042",
+   "window": [
+    298,
+    119,
+    991,
+    819
+   ],
+   "hidden": 314,
+   "prompt": "their arm in a short red sleeve held low beside the body, their hand holding a green glass bottle, workshop behind, photo"
+  },
+  "M033": {
+   "inputs": "647e5ba24a9b2592",
+   "window": [
+    142,
+    182,
+    550,
+    641
+   ],
+   "hidden": 315,
+   "prompt": "their bare arm bent up in front of the body, their hand holding a green glass bottle, bare chest behind, photo"
+  },
+  "M037": {
+   "inputs": "076aa77c5cdf800e",
+   "window": [
+    0,
+    199,
+    800,
+    897
+   ],
+   "hidden": 246,
+   "prompt": "their arm in a white martial arts sleeve reaching out, their hand holding a rolled white scroll, bright training hall behind, photo"
+  },
+  "M038": {
+   "inputs": "f9c9534d2cb87709",
+   "window": [
+    443,
+    66,
+    798,
+    572
+   ],
+   "hidden": 124,
+   "prompt": "their arm in a short white sleeve held low beside the body, their hand holding a bouquet of pink flowers, black stage behind, photo"
+  },
+  "M040": {
+   "inputs": "f2ab5819ff0235cf",
+   "window": [
+    59,
+    144,
+    1024,
+    683
+   ],
+   "hidden": 162,
+   "prompt": "their arm in a short red sleeve bent up in front of the body, their hand holding a white mug, red T-shirt behind, photo"
+  },
+  "M041": {
+   "inputs": "3341dfe35178dfe2",
+   "window": [
+    0,
+    218,
+    1024,
+    674
+   ],
+   "hidden": 271,
+   "prompt": "their arm in a black blouse sleeve bent up in front of the body, their hand holding a black handheld microphone, black blouse behind, photo"
+  },
+  "M045": {
+   "inputs": "ee4d6e480c535489",
+   "window": [
+    335,
+    222,
+    829,
+    522
+   ],
+   "hidden": 112,
+   "prompt": "their bare arm bent up in front of the body, their hand holding a red ball, light blue tunic behind, photo"
+  },
+  "M046": {
+   "inputs": "a39da8711a6dca83",
+   "window": [
+    241,
+    9,
+    932,
+    657
+   ],
+   "hidden": 188,
+   "prompt": "their bare arm with a tattoo lifted beside the shoulders, their hand holding a white teacup, cream blinds behind, photo"
+  },
+  "M049": {
+   "inputs": "4cd5cc2c0eecd626",
+   "window": [
+    96,
+    147,
+    843,
+    651
+   ],
+   "hidden": 225,
+   "prompt": "their arm in a short grey sleeve bent up in front of the body, their hand holding a black handheld microphone, grey T-shirt behind, photo"
+  },
+  "M051": {
+   "inputs": "ad134663b877b439",
+   "window": [
+    16,
+    234,
+    630,
+    1018
+   ],
+   "hidden": 421,
+   "prompt": "their arm in a blue shirt sleeve bent up in front of the body, their hand holding a closed red book, blue shirt behind, photo"
+  },
+  "M054": {
+   "inputs": "482b75a9d07da074",
+   "window": [
+    6,
+    206,
+    762,
+    1007
+   ],
+   "hidden": 399,
+   "prompt": "their arm in a yellow sleeve bent up in front of the body, their hand holding a white mug, yellow and orange robes behind, photo"
+  },
+  "M057": {
+   "inputs": "1d6ea12ec6f93bb5",
+   "window": [
+    116,
+    155,
+    854,
+    1024
+   ],
+   "hidden": 483,
+   "prompt": "their arm in a fluffy white sleeve bent up in front of the body, their hand holding a white mug, fluffy white sweater behind, photo"
+  },
+  "M058": {
+   "inputs": "d0381bd938675927",
+   "window": [
+    0,
+    174,
+    673,
+    1024
+   ],
+   "hidden": 406,
+   "prompt": "their arm in a short brown sleeve reaching out, their hand holding a white mug, green forest behind, photo"
+  },
+  "M062": {
+   "inputs": "cd08d11f50922398",
+   "window": [
+    323,
+    104,
+    819,
+    604
+   ],
+   "hidden": 329,
+   "prompt": "their arm in a light blue sleeve reaching out, their hand holding a white mug, grey house wall behind, photo"
+  },
+  "M064": {
+   "inputs": "0465cb53af6c3360",
+   "window": [
+    99,
+    0,
+    597,
+    504
+   ],
+   "hidden": 320,
+   "prompt": "their arm in a short black sleeve bent up in front of the body, their hand holding a green glass bottle, black T-shirt behind, photo"
+  },
+  "M065": {
+   "inputs": "1146ddc1bee53e23",
+   "window": [
+    163,
+    0,
+    698,
+    410
+   ],
+   "hidden": 190,
+   "prompt": "their arm in a dark red jacket sleeve bent up in front of the body, their hand holding a silver trophy, dark red jacket behind, photo"
+  },
+  "M067": {
+   "inputs": "d90d9d277dbd05ef",
+   "window": [
+    212,
+    22,
+    848,
+    252
+   ],
+   "hidden": 125,
+   "prompt": "their arm in a short turquoise sleeve bent up in front of the body, their hand holding a small black camera, turquoise T-shirt behind, photo"
+  },
+  "M068": {
+   "inputs": "64d661aca22ef8ae",
+   "window": [
+    466,
+    82,
+    873,
+    571
+   ],
+   "hidden": 179,
+   "prompt": "their arm in a short striped sleeve held low beside the body, their hand holding a closed red book, projection screen behind, photo"
+  },
+  "M070": {
+   "inputs": "eab311bedd77363e",
+   "window": [
+    249,
+    37,
+    734,
+    602
+   ],
+   "hidden": 136,
+   "prompt": "their arm in a black jacket sleeve held low beside the body, their hand holding a white football helmet, black and white checked wall behind, photo"
+  },
+  "M071": {
+   "inputs": "bf36fb0ec79e2bde",
+   "window": [
+    383,
+    90,
+    895,
+    647
+   ],
+   "hidden": 203,
+   "prompt": "their arm in a short white sleeve reaching out, their hand holding a green glass bottle, grey concrete behind, photo"
+  },
+  "M072": {
+   "inputs": "9e80b43a0cf0345f",
+   "window": [
+    239,
+    104,
+    623,
+    444
+   ],
+   "hidden": 290,
+   "prompt": "their arm in a short blue sleeve bent up in front of the body, their hand holding a green glass bottle, blue T-shirt behind, photo"
+  },
+  "M073": {
+   "inputs": "2247bbe13b4df866",
+   "window": [
+    152,
+    78,
+    683,
+    634
+   ],
+   "hidden": 238,
+   "prompt": "their arm in a beige jacket sleeve with a white cuff reaching out, their hand holding a closed red book, white background behind, photo"
+  },
+  "M074": {
+   "inputs": "ebcd4a2ce95be2de",
+   "window": [
+    390,
+    50,
+    735,
+    575
+   ],
+   "hidden": 139,
+   "prompt": "their arm in a short dark blue sleeve held low beside the body, their hand holding a green glass bottle, green lawn behind, photo"
+  },
+  "M075": {
+   "inputs": "84b0c0a275ce62dc",
+   "window": [
+    96,
+    0,
+    477,
+    680
+   ],
+   "hidden": 185,
+   "prompt": "their bare arm with a purple fluffy wristband held low beside the body, their hand holding a green glass bottle, grass and asphalt behind, photo"
+  },
+  "M076": {
+   "inputs": "9816ec31ee3f44d9",
+   "window": [
+    476,
+    132,
+    881,
+    578
+   ],
+   "hidden": 406,
+   "prompt": "their arm in a short white sleeve bent up in front of the body, their hand holding a green glass bottle, white T-shirt behind, photo"
+  },
+  "M078": {
+   "inputs": "bc731955d620ca9f",
+   "window": [
+    0,
+    91,
+    498,
+    657
+   ],
+   "hidden": 336,
+   "prompt": "their arm in a white coverall sleeve reaching out, their hand holding a closed red book, white background behind, photo"
+  },
+  "M079": {
+   "inputs": "019097afea00fbbf",
+   "window": [
+    324,
+    112,
+    651,
+    425
+   ],
+   "hidden": 270,
+   "prompt": "their arm in a short red sleeve bent up in front of the body, their hand holding a green glass bottle, red polo shirt behind, photo"
+  },
+  "M080": {
+   "inputs": "20642205461c3158",
+   "window": [
+    2,
+    229,
+    607,
+    955
+   ],
+   "hidden": 168,
+   "prompt": "their arm in a short yellow sleeve with a brown watch bent up in front of the body, their hand holding a closed red book, library shelves behind, photo"
+  },
+  "M082": {
+   "inputs": "39779f7eff166ff4",
+   "window": [
+    42,
+    44,
+    513,
+    529
+   ],
+   "hidden": 164,
+   "prompt": "their bare arm held low beside the body, their hand holding a small black camera, dark green trees behind, photo"
+  },
+  "M083": {
+   "inputs": "71c4139fc5f109d7",
+   "window": [
+    103,
+    248,
+    735,
+    1024
+   ],
+   "hidden": 353,
+   "prompt": "their arm in a black suit sleeve bent up in front of the body, their hand holding a black handheld microphone, white shirt and black suit behind, photo"
+  },
+  "M084": {
+   "inputs": "919e9b89e27acc4e",
+   "window": [
+    0,
+    151,
+    446,
+    870
+   ],
+   "hidden": 299,
+   "prompt": "their arm in a wide white sleeve lifted beside the shoulders, their hand holding a green glass bottle, bright glass doors behind, photo"
+  },
+  "M085": {
+   "inputs": "7ca18ec44d53f07e",
+   "window": [
+    0,
+    201,
+    742,
+    746
+   ],
+   "hidden": 423,
+   "prompt": "their arm in a wide white silk sleeve bent up in front of the body, their hand holding a white mug, white silk shirt behind, photo"
+  }
+ }
+}

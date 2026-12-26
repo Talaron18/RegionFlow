@@ -1,0 +1,66 @@
+{
+ "tally": {
+  "K": 20,
+  "b": 18,
+  "c": 1,
+  "tracing": 13,
+  "moves": {
+   "old_remains": [
+    20,
+    3
+   ],
+   "literal_tracing": [
+    13,
+    23
+   ],
+   "degraded": [
+    28,
+    41
+   ],
+   "identity": [
+    9,
+    40
+   ],
+   "extra_limb": [
+    19,
+    2
+   ],
+   "detached": [
+    0,
+    0
+   ],
+   "wrong_owner": [
+    0,
+    0
+   ],
+   "no_object": [
+    0,
+    0
+   ],
+   "map_colour": [
+    0,
+    0
+   ],
+   "pose_fail": [
+    20,
+    19
+   ],
+   "clean": [
+    13,
+    5
+   ]
+  },
+  "deleted": [
+   0,
+   0
+  ],
+  "clean_gained": 2,
+  "clean_lost": 10,
+  "p": 3.814697265625e-05
+ },
+ "reading": [
+  "PASS BUT NOT ADOPTED: degraded, identity, clean",
+  "possible",
+  "OPEN: yellow label"
+ ]
+}

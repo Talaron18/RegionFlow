@@ -1,0 +1,132 @@
+{
+ "hide": {
+  "photos": 20,
+  "counts": {
+   "good": {
+    "Xo": 5,
+    "LE5": 11,
+    "LE10": 7
+   },
+   "old_remains": {
+    "Xo": 2,
+    "LE5": 2,
+    "LE10": 1
+   },
+   "look_wrong": {
+    "Xo": 15,
+    "LE5": 8,
+    "LE10": 13
+   },
+   "detail_lost": {
+    "Xo": 4,
+    "LE5": 3,
+    "LE10": 3
+   },
+   "degraded": {
+    "Xo": 11,
+    "LE5": 9,
+    "LE10": 10
+   },
+   "pose_ok": {
+    "Xo": 14,
+    "LE5": 14,
+    "LE10": 14
+   },
+   "clean": {
+    "Xo": 1,
+    "LE5": 5,
+    "LE10": 3
+   }
+  },
+  "arms": {
+   "LE5": {
+    "b": 7,
+    "c": 1,
+    "p": 0.03516,
+    "harm": [],
+    "gain": true,
+    "pass": true
+   },
+   "LE10": {
+    "b": 2,
+    "c": 0,
+    "p": 0.25,
+    "harm": [],
+    "gain": false,
+    "pass": false
+   }
+  },
+  "reading": "PASS: LE5",
+  "truth_right": "6/6"
+ },
+ "lora": {
+  "photos": 20,
+  "counts": {
+   "good": {
+    "C": 2,
+    "L10": 16,
+    "L20": 3
+   },
+   "render_look": {
+    "C": 18,
+    "L10": 4,
+    "L20": 17
+   },
+   "object_ok": {
+    "C": 20,
+    "L10": 20,
+    "L20": 20
+   },
+   "map_colour": {
+    "C": 0,
+    "L10": 0,
+    "L20": 0
+   },
+   "old_remains": {
+    "C": 6,
+    "L10": 6,
+    "L20": 6
+   },
+   "look_wrong": {
+    "C": 5,
+    "L10": 4,
+    "L20": 5
+   },
+   "pose_ok": {
+    "C": 15,
+    "L10": 15,
+    "L20": 15
+   },
+   "degraded": {
+    "C": 18,
+    "L10": 6,
+    "L20": 18
+   },
+   "clean": {
+    "C": 2,
+    "L10": 8,
+    "L20": 2
+   }
+  },
+  "arms": {
+   "L10": {
+    "b": 14,
+    "c": 0,
+    "p": 6e-05,
+    "harm": [],
+    "gain": true,
+    "pass": true
+   },
+   "L20": {
+    "b": 1,
+    "c": 0,
+    "p": 0.5,
+    "harm": [],
+    "gain": false,
+    "pass": false
+   }
+  },
+  "reading": "PASS: L10",
+  "truth_right": "8/8"
+ }
+}

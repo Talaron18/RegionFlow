@@ -1,0 +1,620 @@
+{
+ "M011": {
+  "side": "r",
+  "grip": "ball",
+  "turn": 90,
+  "turn_limit": 90,
+  "bend": 28,
+  "inside_mm": {},
+  "touching": [
+   "index",
+   "middle",
+   "pinky",
+   "ring",
+   "thumb"
+  ],
+  "seen": {
+   "arm": 38361,
+   "palm": 1447,
+   "index": 1280,
+   "middle": 333,
+   "ring": 9,
+   "pinky": 202,
+   "thumb": 1576,
+   "object": 29603
+  },
+  "object_leaves_frame": false,
+  "object_at": [
+   479.3,
+   449.4
+  ],
+  "draft_at": [
+   500,
+   520
+  ],
+  "hidden_by_foreground": 0,
+  "thumb_width_at_model_size": 23.5,
+  "problems": [],
+  "kind": "ball"
+ },
+ "M015": {
+  "side": "l",
+  "grip": "lower",
+  "turn": 0,
+  "turn_limit": 90,
+  "bend": 35,
+  "inside_mm": {},
+  "touching": [
+   "index",
+   "middle",
+   "pinky",
+   "ring",
+   "thumb"
+  ],
+  "seen": {
+   "arm": 19319,
+   "palm": 1362,
+   "index": 0,
+   "middle": 0,
+   "ring": 5,
+   "pinky": 94,
+   "thumb": 1019,
+   "object": 18236
+  },
+  "object_leaves_frame": false,
+  "object_at": [
+   575.4,
+   185.6
+  ],
+  "draft_at": [
+   584,
+   264
+  ],
+  "hidden_by_foreground": 0,
+  "thumb_width_at_model_size": 24.3,
+  "problems": [],
+  "kind": "book"
+ },
+ "M016": {
+  "side": "r",
+  "grip": "ball",
+  "turn": 90,
+  "turn_limit": 90,
+  "bend": 13,
+  "inside_mm": {},
+  "touching": [
+   "index",
+   "middle",
+   "pinky",
+   "ring",
+   "thumb"
+  ],
+  "seen": {
+   "arm": 26082,
+   "palm": 1123,
+   "index": 980,
+   "middle": 238,
+   "ring": 4,
+   "pinky": 164,
+   "thumb": 1200,
+   "object": 22712
+  },
+  "object_leaves_frame": false,
+  "object_at": [
+   348.9,
+   377.5
+  ],
+  "draft_at": [
+   353,
+   453
+  ],
+  "hidden_by_foreground": 0,
+  "thumb_width_at_model_size": 27.0,
+  "problems": [],
+  "kind": "ball"
+ },
+ "M017": {
+  "side": "l",
+  "grip": "stem",
+  "turn": 27,
+  "turn_limit": 90,
+  "bend": 22,
+  "inside_mm": {
+   "palm": 12.4
+  },
+  "touching": [
+   "index",
+   "middle",
+   "pinky",
+   "ring",
+   "thumb"
+  ],
+  "seen": {
+   "arm": 7621,
+   "palm": 842,
+   "index": 234,
+   "middle": 185,
+   "ring": 192,
+   "pinky": 204,
+   "thumb": 14,
+   "object": 10429
+  },
+  "object_leaves_frame": false,
+  "object_at": [
+   577.6,
+   293.2
+  ],
+  "draft_at": [
+   575,
+   324
+  ],
+  "hidden_by_foreground": 0,
+  "thumb_width_at_model_size": 20.3,
+  "problems": [
+   "overlap in mm: palm 12.4 (stem 6 cm, fist 7.5 cm)"
+  ],
+  "kind": "trophy"
+ },
+ "M020": {
+  "side": "r",
+  "grip": "wrap",
+  "turn": 87,
+  "turn_limit": 90,
+  "bend": 40,
+  "inside_mm": {},
+  "touching": [
+   "index",
+   "middle",
+   "pinky",
+   "ring",
+   "thumb"
+  ],
+  "seen": {
+   "arm": 33838,
+   "palm": 1050,
+   "index": 1008,
+   "middle": 1190,
+   "ring": 985,
+   "pinky": 618,
+   "thumb": 88,
+   "object": 29469
+  },
+  "object_leaves_frame": false,
+  "object_at": [
+   531.7,
+   422.1
+  ],
+  "draft_at": [
+   596,
+   504
+  ],
+  "hidden_by_foreground": 0,
+  "thumb_width_at_model_size": 27.9,
+  "problems": [],
+  "kind": "book"
+ },
+ "M026": {
+  "side": "l",
+  "grip": "wrap",
+  "turn": 90,
+  "turn_limit": 90,
+  "bend": 25,
+  "inside_mm": {},
+  "touching": [
+   "index",
+   "middle",
+   "pinky",
+   "ring",
+   "thumb"
+  ],
+  "seen": {
+   "arm": 11476,
+   "palm": 655,
+   "index": 454,
+   "middle": 545,
+   "ring": 467,
+   "pinky": 309,
+   "thumb": 43,
+   "object": 13448
+  },
+  "object_leaves_frame": false,
+  "object_at": [
+   272.9,
+   251.8
+  ],
+  "draft_at": [
+   244,
+   311
+  ],
+  "hidden_by_foreground": 2510,
+  "thumb_width_at_model_size": 23.8,
+  "problems": [],
+  "kind": "book"
+ },
+ "M029": {
+  "side": "l",
+  "grip": "upper",
+  "turn": 90,
+  "turn_limit": 150,
+  "bend": 35,
+  "inside_mm": {},
+  "touching": [
+   "index",
+   "middle",
+   "pinky",
+   "ring",
+   "thumb"
+  ],
+  "seen": {
+   "arm": 34186,
+   "palm": 2829,
+   "index": 74,
+   "middle": 0,
+   "ring": 0,
+   "pinky": 0,
+   "thumb": 2184,
+   "object": 26995
+  },
+  "object_leaves_frame": true,
+  "object_at": [
+   837.8,
+   975.1
+  ],
+  "draft_at": [
+   836,
+   842
+  ],
+  "hidden_by_foreground": 0,
+  "thumb_width_at_model_size": 27.0,
+  "problems": [
+   "the object leaves the frame"
+  ],
+  "kind": "book"
+ },
+ "M045": {
+  "side": "l",
+  "grip": "ball",
+  "turn": 90,
+  "turn_limit": 90,
+  "bend": 31,
+  "inside_mm": {},
+  "touching": [
+   "index",
+   "middle",
+   "pinky",
+   "ring",
+   "thumb"
+  ],
+  "seen": {
+   "arm": 5836,
+   "palm": 219,
+   "index": 191,
+   "middle": 57,
+   "ring": 4,
+   "pinky": 35,
+   "thumb": 230,
+   "object": 4405
+  },
+  "object_leaves_frame": false,
+  "object_at": [
+   566.3,
+   365.3
+  ],
+  "draft_at": [
+   551,
+   424
+  ],
+  "hidden_by_foreground": 0,
+  "thumb_width_at_model_size": 18.3,
+  "problems": [],
+  "kind": "ball"
+ },
+ "M051": {
+  "side": "l",
+  "grip": "wrap",
+  "turn": 84,
+  "turn_limit": 90,
+  "bend": 37,
+  "inside_mm": {},
+  "touching": [
+   "index",
+   "middle",
+   "pinky",
+   "ring",
+   "thumb"
+  ],
+  "seen": {
+   "arm": 35878,
+   "palm": 1095,
+   "index": 1057,
+   "middle": 1253,
+   "ring": 1043,
+   "pinky": 649,
+   "thumb": 91,
+   "object": 31112
+  },
+  "object_leaves_frame": false,
+  "object_at": [
+   367.3,
+   388.0
+  ],
+  "draft_at": [
+   319,
+   481
+  ],
+  "hidden_by_foreground": 0,
+  "thumb_width_at_model_size": 23.7,
+  "problems": [],
+  "kind": "book"
+ },
+ "M060": {
+  "side": "r",
+  "grip": "wrap",
+  "turn": 78,
+  "turn_limit": 90,
+  "bend": 35,
+  "inside_mm": {},
+  "touching": [
+   "index",
+   "middle",
+   "pinky",
+   "ring",
+   "thumb"
+  ],
+  "seen": {
+   "arm": 28868,
+   "palm": 860,
+   "index": 840,
+   "middle": 996,
+   "ring": 822,
+   "pinky": 514,
+   "thumb": 70,
+   "object": 24765
+  },
+  "object_leaves_frame": false,
+  "object_at": [
+   550.0,
+   341.4
+  ],
+  "draft_at": [
+   606,
+   418
+  ],
+  "hidden_by_foreground": 0,
+  "thumb_width_at_model_size": 24.9,
+  "problems": [],
+  "kind": "book"
+ },
+ "M065": {
+  "side": "l",
+  "grip": "stem",
+  "turn": 10,
+  "turn_limit": 90,
+  "bend": 32,
+  "inside_mm": {
+   "palm": 12.3
+  },
+  "touching": [
+   "index",
+   "middle",
+   "pinky",
+   "ring",
+   "thumb"
+  ],
+  "seen": {
+   "arm": 7372,
+   "palm": 668,
+   "index": 199,
+   "middle": 152,
+   "ring": 150,
+   "pinky": 162,
+   "thumb": 10,
+   "object": 8346
+  },
+  "object_leaves_frame": false,
+  "object_at": [
+   373.8,
+   213.7
+  ],
+  "draft_at": [
+   368,
+   244
+  ],
+  "hidden_by_foreground": 819,
+  "thumb_width_at_model_size": 15.1,
+  "problems": [
+   "overlap in mm: palm 12.3 (stem 6 cm, fist 7.5 cm)"
+  ],
+  "kind": "trophy"
+ },
+ "M068": {
+  "side": "r",
+  "grip": "upper",
+  "turn": 90,
+  "turn_limit": 150,
+  "bend": 35,
+  "inside_mm": {},
+  "touching": [
+   "index",
+   "middle",
+   "pinky",
+   "ring",
+   "thumb"
+  ],
+  "seen": {
+   "arm": 6791,
+   "palm": 395,
+   "index": 4,
+   "middle": 0,
+   "ring": 0,
+   "pinky": 0,
+   "thumb": 306,
+   "object": 5690
+  },
+  "object_leaves_frame": false,
+  "object_at": [
+   603.3,
+   480.0
+  ],
+  "draft_at": [
+   594,
+   446
+  ],
+  "hidden_by_foreground": 0,
+  "thumb_width_at_model_size": 16.7,
+  "problems": [],
+  "kind": "book"
+ },
+ "M070": {
+  "side": "l",
+  "grip": "bars",
+  "turn": -90,
+  "turn_limit": 140,
+  "bend": 21,
+  "inside_mm": {},
+  "touching": [
+   "index",
+   "middle",
+   "pinky",
+   "ring",
+   "thumb"
+  ],
+  "seen": {
+   "arm": 5888,
+   "palm": 638,
+   "index": 92,
+   "middle": 107,
+   "ring": 85,
+   "pinky": 73,
+   "thumb": 249,
+   "object": 7683
+  },
+  "object_leaves_frame": false,
+  "object_at": [
+   543.6,
+   532.1
+  ],
+  "draft_at": [
+   600,
+   468
+  ],
+  "hidden_by_foreground": 0,
+  "thumb_width_at_model_size": 13.8,
+  "problems": [],
+  "kind": "helmet"
+ },
+ "M073": {
+  "side": "l",
+  "grip": "lower",
+  "turn": 0,
+  "turn_limit": 90,
+  "bend": 35,
+  "inside_mm": {},
+  "touching": [
+   "index",
+   "middle",
+   "pinky",
+   "ring",
+   "thumb"
+  ],
+  "seen": {
+   "arm": 11879,
+   "palm": 763,
+   "index": 0,
+   "middle": 0,
+   "ring": 24,
+   "pinky": 91,
+   "thumb": 563,
+   "object": 10084
+  },
+  "object_leaves_frame": false,
+  "object_at": [
+   600.7,
+   166.9
+  ],
+  "draft_at": [
+   602,
+   222
+  ],
+  "hidden_by_foreground": 0,
+  "thumb_width_at_model_size": 20.3,
+  "problems": [],
+  "kind": "book"
+ },
+ "M078": {
+  "side": "r",
+  "grip": "lower",
+  "turn": 0,
+  "turn_limit": 90,
+  "bend": 35,
+  "inside_mm": {},
+  "touching": [
+   "index",
+   "middle",
+   "pinky",
+   "ring",
+   "thumb"
+  ],
+  "seen": {
+   "arm": 13457,
+   "palm": 876,
+   "index": 0,
+   "middle": 0,
+   "ring": 62,
+   "pinky": 152,
+   "thumb": 635,
+   "object": 11261
+  },
+  "object_leaves_frame": false,
+  "object_at": [
+   60.4,
+   185.5
+  ],
+  "draft_at": [
+   84,
+   240
+  ],
+  "hidden_by_foreground": 0,
+  "thumb_width_at_model_size": 19.8,
+  "problems": [],
+  "kind": "book"
+ },
+ "M080": {
+  "side": "l",
+  "grip": "lower",
+  "turn": 0,
+  "turn_limit": 90,
+  "bend": 35,
+  "inside_mm": {},
+  "touching": [
+   "index",
+   "middle",
+   "pinky",
+   "ring",
+   "thumb"
+  ],
+  "seen": {
+   "arm": 18324,
+   "palm": 1256,
+   "index": 0,
+   "middle": 0,
+   "ring": 67,
+   "pinky": 240,
+   "thumb": 932,
+   "object": 16915
+  },
+  "object_leaves_frame": false,
+  "object_at": [
+   461.9,
+   486.0
+  ],
+  "draft_at": [
+   448,
+   560
+  ],
+  "hidden_by_foreground": 0,
+  "thumb_width_at_model_size": 22.8,
+  "problems": [],
+  "kind": "book"
+ }
+}

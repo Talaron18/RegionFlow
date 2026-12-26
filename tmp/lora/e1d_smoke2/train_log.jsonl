@@ -1,0 +1,4 @@
+{"step": 0, "image_tokens": 12420, "peak_gpu_gb": 12.57}
+{"step": 0, "loss": 0.18002385087311268, "loss_mean": 0.18002385087311268, "n": 1, "steps_total": 20, "sec": 30.6, "grad_norm_mean": 0.06242, "grad_norm_max": 0.06242, "clipped": 0, "lora_A_norm": 151.6819, "lora_B_norm": 0.3073, "peak_gpu_gb": 12.57}
+{"step": 10, "loss": 0.15356025844812393, "loss_mean": 0.13558401865884662, "n": 10, "steps_total": 20, "sec": 341.5, "grad_norm_mean": 0.02297, "grad_norm_max": 0.06608, "clipped": 0, "lora_A_norm": 151.6918, "lora_B_norm": 1.4615, "peak_gpu_gb": 12.71}
+{"step": 19, "loss": 0.1756786433979869, "loss_mean": 0.17844801985969147, "n": 9, "steps_total": 20, "sec": 623.5, "grad_norm_mean": 0.02188, "grad_norm_max": 0.07196, "clipped": 0, "lora_A_norm": 151.6992, "lora_B_norm": 2.0027, "peak_gpu_gb": 12.71}

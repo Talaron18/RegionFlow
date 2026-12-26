@@ -1,0 +1,397 @@
+{
+ "source": "bench/attach_cases.json",
+ "source_sha256": "2bfd2810cfb553aa3c9dabb97dcf4226b5e5ae5b8b624d0fcdab9289263036fa",
+ "rule": "attach & hold & Sa2VA cls target, minus airforce",
+ "cases": [
+  {
+   "n": 1,
+   "id": "T-tsurugi-umbrella",
+   "image": "runs/fresh/arm-t/tsurugi_group.jpg",
+   "target": [
+    995,
+    170,
+    1165,
+    715
+   ],
+   "domain": "photo",
+   "instruction": "Make the man in the bright blue jacket standing at the back hold an open red umbrella over his head"
+  },
+  {
+   "n": 2,
+   "id": "T-alps3-wine",
+   "image": "runs/fresh/arm-t/alps3.jpg",
+   "target": [
+    1152,
+    486,
+    1503,
+    1080
+   ],
+   "domain": "photo",
+   "instruction": "Make the woman in the grey USC T-shirt at the front right hold a glass of red wine"
+  },
+  {
+   "n": 3,
+   "id": "T-alps4-flag",
+   "image": "runs/fresh/arm-t/alps4.jpg",
+   "target": [
+    1125,
+    612,
+    1260,
+    990
+   ],
+   "domain": "photo",
+   "instruction": "Make the man in the black patterned T-shirt on the far right hold a red flag"
+  },
+  {
+   "n": 4,
+   "id": "T-alps5-mug",
+   "image": "runs/fresh/arm-t/alps5.jpg",
+   "target": [
+    1179,
+    594,
+    1476,
+    900
+   ],
+   "domain": "photo",
+   "instruction": "Make the girl in the pink hoodie on the right hold a steaming mug in her hands"
+  },
+  {
+   "n": 5,
+   "id": "T-alps6-guitar",
+   "image": "runs/fresh/arm-t/alps6.jpg",
+   "target": [
+    717,
+    296,
+    1013,
+    944
+   ],
+   "domain": "photo",
+   "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar"
+  },
+  {
+   "n": 6,
+   "id": "T-apls1-umbrella",
+   "image": "runs/fresh/arm-t/apls1.jpg",
+   "target": [
+    1067,
+    425,
+    1250,
+    983
+   ],
+   "domain": "photo",
+   "instruction": "Make the woman with curly hair in the black vest and red sleeves on the far right hold a red umbrella"
+  },
+  {
+   "n": 7,
+   "id": "T-army-flag",
+   "image": "runs/fresh/arm-t/army.jpg",
+   "target": [
+    832,
+    192,
+    1291,
+    1280
+   ],
+   "domain": "photo",
+   "instruction": "Make the soldier marching in front in the center hold a small American flag in his right hand"
+  },
+  {
+   "n": 8,
+   "id": "T-byern-trophy",
+   "image": "runs/fresh/arm-t/byern.jpeg",
+   "target": [
+    231,
+    100,
+    316,
+    334
+   ],
+   "domain": "photo",
+   "instruction": "Make the player with number 9 in the center of the front row hold a trophy"
+  },
+  {
+   "n": 9,
+   "id": "T-byern1-ball",
+   "image": "runs/fresh/arm-t/byern1.jpeg",
+   "target": [
+    355,
+    34,
+    478,
+    388
+   ],
+   "domain": "photo",
+   "instruction": "Make the player with number 9 on the right hold a football under his arm"
+  },
+  {
+   "n": 10,
+   "id": "T-grad1-diploma",
+   "image": "runs/fresh/arm-t/grad1.jpg",
+   "target": [
+    500,
+    519,
+    735,
+    855
+   ],
+   "domain": "photo",
+   "instruction": "Make the girl in the front center, with her face turned up and one arm raised, hold a rolled diploma in her raised hand"
+  },
+  {
+   "n": 11,
+   "id": "T-grad3-diploma",
+   "image": "runs/fresh/arm-t/grad3.jpg",
+   "target": [
+    924,
+    302,
+    1227,
+    1049
+   ],
+   "domain": "photo",
+   "instruction": "Make the man in the front row wearing a purple stole hold a rolled diploma above his head"
+  },
+  {
+   "n": 12,
+   "id": "T-hsm1-balloon",
+   "image": "runs/fresh/arm-t/hsm1.jpeg",
+   "target": [
+    353,
+    33,
+    484,
+    382
+   ],
+   "domain": "photo",
+   "instruction": "Make the girl in the green top in the middle hold a red balloon in her raised hand"
+  },
+  {
+   "n": 13,
+   "id": "T-hsm2-bouquet",
+   "image": "runs/fresh/arm-t/hsm2.jpeg",
+   "target": [
+    313,
+    102,
+    458,
+    468
+   ],
+   "domain": "photo",
+   "instruction": "Make the girl in the brown shirt hold a bouquet of flowers"
+  },
+  {
+   "n": 14,
+   "id": "T-nasdaq-mic",
+   "image": "runs/fresh/arm-t/nasdaq.jpg",
+   "target": [
+    911,
+    128,
+    1057,
+    703
+   ],
+   "domain": "photo",
+   "instruction": "Make the tall man on the far right hold a microphone"
+  },
+  {
+   "n": 15,
+   "id": "T-spb1-helmet",
+   "image": "runs/fresh/arm-t/spb1.jpg",
+   "target": [
+    2837,
+    192,
+    3648,
+    1963
+   ],
+   "domain": "photo",
+   "instruction": "Make the player with number 42 on the right hold a helmet in his left hand"
+  },
+  {
+   "n": 16,
+   "id": "T-spb3-football",
+   "image": "runs/fresh/arm-t/spb3.jpg",
+   "target": [
+    11,
+    168,
+    249,
+    548
+   ],
+   "domain": "photo",
+   "instruction": "Make the player wearing number 81 on the left hold a football"
+  },
+  {
+   "n": 17,
+   "id": "T-tsurugidake-flag",
+   "image": "runs/fresh/arm-t/tsurugidake.jpg",
+   "target": [
+    721,
+    171,
+    868,
+    599
+   ],
+   "domain": "photo",
+   "instruction": "Make the man in the bright green jacket on the right hold a red flag"
+  },
+  {
+   "n": 18,
+   "id": "T-kon1-tea",
+   "image": "runs/fresh/arm-t/kon1.jpg",
+   "target": [
+    300,
+    114,
+    444,
+    672
+   ],
+   "domain": "illustration",
+   "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea"
+  },
+  {
+   "n": 19,
+   "id": "T-kon2-branch",
+   "image": "runs/fresh/arm-t/kon2.jpg",
+   "target": [
+    789,
+    352,
+    1536,
+    1318
+   ],
+   "domain": "illustration",
+   "instruction": "Make the girl with short brown hair in the center hold a cherry blossom branch in her right hand"
+  },
+  {
+   "n": 20,
+   "id": "T-yama1-umbrella",
+   "image": "runs/fresh/arm-t/yama1.jpeg",
+   "target": [
+    37,
+    157,
+    132,
+    586
+   ],
+   "domain": "illustration",
+   "instruction": "Make the girl with short grey hair on the far left hold an umbrella"
+  },
+  {
+   "n": 21,
+   "id": "T-yama3-icecream",
+   "image": "runs/fresh/arm-t/yama3.jpg",
+   "target": [
+    302,
+    517,
+    474,
+    960
+   ],
+   "domain": "illustration",
+   "instruction": "Make the girl crouching in front with the camera hold an ice cream cone in her left hand"
+  },
+  {
+   "n": 22,
+   "id": "T-yama4-flag",
+   "image": "runs/fresh/arm-t/yama4.jpeg",
+   "target": [
+    297,
+    146,
+    461,
+    425
+   ],
+   "domain": "illustration",
+   "instruction": "Make the girl in the yellow jacket on the right hold a small flag in her raised hand"
+  },
+  {
+   "n": 23,
+   "id": "T-yama5-camera",
+   "image": "runs/fresh/arm-t/yama5.jpeg",
+   "target": [
+    97,
+    73,
+    207,
+    498
+   ],
+   "domain": "illustration",
+   "instruction": "Make the girl in the orange jacket and pink striped shirt hold a camera in her raised hand"
+  },
+  {
+   "n": 24,
+   "id": "T-botticelli-basket",
+   "image": "runs/fresh/arm-t/botticelli.jpg",
+   "target": [
+    2411,
+    341,
+    3712,
+    2176
+   ],
+   "domain": "painting",
+   "instruction": "Make the woman in the flowered white dress on the right hold a basket of fruit"
+  },
+  {
+   "n": 25,
+   "id": "T-davinci1-candle",
+   "image": "runs/fresh/arm-t/davinci1.jpg",
+   "target": [
+    600,
+    644,
+    867,
+    922
+   ],
+   "domain": "painting",
+   "instruction": "Make the kneeling man in the white robe on the right, who is offering a cup, hold a lit candle in his other hand"
+  },
+  {
+   "n": 26,
+   "id": "T-monet1-bouquet",
+   "image": "runs/fresh/arm-t/monet1.jpeg",
+   "target": [
+    86,
+    71,
+    221,
+    457
+   ],
+   "domain": "painting",
+   "instruction": "Make the bearded man in the black jacket hold a bouquet of flowers"
+  },
+  {
+   "n": 27,
+   "id": "T-monet2-balloon",
+   "image": "runs/fresh/arm-t/monet2.jpg",
+   "target": [
+    274,
+    848,
+    433,
+    1131
+   ],
+   "domain": "painting",
+   "instruction": "Make the small child in the straw hat hold a red balloon"
+  },
+  {
+   "n": 28,
+   "id": "T-nemzeti-flag",
+   "image": "runs/fresh/arm-t/nemzeti-fejlec-kicsi.jpg",
+   "target": [
+    72,
+    126,
+    154,
+    379
+   ],
+   "domain": "painting",
+   "instruction": "Make the officer in the white uniform on the far left hold a red flag"
+  },
+  {
+   "n": 29,
+   "id": "T-rambrandt1-lantern",
+   "image": "runs/fresh/arm-t/rambrandt1.jpg",
+   "target": [
+    789,
+    683,
+    1067,
+    1536
+   ],
+   "domain": "painting",
+   "instruction": "Make the captain in black with the red sash in the center hold a lantern in his raised left hand"
+  },
+  {
+   "n": 30,
+   "id": "T-rambrandt2-book",
+   "image": "runs/fresh/arm-t/rambrandt2.jpg",
+   "target": [
+    981,
+    363,
+    1408,
+    1109
+   ],
+   "domain": "painting",
+   "instruction": "Make the man in the wide black hat on the right hold a book in his raised left hand"
+  }
+ ]
+}
