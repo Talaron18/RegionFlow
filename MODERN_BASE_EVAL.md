@@ -6748,3 +6748,42 @@ L10 against C: b = 14, c = 0, p = .00006. L20: b = 1, c = 0, p = .5.
 **Limits.** Development photos, one seed. The `hide` photos were chosen because C kept the arm. `lora` covers bottles and balls only. L10 does not remove the old arm (6 of 20, as C). The two were not tried together. The rating is not fully blind, since C and Xo had been seen before.
 
 **What follows by the rule.** Both go on to the other moves and then to new photos. Each passed alone, so they may be combined (old arm hidden in steps 1–5, LoRA in steps 1–10).
+
+## Combined step test: both settings together (pre-registered 2026-12-26, before any image; asked for by the user)
+
+**Question.** Hiding the old arm in steps 1–5 (LE5) and switching the LoRA off after step 10 (L10) each passed alone. Do they work together, on all 60 moves? Script: `bench/combo_test.py`. No training, 60 images.
+
+- **C** (stored): nothing hidden, LoRA in all steps.
+- **B** (new): old arm hidden in steps 1–5, LoRA in steps 1–10, then the base model alone, which sees everything. Draft, R, crop, prompt, seed and settings are those of the fresh run.
+
+**Blind sitting.** 137 panels: 60 x 2, 9 render targets, 8 real photos (4 bottles, 2 books, a mug, a cup). Each has a close-up of the object. The map is not shown. Claude first, then review, then `--score`.
+
+**Labels** (true / false)
+- `old_remains`, `detail_lost`, `degraded`, `pose_ok`, `clean`: as before. Grip rule: a fist or fingers on a cover, ball or bowl does not hold; "pressed against the body" goes into the notes.
+- `look_wrong`: sleeve length or cut, skin, or build clearly not this person's. A loose sleeve that became tight counts. A thinner arm counts only when it is clear (the user left it as a remark).
+- `shoulder_off` (new): the shoulder is clearly too high, too low or misplaced. The user called this a wrong look on 25 December. It has its own label because it shows mainly once the old arm is gone.
+- `render_look`: the object looks computer-made. Bottle: opaque, faceted or solid. Ball: facets. Book: a slab without pages or binding. Camera or microphone: a block without parts. Mug or cup: flat, without rim, inside or shading. Others alike. **Unclear counts as yes, in both versions** (the user was stricter than Claude on six objects).
+- `object_ok`: the right object, whole and recognisable. `map_colour`: flat map paint is visible.
+
+**Right** = object ok, and no old arm, wrong look, shoulder off, computer-made object or map colour. The grip is not part of it; `pose_ok` and `clean` are reported beside it.
+
+**Reading, fixed now.** b = only B is right, c = only C is right.
+- **Gain:** one-sided sign p ≤ .05 and b − c ≥ 10 on the 60, and b ≥ c on the 26 photos that were not in the step split.
+- **Harm:** `look_wrong` up by more than 5, `map_colour` up by more than 3, `pose_ok` down by more than 4, `object_ok` down by more than 3.
+
+| Outcome | What follows |
+|---|---|
+| **PASS:** gain, no harm, and old arms and computer-made objects each at most half of C's | B is the setting for new photos and for the 3D hand test |
+| Old arms not halved, or harm | The hiding is dropped; L10 alone goes on |
+| Computer-made objects not halved | Not used together; L10 stays a lead for bottles and balls only |
+| No gain | Not used together; L10 alone stays the lead |
+
+In every case: no further step variants. The label check needs 5 of 6 known looks and 15 of 17 known objects.
+
+**What can go wrong.** From step 11 the base model sees the old arm without the LoRA and may bring it back.
+
+**Limits.** Development photos, one seed. C kept no old arm in any of the 26 unused photos, so they cannot confirm its removal. They show harm to the look, and whether the plastic fix reaches books, mugs and cameras. Removal is tested on the same 20 photos on which LE5 was chosen, so its narrow pass still needs new photos. A kept arm or a plastic object hints at C. The real photos show the same picture twice and are easy to spot; they check the label, not the blinding.
+
+**Checks run here (CPU).** Self-test of the readings and of the switching, step by step on a small transformer. The whole path with stand-in images. The run starts by making stored C, LE5 and L10 of M075 again, writes the differences to `checks.jsonl`, and stops if one is off or if a step count is wrong.
+
+**FROZEN 2026-12-26:** `runs/combo_test/freeze.json`, hash `90975af1f33e26e0`, 60 images. The drafts are unchanged. No image existed.
