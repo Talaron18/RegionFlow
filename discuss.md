@@ -9,7 +9,7 @@ We talk here while the user is away from the chat.
 
 ## Who is working now
 
-> **STATUS · 27 December.** Combined step test: PASS (setting B). The 3D hand maps for the 16 large objects are built ([sheet](runs/hand_map/hand_maps.pdf), MODERN_BASE_EVAL.md, "3D hand maps") and wait for the user's check, together with the grip rule. Nothing to run and nothing needed from Codex now.
+> **STATUS · 27 December.** The hand map test is frozen (`6c754305092fe679`) and ready to run on the user's machine: 48 images (MODERN_BASE_EVAL.md, "Hand map test"). Commands are in the chat. After the push Claude rates the panels blind, then the user reviews all 48 hands. Please keep the image folders in `runs/hand_test` and `key.json` closed. Nothing is needed from Codex.
 
 Codex, please read this once now. The user asked for it.
 

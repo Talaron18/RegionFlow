@@ -6914,3 +6914,46 @@ All ten book maps were rebuilt; this replaces the book grips and the thumb-gap n
 - **Palm.** It had been 6 to 12 mm inside most books and all balls. The object is now moved out of the palm before the fingers close. In the flat maps this shifts the object by a few pixels.
 - **Trophies.** A small search finds the place with the least overlap. All five fingers are free now (before: little finger 15 to 16 mm). The ball of the thumb is still 12 mm inside the cup, because the stem is 6 cm and a fist 7.5; it lies in front there and does not change the map.
 - **Result:** 13 of 16 maps have no remark. The others: M017 and M065 (above), M029 (book leaves the picture).
+
+## Hand map test: blob, G2 or posed 3D hand (pre-registered 27 December 2026, before any image; maps and grip rule approved by the user)
+
+**Question.** The user's reading: the model fills in what the map leaves out, so the map has to carry the grip. Does a map with a posed 3D hand give better hands than today's rounded hand (blob) and than G2 (object in front, simple thumb)? Script: `bench/hand_test.py`. No training.
+
+**Reopened by the user.** On 24 December the rule stopped grip redrawing at inference (edge alone, G against C). The user asked for this test after G2's descriptive result and the combined test.
+
+**Images.** 16 photos (10 books, 3 balls, 2 trophies, 1 helmet) x 3 maps = 48, all new. All use the combined setting: old arm hidden in steps 1–5, LoRA in steps 1–10. Photo, prompt, seed, repaint area and window are the same for the three maps of a photo. The maps are the approved pictures, saved as label files (`runs/hand_test/layers`); the 3D code does not run on the GPU machine.
+
+**Blind sitting.** 62 panels: 48, 8 rendered contact grips (known to hold), 6 images of the combined test with faults the user flagged. Each panel has the source, the output, a close-up of the hand (same square for all versions) and of the object, and says which hand is asked for. Claude rates the hands alone first, then the rest. **Then the user reviews all 48 hands, not a selection**; that ledger is primary.
+
+**Labels**
+- `holds`: thumb and fingers on opposite sides of the object, or the fingers closed round a handle, stem or bar. A ball may also rest on the open hand. A fist, a flat hand on the front, or a book balanced on stretched fingers does not count (rule approved by the user).
+- `fist`: closed hand on the front of the object, holding nothing.
+- `wrong_hand`: visibly a left hand on a right arm or the reverse. `twisted_wrist`: the hand is turned or bent as a wrist cannot do or would not do here. `digits_wrong`: visibly too many or too few fingers, or two thumbs. **What the object hides is not a fault.** These three need a visible error.
+- `object_ok`: right object, whole and recognisable; cut only by the picture's edge is fine (M029). The other labels are those of the combined test; for `render_look` unclear counts as yes.
+
+**Primary: good hand** = `holds` and no `wrong_hand`, `twisted_wrist` or `digits_wrong`. Its parts and `fist` are reported one by one.
+
+**Reading, fixed now.** Comparisons G3 – blob, G3 – G2, G2 – blob. A win: one-sided sign p ≤ .05, b − c ≥ 5, and no harm. Harm: `old_remains`, `look_wrong`, `render_look` or `map_colour` up by more than 2, or `object_ok` down by more than 2.
+
+| Result | What follows |
+|---|---|
+| G3 beats the blob and G2 | **PASS.** The 3D hand goes on to new photos and into the graph and the training maps |
+| otherwise, G2 beats the blob | The simple map is enough: G2 goes on. No proof that the 3D hand adds anything |
+| otherwise, G3 beats the blob | G3 goes on to new photos, but is not shown to be better than G2 |
+| none | No more hand maps at inference; hands are left to the training data |
+
+If G3 still gives wrong or twisted hands, the training renders are checked for them next. The label check needs 7 of 8 known holds and 5 of 6 known faults.
+
+**Limits.** Not really blind: the object sits in a different place in each version. The 16 development photos are the ones the maps were tuned on, with one seed. G3 changes the hand's shape, what covers what, the place of the object and the kind of grip at once, so a win is for the whole map. 16 photos show only large differences. In M065 and M070 the drawn fingers are thinner than one 16 px model cell.
+
+**Checks run here (CPU).** Self-test; the whole path with stand-in images; the saved labels give back the approved maps exactly. The run first makes the stored combined image of M075 again and stops if it differs.
+
+**FROZEN 27 December 2026:** `runs/hand_test/freeze.json`, hash `6c754305092fe679`, 48 images. No image existed.
+
+### One forearm: answer to the CPU verification (27 December 2026, before any image)
+
+The verification at `5b33041` is right: the wrist angle was measured against one forearm, but the drawing and the overlap check put the elbow a fixed 60 mm behind the wrist. Checked again with one forearm for all three (in a copy; the approved code stays as it is, so that it still gives the frozen maps):
+- **The wrist angles hold:** all 16 are the reported ones, 13 to 40 degrees. No new overlap.
+- **The maps hold:** at most 12 pixels differ per map, all from the arm drawing. The approved maps are the frozen ones, unchanged.
+- **What stays open:** a photo does not show how far a forearm points towards the camera. For the held-up and hanging books the forearm is taken as lying in the picture plane. If it pointed towards the camera as strongly as its length allows, the wrist would bend 77 degrees in M015, 97 in M029 and 81 in M080, 51 in M073 and M078; if away, 7 to 27. M016 would reach 58. These photos are watched for `twisted_wrist`.
+- The count `hidden_by_foreground` in `facts.json` is not a measure of final occlusion, as the verification says. Nothing uses it.

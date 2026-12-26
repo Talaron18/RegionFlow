@@ -304,6 +304,7 @@ def pose(spec, side, grip, lean=0.0, hold=None):
     parts = skeleton(fr, flex, [unit(t) for t in th])
     w = {k: v * a["unit"] / px / 2 for k, v in D.WIDTHS.items()}
     to = lambda p, zz: np.array([(p[0] - wrist[0]) / px, (wrist[1] - p[1]) / px, zz])  # noqa: E731
+    # the elbow depth drawn here is fixed and differs from arm_axes; see MODERN_BASE_EVAL "One forearm" (at most 12 px in the maps)
     S, El = to(a["pts"][0], -0.10), to(a["pts"][1], -0.06)
     parts = {"arm": [(S, El, w["shoulder"], w["elbow"]), (El, np.zeros(3), w["elbow"], w["wrist"])], **parts}
     lab, dep, shade = render(parts, obj, px, wrist, shape)
