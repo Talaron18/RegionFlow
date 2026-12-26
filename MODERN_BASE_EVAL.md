@@ -6787,3 +6787,14 @@ In every case: no further step variants. The label check needs 5 of 6 known look
 **Checks run here (CPU).** Self-test of the readings and of the switching, step by step on a small transformer. The whole path with stand-in images. The run starts by making stored C, LE5 and L10 of M075 again, writes the differences to `checks.jsonl`, and stops if one is off or if a step count is wrong.
 
 **FROZEN 2026-12-26:** `runs/combo_test/freeze.json`, hash `90975af1f33e26e0`, 60 images. The drafts are unchanged. No image existed.
+
+## Combined step test: first blind ratings (26 December 2026; not scored)
+
+60 images generated on the user's machine (script `158c54ca1e027b16`, freeze `90975af1f33e26e0`). The start-up checks made stored C, LE5 and L10 of M075 again with a difference of 0.0. Claude rated all 137 anonymous panels in panel order. `key.json` and `runs/combo_test/B` were not opened. First pass: `runs/combo_test/blind/ledger_first_pass.json` (`060f1faebb30b9fd`). Sheets for the user's review: `review.pdf`. Next: review, then `--score`.
+
+- **Both versions mixed, 120 photo panels:** right 42. Old arm 22, wrong look 24, shoulder off 1, computer-made object 59, object lost 1, map colour 0. Pose and grasp right 85, clean 32.
+- **Known examples:** 17 of 17 objects and 6 of 6 looks read right.
+- **Computer-made by object:** 18 bottles, 15 books, 9 mugs, 4 balls, 3 cameras, 10 others.
+- **Unclear, for the review:** 002, 039, 043, 046, 049, 056, 059, 064, 067, 070, 076, 077, 085, 087, 097, 099, 100, 117, 125, 126, 131, 134.
+- **How the rules were used.** Books without visible pages count as computer-made, also with a spine line. Plain mugs count as real when they have a rim or soft shading. Two earlier decisions of the user were kept for the same look: the ribbed bottle of 046 is real, the glass-neck bottle of 099 is not.
+- **Weak spots.** C has been seen before. A kept arm, a solid bottle or a slab hints at C.

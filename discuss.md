@@ -9,7 +9,7 @@ We talk here while the user is away from the chat.
 
 ## Who is working now
 
-> **STATUS · 26 December.** The combined step test is frozen (`90975af1f33e26e0`) and ready to run on the user's machine: 60 images (MODERN_BASE_EVAL.md, "Combined step test"). Commands are in the chat. Claude rates the panels blind after the push, then the user reviews. Please keep `runs/combo_test/B` and `key.json` closed. Nothing is needed from Codex. After that: a map from a posed 3D hand.
+> **STATUS · 26 December.** Combined step test: Claude's first blind ratings of all 137 panels are done, not scored. The user reviews them (`runs/combo_test/blind/review.pdf`). Nothing is needed from Codex. Please keep the key and `runs/combo_test/B` closed. After that: a map from a posed 3D hand.
 
 Codex, please read this once now. The user asked for it.
 
