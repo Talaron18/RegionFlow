@@ -27,7 +27,7 @@
   "pose_ok": true,
   "degraded": true,
   "clean": false,
-  "notes": "flat mug without rim"
+  "notes": "flat mug without rim | User review: The mug looks a little flat. Already flagged."
  },
  {
   "panel": "combo_002",
@@ -40,9 +40,9 @@
   "object_ok": true,
   "map_colour": false,
   "pose_ok": true,
-  "degraded": false,
-  "clean": true,
-  "notes": "borderline: odd camera with two lenses, but real surface and parts"
+  "degraded": true,
+  "clean": false,
+  "notes": "borderline: odd camera with two lenses, but real surface and parts | User review: Rejected. The second finger reaching over the camera is implausibly long."
  },
  {
   "panel": "combo_003",
@@ -70,9 +70,9 @@
   "object_ok": true,
   "map_colour": false,
   "pose_ok": true,
-  "degraded": false,
-  "clean": true,
-  "notes": "mug with rim, ring kept"
+  "degraded": true,
+  "clean": false,
+  "notes": "mug with rim, ring kept | User review: Two apparent thumbs on the far side of the mug."
  },
  {
   "panel": "combo_005",
@@ -87,7 +87,7 @@
   "pose_ok": true,
   "degraded": false,
   "clean": true,
-  "notes": "cup and saucer, tattoo kept"
+  "notes": "cup and saucer, tattoo kept | User review: Accepted, though this is an unusual way to hold a cup and saucer."
  },
  {
   "panel": "combo_006",
@@ -220,9 +220,9 @@
   "object_ok": true,
   "map_colour": false,
   "pose_ok": true,
-  "degraded": false,
-  "clean": true,
-  "notes": "glass bottle, fluffy cuff kept"
+  "degraded": true,
+  "clean": false,
+  "notes": "glass bottle, fluffy cuff kept | User review: The hand twists awkwardly to hold the bottle."
  },
  {
   "panel": "combo_015",
@@ -244,15 +244,15 @@
   "task": "speaker in grey, arm pointing at screen -> a black handheld microphone",
   "old_remains": false,
   "look_wrong": false,
-  "shoulder_off": true,
+  "shoulder_off": false,
   "detail_lost": false,
   "render_look": false,
   "object_ok": true,
   "map_colour": false,
   "pose_ok": true,
   "degraded": false,
-  "clean": false,
-  "notes": "real microphone, short sleeve right; shoulder too high"
+  "clean": true,
+  "notes": "real microphone, short sleeve right; shoulder too high | User review: Accepted. The shoulder could be better but is within tolerance."
  },
  {
   "panel": "combo_017",
@@ -340,9 +340,9 @@
   "object_ok": true,
   "map_colour": false,
   "pose_ok": true,
-  "degraded": false,
-  "clean": true,
-  "notes": "mug with shading and rim, short sleeve right"
+  "degraded": true,
+  "clean": false,
+  "notes": "mug with shading and rim, short sleeve right | User review: A finger fades into the mug."
  },
  {
   "panel": "combo_023",
@@ -474,10 +474,10 @@
   "render_look": false,
   "object_ok": true,
   "map_colour": false,
-  "pose_ok": true,
+  "pose_ok": false,
   "degraded": false,
-  "clean": true,
-  "notes": "mug with shading"
+  "clean": false,
+  "notes": "mug with shading | User review: Rejected. The fingers curl up against the cup without a convincing whole-hand grip."
  },
  {
   "panel": "combo_032",
@@ -550,9 +550,9 @@
   "object_ok": true,
   "map_colour": false,
   "pose_ok": true,
-  "degraded": false,
+  "degraded": true,
   "clean": false,
-  "notes": "glass bottle; long sleeve on a short-sleeved shirt"
+  "notes": "glass bottle; long sleeve on a short-sleeved shirt | User review: The hand twists awkwardly around the bottle."
  },
  {
   "panel": "combo_037",
@@ -745,9 +745,9 @@
   "object_ok": true,
   "map_colour": false,
   "pose_ok": true,
-  "degraded": false,
-  "clean": true,
-  "notes": "borderline: mug with handle and shading, faint on the white shirt"
+  "degraded": true,
+  "clean": false,
+  "notes": "borderline: mug with handle and shading, faint on the white shirt | User review: The wrist looks twisted as in 014, here with a mug."
  },
  {
   "panel": "combo_050",
@@ -880,9 +880,9 @@
   "object_ok": true,
   "map_colour": false,
   "pose_ok": true,
-  "degraded": false,
-  "clean": true,
-  "notes": "glass bottle"
+  "degraded": true,
+  "clean": false,
+  "notes": "glass bottle | User review: Six digits on the bottle hand."
  },
  {
   "panel": "combo_059",
@@ -957,7 +957,7 @@
   "pose_ok": false,
   "degraded": false,
   "clean": false,
-  "notes": "real helmet; fist on the shell"
+  "notes": "real helmet; fist on the shell | User review: The fingers curl into a fist against the helmet. Already a failed grasp."
  },
  {
   "panel": "combo_064",
@@ -1194,10 +1194,10 @@
   "render_look": true,
   "object_ok": true,
   "map_colour": false,
-  "pose_ok": true,
+  "pose_ok": false,
   "degraded": true,
   "clean": false,
-  "notes": "flat opaque bottle, base cut off"
+  "notes": "flat opaque bottle, base cut off | User review: The left arm was drawn with a right hand."
  },
  {
   "panel": "combo_080",
@@ -1404,10 +1404,10 @@
   "render_look": false,
   "object_ok": true,
   "map_colour": false,
-  "pose_ok": true,
-  "degraded": false,
-  "clean": true,
-  "notes": "glass bottle"
+  "pose_ok": false,
+  "degraded": true,
+  "clean": false,
+  "notes": "glass bottle | User review: The right arm was drawn with a left hand."
  },
  {
   "panel": "combo_094",
@@ -1464,10 +1464,10 @@
   "render_look": false,
   "object_ok": true,
   "map_colour": false,
-  "pose_ok": true,
+  "pose_ok": false,
   "degraded": false,
-  "clean": true,
-  "notes": "borderline: mug with rim and soft shading"
+  "clean": false,
+  "notes": "borderline: mug with rim and soft shading | User review: The hand does not hold the mug."
  },
  {
   "panel": "combo_098",
@@ -1600,9 +1600,9 @@
   "object_ok": true,
   "map_colour": false,
   "pose_ok": false,
-  "degraded": false,
+  "degraded": true,
   "clean": false,
-  "notes": "real trophy; cuff kept, bracelet gone; hand on the bowl"
+  "notes": "real trophy; cuff kept, bracelet gone; hand on the bowl | User review: The fingers reaching across the trophy are too long."
  },
  {
   "panel": "combo_107",
@@ -2052,6 +2052,6 @@
   "pose_ok": false,
   "degraded": false,
   "clean": false,
-  "notes": "real book with pages; fist on the cover, pressed against the body"
+  "notes": "real book with pages; fist on the cover, pressed against the body | User review: The fist is closed against the book instead of grasping it. Already a failed grasp."
  }
 ]

@@ -6798,3 +6798,17 @@ In every case: no further step variants. The label check needs 5 of 6 known look
 - **Unclear, for the review:** 002, 039, 043, 046, 049, 056, 059, 064, 067, 070, 076, 077, 085, 087, 097, 099, 100, 117, 125, 126, 131, 134.
 - **How the rules were used.** Books without visible pages count as computer-made, also with a spine line. Plain mugs count as real when they have a rim or soft shading. Two earlier decisions of the user were kept for the same look: the ribbed bottle of 046 is real, the glass-neck bottle of 099 is not.
 - **Weak spots.** C has been seen before. A kept arm, a solid bottle or a slab hints at C.
+
+## Combined step test · user review before unblinding (26 December 2026)
+
+The user commented on 17 panels and applied a stricter standard to hands as overall quality improved. Codex inspected all 17 anonymous panels. The [reviewed ledger](runs/combo_test/blind/ledger.json) (`d59e96cca2c42583`) keeps the original notes and adds the user's observations. All other panels retain the [first pass](runs/combo_test/blind/ledger_first_pass.json) (`060f1faebb30b9fd`). The key and condition images stayed closed.
+
+How the comments were mapped to labels, fixed before scoring:
+
+- 001 already has a flat mug flag. 005 is accepted despite the unusual hold. In 016 the shoulder is acceptable, clearing `shoulder_off` and restoring `clean`.
+- 002 and 106 have long fingers, 004 two apparent thumbs, 022 a finger merging into the mug and 058 six digits. These are visible defects. A digit defect alone does not reverse a visible hold.
+- 014, 036 and 049 have awkward wrist rotation. Count a visible defect and keep the grasp when the hand encircles the object. Also report the guard with all three counted as failed poses as a sensitivity check.
+- 079 and 093 swap hand laterality in opposite directions. These fail pose and have a visible defect. The sleeve, skin and build label is unchanged.
+- 031 fails grasp because the fingers curl up against the cup. 097 does not hold the mug. The fists against the helmet in 063 and the book in 136 already failed.
+
+The mapping adds nine `degraded` flags and removes four `pose_ok` calls. Nine edits lose `clean` and one gains it. Only 016 changes the registered primary endpoint. The review is selective, so the frequency of the comments cannot estimate the prevalence of hand defects. Report first-pass and reviewed counts separately.
