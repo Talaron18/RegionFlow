@@ -115,14 +115,13 @@
  },
  "M017": {
   "side": "l",
-  "grip": "handle",
-  "turn": 0,
+  "grip": "stem",
+  "turn": 27,
   "turn_limit": 90,
-  "bend": 6,
+  "bend": 22,
   "inside_mm": {
-   "index": 12.8,
-   "ring": 7.2,
-   "pinky": 13.2
+   "index": 5.9,
+   "pinky": 14.8
   },
   "touching": [
    "index",
@@ -132,28 +131,28 @@
    "thumb"
   ],
   "seen": {
-   "arm": 9205,
-   "palm": 1153,
-   "index": 42,
-   "middle": 50,
-   "ring": 55,
-   "pinky": 12,
-   "thumb": 375,
-   "object": 10799
+   "arm": 7291,
+   "palm": 738,
+   "index": 231,
+   "middle": 156,
+   "ring": 211,
+   "pinky": 159,
+   "thumb": 15,
+   "object": 10469
   },
   "object_leaves_frame": false,
   "object_at": [
-   517.7,
-   359.6
+   583.7,
+   290.5
   ],
   "draft_at": [
    575,
    324
   ],
   "hidden_by_foreground": 0,
-  "thumb_width_at_model_size": 20.0,
+  "thumb_width_at_model_size": 20.2,
   "problems": [
-   "overlap in mm: index 12.8, ring 7.2, pinky 13.2 (the drawn handle opens only 6 cm)"
+   "overlap in mm: index 5.9, pinky 14.8 (stem 6 cm, fist 7.5 cm)"
   ],
   "kind": "trophy"
  },
@@ -389,14 +388,12 @@
  },
  "M065": {
   "side": "l",
-  "grip": "handle",
-  "turn": 0,
+  "grip": "stem",
+  "turn": 10,
   "turn_limit": 90,
-  "bend": 20,
+  "bend": 32,
   "inside_mm": {
-   "index": 14.4,
-   "ring": 7.2,
-   "pinky": 14.4
+   "pinky": 15.7
   },
   "touching": [
    "index",
@@ -406,28 +403,28 @@
    "thumb"
   ],
   "seen": {
-   "arm": 7525,
-   "palm": 904,
-   "index": 33,
-   "middle": 29,
-   "ring": 43,
-   "pinky": 9,
-   "thumb": 304,
-   "object": 8540
+   "arm": 7265,
+   "palm": 596,
+   "index": 153,
+   "middle": 123,
+   "ring": 174,
+   "pinky": 128,
+   "thumb": 10,
+   "object": 8280
   },
   "object_leaves_frame": false,
   "object_at": [
-   320.5,
-   272.7
+   379.2,
+   211.3
   ],
   "draft_at": [
    368,
    244
   ],
-  "hidden_by_foreground": 0,
-  "thumb_width_at_model_size": 14.6,
+  "hidden_by_foreground": 940,
+  "thumb_width_at_model_size": 15.1,
   "problems": [
-   "overlap in mm: index 14.4, ring 7.2, pinky 14.4 (the drawn handle opens only 6 cm)"
+   "overlap in mm: pinky 15.7 (stem 6 cm, fist 7.5 cm)"
   ],
   "kind": "trophy"
  },

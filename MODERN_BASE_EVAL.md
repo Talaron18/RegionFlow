@@ -6897,3 +6897,11 @@ All ten book maps were rebuilt; this replaces the book grips and the thumb-gap n
 - **Still open:** M029 leaves the picture below. In M020, M026 and M051 the book comes close to the chin. The trophy handles are drawn too small for four fingers.
 
 **Grip rule, new proposal:** *it holds if thumb and fingers are on opposite sides of the object, or the fingers close round a handle; a ball may also rest on the open hand. A fist, a flat hand on the front, or a book balanced on stretched fingers does not count.*
+
+### 3D hand maps, third version: trophies held by the stem (27 December 2026)
+
+**The user's correction:** nobody holds a trophy by one handle with one hand; one grabs the centre. M017 and M065 now have the hand closed round the stem between cup and base: thumb up, fingers round the front, thumb behind. Forearm turn 27 and 10 degrees, wrist bend 22 and 32.
+- The drawn stem is 6 cm high and a fist 7.5 cm, so the little finger lies on the flare of the base (overlap 15 to 16 mm in depth; the index finger 6 mm in M017). The fingers are in front there, so the map is not affected.
+- The cup now stands above the hand; in M065 its rim reaches the chin.
+- The repaint area of all three maps of these two photos changed with it. The other 14 photos are pixel for pixel as in the second version.
+- In the grip rule "handle" becomes "handle or stem".
