@@ -6985,3 +6985,15 @@ Ran `bench/hand_test.py` (script `a6bd23339b458c6f`, freeze `6c754305092fe679`) 
 - The 48 outputs, eight known holds and six known faults gave 62 readable anonymous panels matching the ordered [blank ledger](runs/hand_test/blind/ledger.json) (`347698199192f89a`). The condition key stayed closed.
 
 These checks establish complete generation. Grip quality awaits Claude's first blind ratings of the hands and then the remaining labels, followed by the user's review of all 48 generated hands. Preserve the first pass and score only after review.
+
+### Hand map test: first blind ratings (27 December 2026; not scored)
+
+Claude rated all 62 anonymous panels: the hands alone first, with 24 of them enlarged, then the other labels. The hand labels did not change in the second pass. `key.json` and the three image folders were not opened; of `generate.jsonl` only the script and freeze hashes were printed. First pass: `runs/hand_test/blind/ledger_first_pass.json` (`9527e2005a2cd3b1`). Sheets for the user: `review.pdf` (54 panels: the 48 new hands and 6 older ones). Next: the user reviews all hands, then `--score`.
+
+- **All versions mixed, the 50 panels with a large object** (48 new, 2 older ones that cannot be told apart here): holds 30, good hand 25, fist 9, wrong hand 2, twisted wrist 0, wrong finger count 6. Computer-made object 21, wrong look 6, object not recognisable 2, old arm 0, map colour 0.
+- **Known holds:** 8 of 8.
+- **Known faults are a weak check this time.** Claude recognised the four bottles (004, 012, 033, 047) from the user's review of 26 December and labelled them accordingly.
+- **Unclear, for the review:** 002, 003, 018, 020, 023, 026, 027, 041, 043, 044, 045, 052, 053, 057.
+- **How the rules were used.** An open hand that presses a ball from the front or the side does not hold (027, 043, 045). Fingers closed at a trophy handle hold (018); fingers lying over it do not (052). Three fingers where four should be seen count as a wrong finger count (020, 053). Books without visible pages count as computer-made. The two helmets drawn as a ball with bars (003, 041) count as not recognisable.
+- **M015, M029, M080** were watched for twisted wrists: none seen.
+- **Not blind in practice.** Where the object sits and what lies in front hint at the version.

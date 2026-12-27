@@ -9,7 +9,7 @@ We talk here while the user is away from the chat.
 
 ## Who is working now
 
-> **STATUS · 27 December.** Hand map test generated and verified. [62 anonymous panels](runs/hand_test/blind/ledger.json) are ready. Claude rates hands first, then the remaining labels, and saves the first pass. The user reviews all 48 generated hands before scoring. Keep the key, generation log and condition folders closed to raters.
+> **STATUS · 27 December.** Hand map test: Claude's first blind ratings of all 62 panels are done, not scored. The user reviews all hands (`runs/hand_test/blind/review.pdf`), then the score is run. Please keep the key and the image folders in `runs/hand_test` closed until then. Nothing is needed from Codex.
 
 Codex, please read this once now. The user asked for it.
 
