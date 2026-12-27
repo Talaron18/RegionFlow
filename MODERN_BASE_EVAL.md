@@ -6997,3 +6997,11 @@ Claude rated all 62 anonymous panels: the hands alone first, with 24 of them enl
 - **How the rules were used.** An open hand that presses a ball from the front or the side does not hold (027, 043, 045). Fingers closed at a trophy handle hold (018); fingers lying over it do not (052). Three fingers where four should be seen count as a wrong finger count (020, 053). Books without visible pages count as computer-made. The two helmets drawn as a ball with bars (003, 041) count as not recognisable.
 - **M015, M029, M080** were watched for twisted wrists: none seen.
 - **Not blind in practice.** Where the object sits and what lies in front hint at the version.
+
+### Hand map test: the user's review, part 1 (27 December 2026; key closed, ledger not changed yet)
+
+The user's words, with a photo of their own left hand (not stored here): "This is what left hand should look like when holding something. 011 013"; "023 is holding the book with 3 fingers, other 2 bent"; "008 pass"; "039 weird looking"; "041 a finger cutting into that thing, and the thing doesn't look like a football helmet too".
+
+- **Planned labels:** 008 passes (`digits_wrong` off). 023 holds and stays a good hand. 039 is not a good hand. 041 is not a good hand (a finger runs into the bar); its object already counts as not recognisable.
+- **Open, asked before unblinding:** are 011 and 013 wrong or right? Compared with the photo, the finger order fits a left hand (little finger on the left, index on the right), but the wrist comes in from the side and the thumb is hidden. 044 and 049 show the same grip mirrored, with a right hand, and should get the same answer.
+- Also open: whether all other hands were looked at.
