@@ -7011,7 +7011,7 @@ The user's words, with a photo of their own left hand (not stored here): "This i
 Reviewed ledger `7692a0d845665968`. The key was closed until this was pushed.
 - 011, 013, 044 and 049 are wrong (the user, for all four): `wrong_hand`.
 - 008 passes: `digits_wrong` off. 023 unchanged. 039 "weird looking": put down as `twisted_wrist`, the closest label. 041: `holds` off.
-- The other hands keep the first rating. The registration asks for a review of all 48 hands. The user was asked twice whether all were looked at and did not say so; the result is read with that reservation.
+- The other hands keep the first rating. The registration asks for a review of all 48 hands. The user was asked whether all were looked at and confirmed it after the score.
 
 ### Hand map test: result (27 December 2026, scored here on CPU)
 
@@ -7042,7 +7042,7 @@ Reviewed ledger `7692a0d845665968`. The key was closed until this was pushed.
 - **G2's better grip is firm.** Without its two unclear wins (018, 026) it is still 8 to 0, p = .004. Only if the three flat hands on the blob's balls (027, 043, 045) also counted as holding, against the approved rule, would it be 7 to 2, p = .09.
 - **The harm check is the tight part.** G2 has 7 computer-made objects against 5, and 2 more is the limit. One more would have made it "gain with harm". The user's review hardly touched the objects, and the user had been stricter than Claude on them before.
 - Known holds 8 of 8. Known faults 6 of 6, but Claude had recognised four of them.
-- The user did not confirm having looked at all 48 hands, as the registration asked.
+- The user confirmed afterwards (27 December) that they had looked at all 48 hands. The review is complete, as registered.
 
 **What it says.**
 - The user's reading holds for the grip: with the same model, setting, prompt and seed, the map alone takes the hands from holding in 0 of 16 to 14 or 15 of 16, and the fists from 7 to 0.
@@ -7056,3 +7056,11 @@ Reviewed ledger `7692a0d845665968`. The key was closed until this was pushed.
 **What follows by the rule.** G2 goes on to new photos. Since G3 gave wrong hands, the rule also sends the training renders to a check for wrong hands and twisted wrists. The better reason for it are the earlier cases with the blob map (M028 wrong hand; M004, M074, M075 twisted), not the four chest books.
 
 **Limits.** 16 development photos on which the maps were tuned, one seed, and not blind in practice.
+
+### Does the graph matter, and is the pipeline reusable? (asked by the user, 27 December 2026)
+
+- **On photos the graph has not been used.** The specs of the 80 fresh photos (`bench/fresh_specs.json`: outline of the old arm, new shoulder, elbow, wrist and hand, place of the object, protected parts) and the prompts were made by hand by Claude. So were the grips of the 3D hand (`hand_map.GRIPS`, one entry per photo). The photo tests show what the image side does with a good map. They say nothing about whether a graph can make that map.
+- **On renders the whole chain ran by itself:** E3r, plan by Sonnet from joints, 25 of 30 right against 27 with the true plan. There the 3D scene was known. The full part graph as planner input was not better than joints (E3g: FAIL, person 28 against 30 of 30, same wrist error).
+- **What the photo tests do show:** facts of the kind a graph holds matter a lot when they reach the map. "Object in front of the fingers, thumb on top" took holding from 0 to 14 of 16. That the graph is the best way to get them is not shown.
+- **Reusable as it is:** the combined setting, the LoRA, the drawing rule, most of G2. **Not reusable:** the specs, the prompts, the grip per photo.
+- **A test that would answer it** (proposed, not registered): new photos, image side fixed, three sources of the spec: by hand, a VLM alone, a VLM with a graph (parsed parts, contacts, order, rule checks). The choice is the user's.

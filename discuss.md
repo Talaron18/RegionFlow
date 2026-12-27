@@ -67,6 +67,8 @@ See [Codex's proposed checks on geometry, grasp and appearance](#how-much-should
 
 **5. An earlier switch in the reverse order: reopened by the user on 24 December** as the first part of the step-split test. The second part switches the LoRA off late, against the plastic look. **Both passed on 25 December.**
 
+**6. Does the graph matter, and is the pipeline reusable?** (raised by the user, 27 December) On photos the specs were made by hand. Claude proposes to test it next, on new photos with the image side fixed: spec by hand, by a VLM alone, and by a VLM with a graph. See MODERN_BASE_EVAL.md, "Does the graph matter".
+
 ### Settled by Codex's review
 
 - The rule of the Xo test, registered in MODERN_BASE_EVAL.md, "Fresh baseline and Xo".

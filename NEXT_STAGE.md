@@ -407,6 +407,8 @@ The hand test still needs a registered grip rule. See MODERN_BASE_EVAL “Combin
 **27 December 2026.** Hand map test: with setting B, a map with the object in front of the hand (G2) gives good hands in 10 of 16
 large-object photos, today's blob in 0, the posed 3D hand also in 10. G2 goes on to new photos. The training renders are to be
 checked for wrong hands and twisted wrists. See MODERN_BASE_EVAL “Hand map test: result”.
+- **Later (the user):** multi-target editing, after editing one target is finished.
+- **Open (the user):** does the graph matter? On photos every spec was made by hand so far. See MODERN_BASE_EVAL “Does the graph matter”.
 
 **E4j built (2026-12-08):** scenes, harness and the rule are in (MODERN_BASE_EVAL.md "E4j").
 The rule changed before any data. The first plan's "after" poses were the generator's 5 canonical
