@@ -1,0 +1,97 @@
+{
+ "photos": 20,
+ "counts": {
+  "good": {
+   "C": 0,
+   "Xo": 6,
+   "EL10": 0,
+   "EL20": 0,
+   "LE24": 6,
+   "LE20": 6
+  },
+  "old_remains": {
+   "C": 20,
+   "Xo": 2,
+   "EL10": 20,
+   "EL20": 20,
+   "LE24": 2,
+   "LE20": 2
+  },
+  "look_wrong": {
+   "C": 8,
+   "Xo": 14,
+   "EL10": 10,
+   "EL20": 8,
+   "LE24": 14,
+   "LE20": 14
+  },
+  "detail_lost": {
+   "C": 4,
+   "Xo": 4,
+   "EL10": 4,
+   "EL20": 4,
+   "LE24": 4,
+   "LE20": 4
+  },
+  "degraded": {
+   "C": 7,
+   "Xo": 11,
+   "EL10": 10,
+   "EL20": 7,
+   "LE24": 11,
+   "LE20": 11
+  },
+  "pose_ok": {
+   "C": 12,
+   "Xo": 14,
+   "EL10": 12,
+   "EL20": 12,
+   "LE24": 14,
+   "LE20": 14
+  },
+  "clean": {
+   "C": 0,
+   "Xo": 1,
+   "EL10": 0,
+   "EL20": 0,
+   "LE24": 1,
+   "LE20": 1
+  }
+ },
+ "arms": {
+  "EL10": {
+   "b": 0,
+   "c": 6,
+   "p": 1.0,
+   "harm": [
+    "old_remains"
+   ],
+   "pass": false
+  },
+  "EL20": {
+   "b": 0,
+   "c": 6,
+   "p": 1.0,
+   "harm": [
+    "old_remains"
+   ],
+   "pass": false
+  },
+  "LE20": {
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "harm": [],
+   "pass": false
+  },
+  "LE24": {
+   "b": 0,
+   "c": 0,
+   "p": 1.0,
+   "harm": [],
+   "pass": false
+  }
+ },
+ "reading": "NO PASS: no large gain; hiding by time stops, no other switch points",
+ "truth_look_right": "6/6"
+}

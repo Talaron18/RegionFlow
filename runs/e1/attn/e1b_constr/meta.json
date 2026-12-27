@@ -1,0 +1,24 @@
+{
+ "lora": "/data/lora/e1b",
+ "kind": "e1b",
+ "gate": null,
+ "map": "constr",
+ "map_text": "suffix",
+ "steps": 28,
+ "guidance": 4.0,
+ "seed": 0,
+ "cfg": true,
+ "diffusers": "0.40.0",
+ "cases": [
+  "T-grad3-diploma",
+  "T-kon1-tea",
+  "T-rambrandt1-lantern",
+  "T-alps3-wine",
+  "T-yama3-icecream"
+ ],
+ "conds": [
+  "prompt",
+  "map",
+  "both"
+ ]
+}

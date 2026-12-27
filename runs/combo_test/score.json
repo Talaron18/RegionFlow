@@ -1,0 +1,76 @@
+{
+ "counts_C_B": {
+  "right": [
+   7,
+   36
+  ],
+  "old_remains": [
+   20,
+   2
+  ],
+  "look_wrong": [
+   11,
+   13
+  ],
+  "shoulder_off": [
+   0,
+   0
+  ],
+  "detail_lost": [
+   2,
+   4
+  ],
+  "render_look": [
+   48,
+   11
+  ],
+  "object_ok": [
+   59,
+   60
+  ],
+  "map_colour": [
+   0,
+   0
+  ],
+  "pose_ok": [
+   39,
+   42
+  ],
+  "degraded": [
+   48,
+   23
+  ],
+  "clean": [
+   6,
+   18
+  ]
+ },
+ "all": {
+  "photos": 60,
+  "right": [
+   7,
+   36
+  ],
+  "b": 30,
+  "c": 1,
+  "p": 0.0
+ },
+ "not_in_step_split": {
+  "photos": 26,
+  "right": [
+   5,
+   15
+  ],
+  "b": 11,
+  "c": 1,
+  "p": 0.00317
+ },
+ "harm": [],
+ "halved": {
+  "old_remains": true,
+  "render_look": true
+ },
+ "reading": "PASS: both settings together",
+ "known_look": "6/6",
+ "known_object": "17/17"
+}

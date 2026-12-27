@@ -1,0 +1,362 @@
+[
+ {
+  "map": "map_00",
+  "who": "soldier in front centre, camouflage, seen from behind",
+  "hand": "left",
+  "object": "flag"
+ },
+ {
+  "map": "map_01",
+  "who": "girl in yellow jacket, lower right",
+  "hand": "right",
+  "object": "flag"
+ },
+ {
+  "map": "map_02",
+  "who": "curly-haired woman in black jacket",
+  "hand": "left",
+  "object": "umbrella"
+ },
+ {
+  "map": "map_03",
+  "who": "girl in middle",
+  "hand": "?",
+  "object": "cone"
+ },
+ {
+  "map": "map_04",
+  "who": "boy at bottom left",
+  "hand": "left",
+  "object": "ball"
+ },
+ {
+  "map": "map_05",
+  "who": "football player in navy 81 jersey",
+  "hand": "right",
+  "object": "football"
+ },
+ {
+  "map": "map_06",
+  "who": "person in dark clothing",
+  "hand": "?",
+  "object": "bouquet"
+ },
+ {
+  "map": "map_07",
+  "who": "person in dark clothing",
+  "hand": "?",
+  "object": "book"
+ },
+ {
+  "map": "map_08",
+  "who": "man in blue-grey shirt and olive shorts, centre-left",
+  "hand": "both",
+  "object": "ball"
+ },
+ {
+  "map": "map_09",
+  "who": "climber in green jacket on left",
+  "hand": "left",
+  "object": "flag"
+ },
+ {
+  "map": "map_10",
+  "who": "white-dressed woman at right",
+  "hand": "left",
+  "object": "bowl"
+ },
+ {
+  "map": "map_11",
+  "who": "woman in graduation gown at bottom",
+  "hand": "?",
+  "object": "diploma"
+ },
+ {
+  "map": "map_12",
+  "who": "anime girl in dark uniform",
+  "hand": "right",
+  "object": "teacup"
+ },
+ {
+  "map": "map_13",
+  "who": "woman in pink on right",
+  "hand": "both",
+  "object": "book"
+ },
+ {
+  "map": "map_14",
+  "who": "person in dark clothing",
+  "hand": "?",
+  "object": "book"
+ },
+ {
+  "map": "map_15",
+  "who": "man in blue-grey shirt, centre",
+  "hand": "both",
+  "object": "guitar"
+ },
+ {
+  "map": "map_16",
+  "who": "man in yellow-white robe",
+  "hand": "?",
+  "object": "candle"
+ },
+ {
+  "map": "map_17",
+  "who": "football player in navy jersey",
+  "hand": "?",
+  "object": "helmet"
+ },
+ {
+  "map": "map_18",
+  "who": "brown-skinned anime girl",
+  "hand": "?",
+  "object": "branch of berries"
+ },
+ {
+  "map": "map_19",
+  "who": "anime girl at lower left",
+  "hand": "?",
+  "object": "book"
+ },
+ {
+  "map": "map_20",
+  "who": "man in dark suit",
+  "hand": "?",
+  "object": "microphone"
+ },
+ {
+  "map": "map_21",
+  "who": "Bayern player at centre",
+  "hand": "both",
+  "object": "sign"
+ },
+ {
+  "map": "map_22",
+  "who": "man in dark suit",
+  "hand": "?",
+  "object": "cup"
+ },
+ {
+  "map": "map_23",
+  "who": "hiker in olive jacket on left",
+  "hand": "?",
+  "object": "umbrella"
+ },
+ {
+  "map": "map_24",
+  "who": "anime girl with light brown hair",
+  "hand": "right",
+  "object": "umbrella"
+ },
+ {
+  "map": "map_25",
+  "who": "middle girl",
+  "hand": "?",
+  "object": "ice cream cone"
+ },
+ {
+  "map": "map_26",
+  "who": "soldier on the right",
+  "hand": "?",
+  "object": "flag"
+ },
+ {
+  "map": "map_27",
+  "who": "man in yellow-white robe",
+  "hand": "?",
+  "object": "candle"
+ },
+ {
+  "map": "map_28",
+  "who": "man in centre with lace collar",
+  "hand": "?",
+  "object": "bottle"
+ },
+ {
+  "map": "map_29",
+  "who": "soldier on the right",
+  "hand": "?",
+  "object": "flag"
+ },
+ {
+  "map": "map_30",
+  "who": "anime girl in glasses at lower left",
+  "hand": "?",
+  "object": "camera"
+ },
+ {
+  "map": "map_31",
+  "who": "woman in hat on right",
+  "hand": "?",
+  "object": "balloon"
+ },
+ {
+  "map": "map_32",
+  "who": "soldier in front centre, camouflage, seen from behind",
+  "hand": "left",
+  "object": "bag"
+ },
+ {
+  "map": "map_33",
+  "who": "anime girl with light brown hair",
+  "hand": "right",
+  "object": "umbrella"
+ },
+ {
+  "map": "map_34",
+  "who": "Bayern player in red jersey on left",
+  "hand": "?",
+  "object": "football"
+ },
+ {
+  "map": "map_35",
+  "who": "hiker in olive jacket on left",
+  "hand": "?",
+  "object": "umbrella"
+ },
+ {
+  "map": "map_36",
+  "who": "football player in navy jersey",
+  "hand": "?",
+  "object": "helmet"
+ },
+ {
+  "map": "map_37",
+  "who": "man in centre with lace collar",
+  "hand": "?",
+  "object": "book"
+ },
+ {
+  "map": "map_38",
+  "who": "woman in pink on right",
+  "hand": "both",
+  "object": "mug"
+ },
+ {
+  "map": "map_39",
+  "who": "Bayern player at centre",
+  "hand": "both",
+  "object": "trophy"
+ },
+ {
+  "map": "map_40",
+  "who": "girl in yellow jacket, lower right",
+  "hand": "right",
+  "object": "flag"
+ },
+ {
+  "map": "map_41",
+  "who": "Bayern player in red jersey on left",
+  "hand": "?",
+  "object": "ball"
+ },
+ {
+  "map": "map_42",
+  "who": "anime girl in dark uniform",
+  "hand": "right",
+  "object": "book"
+ },
+ {
+  "map": "map_43",
+  "who": "climber in green jacket on left",
+  "hand": "left",
+  "object": "flag"
+ },
+ {
+  "map": "map_44",
+  "who": "woman in hat on right",
+  "hand": "?",
+  "object": "balloon"
+ },
+ {
+  "map": "map_45",
+  "who": "football player in navy 81 jersey",
+  "hand": "?",
+  "object": "football"
+ },
+ {
+  "map": "map_46",
+  "who": "boy at bottom left",
+  "hand": "left",
+  "object": "balloon"
+ },
+ {
+  "map": "map_47",
+  "who": "hiker in cap",
+  "hand": "left",
+  "object": "flag"
+ },
+ {
+  "map": "map_48",
+  "who": "person in dark clothing",
+  "hand": "?",
+  "object": "ball"
+ },
+ {
+  "map": "map_49",
+  "who": "graduate on left",
+  "hand": "?",
+  "object": "diploma"
+ },
+ {
+  "map": "map_50",
+  "who": "woman with long hair",
+  "hand": "?",
+  "object": "book"
+ },
+ {
+  "map": "map_51",
+  "who": "white-dressed woman at right",
+  "hand": "left",
+  "object": "basket"
+ },
+ {
+  "map": "map_52",
+  "who": "curly-haired woman in black jacket",
+  "hand": "left",
+  "object": "umbrella"
+ },
+ {
+  "map": "map_53",
+  "who": "person in brown jacket",
+  "hand": "?",
+  "object": "ball"
+ },
+ {
+  "map": "map_54",
+  "who": "woman in graduation gown at bottom",
+  "hand": "?",
+  "object": "diploma"
+ },
+ {
+  "map": "map_55",
+  "who": "woman with long hair",
+  "hand": "?",
+  "object": "wine glass"
+ },
+ {
+  "map": "map_56",
+  "who": "person in brown jacket",
+  "hand": "right",
+  "object": "bouquet"
+ },
+ {
+  "map": "map_57",
+  "who": "graduate on left",
+  "hand": "?",
+  "object": "diploma"
+ },
+ {
+  "map": "map_58",
+  "who": "brown-skinned anime girl",
+  "hand": "?",
+  "object": "balloon"
+ },
+ {
+  "map": "map_59",
+  "who": "hiker in cap",
+  "hand": "left",
+  "object": "flag"
+ }
+]

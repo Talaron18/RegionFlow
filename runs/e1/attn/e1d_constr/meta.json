@@ -1,0 +1,31 @@
+{
+ "lora": "/data/lora/e1d",
+ "kind": "e1d",
+ "gate": {
+  "gate": "map tokens only, 60 LoRA layers",
+  "attn": {
+   "mode": "mapiso",
+   "double": 5,
+   "single": 20,
+   "diffusers": "0.40.0",
+   "kernel": "split: two unmasked attention calls (same function as the mask)"
+  }
+ },
+ "map": "constr",
+ "map_text": "suffix",
+ "steps": 28,
+ "guidance": 4.0,
+ "seed": 0,
+ "cfg": true,
+ "diffusers": "0.40.0",
+ "cases": [
+  "T-alps4-flag",
+  "T-byern-trophy",
+  "T-kon1-tea",
+  "T-rambrandt1-lantern"
+ ],
+ "conds": [
+  "map",
+  "both"
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "photos": 16,
+ "counts": {
+  "good_hand": {
+   "blob": 0,
+   "G2": 10,
+   "G3": 10
+  },
+  "holds": {
+   "blob": 0,
+   "G2": 14,
+   "G3": 15
+  },
+  "fist": {
+   "blob": 7,
+   "G2": 0,
+   "G3": 0
+  },
+  "wrong_hand": {
+   "blob": 0,
+   "G2": 1,
+   "G3": 4
+  },
+  "twisted_wrist": {
+   "blob": 0,
+   "G2": 1,
+   "G3": 0
+  },
+  "digits_wrong": {
+   "blob": 2,
+   "G2": 2,
+   "G3": 1
+  },
+  "object_ok": {
+   "blob": 16,
+   "G2": 15,
+   "G3": 15
+  },
+  "render_look": {
+   "blob": 5,
+   "G2": 7,
+   "G3": 9
+  },
+  "old_remains": {
+   "blob": 0,
+   "G2": 0,
+   "G3": 0
+  },
+  "look_wrong": {
+   "blob": 2,
+   "G2": 2,
+   "G3": 2
+  },
+  "shoulder_off": {
+   "blob": 0,
+   "G2": 0,
+   "G3": 0
+  },
+  "map_colour": {
+   "blob": 0,
+   "G2": 0,
+   "G3": 0
+  },
+  "degraded": {
+   "blob": 9,
+   "G2": 11,
+   "G3": 12
+  },
+  "clean": {
+   "blob": 0,
+   "G2": 2,
+   "G3": 3
+  }
+ },
+ "compare": {
+  "G3_blob": {
+   "b": 10,
+   "c": 0,
+   "p": 0.00098,
+   "harm": [
+    "render_look"
+   ],
+   "gain": true,
+   "win": false
+  },
+  "G3_G2": {
+   "b": 3,
+   "c": 3,
+   "p": 0.65625,
+   "harm": [],
+   "gain": false,
+   "win": false
+  },
+  "G2_blob": {
+   "b": 10,
+   "c": 0,
+   "p": 0.00098,
+   "harm": [],
+   "gain": true,
+   "win": true
+  }
+ },
+ "reading": "THE SIMPLE MAP IS ENOUGH: G2 goes on; no proof that the 3D hand adds anything",
+ "known_holds": "8/8",
+ "known_faults": "6/6"
+}

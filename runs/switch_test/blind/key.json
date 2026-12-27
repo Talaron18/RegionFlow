@@ -1,0 +1,632 @@
+[
+ {
+  "panel": "switch_000",
+  "id": "M065",
+  "arm": "LE20"
+ },
+ {
+  "panel": "switch_001",
+  "id": "M065",
+  "arm": "LE24"
+ },
+ {
+  "panel": "switch_002",
+  "id": "M041",
+  "arm": "EL20"
+ },
+ {
+  "panel": "switch_003",
+  "id": "M012",
+  "arm": "LE20"
+ },
+ {
+  "panel": "switch_004",
+  "id": "M058",
+  "arm": "Xo"
+ },
+ {
+  "panel": "switch_005",
+  "id": "e3_011",
+  "arm": "truth"
+ },
+ {
+  "panel": "switch_006",
+  "id": "M075",
+  "arm": "Xo"
+ },
+ {
+  "panel": "switch_007",
+  "id": "M070",
+  "arm": "Xo"
+ },
+ {
+  "panel": "switch_008",
+  "id": "M070",
+  "arm": "LE20"
+ },
+ {
+  "panel": "switch_009",
+  "id": "M001",
+  "arm": "LE20"
+ },
+ {
+  "panel": "switch_010",
+  "id": "M082",
+  "arm": "EL10"
+ },
+ {
+  "panel": "switch_011",
+  "id": "M001",
+  "arm": "C"
+ },
+ {
+  "panel": "switch_012",
+  "id": "M040",
+  "arm": "Xo"
+ },
+ {
+  "panel": "switch_013",
+  "id": "M040",
+  "arm": "EL10"
+ },
+ {
+  "panel": "switch_014",
+  "id": "M001",
+  "arm": "Xo"
+ },
+ {
+  "panel": "switch_015",
+  "id": "M075",
+  "arm": "EL10"
+ },
+ {
+  "panel": "switch_016",
+  "id": "M003",
+  "arm": "Xo"
+ },
+ {
+  "panel": "switch_017",
+  "id": "M012",
+  "arm": "Xo"
+ },
+ {
+  "panel": "switch_018",
+  "id": "M065",
+  "arm": "EL10"
+ },
+ {
+  "panel": "switch_019",
+  "id": "M058",
+  "arm": "C"
+ },
+ {
+  "panel": "switch_020",
+  "id": "M075",
+  "arm": "C"
+ },
+ {
+  "panel": "switch_021",
+  "id": "M085",
+  "arm": "C"
+ },
+ {
+  "panel": "switch_022",
+  "id": "M049",
+  "arm": "C"
+ },
+ {
+  "panel": "switch_023",
+  "id": "M049",
+  "arm": "EL10"
+ },
+ {
+  "panel": "switch_024",
+  "id": "M085",
+  "arm": "EL20"
+ },
+ {
+  "panel": "switch_025",
+  "id": "M041",
+  "arm": "LE24"
+ },
+ {
+  "panel": "switch_026",
+  "id": "M021",
+  "arm": "EL20"
+ },
+ {
+  "panel": "switch_027",
+  "id": "M063",
+  "arm": "Xo"
+ },
+ {
+  "panel": "switch_028",
+  "id": "M012",
+  "arm": "EL10"
+ },
+ {
+  "panel": "switch_029",
+  "id": "M065",
+  "arm": "Xo"
+ },
+ {
+  "panel": "switch_030",
+  "id": "M054",
+  "arm": "LE24"
+ },
+ {
+  "panel": "switch_031",
+  "id": "e3_005",
+  "arm": "truth"
+ },
+ {
+  "panel": "switch_032",
+  "id": "e3_003",
+  "arm": "truth"
+ },
+ {
+  "panel": "switch_033",
+  "id": "M085",
+  "arm": "Xo"
+ },
+ {
+  "panel": "switch_034",
+  "id": "M055",
+  "arm": "EL10"
+ },
+ {
+  "panel": "switch_035",
+  "id": "M065",
+  "arm": "EL20"
+ },
+ {
+  "panel": "switch_036",
+  "id": "M045",
+  "arm": "C"
+ },
+ {
+  "panel": "switch_037",
+  "id": "M063",
+  "arm": "EL20"
+ },
+ {
+  "panel": "switch_038",
+  "id": "M040",
+  "arm": "C"
+ },
+ {
+  "panel": "switch_039",
+  "id": "M003",
+  "arm": "C"
+ },
+ {
+  "panel": "switch_040",
+  "id": "M011",
+  "arm": "Xo"
+ },
+ {
+  "panel": "switch_041",
+  "id": "M082",
+  "arm": "LE24"
+ },
+ {
+  "panel": "switch_042",
+  "id": "M070",
+  "arm": "EL20"
+ },
+ {
+  "panel": "switch_043",
+  "id": "M075",
+  "arm": "EL20"
+ },
+ {
+  "panel": "switch_044",
+  "id": "M058",
+  "arm": "LE20"
+ },
+ {
+  "panel": "switch_045",
+  "id": "M012",
+  "arm": "C"
+ },
+ {
+  "panel": "switch_046",
+  "id": "M003",
+  "arm": "LE24"
+ },
+ {
+  "panel": "switch_047",
+  "id": "M025",
+  "arm": "Xo"
+ },
+ {
+  "panel": "switch_048",
+  "id": "M040",
+  "arm": "LE20"
+ },
+ {
+  "panel": "switch_049",
+  "id": "M049",
+  "arm": "Xo"
+ },
+ {
+  "panel": "switch_050",
+  "id": "M075",
+  "arm": "LE20"
+ },
+ {
+  "panel": "switch_051",
+  "id": "M012",
+  "arm": "LE24"
+ },
+ {
+  "panel": "switch_052",
+  "id": "M003",
+  "arm": "EL20"
+ },
+ {
+  "panel": "switch_053",
+  "id": "M021",
+  "arm": "C"
+ },
+ {
+  "panel": "switch_054",
+  "id": "M070",
+  "arm": "LE24"
+ },
+ {
+  "panel": "switch_055",
+  "id": "M011",
+  "arm": "LE24"
+ },
+ {
+  "panel": "switch_056",
+  "id": "M045",
+  "arm": "EL10"
+ },
+ {
+  "panel": "switch_057",
+  "id": "e3_043",
+  "arm": "truth"
+ },
+ {
+  "panel": "switch_058",
+  "id": "M058",
+  "arm": "EL20"
+ },
+ {
+  "panel": "switch_059",
+  "id": "M049",
+  "arm": "LE20"
+ },
+ {
+  "panel": "switch_060",
+  "id": "M001",
+  "arm": "EL20"
+ },
+ {
+  "panel": "switch_061",
+  "id": "M055",
+  "arm": "LE24"
+ },
+ {
+  "panel": "switch_062",
+  "id": "M080",
+  "arm": "Xo"
+ },
+ {
+  "panel": "switch_063",
+  "id": "M054",
+  "arm": "EL20"
+ },
+ {
+  "panel": "switch_064",
+  "id": "M001",
+  "arm": "LE24"
+ },
+ {
+  "panel": "switch_065",
+  "id": "M058",
+  "arm": "LE24"
+ },
+ {
+  "panel": "switch_066",
+  "id": "M003",
+  "arm": "LE20"
+ },
+ {
+  "panel": "switch_067",
+  "id": "M055",
+  "arm": "C"
+ },
+ {
+  "panel": "switch_068",
+  "id": "M070",
+  "arm": "EL10"
+ },
+ {
+  "panel": "switch_069",
+  "id": "M054",
+  "arm": "C"
+ },
+ {
+  "panel": "switch_070",
+  "id": "M063",
+  "arm": "LE24"
+ },
+ {
+  "panel": "switch_071",
+  "id": "M021",
+  "arm": "EL10"
+ },
+ {
+  "panel": "switch_072",
+  "id": "M041",
+  "arm": "Xo"
+ },
+ {
+  "panel": "switch_073",
+  "id": "M040",
+  "arm": "LE24"
+ },
+ {
+  "panel": "switch_074",
+  "id": "M063",
+  "arm": "EL10"
+ },
+ {
+  "panel": "switch_075",
+  "id": "M011",
+  "arm": "LE20"
+ },
+ {
+  "panel": "switch_076",
+  "id": "M082",
+  "arm": "EL20"
+ },
+ {
+  "panel": "switch_077",
+  "id": "M045",
+  "arm": "LE20"
+ },
+ {
+  "panel": "switch_078",
+  "id": "M055",
+  "arm": "LE20"
+ },
+ {
+  "panel": "switch_079",
+  "id": "M025",
+  "arm": "LE24"
+ },
+ {
+  "panel": "switch_080",
+  "id": "M080",
+  "arm": "EL20"
+ },
+ {
+  "panel": "switch_081",
+  "id": "M001",
+  "arm": "EL10"
+ },
+ {
+  "panel": "switch_082",
+  "id": "M055",
+  "arm": "Xo"
+ },
+ {
+  "panel": "switch_083",
+  "id": "M041",
+  "arm": "EL10"
+ },
+ {
+  "panel": "switch_084",
+  "id": "M054",
+  "arm": "Xo"
+ },
+ {
+  "panel": "switch_085",
+  "id": "M080",
+  "arm": "LE20"
+ },
+ {
+  "panel": "switch_086",
+  "id": "M054",
+  "arm": "LE20"
+ },
+ {
+  "panel": "switch_087",
+  "id": "M054",
+  "arm": "EL10"
+ },
+ {
+  "panel": "switch_088",
+  "id": "M085",
+  "arm": "LE24"
+ },
+ {
+  "panel": "switch_089",
+  "id": "M012",
+  "arm": "EL20"
+ },
+ {
+  "panel": "switch_090",
+  "id": "M049",
+  "arm": "LE24"
+ },
+ {
+  "panel": "switch_091",
+  "id": "M049",
+  "arm": "EL20"
+ },
+ {
+  "panel": "switch_092",
+  "id": "M041",
+  "arm": "C"
+ },
+ {
+  "panel": "switch_093",
+  "id": "M082",
+  "arm": "Xo"
+ },
+ {
+  "panel": "switch_094",
+  "id": "M021",
+  "arm": "Xo"
+ },
+ {
+  "panel": "switch_095",
+  "id": "M080",
+  "arm": "LE24"
+ },
+ {
+  "panel": "switch_096",
+  "id": "M025",
+  "arm": "EL20"
+ },
+ {
+  "panel": "switch_097",
+  "id": "M011",
+  "arm": "EL10"
+ },
+ {
+  "panel": "switch_098",
+  "id": "M045",
+  "arm": "Xo"
+ },
+ {
+  "panel": "switch_099",
+  "id": "M055",
+  "arm": "EL20"
+ },
+ {
+  "panel": "switch_100",
+  "id": "M063",
+  "arm": "C"
+ },
+ {
+  "panel": "switch_101",
+  "id": "M021",
+  "arm": "LE20"
+ },
+ {
+  "panel": "switch_102",
+  "id": "M045",
+  "arm": "EL20"
+ },
+ {
+  "panel": "switch_103",
+  "id": "M040",
+  "arm": "EL20"
+ },
+ {
+  "panel": "switch_104",
+  "id": "M063",
+  "arm": "LE20"
+ },
+ {
+  "panel": "switch_105",
+  "id": "M025",
+  "arm": "C"
+ },
+ {
+  "panel": "switch_106",
+  "id": "M065",
+  "arm": "C"
+ },
+ {
+  "panel": "switch_107",
+  "id": "M011",
+  "arm": "C"
+ },
+ {
+  "panel": "switch_108",
+  "id": "M025",
+  "arm": "EL10"
+ },
+ {
+  "panel": "switch_109",
+  "id": "M045",
+  "arm": "LE24"
+ },
+ {
+  "panel": "switch_110",
+  "id": "M025",
+  "arm": "LE20"
+ },
+ {
+  "panel": "switch_111",
+  "id": "M075",
+  "arm": "LE24"
+ },
+ {
+  "panel": "switch_112",
+  "id": "M021",
+  "arm": "LE24"
+ },
+ {
+  "panel": "switch_113",
+  "id": "e3_010",
+  "arm": "truth"
+ },
+ {
+  "panel": "switch_114",
+  "id": "M082",
+  "arm": "C"
+ },
+ {
+  "panel": "switch_115",
+  "id": "M085",
+  "arm": "LE20"
+ },
+ {
+  "panel": "switch_116",
+  "id": "M041",
+  "arm": "LE20"
+ },
+ {
+  "panel": "switch_117",
+  "id": "M058",
+  "arm": "EL10"
+ },
+ {
+  "panel": "switch_118",
+  "id": "M003",
+  "arm": "EL10"
+ },
+ {
+  "panel": "switch_119",
+  "id": "M011",
+  "arm": "EL20"
+ },
+ {
+  "panel": "switch_120",
+  "id": "M082",
+  "arm": "LE20"
+ },
+ {
+  "panel": "switch_121",
+  "id": "M070",
+  "arm": "C"
+ },
+ {
+  "panel": "switch_122",
+  "id": "M080",
+  "arm": "EL10"
+ },
+ {
+  "panel": "switch_123",
+  "id": "M085",
+  "arm": "EL10"
+ },
+ {
+  "panel": "switch_124",
+  "id": "M080",
+  "arm": "C"
+ },
+ {
+  "panel": "switch_125",
+  "id": "e3_032",
+  "arm": "truth"
+ }
+]

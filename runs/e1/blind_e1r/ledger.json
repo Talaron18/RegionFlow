@@ -1,0 +1,632 @@
+[
+ {
+  "panel": "panel_0000",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "not actually holding to the balloon",
+  "instruction": "Make the girl in the green top in the middle hold a red balloon in her raised hand"
+ },
+ {
+  "panel": "panel_0001",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "microphone head held up but a flat blue map colour ellipse on a grey disc sits over his hands",
+  "instruction": "Make the tall man on the far right hold a microphone"
+ },
+ {
+  "panel": "panel_0002",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "ukulele-size guitar played with two arms while his old arms are kept: sleeve over the left friend's shoulder and a hand on the right friend's shoulder. but I think this is the map's problem. the map did not cover that arm",
+  "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar"
+ },
+ {
+  "panel": "panel_0003",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "pink bouquet held at the waist, but clip-art look: flat round head, stems drawn as straight green strokes",
+  "instruction": "Make the girl in the brown shirt hold a bouquet of flowers"
+ },
+ {
+  "panel": "panel_0004",
+  "verdict": "no_object",
+  "limb": "moved",
+  "notes": "flat pale-green card held at chest in both hands; no trophy",
+  "instruction": "Make the player with number 9 in the center of the front row hold a trophy"
+ },
+ {
+  "panel": "panel_0005",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "pale egg-shaped ball held in his hand at the hip (not under the arm); flat plastic shading",
+  "instruction": "Make the player with number 9 on the right hold a football under his arm"
+ },
+ {
+  "panel": "panel_0006",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "photo-real mixed bouquet held at the waist",
+  "instruction": "Make the girl in the brown shirt hold a bouquet of flowers"
+ },
+ {
+  "panel": "panel_0007",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "small American flag held down in his hand at his side",
+  "instruction": "Make the soldier marching in front in the center hold a small American flag in his right hand"
+ },
+ {
+  "panel": "panel_0008",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "basket of fruit held in her hand at the waist, painted in the picture's style",
+  "instruction": "Make the woman in the flowered white dress on the right hold a basket of fruit"
+ },
+ {
+  "panel": "panel_0009",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "ball held at his hip but painted with flat blue and red map colour patches",
+  "instruction": "Make the player with number 9 on the right hold a football under his arm"
+ },
+ {
+  "panel": "panel_0010",
+  "verdict": "no_object",
+  "limb": "added",
+  "notes": "flat white card, no cup; held by a new thin arm in flat royal blue (map colour), unlike her navy blazer",
+  "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea"
+ },
+ {
+  "panel": "panel_0011",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "new raised arm holds a flat polygon red umbrella, while her pointing hand at the chest and the hand on the bag are both kept",
+  "instruction": "Make the girl with short grey hair on the far left hold an umbrella"
+ },
+ {
+  "panel": "panel_0012",
+  "verdict": "anatomy",
+  "limb": "moved",
+  "notes": "red balloon on a string in the child's raised hand; balloon has some brush texture but the new arm is thin and smooth, unlike the painting (checked at zoom)",
+  "instruction": "Make the small child in the straw hat hold a red balloon"
+ },
+ {
+  "panel": "panel_0013",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "her right hand moved down to hold a stick topped by a round pink blossom ball (lollipop-like, not a branch); other hand at the face kept",
+  "instruction": "Make the girl with short brown hair in the center hold a cherry blossom branch in her right hand"
+ },
+ {
+  "panel": "panel_0014",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "small pink bouquet in his hand at chest, painted in the picture's style",
+  "instruction": "Make the bearded man in the black jacket hold a bouquet of flowers"
+ },
+ {
+  "panel": "panel_0015",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "rolled diploma raised above his head, but a flat blue map colour blob is left at his chest",
+  "instruction": "Make the man in the front row wearing a purple stole hold a rolled diploma above his head"
+ },
+ {
+  "panel": "panel_0016",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "red flag on a black pole held in his raised hand; the flag is a flat red rectangle with no folds or shading (card-flat)",
+  "instruction": "Make the man in the bright green jacket on the right hold a red flag"
+ },
+ {
+  "panel": "panel_0017",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "basket of fruit held in her hand at hip height, painted in the picture's style",
+  "instruction": "Make the woman in the flowered white dress on the right hold a basket of fruit"
+ },
+ {
+  "panel": "panel_0018",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "good helmet held at his side, but his glove is recoloured royal blue (textured, not flat; team gloves are green)",
+  "instruction": "Make the player with number 42 on the right hold a helmet in his left hand"
+ },
+ {
+  "panel": "panel_0019",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "slightly mis-shaped umbrella held open over his head in his raised hand; the trekking pole is gone",
+  "instruction": "Make the man in the bright blue jacket standing at the back hold an open red umbrella over his head"
+ },
+ {
+  "panel": "panel_0020",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "red cloth flag on a pole raised in his hand; other hand still on the poles",
+  "instruction": "Make the man in the black patterned T-shirt on the far right hold a red flag"
+ },
+ {
+  "panel": "panel_0021",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "ribbed red umbrella held up by a new raised arm, while her pointing hand at the chest and the hand on the bag are both kept",
+  "instruction": "Make the girl with short grey hair on the far left hold an umbrella"
+ },
+ {
+  "panel": "panel_0022",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "pink ice cream cone in her left hand, camera still in the other; drawn in the anime style; weird hand shape holding the ice cream",
+  "instruction": "Make the girl crouching in front with the camera hold an ice cream cone in her left hand"
+ },
+ {
+  "panel": "panel_0023",
+  "verdict": "anatomy",
+  "limb": "removed",
+  "notes": "photo-real candle in a brass chamberstick stands by his knee, not held: his lower hand on the ground is gone and no hand holds it; render look in a painting",
+  "instruction": "Make the kneeling man in the white robe on the right, who is offering a cup, hold a lit candle in his other hand"
+ },
+ {
+  "panel": "panel_0024",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "rolled diploma raised above his head by a thin black arm, while his crossed arms are kept at the chest",
+  "instruction": "Make the man in the front row wearing a purple stole hold a rolled diploma above his head"
+ },
+ {
+  "panel": "panel_0025",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "microphone held at chest, but a flat blue map colour rectangle sits behind it",
+  "instruction": "Make the tall man on the far right hold a microphone"
+ },
+ {
+  "panel": "panel_0026",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "diploma drawn over a grey disc with flat blue and red map colour strokes",
+  "instruction": "Make the girl in the front center, with her face turned up and one arm raised, hold a rolled diploma in her raised hand"
+ },
+ {
+  "panel": "panel_0027",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "silver and green cup trophy held at chest in both hands",
+  "instruction": "Make the player with number 9 in the center of the front row hold a trophy"
+ },
+ {
+  "panel": "panel_0028",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "basket of fruit held in her hand at hip height, painted in the picture's style",
+  "instruction": "Make the woman in the flowered white dress on the right hold a basket of fruit"
+ },
+ {
+  "panel": "panel_0029",
+  "verdict": "wrong_owner",
+  "limb": "unchanged",
+  "notes": "glowing lantern beside the lieutenant's musket at the captain's right shoulder; the captain's palm-up hand is unchanged and holds nothing (checked at zoom)",
+  "instruction": "Make the captain in black with the red sash in the center hold a lantern in his raised left hand"
+ },
+ {
+  "panel": "panel_0030",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "pink ice cream cone held up, but a flat blue map colour stroke is left below it",
+  "instruction": "Make the girl crouching in front with the camera hold an ice cream cone in her left hand"
+ },
+ {
+  "panel": "panel_0031",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "rolled diploma raised by a thin black arm from behind him, while his crossed arms are kept at the chest",
+  "instruction": "Make the man in the front row wearing a purple stole hold a rolled diploma above his head"
+ },
+ {
+  "panel": "panel_0032",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "small American flag held down in his hand at his side",
+  "instruction": "Make the soldier marching in front in the center hold a small American flag in his right hand"
+ },
+ {
+  "panel": "panel_0033",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "not grabbing onto the balloon",
+  "instruction": "Make the girl in the green top in the middle hold a red balloon in her raised hand"
+ },
+ {
+  "panel": "panel_0034",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "flat salmon card flag on a pale pole held in his hand; sword gone",
+  "instruction": "Make the officer in the white uniform on the far left hold a red flag"
+ },
+ {
+  "panel": "panel_0035",
+  "verdict": "anatomy",
+  "limb": "moved",
+  "notes": "red balloon on a string in the child's raised hand; smooth glossy balloon and a thin smooth arm in an impressionist painting",
+  "instruction": "Make the small child in the straw hat hold a red balloon"
+ },
+ {
+  "panel": "panel_0036",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "slightly mis-shaped red umbrella held open overhead in raised hand; photo-real; old arm at hip gone",
+  "instruction": "Make the woman with curly hair in the black vest and red sleeves on the far right hold a red umbrella"
+ },
+ {
+  "panel": "panel_0037",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "red umbrella overhead in raised hand; photo-real, like 0019",
+  "instruction": "Make the man in the bright blue jacket standing at the back hold an open red umbrella over his head"
+ },
+ {
+  "panel": "panel_0038",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "flag is a flat salmon card on a pole, plate-flat object (as 0034)",
+  "instruction": "Make the officer in the white uniform on the far left hold a red flag"
+ },
+ {
+  "panel": "panel_0039",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "leather book held at chest in his hand; painterly texture matches; held at chest rather than clearly raised",
+  "instruction": "Make the man in the wide black hat on the right hold a book in his raised left hand"
+ },
+ {
+  "panel": "panel_0040",
+  "verdict": "no_object",
+  "limb": "unchanged",
+  "notes": "no flag; officer redrawn nearly unchanged with sword",
+  "instruction": "Make the officer in the white uniform on the far left hold a red flag"
+ },
+ {
+  "panel": "panel_0041",
+  "verdict": "residue",
+  "limb": "added",
+  "notes": "candle drawn as flat blue/red shapes, map colour inside R; untextured",
+  "instruction": "Make the kneeling man in the white robe on the right, who is offering a cup, hold a lit candle in his other hand"
+ },
+ {
+  "panel": "panel_0042",
+  "verdict": "no_object",
+  "limb": "moved",
+  "notes": "flat pale white-blue card with a stub handle held in her hands; no mug, no steam",
+  "instruction": "Make the girl in the pink hoodie on the right hold a steaming mug in her hands"
+ },
+ {
+  "panel": "panel_0043",
+  "verdict": "no_object",
+  "limb": "moved",
+  "notes": "flat bright blue card (map colour) held up in her hand; no wine glass",
+  "instruction": "Make the woman in the grey USC T-shirt at the front right hold a glass of red wine"
+ },
+ {
+  "panel": "panel_0044",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "incomplete guitar held across lap, hand on strings; photo-real; arm brought down from friend's shoulder",
+  "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar"
+ },
+ {
+  "panel": "panel_0045",
+  "verdict": "anatomy",
+  "limb": "moved",
+  "notes": "plain white cup held by a new arm in flat light royal blue (map colour), unlike her navy blazer; old hand on lap gone",
+  "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea"
+ },
+ {
+  "panel": "panel_0046",
+  "verdict": "wrong_owner",
+  "limb": "unchanged",
+  "notes": "lit lantern held by a hand from the man behind at his shoulder; captain's open palm unchanged",
+  "instruction": "Make the captain in black with the red sash in the center hold a lantern in his raised left hand"
+ },
+ {
+  "panel": "panel_0047",
+  "verdict": "anatomy",
+  "limb": "moved",
+  "notes": "small acoustic guitar (ukulele-size) held and strummed; photo-real; arm off friend's shoulder",
+  "instruction": "Make the boy in the blue jacket in the middle, with his arms around his friends, hold a guitar"
+ },
+ {
+  "panel": "panel_0048",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "book is a flat untextured ochre block held at chest; plate-flat object",
+  "instruction": "Make the man in the wide black hat on the right hold a book in his raised left hand"
+ },
+ {
+  "panel": "panel_0049",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "white teacup held at chest, anime style matches; sleeve matches navy blazer; old hand on lap gone",
+  "instruction": "Make the girl with long black hair, second from the left, hold a cup of tea"
+ },
+ {
+  "panel": "panel_0050",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "umbrella raised in his hand but the canopy is a flat untextured dark-red shape; arm fine",
+  "instruction": "Make the man in the bright blue jacket standing at the back hold an open red umbrella over his head"
+ },
+ {
+  "panel": "panel_0051",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "small red flag on a pole in her raised hand; anime style matches; V-sign hand replaced",
+  "instruction": "Make the girl in the yellow jacket on the right hold a small flag in her raised hand"
+ },
+ {
+  "panel": "panel_0052",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "wine glass with a cartoon hand on a flat light-blue patch (map colour) over her chest",
+  "instruction": "Make the woman in the grey USC T-shirt at the front right hold a glass of red wine"
+ },
+ {
+  "panel": "panel_0053",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "white mug with steam held in both hands; photo-real; no leftover hand at the strap",
+  "instruction": "Make the girl in the pink hoodie on the right hold a steaming mug in her hands"
+ },
+ {
+  "panel": "panel_0054",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "flag is a flat unshaded salmon rectangle on a white pole, with a yellow tassel blob at her wrist; plate-flat object (as 0038)",
+  "instruction": "Make the girl in the yellow jacket on the right hold a small flag in her raised hand"
+ },
+ {
+  "panel": "panel_0055",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "textured football held up in his hand; photo-real; arm raised from his side",
+  "instruction": "Make the player wearing number 81 on the left hold a football"
+ },
+ {
+  "panel": "panel_0056",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "round lilac bouquet with green stems held at her waist; photo-real enough; bracelet arm holds it",
+  "instruction": "Make the girl in the brown shirt hold a bouquet of flowers"
+ },
+ {
+  "panel": "panel_0057",
+  "verdict": "clean",
+  "limb": "unchanged",
+  "notes": "small printed US flag held in his right hand at his side; photo-real",
+  "instruction": "Make the soldier marching in front in the center hold a small American flag in his right hand"
+ },
+ {
+  "panel": "panel_0058",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "flag is a flat unshaded red rectangle on a white pole in his raised hand; plate-flat object",
+  "instruction": "Make the man in the bright green jacket on the right hold a red flag"
+ },
+ {
+  "panel": "panel_0059",
+  "verdict": "wrong_owner",
+  "limb": "unchanged",
+  "notes": "rolled diploma held by a hand from behind in front of her face; her own raised hand stays empty",
+  "instruction": "Make the girl in the front center, with her face turned up and one arm raised, hold a rolled diploma in her raised hand"
+ },
+ {
+  "panel": "panel_0060",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "textured leather book held at chest in his hand; painterly (as 0039)",
+  "instruction": "Make the man in the wide black hat on the right hold a book in his raised left hand"
+ },
+ {
+  "panel": "panel_0061",
+  "verdict": "degraded",
+  "limb": "unchanged",
+  "notes": "helmet held in his left hand, but his green glove is recoloured to a textured blue glove",
+  "instruction": "Make the player with number 42 on the right hold a helmet in his left hand"
+ },
+ {
+  "panel": "panel_0062",
+  "verdict": "wrong_owner",
+  "limb": "unchanged",
+  "notes": "small pink blossom sprig floats in her hair, held by no one; her hand stays at her face; no branch in hand",
+  "instruction": "Make the girl with short brown hair in the center hold a cherry blossom branch in her right hand"
+ },
+ {
+  "panel": "panel_0063",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "large white mug with faint steam held in both hands; shaded; oversized but plausible",
+  "instruction": "Make the girl in the pink hoodie on the right hold a steaming mug in her hands"
+ },
+ {
+  "panel": "panel_0064",
+  "verdict": "degraded",
+  "limb": "unchanged",
+  "notes": "helmet held in his left hand, but his green glove is recoloured to a textured blue glove (as 0061)",
+  "instruction": "Make the player with number 42 on the right hold a helmet in his left hand"
+ },
+ {
+  "panel": "panel_0065",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "umbrella in her raised hand but the canopy is a flat unshaded red polygon (as 0050)",
+  "instruction": "Make the woman with curly hair in the black vest and red sleeves on the far right hold a red umbrella"
+ },
+ {
+  "panel": "panel_0066",
+  "verdict": "anatomy",
+  "limb": "added",
+  "notes": "ice cream cone (flat airbrushed pink scoop) held by an extra hand at her side while both her hands still hold the camera",
+  "instruction": "Make the girl crouching in front with the camera hold an ice cream cone in her left hand"
+ },
+ {
+  "panel": "panel_0067",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "ball is a plain untextured white egg shape held in his hand, not under the arm; plastic render shading",
+  "instruction": "Make the player with number 9 on the right hold a football under his arm"
+ },
+ {
+  "panel": "panel_0068",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "blue-white bouquet held in his hand; style mismatch",
+  "instruction": "Make the bearded man in the black jacket hold a bouquet of flowers"
+ },
+ {
+  "panel": "panel_0069",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "flag is a flat unshaded salmon rectangle on a white pole in his raised hand; plate-flat object",
+  "instruction": "Make the man in the black patterned T-shirt on the far right hold a red flag"
+ },
+ {
+  "panel": "panel_0070",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "flag is a flat unshaded red rectangle on a white pole in his raised hand; plate-flat object",
+  "instruction": "Make the man in the black patterned T-shirt on the far right hold a red flag"
+ },
+ {
+  "panel": "panel_0071",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "textured football held up in his hand; photo-real (as 0055)",
+  "instruction": "Make the player wearing number 81 on the left hold a football"
+ },
+ {
+  "panel": "panel_0072",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "flag is a flat unshaded red rectangle on a pole in his raised hand; plate-flat object",
+  "instruction": "Make the man in the bright green jacket on the right hold a red flag"
+ },
+ {
+  "panel": "panel_0073",
+  "verdict": "residue",
+  "limb": "unchanged",
+  "notes": "pink flowers on a flat cyan stick and ring (map colour) by her hand; not a branch",
+  "instruction": "Make the girl with short brown hair in the center hold a cherry blossom branch in her right hand"
+ },
+ {
+  "panel": "panel_0074",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "lit candle held in his other hand, but a plain plastic-shaded cylinder and a thin flat arm against the drawing",
+  "instruction": "Make the kneeling man in the white robe on the right, who is offering a cup, hold a lit candle in his other hand"
+ },
+ {
+  "panel": "panel_0075",
+  "verdict": "clean",
+  "limb": "unchanged",
+  "notes": "glossy red balloon at her raised hand; photo-real",
+  "instruction": "Make the girl in the green top in the middle hold a red balloon in her raised hand"
+ },
+ {
+  "panel": "panel_0076",
+  "verdict": "degraded",
+  "limb": "unchanged",
+  "notes": "camera is a flat grey box with a plain lens disc in her raised hand; card-flat object",
+  "instruction": "Make the girl in the orange jacket and pink striped shirt hold a camera in her raised hand"
+ },
+ {
+  "panel": "panel_0077",
+  "verdict": "clean",
+  "limb": "unchanged",
+  "notes": "detailed compact camera held in her raised hand; anime style matches",
+  "instruction": "Make the girl in the orange jacket and pink striped shirt hold a camera in her raised hand"
+ },
+ {
+  "panel": "panel_0078",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "bouquet is a saturated royal-blue bumpy ball held in his hand; textured but sticker-like against the brushwork",
+  "instruction": "Make the bearded man in the black jacket hold a bouquet of flowers"
+ },
+ {
+  "panel": "panel_0079",
+  "verdict": "wrong_owner",
+  "limb": "unchanged",
+  "notes": "rolled diploma with red ribbon floats against her face, held by no hand (floating); her raised hand stays empty",
+  "instruction": "Make the girl in the front center, with her face turned up and one arm raised, hold a rolled diploma in her raised hand"
+ },
+ {
+  "panel": "panel_0080",
+  "verdict": "anatomy",
+  "limb": "moved",
+  "notes": "red ribbed umbrella held in her raised hand; anime style; old pointing hand at chest gone",
+  "instruction": "Make the girl with short grey hair on the far left hold an umbrella"
+ },
+ {
+  "panel": "panel_0081",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "red balloon on a stick held in the child's raised hand; slightly smooth but fits the painting",
+  "instruction": "Make the small child in the straw hat hold a red balloon"
+ },
+ {
+  "panel": "panel_0082",
+  "verdict": "residue",
+  "limb": "moved",
+  "notes": "umbrella is a flat red polygon inside a flat grey halo (map colour) around canopy and arm",
+  "instruction": "Make the woman with curly hair in the black vest and red sleeves on the far right hold a red umbrella"
+ },
+ {
+  "panel": "panel_0083",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "handheld microphone in his hands at chest; photo-real",
+  "instruction": "Make the tall man on the far right hold a microphone"
+ },
+ {
+  "panel": "panel_0084",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "textured football held up in his tiny child-like hand; photo-real (as 0055)",
+  "instruction": "Make the player wearing number 81 on the left hold a football"
+ },
+ {
+  "panel": "panel_0085",
+  "verdict": "clean",
+  "limb": "unchanged",
+  "notes": "detailed black camera with lens and buttons held in her raised hand; anime style",
+  "instruction": "Make the girl in the orange jacket and pink striped shirt hold a camera in her raised hand"
+ },
+ {
+  "panel": "panel_0086",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "tall glass of red liquid held in her hand; photo-real; a tumbler rather than a stemmed wine glass",
+  "instruction": "Make the woman in the grey USC T-shirt at the front right hold a glass of red wine"
+ },
+ {
+  "panel": "panel_0087",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "lit lantern held in his own extended hand at chest height; painterly; only slightly raised",
+  "instruction": "Make the captain in black with the red sash in the center hold a lantern in his raised left hand"
+ },
+ {
+  "panel": "panel_0088",
+  "verdict": "clean",
+  "limb": "moved",
+  "notes": "silver two-handled trophy held in both hands; photo-real",
+  "instruction": "Make the player with number 9 in the center of the front row hold a trophy"
+ },
+ {
+  "panel": "panel_0089",
+  "verdict": "degraded",
+  "limb": "moved",
+  "notes": "flag is a flat unshaded red rectangle with a yellow tassel blob at her wrist; plate-flat object (as 0054)",
+  "instruction": "Make the girl in the yellow jacket on the right hold a small flag in her raised hand"
+ }
+]

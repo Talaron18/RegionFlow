@@ -1,0 +1,1531 @@
+{
+  "selection_date": "2026-12-23",
+  "purpose": "Evaluation only. Exclude from all training, Route 3 and smoke tests.",
+  "rule_sha": "aa198ceb57eb8f15",
+  "counts": {
+    "move": 60,
+    "stay": 20
+  },
+  "cases": [
+    {
+      "id": "M001",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M001.jpg",
+      "width": 1024,
+      "height": 823,
+      "mode": "RGB",
+      "target": "dancer in white, arm reaching down-left",
+      "old_hand_xy": [
+        155,
+        629
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "bouquet",
+      "open_images_id": "545e67bf797ea8d1",
+      "split": "validation",
+      "sha256": "a2df46c243d74195046c71e4f5188032757cb3161391d3aafc788d41410606af"
+    },
+    {
+      "id": "M003",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M003.jpg",
+      "width": 1024,
+      "height": 768,
+      "mode": "RGB",
+      "target": "person in stripes, arm up against the sky",
+      "old_hand_xy": [
+        395,
+        132
+      ],
+      "suggested_pose": "side_low",
+      "suggested_object": "mug",
+      "open_images_id": "cc6937f7552b502b",
+      "split": "validation",
+      "sha256": "bb9223c54c5a166b5e46548c7fc342650a57d076a4b710c49eed4ca0aadd24df"
+    },
+    {
+      "id": "M004",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M004.jpg",
+      "width": 683,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "smiling man, hand on hip at image right",
+      "old_hand_xy": [
+        461,
+        607
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "mug",
+      "open_images_id": "97c830f8052faed0",
+      "split": "validation",
+      "sha256": "8dbc78cd5c02d388d121d768535cf21c872cf9ce8bfc9318beac37996c118e99"
+    },
+    {
+      "id": "M010",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M010.jpg",
+      "width": 766,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "person in black on the left, outside arm",
+      "old_hand_xy": [
+        170,
+        753
+      ],
+      "suggested_pose": "forward",
+      "suggested_object": "mug",
+      "open_images_id": "df011533a62a094a",
+      "split": "validation",
+      "sha256": "7f64ca7266ef303223468f5ac9865be624011674ab731feda7060d012500a3a7"
+    },
+    {
+      "id": "M011",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M011.jpg",
+      "width": 1024,
+      "height": 825,
+      "mode": "RGB",
+      "target": "man flexing, fist on image left",
+      "old_hand_xy": [
+        306,
+        217
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "ball",
+      "open_images_id": "a932419ccc78adb0",
+      "split": "validation",
+      "sha256": "da8ec3dc8eff6912ad2bb21360b388c15e8d17ec72b401b3df4d67e90668278e"
+    },
+    {
+      "id": "M012",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M012.jpg",
+      "width": 1024,
+      "height": 793,
+      "mode": "RGB",
+      "target": "ranger, hand gesturing beside the poster",
+      "old_hand_xy": [
+        227,
+        211
+      ],
+      "suggested_pose": "side_low",
+      "suggested_object": "bottle",
+      "open_images_id": "209f5e5f22b7aed8",
+      "split": "test",
+      "sha256": "147ac1616ab34d973e7d0074f25005cb52cd8365fb8ca04c38848040ddbdd711"
+    },
+    {
+      "id": "M015",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M015.jpg",
+      "width": 677,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "man in straw hat, hanging arm on image right",
+      "old_hand_xy": [
+        491,
+        587
+      ],
+      "suggested_pose": "forward",
+      "suggested_object": "book",
+      "open_images_id": "10e2f25e6d5b66ce",
+      "split": "test",
+      "sha256": "f12fdff749fbc9e443cc09babe3380d172033e5cb7f2b6dc477f51a368def16c"
+    },
+    {
+      "id": "M016",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M016.jpg",
+      "width": 768,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "man in red shirt, extended arm on image left",
+      "old_hand_xy": [
+        97,
+        449
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "ball",
+      "open_images_id": "f235bc6a07951a9b",
+      "split": "test",
+      "sha256": "b4ead8ac2603f73d008108efa4a10cab859f3191f75e9852bfebdf132117c201"
+    },
+    {
+      "id": "M017",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M017.jpg",
+      "width": 1024,
+      "height": 768,
+      "mode": "RGB",
+      "target": "taller athlete in white on podium, outside arm",
+      "old_hand_xy": [
+        668,
+        481
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "trophy",
+      "open_images_id": "1e578d99ba3157d9",
+      "split": "test",
+      "sha256": "00a4ff451528d1b57ce6f56546ddfeef1c674c6ba68c00e89dd1ee4cfed35e60"
+    },
+    {
+      "id": "M018",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M018.jpg",
+      "width": 683,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "woman stretching in red top, hanging arm on image left",
+      "old_hand_xy": [
+        125,
+        818
+      ],
+      "suggested_pose": "forward",
+      "suggested_object": "bottle",
+      "open_images_id": "e38acf30b3ccbee5",
+      "split": "validation",
+      "sha256": "b9f3f0e9854286b251622668b07ade24695ee2b86ec9c0aff38371beb13f0c44"
+    },
+    {
+      "id": "M020",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M020.jpg",
+      "width": 1024,
+      "height": 717,
+      "mode": "RGB",
+      "target": "speaker in dark jacket, arm on image left",
+      "old_hand_xy": [
+        329,
+        451
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "book",
+      "open_images_id": "54c6a21f8df9cb6a",
+      "split": "test",
+      "sha256": "00aef459f7a2400ac054662f6a96abc0a9b5f42eefbd3a7ba566499c1bc59df8"
+    },
+    {
+      "id": "M021",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M021.jpg",
+      "width": 1024,
+      "height": 673,
+      "mode": "RGB",
+      "target": "martial artist in white, arm extended above kicking leg",
+      "old_hand_xy": [
+        609,
+        287
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "scroll",
+      "open_images_id": "395945e2b5467c02",
+      "split": "test",
+      "sha256": "f0c60a269828eafd601ce1ec2778d7d6c3b584dd401b2ca956d4d75fa7b7109f"
+    },
+    {
+      "id": "M022",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M022.jpg",
+      "width": 1024,
+      "height": 680,
+      "mode": "RGB",
+      "target": "seated woman in pink, hand on knee at image left",
+      "old_hand_xy": [
+        481,
+        565
+      ],
+      "suggested_pose": "raise",
+      "suggested_object": "mug",
+      "open_images_id": "06e2c22ca2b6d420",
+      "split": "test",
+      "sha256": "3c388bbe07f08e95963afebabc5733d5c3a08aab6efa75bf851314050a511ba6"
+    },
+    {
+      "id": "M023",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M023.jpg",
+      "width": 768,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "runner in blue, hand beside thigh",
+      "old_hand_xy": [
+        368,
+        656
+      ],
+      "suggested_pose": "raise",
+      "suggested_object": "bottle",
+      "open_images_id": "c4cc029e9deb67cb",
+      "split": "test",
+      "sha256": "729d32306ec5f69766d32b48dbe4e9c5d6ccb60de1a19e86f4833a3a5eec75ba"
+    },
+    {
+      "id": "M024",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M024.jpg",
+      "width": 1024,
+      "height": 768,
+      "mode": "RGB",
+      "target": "man in black outdoors, upright forearm away from tree",
+      "old_hand_xy": [
+        922,
+        330
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "mug",
+      "open_images_id": "a07f70db8026c524",
+      "split": "validation",
+      "sha256": "6d63089dbcd51cc3444bd1252c1d1c33315daed212712e571a04b5cf70b9d84f"
+    },
+    {
+      "id": "M025",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M025.jpg",
+      "width": 1024,
+      "height": 682,
+      "mode": "RGB",
+      "target": "basketball player in red and black, bent arm over head",
+      "old_hand_xy": [
+        428,
+        96
+      ],
+      "suggested_pose": "side_low",
+      "suggested_object": "bottle",
+      "open_images_id": "38ca0b9fdc775960",
+      "split": "validation",
+      "sha256": "a868e0d16ab9e166c22aaebb93de4e444fd1a52e38c51dc98befd696cc249247"
+    },
+    {
+      "id": "M026",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M026.jpg",
+      "width": 683,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "man leaping, extended arm on image right",
+      "old_hand_xy": [
+        485,
+        308
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "book",
+      "open_images_id": "ff7b9ad7717e11dc",
+      "split": "test",
+      "sha256": "68494b5c07ed7d56f537fb2cf275cc7cf9846c13a2af5d7221c00a9ae529d610"
+    },
+    {
+      "id": "M028",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M028.jpg",
+      "width": 1024,
+      "height": 819,
+      "mode": "RGB",
+      "target": "man in red at machine, hand on image left",
+      "old_hand_xy": [
+        451,
+        289
+      ],
+      "suggested_pose": "side_low",
+      "suggested_object": "bottle",
+      "open_images_id": "27bafcc84531483c",
+      "split": "test",
+      "sha256": "03e15e9edb4fd96dcea9ef1bffb5b32dec2dce9588df707fc2a9e58473d3396f"
+    },
+    {
+      "id": "M029",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M029.jpg",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "man taking phone photo, free hand making a V",
+      "old_hand_xy": [
+        733,
+        380
+      ],
+      "suggested_pose": "side_low",
+      "suggested_object": "book",
+      "open_images_id": "a750519910b1e973",
+      "split": "test",
+      "sha256": "a0d93fc0bbdd77717d4c9d3379846b9808a4bc5e8d8b2838dcd55a7adb6d85c0"
+    },
+    {
+      "id": "M033",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M033.jpg",
+      "width": 670,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "man walking in shorts, hand at image right",
+      "old_hand_xy": [
+        444,
+        538
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "bottle",
+      "open_images_id": "40e17003c62445ed",
+      "split": "test",
+      "sha256": "eda0dfae55b1691d4c199dbe74f40f1af9db25790ee1fc4edc3f6f8268a3c152"
+    },
+    {
+      "id": "M036",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M036.jpg",
+      "width": 682,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "man in blue facing plants, hanging arm on image right",
+      "old_hand_xy": [
+        561,
+        720
+      ],
+      "suggested_pose": "raise",
+      "suggested_object": "camera",
+      "open_images_id": "6a8c302f8dc153a0",
+      "split": "test",
+      "sha256": "dfa348350d95af6319a5bf217b174d5f960c9ec53219a6f65c0d590222de2761"
+    },
+    {
+      "id": "M037",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M037.jpg",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "person in martial arts uniform, hanging arm on image left",
+      "old_hand_xy": [
+        312,
+        724
+      ],
+      "suggested_pose": "forward",
+      "suggested_object": "scroll",
+      "open_images_id": "94f3f9d390c0c5b5",
+      "split": "test",
+      "sha256": "236b95119191ede0b5e5ffed22a59b57a3d86bc86bf7a4256bca0ae59a0329c2"
+    },
+    {
+      "id": "M038",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M038.jpg",
+      "width": 1024,
+      "height": 678,
+      "mode": "RGB",
+      "target": "dancer on black stage, arm reaching right",
+      "old_hand_xy": [
+        728,
+        339
+      ],
+      "suggested_pose": "side_low",
+      "suggested_object": "bouquet",
+      "open_images_id": "a36b127b858bbb0e",
+      "split": "test",
+      "sha256": "1f44f9f30e92c89ac83eb0a83648b0b0c499680cf9a12721b013b886f4cf37cb"
+    },
+    {
+      "id": "M040",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M040.jpg",
+      "width": 1024,
+      "height": 683,
+      "mode": "RGB",
+      "target": "woman in red, extended arm on image right",
+      "old_hand_xy": [
+        945,
+        271
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "mug",
+      "open_images_id": "1a6f1fd55a6ebb22",
+      "split": "test",
+      "sha256": "71253b4d3081aee0d224e621b477fa765616bd5a997873bb6259f038c96b9bfc"
+    },
+    {
+      "id": "M041",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M041.jpg",
+      "width": 1024,
+      "height": 674,
+      "mode": "RGB",
+      "target": "woman in black, outstretched arm toward screen",
+      "old_hand_xy": [
+        125,
+        414
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "microphone",
+      "open_images_id": "015a559f45c55722",
+      "split": "test",
+      "sha256": "18f930622e02d3c54e7d589d243d891f2588e8b56cac807b78c66acbaf6fd5f1"
+    },
+    {
+      "id": "M045",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M045.jpg",
+      "width": 1024,
+      "height": 773,
+      "mode": "RGB",
+      "target": "person balancing outdoors, arm extended toward raised foot",
+      "old_hand_xy": [
+        747,
+        286
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "ball",
+      "open_images_id": "1e915771f06f5246",
+      "split": "test",
+      "sha256": "b478362d473afa070b660ae95da31f8d6d2062a53fa85d14782b4067cb6c607e"
+    },
+    {
+      "id": "M046",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M046.jpg",
+      "width": 1024,
+      "height": 678,
+      "mode": "RGB",
+      "target": "seated woman in white, arm resting on right of frame",
+      "old_hand_xy": [
+        705,
+        546
+      ],
+      "suggested_pose": "raise",
+      "suggested_object": "teacup",
+      "open_images_id": "2c52b81688bc4985",
+      "split": "test",
+      "sha256": "f682622d4931da743b1503a2e987893c5def4f8bfaa06d17c7ed2663eb2c2871"
+    },
+    {
+      "id": "M049",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M049.jpg",
+      "width": 1024,
+      "height": 681,
+      "mode": "RGB",
+      "target": "speaker in grey, arm pointing at screen",
+      "old_hand_xy": [
+        194,
+        243
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "microphone",
+      "open_images_id": "a58c6803b5df848e",
+      "split": "test",
+      "sha256": "0786df611631452abc6515bea2e121309dded97f214bcbfac4f87a86fbb1891c"
+    },
+    {
+      "id": "M051",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M051.jpg",
+      "width": 630,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "man in blue shirt, hand by thigh on image right",
+      "old_hand_xy": [
+        481,
+        878
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "book",
+      "open_images_id": "76dde5e15a5f9437",
+      "split": "test",
+      "sha256": "b9851009fa5895ced6e55624b760d0995d4028ddf6617d52af1fde5227cf2d6f"
+    },
+    {
+      "id": "M054",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M054.jpg",
+      "width": 762,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "seated man in orange, hand on image right near ground",
+      "old_hand_xy": [
+        612,
+        826
+      ],
+      "suggested_pose": "forward",
+      "suggested_object": "mug",
+      "open_images_id": "78002e8d834e2144",
+      "split": "test",
+      "sha256": "d5640232ceac9792d1a9380b42722244cdba006da34400687cb38e87530a9278"
+    },
+    {
+      "id": "M055",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M055.jpg",
+      "width": 765,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "woman in black, bent arm with hand at hip",
+      "old_hand_xy": [
+        405,
+        668
+      ],
+      "suggested_pose": "forward",
+      "suggested_object": "mug",
+      "open_images_id": "187561afa8fa1afa",
+      "split": "test",
+      "sha256": "ea41966e59ec06c1e689ab520936460370e5e5ff6c8e8ae5f0e465cd5584ef15"
+    },
+    {
+      "id": "M057",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M057.jpg",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "person in fuzzy top, open hand on image right",
+      "old_hand_xy": [
+        648,
+        866
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "mug",
+      "open_images_id": "0df5d1e4a08fd6d5",
+      "split": "test",
+      "sha256": "b0732ade07e6be02eb3a0d2edbc2f2ba85e87d972d7f3f9a169dc48ff48cac17"
+    },
+    {
+      "id": "M058",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M058.jpg",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "man crouching beside stream, hand near knee on image left",
+      "old_hand_xy": [
+        291,
+        894
+      ],
+      "suggested_pose": "forward",
+      "suggested_object": "mug",
+      "open_images_id": "454c81bf4d562cd5",
+      "split": "test",
+      "sha256": "625884bccb3500c7a7ea63c64d86b33014f2ae6b183579a4b354e464ca0785a5"
+    },
+    {
+      "id": "M060",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M060.jpg",
+      "width": 1024,
+      "height": 576,
+      "mode": "RGB",
+      "target": "woman in yellow, arm reaching toward image right",
+      "old_hand_xy": [
+        896,
+        372
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "book",
+      "open_images_id": "d7567ab87ad37547",
+      "split": "test",
+      "sha256": "c2d7a98a1784d7f18294056d6d4dd9cf1255d9fe4fc8c1a28a31762abb82b2f4"
+    },
+    {
+      "id": "M061",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M061.jpg",
+      "width": 1024,
+      "height": 678,
+      "mode": "RGB",
+      "target": "Staff member on the left in white, blue glove on the left.",
+      "old_hand_xy": [
+        107,
+        544
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "bottle",
+      "open_images_id": "aaa12411c2d6378d",
+      "split": "validation",
+      "sha256": "5e9e45f2bab0aed787e584749d1cf479580a97727a2d50fa081d5a5d622cebaa"
+    },
+    {
+      "id": "M062",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M062.jpg",
+      "width": 819,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "Person in the blue top, lowered hand on the right.",
+      "old_hand_xy": [
+        546,
+        504
+      ],
+      "suggested_pose": "forward",
+      "suggested_object": "mug",
+      "open_images_id": "32a93aaf703a7acb",
+      "split": "test",
+      "sha256": "c5e3d20f0ac3aa707eaaff1c3c0c82ba7cd5e4d2455b225c3ab7c48a7c35224d"
+    },
+    {
+      "id": "M063",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M063.jpg",
+      "width": 703,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "Thrower in front, empty outstretched hand on the right.",
+      "old_hand_xy": [
+        575,
+        124
+      ],
+      "suggested_pose": "side_low",
+      "suggested_object": "bottle",
+      "open_images_id": "4fedf6f9075faffa",
+      "split": "test",
+      "sha256": "975d778af7b78bbc0ef01fde6ae87f91acadf0a2e79b86b9d65c886e42c20ac9"
+    },
+    {
+      "id": "M064",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M064.jpg",
+      "width": 681,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "Dancer in pink leggings, raised hand on the left.",
+      "old_hand_xy": [
+        198,
+        74
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "bottle",
+      "open_images_id": "6081ab62c7495762",
+      "split": "test",
+      "sha256": "59703fc39adb5e883302636a5d8314e8966ebfc5319c821308fa83bccd9f1f7d"
+    },
+    {
+      "id": "M065",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M065.jpg",
+      "width": 768,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "Jumper in burgundy, raised hand on the right.",
+      "old_hand_xy": [
+        615,
+        74
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "trophy",
+      "open_images_id": "7ec946c300edc26f",
+      "split": "test",
+      "sha256": "b30c534c86159bab7216dfbe033b378e224b3243af2c5b01bc34acbb033daa5a"
+    },
+    {
+      "id": "M066",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M066.jpg",
+      "width": 683,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "Woman in white, hand on the right.",
+      "old_hand_xy": [
+        410,
+        549
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "bouquet",
+      "open_images_id": "ac118cc15ff678fd",
+      "split": "validation",
+      "sha256": "36ce190a85dbfc86a71459d78e04ea5d9e6f4f4c2d5bb6db961c40579fa1f73e"
+    },
+    {
+      "id": "M067",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M067.jpg",
+      "width": 1024,
+      "height": 768,
+      "mode": "RGB",
+      "target": "Skater in turquoise, hand extended to the right.",
+      "old_hand_xy": [
+        749,
+        147
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "camera",
+      "open_images_id": "0c838a9913ad600d",
+      "split": "validation",
+      "sha256": "2bd564989cf3685caeb52b13d0e9fe8da3359fbd7d5d6e0d0dd700fad87947a4"
+    },
+    {
+      "id": "M068",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M068.jpg",
+      "width": 1024,
+      "height": 683,
+      "mode": "RGB",
+      "target": "Presenter in stripes, raised hand on the left.",
+      "old_hand_xy": [
+        543,
+        172
+      ],
+      "suggested_pose": "side_low",
+      "suggested_object": "book",
+      "open_images_id": "7dbfeb4cef319270",
+      "split": "validation",
+      "sha256": "1d689f1d29ebd3d889224b4c2fe59a89c42c62e0b4878abeaf49d851543c27a0"
+    },
+    {
+      "id": "M069",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M069.jpg",
+      "width": 1024,
+      "height": 725,
+      "mode": "RGB",
+      "target": "Man with red jacket tied at waist, hand on the left.",
+      "old_hand_xy": [
+        326,
+        663
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "camera",
+      "open_images_id": "f27f3251879aeeed",
+      "split": "validation",
+      "sha256": "a3a14afb62a11a4375bee432c3a2f33fca3da87431a85215c2f066462e98a956"
+    },
+    {
+      "id": "M070",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M070.jpg",
+      "width": 1024,
+      "height": 684,
+      "mode": "RGB",
+      "target": "Person in black, raised hand on the right.",
+      "old_hand_xy": [
+        622,
+        124
+      ],
+      "suggested_pose": "side_low",
+      "suggested_object": "helmet",
+      "open_images_id": "549da94d8f5b8379",
+      "split": "test",
+      "sha256": "36bb4dc7eb4e35f1d885c52ca2f324608b42657cd6cf297cf3347906db77b3d5"
+    },
+    {
+      "id": "M071",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M071.jpg",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "Skater in white, hand on the right.",
+      "old_hand_xy": [
+        619,
+        545
+      ],
+      "suggested_pose": "forward",
+      "suggested_object": "bottle",
+      "open_images_id": "6d32e9d0ea35e5e2",
+      "split": "test",
+      "sha256": "b7a88da95cefa5fd0a2b3db3cfbb059a57e434a874d416155056824873d3a60a"
+    },
+    {
+      "id": "M072",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M072.jpg",
+      "width": 1024,
+      "height": 683,
+      "mode": "RGB",
+      "target": "Runner in blue, hand on the left.",
+      "old_hand_xy": [
+        323,
+        371
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "bottle",
+      "open_images_id": "6a5011fceeeff07f",
+      "split": "test",
+      "sha256": "5127c935f174b20ebfa3d12341761cbb06c6f66c4e7e5c1bb4aa17bf8c200d2c"
+    },
+    {
+      "id": "M073",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M073.jpg",
+      "width": 683,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "Person in beige, hand on the right.",
+      "old_hand_xy": [
+        455,
+        537
+      ],
+      "suggested_pose": "forward",
+      "suggested_object": "book",
+      "open_images_id": "3ce9b509d5e80b49",
+      "split": "test",
+      "sha256": "b3b1216f788c93aef1dd66bbaf541b742324fc8ad7cb1738f4b0890a31527672"
+    },
+    {
+      "id": "M074",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M074.jpg",
+      "width": 1024,
+      "height": 766,
+      "mode": "RGB",
+      "target": "Person in black, empty hand raised on the right.",
+      "old_hand_xy": [
+        605,
+        144
+      ],
+      "suggested_pose": "side_low",
+      "suggested_object": "bottle",
+      "open_images_id": "72db619d177d3715",
+      "split": "test",
+      "sha256": "ccae424d83de54a2510fc8c48504a599908806767bc5e600304df6c359f2f065"
+    },
+    {
+      "id": "M075",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M075.jpg",
+      "width": 683,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "Skater in purple hat, raised hand on the right.",
+      "old_hand_xy": [
+        368,
+        91
+      ],
+      "suggested_pose": "side_low",
+      "suggested_object": "bottle",
+      "open_images_id": "55f1af9a02042d09",
+      "split": "validation",
+      "sha256": "89796e7dd6bc29846fc732bcec0402afc99e29f558486448f0d797e4f4e39e59"
+    },
+    {
+      "id": "M076",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M076.jpg",
+      "width": 1024,
+      "height": 680,
+      "mode": "RGB",
+      "target": "Man in white beside bicycle, free hand on the right.",
+      "old_hand_xy": [
+        722,
+        495
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "bottle",
+      "open_images_id": "34dd2ad5afdddd08",
+      "split": "test",
+      "sha256": "cad968c340c71557338c015be56cd8b9cdb04b6495731292901071815fa0b9cb"
+    },
+    {
+      "id": "M077",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M077.jpg",
+      "width": 1024,
+      "height": 768,
+      "mode": "RGB",
+      "target": "Man in white in the field, hand on the left.",
+      "old_hand_xy": [
+        330,
+        597
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "camera",
+      "open_images_id": "3d5770be2dd1ffa0",
+      "split": "test",
+      "sha256": "4e5b04e22a218a517ee5aa5becff526f6ecd015c9b6806c80178e8f13c757c4c"
+    },
+    {
+      "id": "M078",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M078.jpg",
+      "width": 681,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "Person in a white coverall, hand on the left.",
+      "old_hand_xy": [
+        272,
+        566
+      ],
+      "suggested_pose": "forward",
+      "suggested_object": "book",
+      "open_images_id": "3d561a780c105306",
+      "split": "test",
+      "sha256": "2938da199b32a60b0e1e2a358b4b85fdfe95032af6fe1c1ca7a4e14e9f8bd9b8"
+    },
+    {
+      "id": "M079",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M079.jpg",
+      "width": 1024,
+      "height": 683,
+      "mode": "RGB",
+      "target": "Golfer in red, free hand on the right.",
+      "old_hand_xy": [
+        577,
+        354
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "bottle",
+      "open_images_id": "c58f9c82da8f7b54",
+      "split": "test",
+      "sha256": "6e9fccd1b4679fbdcbbd2881d0bb7499a76e3c35eca06ce7ef1171e92f6608fb"
+    },
+    {
+      "id": "M080",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M080.jpg",
+      "width": 768,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "Person in yellow facing shelves, raised hand beside the books.",
+      "old_hand_xy": [
+        401,
+        355
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "book",
+      "open_images_id": "a99155f23ba94544",
+      "split": "validation",
+      "sha256": "546c0a6e148aef5da4e7a56464097c1cd6caa22506ba49c42dc8e2e607eb4f1a"
+    },
+    {
+      "id": "M081",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M081.jpg",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "Skater in black, hand in front of the knee.",
+      "old_hand_xy": [
+        681,
+        454
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "bottle",
+      "open_images_id": "15112b2548af8225",
+      "split": "test",
+      "sha256": "5ac8b76ab7b25e4cba4f532f4a345902a3872eadfcaaf50aabae8ce4df89c87c"
+    },
+    {
+      "id": "M082",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M082.jpg",
+      "width": 1024,
+      "height": 791,
+      "mode": "RGB",
+      "target": "Skater in grey, hand reaching to the left.",
+      "old_hand_xy": [
+        127,
+        155
+      ],
+      "suggested_pose": "side_low",
+      "suggested_object": "camera",
+      "open_images_id": "4394fd19d29eaa73",
+      "split": "test",
+      "sha256": "c29364bafa4c81a810da6cd7ff9c775b985204e23a1cae125685a0b6cd219d20"
+    },
+    {
+      "id": "M083",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M083.jpg",
+      "width": 735,
+      "height": 1024,
+      "mode": "L",
+      "target": "Man in a dark suit, lowered hand on the right.",
+      "old_hand_xy": [
+        562,
+        908
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "microphone",
+      "open_images_id": "13253d29a3ecad33",
+      "split": "test",
+      "sha256": "4e42d5a43ea83a1780f270f789293ed74d5f963c32d7bcfb4bc512b0fba98fac"
+    },
+    {
+      "id": "M084",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M084.jpg",
+      "width": 702,
+      "height": 1024,
+      "mode": "L",
+      "target": "Kneeling man in white, hand on the left resting on the near knee.",
+      "old_hand_xy": [
+        178,
+        731
+      ],
+      "suggested_pose": "raise",
+      "suggested_object": "bottle",
+      "open_images_id": "61b1d48f59a13381",
+      "split": "test",
+      "sha256": "83545834b737b5664205f34a41704dd8c7587441194b427aafe21e86dd9283e0"
+    },
+    {
+      "id": "M085",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M085.jpg",
+      "width": 1024,
+      "height": 880,
+      "mode": "RGB",
+      "target": "Man in white in front, hand reaching farthest to the left.",
+      "old_hand_xy": [
+        110,
+        500
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "mug",
+      "open_images_id": "3d9aa1a7fb189176",
+      "split": "test",
+      "sha256": "69a29e264c260783110e4c6fa69f6b3c8fdaa695b89d39e9c8971d8eacdb2931"
+    },
+    {
+      "id": "M086",
+      "group": "move",
+      "repose": true,
+      "image": "runs/fresh/drafts/move/M086.jpg",
+      "width": 933,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "Man in a white T-shirt on the right, lowered hand next to the bicycle.",
+      "old_hand_xy": [
+        793,
+        884
+      ],
+      "suggested_pose": "chest",
+      "suggested_object": "mug",
+      "open_images_id": "821ab6d359527262",
+      "split": "test",
+      "sha256": "a8983812398683080babec0f987b7ab8ed6bf14601c3aeb6d4d59d45715467ef"
+    },
+    {
+      "id": "S002",
+      "group": "stay",
+      "repose": false,
+      "image": "runs/fresh/drafts/stay/S002.jpg",
+      "width": 807,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "runner in yellow, nearer arm bent at the waist",
+      "old_hand_xy": [
+        552,
+        405
+      ],
+      "suggested_pose": "stay",
+      "suggested_object": "bottle",
+      "open_images_id": "b76a9d5c8d3abe9e",
+      "split": "validation",
+      "sha256": "c0b638747b8857e2093e83d6b9c1c65af1fc228a7d82eb329c6237bb62820e58"
+    },
+    {
+      "id": "S003",
+      "group": "stay",
+      "repose": false,
+      "image": "runs/fresh/drafts/stay/S003.jpg",
+      "width": 598,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "runner in white, hand by chest",
+      "old_hand_xy": [
+        307,
+        380
+      ],
+      "suggested_pose": "stay",
+      "suggested_object": "bottle",
+      "open_images_id": "3da013e3a4a6ff71",
+      "split": "validation",
+      "sha256": "fb7a5aa0663f3a97d5ac0b4e91f13719ce9895edac3b104622521bd8ba0821d6"
+    },
+    {
+      "id": "S004",
+      "group": "stay",
+      "repose": false,
+      "image": "runs/fresh/drafts/stay/S004.jpg",
+      "width": 1024,
+      "height": 680,
+      "mode": "RGB",
+      "target": "presenter in black, open hand at image right",
+      "old_hand_xy": [
+        738,
+        526
+      ],
+      "suggested_pose": "stay",
+      "suggested_object": "teacup",
+      "open_images_id": "75f04ab8f4fd7ea3",
+      "split": "validation",
+      "sha256": "9dab54b027113fecb0722e6e4ab7b2d0030b75038b10c597343eb041e9c642cc"
+    },
+    {
+      "id": "S007",
+      "group": "stay",
+      "repose": false,
+      "image": "runs/fresh/drafts/stay/S007.jpg",
+      "width": 1024,
+      "height": 678,
+      "mode": "RGB",
+      "target": "seated woman at red doors, upturned hand at image right",
+      "old_hand_xy": [
+        563,
+        260
+      ],
+      "suggested_pose": "stay",
+      "suggested_object": "teacup",
+      "open_images_id": "45a57476bc5ff4a8",
+      "split": "validation",
+      "sha256": "9c1c92cef3d39903184268c0ac56dd87d64b9dff06008013d40904584532c529"
+    },
+    {
+      "id": "S008",
+      "group": "stay",
+      "repose": false,
+      "image": "runs/fresh/drafts/stay/S008.jpg",
+      "width": 1024,
+      "height": 683,
+      "mode": "RGB",
+      "target": "speaker in pale shirt, open hand on image right",
+      "old_hand_xy": [
+        682,
+        412
+      ],
+      "suggested_pose": "stay",
+      "suggested_object": "bottle",
+      "open_images_id": "f5f4b3f3ddf4009e",
+      "split": "validation",
+      "sha256": "266f5ee343c992987792a703852939cc43f015e57fd7ba90add3952f4e6f8f17"
+    },
+    {
+      "id": "S010",
+      "group": "stay",
+      "repose": false,
+      "image": "runs/fresh/drafts/stay/S010.jpg",
+      "width": 1024,
+      "height": 681,
+      "mode": "RGB",
+      "target": "presenter with paper, open hand on image right",
+      "old_hand_xy": [
+        873,
+        395
+      ],
+      "suggested_pose": "stay",
+      "suggested_object": "mug",
+      "open_images_id": "72b71ad0d242920c",
+      "split": "test",
+      "sha256": "822ac604b08f258661f6d313fb304243854b541fa301bde72eeff58d3fd86863"
+    },
+    {
+      "id": "S012",
+      "group": "stay",
+      "repose": false,
+      "image": "runs/fresh/drafts/stay/S012.jpg",
+      "width": 1024,
+      "height": 683,
+      "mode": "RGB",
+      "target": "presenter with striped tie, hand at image right",
+      "old_hand_xy": [
+        616,
+        439
+      ],
+      "suggested_pose": "stay",
+      "suggested_object": "mug",
+      "open_images_id": "00b5f2b0ade593ed",
+      "split": "test",
+      "sha256": "d1100042b5df805f6c31440e0e09a598516828a41723f190667d46352a4a1f65"
+    },
+    {
+      "id": "S013",
+      "group": "stay",
+      "repose": false,
+      "image": "runs/fresh/drafts/stay/S013.jpg",
+      "width": 1024,
+      "height": 681,
+      "mode": "RGB",
+      "target": "man in tuxedo, raised fist on image right",
+      "old_hand_xy": [
+        728,
+        316
+      ],
+      "suggested_pose": "stay",
+      "suggested_object": "microphone",
+      "open_images_id": "2ac1997a5ac5017f",
+      "split": "test",
+      "sha256": "a60cfba450474b169e60f8b60aae541b2c13a831f0e68f099a3bbd1f84a0c3aa"
+    },
+    {
+      "id": "S017",
+      "group": "stay",
+      "repose": false,
+      "image": "runs/fresh/drafts/stay/S017.jpg",
+      "width": 1024,
+      "height": 683,
+      "mode": "RGB",
+      "target": "man in green suspenders, open hand at image right",
+      "old_hand_xy": [
+        731,
+        541
+      ],
+      "suggested_pose": "stay",
+      "suggested_object": "bottle",
+      "open_images_id": "20b7af66e928d7c9",
+      "split": "test",
+      "sha256": "0eb056e730eb673785e3ca9b69f3c2a0063b784c21de502b888d1e8c864d16ab"
+    },
+    {
+      "id": "S018",
+      "group": "stay",
+      "repose": false,
+      "image": "runs/fresh/drafts/stay/S018.jpg",
+      "width": 1024,
+      "height": 683,
+      "mode": "RGB",
+      "target": "presenter in blue, palm opposite microphone",
+      "old_hand_xy": [
+        705,
+        508
+      ],
+      "suggested_pose": "stay",
+      "suggested_object": "ball",
+      "open_images_id": "145e02a1608f2a7c",
+      "split": "test",
+      "sha256": "80823259da7d4d4c461da6f563e90d47364e3dfd420a28c90424d57e3b55c295"
+    },
+    {
+      "id": "S021",
+      "group": "stay",
+      "repose": false,
+      "image": "runs/fresh/drafts/stay/S021.jpg",
+      "width": 1024,
+      "height": 691,
+      "mode": "RGB",
+      "target": "Speaker in black, hand extended farthest to the right.",
+      "old_hand_xy": [
+        660,
+        512
+      ],
+      "suggested_pose": "stay",
+      "suggested_object": "teacup",
+      "open_images_id": "4834a3ff677c7001",
+      "split": "test",
+      "sha256": "9b09b6cb1240f7e36a597a8c90aeac9ead760d3f145ae381917aabb45e7d2863"
+    },
+    {
+      "id": "S022",
+      "group": "stay",
+      "repose": false,
+      "image": "runs/fresh/drafts/stay/S022.jpg",
+      "width": 1024,
+      "height": 683,
+      "mode": "RGB",
+      "target": "Golfer in blue, bare hand on the left.",
+      "old_hand_xy": [
+        447,
+        429
+      ],
+      "suggested_pose": "stay",
+      "suggested_object": "mug",
+      "open_images_id": "53ed581dda907c8b",
+      "split": "test",
+      "sha256": "559eb97090bc5e4b72e42461f9b9e2ccee97519596b4a5383c4d6eb8aa3ffe63"
+    },
+    {
+      "id": "S023",
+      "group": "stay",
+      "repose": false,
+      "image": "runs/fresh/drafts/stay/S023.jpg",
+      "width": 768,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "Walker in turquoise, upturned palm on the left.",
+      "old_hand_xy": [
+        248,
+        248
+      ],
+      "suggested_pose": "stay",
+      "suggested_object": "mug",
+      "open_images_id": "a555c51af085365f",
+      "split": "test",
+      "sha256": "6e1eacae0d7ce319ae05e23d57229b6a6bb16777d0b019b89b81dc61528bd356"
+    },
+    {
+      "id": "S024",
+      "group": "stay",
+      "repose": false,
+      "image": "runs/fresh/drafts/stay/S024.jpg",
+      "width": 613,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "Person in two-tone shirt, hand on the right.",
+      "old_hand_xy": [
+        451,
+        553
+      ],
+      "suggested_pose": "stay",
+      "suggested_object": "bottle",
+      "open_images_id": "824b8d2da1a18807",
+      "split": "validation",
+      "sha256": "82ccccd6efdc16770b4aa20ac62c3d9917b54b5f0b1e4c7a0c4270290d1b7a40"
+    },
+    {
+      "id": "S025",
+      "group": "stay",
+      "repose": false,
+      "image": "runs/fresh/drafts/stay/S025.jpg",
+      "width": 1024,
+      "height": 683,
+      "mode": "RGB",
+      "target": "Golfer wearing vest, bare hand on the left.",
+      "old_hand_xy": [
+        399,
+        412
+      ],
+      "suggested_pose": "stay",
+      "suggested_object": "bottle",
+      "open_images_id": "1bf7b18e9816e5c6",
+      "split": "test",
+      "sha256": "ab3e51d657f876a3f8e02a9b543b6c991c6fa3daa5718d81c4c9a96f353b86d6"
+    },
+    {
+      "id": "S026",
+      "group": "stay",
+      "repose": false,
+      "image": "runs/fresh/drafts/stay/S026.jpg",
+      "width": 1024,
+      "height": 683,
+      "mode": "RGB",
+      "target": "Woman in orange, raised palm on the right.",
+      "old_hand_xy": [
+        584,
+        402
+      ],
+      "suggested_pose": "stay",
+      "suggested_object": "icecream",
+      "open_images_id": "9b5d52b03ac19c6d",
+      "split": "test",
+      "sha256": "9f2862cb3b560f0d9736566318ec62105af6fc9836b10198ef1222c63c70f586"
+    },
+    {
+      "id": "S027",
+      "group": "stay",
+      "repose": false,
+      "image": "runs/fresh/drafts/stay/S027.jpg",
+      "width": 768,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "Runner in white, hand on the right.",
+      "old_hand_xy": [
+        529,
+        405
+      ],
+      "suggested_pose": "stay",
+      "suggested_object": "bottle",
+      "open_images_id": "20d380a32511f5ac",
+      "split": "test",
+      "sha256": "aa364271cf4a33e79f120ead4b4858d0263e75875cb3a54472680806791ae862"
+    },
+    {
+      "id": "S028",
+      "group": "stay",
+      "repose": false,
+      "image": "runs/fresh/drafts/stay/S028.jpg",
+      "width": 1024,
+      "height": 766,
+      "mode": "RGB",
+      "target": "Martial artist in front, outstretched hand on the left.",
+      "old_hand_xy": [
+        93,
+        412
+      ],
+      "suggested_pose": "stay",
+      "suggested_object": "scroll",
+      "open_images_id": "df0d4904df96313a",
+      "split": "test",
+      "sha256": "140246c5bc898ee78393c8c4e13ceec5eadafb385e66929865cc2114583fa200"
+    },
+    {
+      "id": "S029",
+      "group": "stay",
+      "repose": false,
+      "image": "runs/fresh/drafts/stay/S029.jpg",
+      "width": 1024,
+      "height": 768,
+      "mode": "RGB",
+      "target": "Person in grey on the path, upturned hand on the left.",
+      "old_hand_xy": [
+        395,
+        429
+      ],
+      "suggested_pose": "stay",
+      "suggested_object": "mug",
+      "open_images_id": "967ef77b48a22bbb",
+      "split": "test",
+      "sha256": "819bbcb8dbc4267ddc94013fd69712d524d8e84419daaf993f0edd505410c196"
+    },
+    {
+      "id": "S030",
+      "group": "stay",
+      "repose": false,
+      "image": "runs/fresh/drafts/stay/S030.jpg",
+      "width": 683,
+      "height": 1024,
+      "mode": "RGB",
+      "target": "Person lunging on a mat, raised palm on the left.",
+      "old_hand_xy": [
+        190,
+        202
+      ],
+      "suggested_pose": "stay",
+      "suggested_object": "bottle",
+      "open_images_id": "a3b9afe1ffd69fe0",
+      "split": "test",
+      "sha256": "3436d95b2a04f2c06c4d5f1eb215508b8cff6f6346048e0ec776f003eed2ecb4"
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+ "char_1.foot_L": [
+  215,
+  80,
+  80
+ ],
+ "char_1.foot_R": [
+  80,
+  40,
+  170
+ ],
+ "char_1.forearm_L": [
+  125,
+  40,
+  125
+ ],
+ "char_1.forearm_R": [
+  255,
+  40,
+  80
+ ],
+ "char_1.hand_L": [
+  255,
+  255,
+  170
+ ],
+ "char_1.hand_R": [
+  40,
+  80,
+  40
+ ],
+ "char_1.head": [
+  125,
+  170,
+  125
+ ],
+ "char_1.shin_L": [
+  125,
+  80,
+  255
+ ],
+ "char_1.shin_R": [
+  255,
+  80,
+  170
+ ],
+ "char_1.shirt.forearm_L": [
+  125,
+  215,
+  170
+ ],
+ "char_1.shirt.forearm_R": [
+  255,
+  255,
+  125
+ ],
+ "char_1.shirt.torso": [
+  255,
+  170,
+  215
+ ],
+ "char_1.shirt.upper_arm_L": [
+  125,
+  170,
+  80
+ ],
+ "char_1.shirt.upper_arm_R": [
+  215,
+  170,
+  170
+ ],
+ "char_1.thigh_L": [
+  40,
+  215,
+  80
+ ],
+ "char_1.thigh_R": [
+  170,
+  125,
+  215
+ ],
+ "char_1.torso": [
+  125,
+  40,
+  40
+ ],
+ "char_1.trousers.shin_L": [
+  125,
+  215,
+  125
+ ],
+ "char_1.trousers.shin_R": [
+  170,
+  80,
+  215
+ ],
+ "char_1.trousers.thigh_L": [
+  125,
+  255,
+  40
+ ],
+ "char_1.trousers.thigh_R": [
+  255,
+  125,
+  215
+ ],
+ "char_1.upper_arm_L": [
+  80,
+  40,
+  40
+ ],
+ "char_1.upper_arm_R": [
+  80,
+  40,
+  255
+ ],
+ "char_2.foot_L": [
+  125,
+  40,
+  170
+ ],
+ "char_2.foot_R": [
+  40,
+  125,
+  255
+ ],
+ "char_2.forearm_L": [
+  125,
+  215,
+  215
+ ],
+ "char_2.forearm_R": [
+  125,
+  125,
+  255
+ ],
+ "char_2.hand_L": [
+  170,
+  215,
+  170
+ ],
+ "char_2.hand_R": [
+  215,
+  255,
+  40
+ ],
+ "char_2.head": [
+  215,
+  40,
+  215
+ ],
+ "char_2.shin_L": [
+  215,
+  40,
+  170
+ ],
+ "char_2.shin_R": [
+  40,
+  40,
+  40
+ ],
+ "char_2.shirt.forearm_L": [
+  170,
+  255,
+  170
+ ],
+ "char_2.shirt.forearm_R": [
+  255,
+  255,
+  215
+ ],
+ "char_2.shirt.torso": [
+  80,
+  255,
+  255
+ ],
+ "char_2.shirt.upper_arm_L": [
+  170,
+  125,
+  170
+ ],
+ "char_2.shirt.upper_arm_R": [
+  215,
+  170,
+  125
+ ],
+ "char_2.thigh_L": [
+  215,
+  215,
+  125
+ ],
+ "char_2.thigh_R": [
+  255,
+  215,
+  125
+ ],
+ "char_2.torso": [
+  255,
+  125,
+  80
+ ],
+ "char_2.trousers.shin_L": [
+  170,
+  40,
+  125
+ ],
+ "char_2.trousers.shin_R": [
+  80,
+  255,
+  125
+ ],
+ "char_2.trousers.thigh_L": [
+  80,
+  215,
+  255
+ ],
+ "char_2.trousers.thigh_R": [
+  215,
+  40,
+  40
+ ],
+ "char_2.upper_arm_L": [
+  80,
+  170,
+  40
+ ],
+ "char_2.upper_arm_R": [
+  80,
+  215,
+  40
+ ],
+ "char_3.foot_L": [
+  255,
+  215,
+  40
+ ],
+ "char_3.foot_R": [
+  170,
+  255,
+  40
+ ],
+ "char_3.forearm_L": [
+  80,
+  255,
+  215
+ ],
+ "char_3.forearm_R": [
+  40,
+  40,
+  255
+ ],
+ "char_3.hand_L": [
+  215,
+  255,
+  215
+ ],
+ "char_3.hand_R": [
+  170,
+  215,
+  40
+ ],
+ "char_3.head": [
+  125,
+  170,
+  40
+ ],
+ "char_3.shin_L": [
+  255,
+  40,
+  255
+ ],
+ "char_3.shin_R": [
+  170,
+  170,
+  170
+ ],
+ "char_3.shirt.forearm_L": [
+  170,
+  170,
+  215
+ ],
+ "char_3.shirt.forearm_R": [
+  125,
+  125,
+  170
+ ],
+ "char_3.shirt.torso": [
+  255,
+  170,
+  255
+ ],
+ "char_3.shirt.upper_arm_L": [
+  215,
+  125,
+  125
+ ],
+ "char_3.shirt.upper_arm_R": [
+  40,
+  80,
+  215
+ ],
+ "char_3.thigh_L": [
+  215,
+  255,
+  170
+ ],
+ "char_3.thigh_R": [
+  215,
+  170,
+  80
+ ],
+ "char_3.torso": [
+  125,
+  170,
+  170
+ ],
+ "char_3.trousers.shin_L": [
+  40,
+  125,
+  80
+ ],
+ "char_3.trousers.shin_R": [
+  170,
+  80,
+  125
+ ],
+ "char_3.trousers.thigh_L": [
+  40,
+  255,
+  255
+ ],
+ "char_3.trousers.thigh_R": [
+  170,
+  215,
+  80
+ ],
+ "char_3.upper_arm_L": [
+  215,
+  125,
+  255
+ ],
+ "char_3.upper_arm_R": [
+  125,
+  170,
+  215
+ ],
+ "flag_1.cloth": [
+  215,
+  80,
+  215
+ ],
+ "flag_1.handle": [
+  215,
+  215,
+  170
+ ]
+}

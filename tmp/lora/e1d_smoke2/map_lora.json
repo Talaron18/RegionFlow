@@ -1,0 +1,5 @@
+{
+ "gate": "LoRA delta on the map tokens only (last n of every wrapped sequence)",
+ "mask": "mapiso",
+ "version": 1
+}

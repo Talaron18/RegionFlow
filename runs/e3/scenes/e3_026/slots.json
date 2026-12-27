@@ -1,0 +1,120 @@
+{
+ "objects": {
+  "char_1.body": {
+   "1": "char_1.foot_L",
+   "2": "char_1.foot_R",
+   "3": "char_1.forearm_L",
+   "4": "char_1.forearm_R",
+   "5": "char_1.hand_L",
+   "6": "char_1.hand_R",
+   "7": "char_1.head",
+   "8": "char_1.shin_L",
+   "9": "char_1.shin_R",
+   "10": "char_1.thigh_L",
+   "11": "char_1.thigh_R",
+   "12": "char_1.torso",
+   "13": "char_1.upper_arm_L",
+   "14": "char_1.upper_arm_R"
+  },
+  "char_1.eyebrow010": {
+   "1": "char_1.eyebrow010.head"
+  },
+  "char_1.eyelashes03": {
+   "1": "char_1.eyelashes03.head"
+  },
+  "char_1.high-poly": {
+   "1": "char_1.high-poly.head"
+  },
+  "char_1.outfit": {
+   "1": "char_1.outfit.foot_L",
+   "2": "char_1.outfit.foot_R",
+   "3": "char_1.outfit.head",
+   "4": "char_1.outfit.shin_L",
+   "5": "char_1.outfit.shin_R",
+   "6": "char_1.outfit.thigh_L",
+   "7": "char_1.outfit.thigh_R",
+   "8": "char_1.outfit.torso",
+   "9": "char_1.outfit.upper_arm_L",
+   "10": "char_1.outfit.upper_arm_R"
+  },
+  "char_1.shoes": {
+   "1": "char_1.shoes.foot_L",
+   "2": "char_1.shoes.foot_R",
+   "3": "char_1.shoes.shin_L",
+   "4": "char_1.shoes.shin_R"
+  },
+  "char_2.body": {
+   "1": "char_2.foot_L",
+   "2": "char_2.foot_R",
+   "3": "char_2.forearm_L",
+   "4": "char_2.forearm_R",
+   "5": "char_2.hand_L",
+   "6": "char_2.hand_R",
+   "7": "char_2.head",
+   "8": "char_2.shin_L",
+   "9": "char_2.shin_R",
+   "10": "char_2.thigh_L",
+   "11": "char_2.thigh_R",
+   "12": "char_2.torso",
+   "13": "char_2.upper_arm_L",
+   "14": "char_2.upper_arm_R"
+  },
+  "char_2.eyebrow010": {
+   "1": "char_2.eyebrow010.head"
+  },
+  "char_2.eyelashes04": {
+   "1": "char_2.eyelashes04.head"
+  },
+  "char_2.high-poly": {
+   "1": "char_2.high-poly.head"
+  },
+  "char_2.outfit": {
+   "1": "char_2.outfit.foot_L",
+   "2": "char_2.outfit.foot_R",
+   "3": "char_2.outfit.forearm_L",
+   "4": "char_2.outfit.forearm_R",
+   "5": "char_2.outfit.hand_L",
+   "6": "char_2.outfit.hand_R",
+   "7": "char_2.outfit.head",
+   "8": "char_2.outfit.shin_L",
+   "9": "char_2.outfit.shin_R",
+   "10": "char_2.outfit.thigh_L",
+   "11": "char_2.outfit.thigh_R",
+   "12": "char_2.outfit.torso",
+   "13": "char_2.outfit.upper_arm_L",
+   "14": "char_2.outfit.upper_arm_R"
+  },
+  "char_2.shoes": {
+   "1": "char_2.shoes.foot_L",
+   "2": "char_2.shoes.foot_R",
+   "3": "char_2.shoes.shin_L",
+   "4": "char_2.shoes.shin_R"
+  },
+  "obj_1.body": {
+   "0": "obj_1.body"
+  },
+  "obj_1.handle": {
+   "0": "obj_1.handle"
+  }
+ },
+ "prop_root": "obj_1.root",
+ "prop_parts": [
+  [
+   "obj_1.body",
+   "body"
+  ],
+  [
+   "obj_1.handle",
+   "handle"
+  ]
+ ],
+ "rigs": {
+  "p1": "char_1.rig",
+  "p2": "char_2.rig"
+ },
+ "insts": {
+  "p1": "char_1",
+  "p2": "char_2"
+ },
+ "camera": "cam"
+}

@@ -1,0 +1,313 @@
+{
+ "settings": {
+  "steps": 28,
+  "guidance": 4.0,
+  "lora_sha": "fa7c9bcb0ac5",
+  "strength": 1.0,
+  "seed": 0,
+  "feather": 4.0,
+  "model_area": 1048576,
+  "suffix": " The second image is a layout map: the blue shape is where the person's arm and hand go, the red shape is where the object goes, held in that hand. Follow the layout, but draw everything in the style of the first image; do not copy the flat colours of the map."
+ },
+ "repo": "/data/hf/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d",
+ "photos": [
+  "M011",
+  "M015",
+  "M016",
+  "M017",
+  "M020",
+  "M026",
+  "M029",
+  "M045",
+  "M051",
+  "M060",
+  "M065",
+  "M068",
+  "M070",
+  "M073",
+  "M078",
+  "M080"
+ ],
+ "arms": [
+  "blob",
+  "G2",
+  "G3"
+ ],
+ "hidden_steps": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "lora_steps": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "jobs": {
+  "M011": {
+   "source": "da8ec3dc8eff6912",
+   "layers": {
+    "blob": "dd2002c4613c8b92",
+    "G2": "7233e5493b89b5fc",
+    "G3": "2e7435f2237c19c3"
+   },
+   "window": [
+    0,
+    109,
+    723,
+    768
+   ],
+   "hidden": "922b3720249b6055",
+   "prompt": "their bare arm bent up in front of the body, their hand holding a red ball, bare chest behind, photo"
+  },
+  "M015": {
+   "source": "f12fdff749fbc9e4",
+   "layers": {
+    "blob": "58603a360c3f2021",
+    "G2": "b848df672f9f612c",
+    "G3": "cd187b292dff7566"
+   },
+   "window": [
+    336,
+    7,
+    677,
+    706
+   ],
+   "hidden": "849b757feae735a9",
+   "prompt": "their bare arm reaching out, their hand holding a closed red book, grey road behind, photo"
+  },
+  "M016": {
+   "source": "b4ead8ac2603f73d",
+   "layers": {
+    "blob": "9974e09443553eab",
+    "G2": "aee75f7b13ec3b62",
+    "G3": "c190637bfc4894c0"
+   },
+   "window": [
+    0,
+    128,
+    541,
+    637
+   ],
+   "hidden": "4f902661bbc58873",
+   "prompt": "their arm in a short red sleeve bent up in front of the body, their hand holding a red ball, red T-shirt behind, photo"
+  },
+  "M017": {
+   "source": "00a4ff451528d1b5",
+   "layers": {
+    "blob": "71047dd7a94db800",
+    "G2": "7dec5984868e06b5",
+    "G3": "3b92f1fb6d6633a3"
+   },
+   "window": [
+    392,
+    165,
+    781,
+    561
+   ],
+   "hidden": "77da660a4e07b69d",
+   "prompt": "their arm in a short white sleeve bent up in front of the body, their hand holding a silver trophy, white T-shirt behind, photo"
+  },
+  "M020": {
+   "source": "00aef459f7a2400a",
+   "layers": {
+    "blob": "6221c60ee8d0fa08",
+    "G2": "8424d04a3f605486",
+    "G3": "9b2bb00857de9ff7"
+   },
+   "window": [
+    182,
+    226,
+    814,
+    717
+   ],
+   "hidden": "a10ba5104e9de608",
+   "prompt": "their arm in a black jacket sleeve bent up in front of the body, their hand holding a closed red book, black jacket behind, photo"
+  },
+  "M026": {
+   "source": "68494b5c07ed7d56",
+   "layers": {
+    "blob": "473dc7003fe57eb3",
+    "G2": "0d86b705dc724b38",
+    "G3": "8c68caad4d4a154f"
+   },
+   "window": [
+    84,
+    116,
+    615,
+    476
+   ],
+   "hidden": "6094cb8b17b7d8a9",
+   "prompt": "their arm in a light blue shirt sleeve bent up in front of the body, their hand holding a closed red book, light blue shirt behind, photo"
+  },
+  "M029": {
+   "source": "a0d93fc0bbdd7771",
+   "layers": {
+    "blob": "a75af49267250457",
+    "G2": "eaa5ce13d2ededc6",
+    "G3": "efe8714ac838d77c"
+   },
+   "window": [
+    547,
+    168,
+    1024,
+    1024
+   ],
+   "hidden": "7b1c562651a86bba",
+   "prompt": "their arm in a short black sleeve held low beside the body, their hand holding a closed red book, wooden lockers behind, photo"
+  },
+  "M045": {
+   "source": "b478362d473afa07",
+   "layers": {
+    "blob": "911c6501dc201d30",
+    "G2": "e8f15330347b9be8",
+    "G3": "4f56801aa497194f"
+   },
+   "window": [
+    446,
+    222,
+    829,
+    522
+   ],
+   "hidden": "4849ec896a63c018",
+   "prompt": "their bare arm bent up in front of the body, their hand holding a red ball, light blue tunic behind, photo"
+  },
+  "M051": {
+   "source": "b9851009fa5895ce",
+   "layers": {
+    "blob": "6b65bc6bd47b382e",
+    "G2": "4aec386cbf084a10",
+    "G3": "04bdc1c06c438810"
+   },
+   "window": [
+    107,
+    160,
+    630,
+    1024
+   ],
+   "hidden": "3ee36e58e73e7093",
+   "prompt": "their arm in a blue shirt sleeve bent up in front of the body, their hand holding a closed red book, blue shirt behind, photo"
+  },
+  "M060": {
+   "source": "c2d7a98a1784d7f1",
+   "layers": {
+    "blob": "7a7a461b4bb52c09",
+    "G2": "305f0fa7e9a655e7",
+    "G3": "72007d00e020387b"
+   },
+   "window": [
+    239,
+    162,
+    1024,
+    576
+   ],
+   "hidden": "b3a8b009e78f059f",
+   "prompt": "their arm in a yellow sleeve bent up in front of the body, their hand holding a closed red book, yellow top and dark wall behind, photo"
+  },
+  "M065": {
+   "source": "b30c534c86159bab",
+   "layers": {
+    "blob": "6d0ef555d20f9ea7",
+    "G2": "91ca056dbb08c6cc",
+    "G3": "f04bb7eb6a619072"
+   },
+   "window": [
+    192,
+    0,
+    701,
+    435
+   ],
+   "hidden": "5d60a5f8d4a8a929",
+   "prompt": "their arm in a dark red jacket sleeve bent up in front of the body, their hand holding a silver trophy, dark red jacket behind, photo"
+  },
+  "M068": {
+   "source": "1d689f1d29ebd3d8",
+   "layers": {
+    "blob": "1cb53b015e17a99d",
+    "G2": "db9c5aab25b17067",
+    "G3": "fe5c896791c1d281"
+   },
+   "window": [
+    466,
+    79,
+    753,
+    604
+   ],
+   "hidden": "a558326fff59f104",
+   "prompt": "their arm in a short striped sleeve held low beside the body, their hand holding a closed red book, projection screen behind, photo"
+  },
+  "M070": {
+   "source": "36bb4dc7eb4e35f1",
+   "layers": {
+    "blob": "b85cbdd89d03c38e",
+    "G2": "6fb1d2505da2a309",
+    "G3": "6c70c726aafed5ef"
+   },
+   "window": [
+    436,
+    30,
+    737,
+    674
+   ],
+   "hidden": "f4250af2e0b3952e",
+   "prompt": "their arm in a black jacket sleeve held low beside the body, their hand holding a white football helmet, black and white checked wall behind, photo"
+  },
+  "M073": {
+   "source": "b3b1216f788c93ae",
+   "layers": {
+    "blob": "d9aad68f9986a0ac",
+    "G2": "058daf1793dc308a",
+    "G3": "7a6bd99df181a9a9"
+   },
+   "window": [
+    382,
+    21,
+    683,
+    640
+   ],
+   "hidden": "ead830b5a54c7c9e",
+   "prompt": "their arm in a beige jacket sleeve with a white cuff reaching out, their hand holding a closed red book, white background behind, photo"
+  },
+  "M078": {
+   "source": "2938da199b32a60b",
+   "layers": {
+    "blob": "f55f9f4182517bad",
+    "G2": "d9ffa771df990d04",
+    "G3": "eee78430f8443001"
+   },
+   "window": [
+    0,
+    34,
+    354,
+    662
+   ],
+   "hidden": "6d82363022ca96be",
+   "prompt": "their arm in a white coverall sleeve reaching out, their hand holding a closed red book, white background behind, photo"
+  },
+  "M080": {
+   "source": "546c0a6e148aef5d",
+   "layers": {
+    "blob": "2ff33ede86479eea",
+    "G2": "af88e5d520113849",
+    "G3": "d46f81de46a78800"
+   },
+   "window": [
+    161,
+    229,
+    620,
+    768
+   ],
+   "hidden": "0105f2262386a426",
+   "prompt": "their arm in a short yellow sleeve with a brown watch bent up in front of the body, their hand holding a closed red book, library shelves behind, photo"
+  }
+ }
+}

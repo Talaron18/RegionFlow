@@ -1,0 +1,23 @@
+{
+ "lora": "/data/lora/e1r",
+ "kind": "e1r",
+ "gate": null,
+ "map": "e3_oracle",
+ "map_text": "suffix",
+ "steps": 28,
+ "guidance": 4.0,
+ "seed": 0,
+ "cfg": true,
+ "diffusers": "0.40.0",
+ "cases": [
+  "e3_003",
+  "e3_017",
+  "e3_016",
+  "e3_027"
+ ],
+ "conds": [
+  "prompt",
+  "map",
+  "both"
+ ]
+}

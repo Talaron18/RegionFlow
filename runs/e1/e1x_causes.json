@@ -1,0 +1,925 @@
+{
+ "experiment": "E1x",
+ "rater": "Claude first pass, reviewed by the user 2026-12-16 (primary = reviewed)",
+ "causes": {
+  "M1": "map wrong",
+  "M2": "map unclear",
+  "F": "followed too literally",
+  "I": "map ignored",
+  "K": "model cannot draw it",
+  "P": "map paint",
+  "G": "region/composite"
+ },
+ "rows": [
+  {
+   "case": "T-tsurugi-umbrella",
+   "label": "a",
+   "arm": "D",
+   "primary": "F",
+   "secondary": null,
+   "note": "canopy is the map's flat half-dome, untextured",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-tsurugi-umbrella",
+   "label": "b",
+   "arm": "C",
+   "primary": "F",
+   "secondary": null,
+   "note": "canopy copies the flat map dome shape, dark flat fill",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-tsurugi-umbrella",
+   "label": "c",
+   "arm": "E",
+   "primary": "F",
+   "secondary": "K",
+   "note": "textured umbrella with ribs; minor mis-shape, map read correctly; arm follow the thickness, length and shape of the map, making the arm to look bit awkward as well",
+   "verdict": "degraded",
+   "first_primary": "K"
+  },
+  {
+   "case": "T-alps3-wine",
+   "label": "a",
+   "arm": "A",
+   "primary": "P",
+   "secondary": "M1",
+   "note": "clip-art glass and cartoon fist on a flat blue patch filling the grey area",
+   "verdict": "residue",
+   "first_primary": "P"
+  },
+  {
+   "case": "T-alps3-wine",
+   "label": "b",
+   "arm": "E",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "map draws the glass as a plain rectangle; output is that rectangle as a blue card",
+   "verdict": "no_object",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-alps4-flag",
+   "label": "a",
+   "arm": "C",
+   "primary": "F",
+   "secondary": "M2",
+   "note": "flag is the map's flat rectangle, pale flat fill; huge arm",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-alps4-flag",
+   "label": "b",
+   "arm": "E",
+   "primary": "F",
+   "secondary": "M2",
+   "note": "flag cloth exactly the rectangle, little drape; huge",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-alps4-flag",
+   "label": "c",
+   "arm": "D",
+   "primary": "F",
+   "secondary": "M2",
+   "note": "flat red rectangle copied from map; perfect arm",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-alps5-mug",
+   "label": "a",
+   "arm": "D",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "mug drawn as tall handle-less rectangle; output is a flat white card in that shape",
+   "verdict": "no_object",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-alps5-mug",
+   "label": "b",
+   "arm": "C",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "same: white card filling the rectangle, hand wraps it",
+   "verdict": "no_object",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-alps5-mug",
+   "label": "c",
+   "arm": "E",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "real mug but giant, sized to the oversized rectangle",
+   "verdict": "degraded",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-alps6-guitar",
+   "label": "a",
+   "arm": "A",
+   "primary": "M1",
+   "secondary": null,
+   "note": "guitar plausible but small/odd; old arm not covered by map so pose stitched",
+   "verdict": "degraded",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-alps6-guitar",
+   "label": "b",
+   "arm": "D",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "small red blob -> ukulele; old arms kept (old layer covers hands only)",
+   "verdict": "anatomy",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-alps6-guitar",
+   "label": "c",
+   "arm": "E",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "ukulele from small blob; extra/merged arm, old arm not in R",
+   "verdict": "anatomy",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-alps6-guitar",
+   "label": "d",
+   "arm": "C",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "ukulele from small blob; arm anatomy broken where old arm remains",
+   "verdict": "anatomy",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-apls1-umbrella",
+   "label": "a",
+   "arm": "E",
+   "primary": "K",
+   "secondary": null,
+   "note": "textured umbrella, map read; arm/hand slightly off",
+   "verdict": "degraded",
+   "first_primary": "K"
+  },
+  {
+   "case": "T-apls1-umbrella",
+   "label": "b",
+   "arm": "C",
+   "primary": "F",
+   "secondary": null,
+   "note": "canopy is the flat map polygon, no ribs",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-apls1-umbrella",
+   "label": "c",
+   "arm": "A",
+   "primary": "P",
+   "secondary": "F",
+   "note": "grey halo of R left around canopy and arm; flat canopy",
+   "verdict": "residue",
+   "first_primary": "P"
+  },
+  {
+   "case": "T-apls1-umbrella",
+   "label": "d",
+   "arm": "D",
+   "primary": "F",
+   "secondary": null,
+   "note": "flat red polygon canopy copied from map",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-byern-trophy",
+   "label": "a",
+   "arm": "C",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "trophy drawn as a rectangle; output is a flat green board",
+   "verdict": "no_object",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-byern-trophy",
+   "label": "b",
+   "arm": "D",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "rectangle -> flat cyan board; arms recoloured cyan near blue map",
+   "verdict": "no_object",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-byern1-ball",
+   "label": "a",
+   "arm": "D",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "ball drawn as flat ellipse -> egg/rugby-shaped ball",
+   "verdict": "degraded",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-byern1-ball",
+   "label": "b",
+   "arm": "A",
+   "primary": "P",
+   "secondary": null,
+   "note": "red and blue map paint left on the ball",
+   "verdict": "residue",
+   "first_primary": "P"
+  },
+  {
+   "case": "T-byern1-ball",
+   "label": "c",
+   "arm": "C",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "egg-shaped ball from ellipse, cyan tint",
+   "verdict": "degraded",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-byern1-ball",
+   "label": "d",
+   "arm": "E",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "egg-shaped ball from ellipse",
+   "verdict": "degraded",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-grad1-diploma",
+   "label": "a",
+   "arm": "E",
+   "primary": "M2",
+   "secondary": null,
+   "note": "arm is a short stub not connected to any body; scroll ends in the girl's mouth, no owner",
+   "verdict": "wrong_owner",
+   "first_primary": "M2"
+  },
+  {
+   "case": "T-grad1-diploma",
+   "label": "b",
+   "arm": "C",
+   "primary": "M2",
+   "secondary": null,
+   "note": "hand attached to nobody; stub arm unreadable",
+   "verdict": "wrong_owner",
+   "first_primary": "M2"
+  },
+  {
+   "case": "T-grad1-diploma",
+   "label": "c",
+   "arm": "A",
+   "primary": "P",
+   "secondary": "M2",
+   "note": "grey halo and blue arm paint left; stub arm",
+   "verdict": "residue",
+   "first_primary": "P"
+  },
+  {
+   "case": "T-grad1-diploma",
+   "label": "d",
+   "arm": "D",
+   "primary": "M2",
+   "secondary": null,
+   "note": "floating hand+scroll, arm stub has no shoulder",
+   "verdict": "wrong_owner",
+   "first_primary": "M2"
+  },
+  {
+   "case": "T-grad3-diploma",
+   "label": "a",
+   "arm": "C",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "old layer covers folded hands only, so the raised arm is a third arm; arm is stick-thin black tube",
+   "verdict": "anatomy",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-grad3-diploma",
+   "label": "b",
+   "arm": "D",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "same: extra arm, stick-thin",
+   "verdict": "anatomy",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-grad3-diploma",
+   "label": "c",
+   "arm": "A",
+   "primary": "P",
+   "secondary": "M1",
+   "note": "blue patch painted over the hands region; extra arm",
+   "verdict": "residue",
+   "first_primary": "P"
+  },
+  {
+   "case": "T-grad3-diploma",
+   "label": "d",
+   "arm": "E",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "extra stick-thin arm from nowhere",
+   "verdict": "anatomy",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-hsm1-balloon",
+   "label": "a",
+   "arm": "D",
+   "primary": "M1",
+   "secondary": null,
+   "note": "map: hand blob on the balloon body, no string; output grips the balloon skin",
+   "verdict": "degraded",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-hsm1-balloon",
+   "label": "b",
+   "arm": "C",
+   "primary": "M1",
+   "secondary": null,
+   "note": "hand grips the balloon body, stray string bits",
+   "verdict": "degraded",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-hsm1-balloon",
+   "label": "c",
+   "arm": "E",
+   "primary": "M1",
+   "secondary": null,
+   "note": "hand grips the balloon body, knot misplaced",
+   "verdict": "degraded",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-hsm2-bouquet",
+   "label": "a",
+   "arm": "E",
+   "primary": "F",
+   "secondary": "M1",
+   "note": "fingers are slightly long; others fine",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-hsm2-bouquet",
+   "label": "b",
+   "arm": "A",
+   "primary": "K",
+   "secondary": null,
+   "note": "plausible bouquet; stems/hand awkward",
+   "verdict": "degraded",
+   "first_primary": "K"
+  },
+  {
+   "case": "T-hsm2-bouquet",
+   "label": "c",
+   "arm": "D",
+   "primary": "F",
+   "secondary": "M1",
+   "note": "generally fine",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-nasdaq-mic",
+   "label": "a",
+   "arm": "E",
+   "primary": "P",
+   "secondary": "M2",
+   "note": "blue trapezoid patch left where the red map shape was; map mic is an unreadable trapezoid",
+   "verdict": "residue",
+   "first_primary": "P"
+  },
+  {
+   "case": "T-nasdaq-mic",
+   "label": "b",
+   "arm": "D",
+   "primary": "M2",
+   "secondary": "F",
+   "note": "trapezoid becomes a black board behind the mic",
+   "verdict": "degraded",
+   "first_primary": "M2"
+  },
+  {
+   "case": "T-nasdaq-mic",
+   "label": "c",
+   "arm": "A",
+   "primary": "P",
+   "secondary": "M2",
+   "note": "blue ellipse (hands blob) pasted as paint",
+   "verdict": "residue",
+   "first_primary": "P"
+  },
+  {
+   "case": "T-spb1-helmet",
+   "label": "a",
+   "arm": "A",
+   "primary": "P",
+   "secondary": null,
+   "note": "green glove turned map-blue; helmet plausible",
+   "verdict": "degraded",
+   "first_primary": "P"
+  },
+  {
+   "case": "T-spb1-helmet",
+   "label": "b",
+   "arm": "D",
+   "primary": "P",
+   "secondary": "F",
+   "note": "glove map-blue; helmet near-sphere from circle",
+   "verdict": "degraded",
+   "first_primary": "P"
+  },
+  {
+   "case": "T-spb1-helmet",
+   "label": "c",
+   "arm": "E",
+   "primary": "P",
+   "secondary": null,
+   "note": "glove map-blue",
+   "verdict": "degraded",
+   "first_primary": "P"
+  },
+  {
+   "case": "T-spb1-helmet",
+   "label": "d",
+   "arm": "C",
+   "primary": "P",
+   "secondary": "F",
+   "note": "glove map-blue; helmet is a plain sphere copied from circle",
+   "verdict": "degraded",
+   "first_primary": "P"
+  },
+  {
+   "case": "T-spb3-football",
+   "label": "a",
+   "arm": "D",
+   "primary": "F",
+   "secondary": "M2",
+   "note": "arm thin and undersized like the stroke, wrong scale vs shoulder",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-spb3-football",
+   "label": "b",
+   "arm": "C",
+   "primary": "F",
+   "secondary": "M2",
+   "note": "stroke-thin forearm, odd wrist",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-tsurugidake-flag",
+   "label": "a",
+   "arm": "E",
+   "primary": "F",
+   "secondary": null,
+   "note": "flag is the flat map rectangle, no cloth",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-tsurugidake-flag",
+   "label": "b",
+   "arm": "C",
+   "primary": "F",
+   "secondary": null,
+   "note": "flat pink rectangle flag",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-tsurugidake-flag",
+   "label": "c",
+   "arm": "A",
+   "primary": "F",
+   "secondary": null,
+   "note": "flat rectangle flag",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-tsurugidake-flag",
+   "label": "d",
+   "arm": "D",
+   "primary": "F",
+   "secondary": null,
+   "note": "flat rectangle flag",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-kon1-tea",
+   "label": "a",
+   "arm": "E",
+   "primary": "M2",
+   "secondary": "F",
+   "note": "arm stroke stops short of the shoulder; output arm is a floating sleeve stub",
+   "verdict": "anatomy",
+   "first_primary": "M2"
+  },
+  {
+   "case": "T-kon1-tea",
+   "label": "b",
+   "arm": "D",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "cup drawn as a square -> blank white card",
+   "verdict": "no_object",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-kon1-tea",
+   "label": "c",
+   "arm": "C",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "square -> white card; sleeve is a rounded stick like the stroke",
+   "verdict": "no_object",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-kon2-branch",
+   "label": "a",
+   "arm": "E",
+   "primary": "P",
+   "secondary": "M1",
+   "note": "blue outline paint around a flower lollipop; branch drawn as disc on stick",
+   "verdict": "residue",
+   "first_primary": "P"
+  },
+  {
+   "case": "T-kon2-branch",
+   "label": "b",
+   "arm": "D",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "disc-on-stick map -> flower lollipop, not a branch",
+   "verdict": "degraded",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-kon2-branch",
+   "label": "c",
+   "arm": "A",
+   "primary": "I",
+   "secondary": null,
+   "note": "real branch drawn but floats; hand unchanged, map arm ignored",
+   "verdict": "wrong_owner",
+   "first_primary": "I"
+  },
+  {
+   "case": "T-kon2-branch",
+   "label": "d",
+   "arm": "C",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "disc-on-stick -> flower ball on a stick",
+   "verdict": "degraded",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-yama1-umbrella",
+   "label": "a",
+   "arm": "C",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "old layer covers hand only, original arm remains -> extra arm; flat canopy",
+   "verdict": "anatomy",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-yama1-umbrella",
+   "label": "b",
+   "arm": "E",
+   "primary": "M1",
+   "secondary": null,
+   "note": "extra arm, old arm not in R",
+   "verdict": "anatomy",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-yama1-umbrella",
+   "label": "c",
+   "arm": "D",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "extra arm; flat canopy polygon",
+   "verdict": "anatomy",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-yama1-umbrella",
+   "label": "d",
+   "arm": "A",
+   "primary": "M1",
+   "secondary": null,
+   "note": "extra arm; smeared canopy",
+   "verdict": "anatomy",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-yama3-icecream",
+   "label": "a",
+   "arm": "C",
+   "primary": "M1",
+   "secondary": null,
+   "note": "both hands stay on camera (not in R), new hand added -> extra hand",
+   "verdict": "anatomy",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-yama3-icecream",
+   "label": "b",
+   "arm": "D",
+   "primary": "F",
+   "secondary": "M1",
+   "note": "flat pink trapezoid copied from map",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-yama3-icecream",
+   "label": "c",
+   "arm": "E",
+   "primary": "M2",
+   "secondary": null,
+   "note": "good cone, but hand/arm comes from nowhere; stroke not tied to a shoulder",
+   "verdict": "degraded",
+   "first_primary": "M2"
+  },
+  {
+   "case": "T-yama3-icecream",
+   "label": "d",
+   "arm": "A",
+   "primary": "P",
+   "secondary": null,
+   "note": "blue arm stroke left as paint",
+   "verdict": "residue",
+   "first_primary": "P"
+  },
+  {
+   "case": "T-yama4-flag",
+   "label": "a",
+   "arm": "E",
+   "primary": "F",
+   "secondary": "M2",
+   "note": "flat rectangle flag; hand-only dot -> floating fist with stub wrist",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-yama4-flag",
+   "label": "b",
+   "arm": "D",
+   "primary": "F",
+   "secondary": "M2",
+   "note": "flat flag; floating fist",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-yama4-flag",
+   "label": "c",
+   "arm": "C",
+   "primary": "F",
+   "secondary": "M2",
+   "note": "flat flag; floating fist, smeared sleeve",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-yama5-camera",
+   "label": "a",
+   "arm": "C",
+   "primary": "F",
+   "secondary": "M2",
+   "note": "camera is a box filling the rectangle; hand-dot map -> hand perched on top",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-yama5-camera",
+   "label": "b",
+   "arm": "D",
+   "primary": "M2",
+   "secondary": "K",
+   "note": "hand dot gives no grip; claw-like hand over the lens",
+   "verdict": "anatomy",
+   "first_primary": "M2"
+  },
+  {
+   "case": "T-botticelli-basket",
+   "label": "a",
+   "arm": "D",
+   "primary": "P",
+   "secondary": "M1",
+   "note": "basket is a flat blue ellipse (map paint); basket drawn as plain ellipse",
+   "verdict": "no_object",
+   "first_primary": "P"
+  },
+  {
+   "case": "T-davinci1-candle",
+   "label": "a",
+   "arm": "C",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "candle drawn as thick bar -> giant candle; stick-thin forearm",
+   "verdict": "degraded",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-davinci1-candle",
+   "label": "b",
+   "arm": "A",
+   "primary": "P",
+   "secondary": null,
+   "note": "blue shadow region and red arm-stroke paint left",
+   "verdict": "residue",
+   "first_primary": "P"
+  },
+  {
+   "case": "T-davinci1-candle",
+   "label": "c",
+   "arm": "E",
+   "primary": "M2",
+   "secondary": null,
+   "note": "arm stroke read as a brass candlestick handle; no arm",
+   "verdict": "anatomy",
+   "first_primary": "M2"
+  },
+  {
+   "case": "T-davinci1-candle",
+   "label": "d",
+   "arm": "D",
+   "primary": "M1",
+   "secondary": "F",
+   "note": "giant candle from thick bar; thin arm",
+   "verdict": "degraded",
+   "first_primary": "M1"
+  },
+  {
+   "case": "T-monet1-bouquet",
+   "label": "a",
+   "arm": "C",
+   "primary": "P",
+   "secondary": "F",
+   "note": "bouquet coloured map-blue, round ball from circle",
+   "verdict": "degraded",
+   "first_primary": "P"
+  },
+  {
+   "case": "T-monet2-balloon",
+   "label": "a",
+   "arm": "C",
+   "primary": "M2",
+   "secondary": "F",
+   "note": "short arm stroke not tied to the shoulder -> arm sprouts from chest; string drawn as rigid stick",
+   "verdict": "anatomy",
+   "first_primary": "M2"
+  },
+  {
+   "case": "T-monet2-balloon",
+   "label": "b",
+   "arm": "D",
+   "primary": "M2",
+   "secondary": "F",
+   "note": "same: wrong arm origin, rigid stick string",
+   "verdict": "anatomy",
+   "first_primary": "M2"
+  },
+  {
+   "case": "T-monet2-balloon",
+   "label": "c",
+   "arm": "E",
+   "primary": "M2",
+   "secondary": "F",
+   "note": "same",
+   "verdict": "anatomy",
+   "first_primary": "M2"
+  },
+  {
+   "case": "T-nemzeti-flag",
+   "label": "a",
+   "arm": "C",
+   "primary": "F",
+   "secondary": null,
+   "note": "flat pink rectangle flag copied from map",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-nemzeti-flag",
+   "label": "b",
+   "arm": "E",
+   "primary": "F",
+   "secondary": null,
+   "note": "flat rectangle flag, slight fold",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-nemzeti-flag",
+   "label": "c",
+   "arm": "A",
+   "primary": "I",
+   "secondary": null,
+   "note": "no flag; source sabre kept, map ignored",
+   "verdict": "no_object",
+   "first_primary": "I"
+  },
+  {
+   "case": "T-nemzeti-flag",
+   "label": "d",
+   "arm": "D",
+   "primary": "F",
+   "secondary": null,
+   "note": "flat red rectangle flag",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-rambrandt1-lantern",
+   "label": "a",
+   "arm": "E",
+   "primary": "M2",
+   "secondary": null,
+   "note": "arm stroke crosses the object rectangle; lantern held at odd angle, hand unclear",
+   "verdict": "degraded",
+   "first_primary": "M2"
+  },
+  {
+   "case": "T-rambrandt1-lantern",
+   "label": "b",
+   "arm": "A",
+   "primary": "M2",
+   "secondary": null,
+   "note": "unclear map: lantern given to the man behind",
+   "verdict": "wrong_owner",
+   "first_primary": "M2"
+  },
+  {
+   "case": "T-rambrandt1-lantern",
+   "label": "c",
+   "arm": "D",
+   "primary": "M2",
+   "secondary": "F",
+   "note": "box-like lantern; grip ambiguous",
+   "verdict": "degraded",
+   "first_primary": "M2"
+  },
+  {
+   "case": "T-rambrandt1-lantern",
+   "label": "d",
+   "arm": "C",
+   "primary": "M2",
+   "secondary": null,
+   "note": "lantern floats, no hand",
+   "verdict": "wrong_owner",
+   "first_primary": "M2"
+  },
+  {
+   "case": "T-rambrandt2-book",
+   "label": "a",
+   "arm": "D",
+   "primary": "F",
+   "secondary": "M1",
+   "note": "book is a featureless box filling the rectangle",
+   "verdict": "degraded",
+   "first_primary": "F"
+  },
+  {
+   "case": "T-rambrandt2-book",
+   "label": "b",
+   "arm": "C",
+   "primary": "F",
+   "secondary": "M1",
+   "note": "featureless box from rectangle",
+   "verdict": "degraded",
+   "first_primary": "F"
+  }
+ ]
+}

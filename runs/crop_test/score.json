@@ -1,0 +1,35 @@
+{
+ "photos": 43,
+ "K": 31,
+ "b": 10,
+ "c": 1,
+ "p": 0.005859375,
+ "counts": {
+  "look_wrong": [
+   31,
+   22
+  ],
+  "detail_lost": [
+   10,
+   10
+  ],
+  "old_remains": [
+   2,
+   1
+  ],
+  "degraded": [
+   27,
+   27
+  ],
+  "pose_ok": [
+   30,
+   29
+  ],
+  "clean": [
+   4,
+   6
+  ]
+ },
+ "reading": "NO PASS: a wider crop is not the fix; no more crop variants",
+ "truth_look_right": "6/6"
+}

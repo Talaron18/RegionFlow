@@ -1,0 +1,245 @@
+{
+ "photos": {
+  "M003": {
+   "shoulder": {
+    "old_elevation": 78,
+    "new_elevation": 16,
+    "shift": -0.118,
+    "arm": "whole",
+    "hand_vs_measured": 0.08,
+    "shift_one_arm": -0.157,
+    "shift_both_arms": -0.078
+   },
+   "grip": false
+  },
+  "M011": {
+   "shoulder": {
+    "old_elevation": 74,
+    "new_elevation": 11,
+    "shift": -0.108,
+    "arm": "elbow",
+    "hand_vs_measured": 0.11,
+    "shift_one_arm": -0.145,
+    "shift_both_arms": -0.072
+   },
+   "grip": true
+  },
+  "M015": {
+   "shoulder": null,
+   "grip": true
+  },
+  "M016": {
+   "shoulder": null,
+   "grip": true
+  },
+  "M017": {
+   "shoulder": null,
+   "grip": true
+  },
+  "M020": {
+   "shoulder": null,
+   "grip": true
+  },
+  "M022": {
+   "shoulder": {
+    "old_elevation": 15,
+    "new_elevation": 112,
+    "shift": 0.203,
+    "arm": "elbow",
+    "hand_vs_measured": 0.02,
+    "shift_one_arm": 0.271,
+    "shift_both_arms": 0.134
+   },
+   "grip": false
+  },
+  "M023": {
+   "shoulder": {
+    "old_elevation": 23,
+    "new_elevation": 74,
+    "shift": 0.109,
+    "arm": "elbow",
+    "hand_vs_measured": 0.11,
+    "shift_one_arm": 0.145,
+    "shift_both_arms": 0.072
+   },
+   "grip": false
+  },
+  "M025": {
+   "shoulder": {
+    "old_elevation": 160,
+    "new_elevation": 46,
+    "shift": -0.181,
+    "arm": "whole",
+    "hand_vs_measured": 0.04,
+    "shift_one_arm": -0.273,
+    "shift_both_arms": -0.089
+   },
+   "grip": false
+  },
+  "M026": {
+   "shoulder": {
+    "old_elevation": 82,
+    "new_elevation": 31,
+    "shift": -0.127,
+    "arm": "elbow",
+    "hand_vs_measured": 0.12,
+    "shift_one_arm": -0.171,
+    "shift_both_arms": -0.084
+   },
+   "grip": true
+  },
+  "M029": {
+   "shoulder": null,
+   "grip": true
+  },
+  "M036": {
+   "shoulder": {
+    "old_elevation": 30,
+    "new_elevation": 144,
+    "shift": 0.23,
+    "arm": "whole",
+    "hand_vs_measured": 0.17,
+    "shift_one_arm": 0.321,
+    "shift_both_arms": 0.138
+   },
+   "grip": false
+  },
+  "M040": {
+   "shoulder": {
+    "old_elevation": 118,
+    "new_elevation": 14,
+    "shift": -0.208,
+    "arm": "elbow",
+    "hand_vs_measured": 0.06,
+    "shift_one_arm": -0.281,
+    "shift_both_arms": -0.135
+   },
+   "grip": false
+  },
+  "M045": {
+   "shoulder": null,
+   "grip": true
+  },
+  "M046": {
+   "shoulder": {
+    "old_elevation": 14,
+    "new_elevation": 71,
+    "shift": 0.104,
+    "arm": "elbow",
+    "hand_vs_measured": 0.04,
+    "shift_one_arm": 0.137,
+    "shift_both_arms": 0.07
+   },
+   "grip": false
+  },
+  "M051": {
+   "shoulder": null,
+   "grip": true
+  },
+  "M060": {
+   "shoulder": null,
+   "grip": true
+  },
+  "M063": {
+   "shoulder": {
+    "old_elevation": 89,
+    "new_elevation": 13,
+    "shift": -0.15,
+    "arm": "whole",
+    "hand_vs_measured": 0.18,
+    "shift_one_arm": -0.199,
+    "shift_both_arms": -0.1
+   },
+   "grip": false
+  },
+  "M065": {
+   "shoulder": {
+    "old_elevation": 115,
+    "new_elevation": 17,
+    "shift": -0.205,
+    "arm": "elbow",
+    "hand_vs_measured": 0.1,
+    "shift_one_arm": -0.276,
+    "shift_both_arms": -0.134
+   },
+   "grip": true
+  },
+  "M067": {
+   "shoulder": {
+    "old_elevation": 110,
+    "new_elevation": 43,
+    "shift": -0.157,
+    "arm": "elbow",
+    "hand_vs_measured": 0.17,
+    "shift_one_arm": -0.221,
+    "shift_both_arms": -0.092
+   },
+   "grip": false
+  },
+  "M068": {
+   "shoulder": null,
+   "grip": true
+  },
+  "M070": {
+   "shoulder": {
+    "old_elevation": 128,
+    "new_elevation": 19,
+    "shift": -0.216,
+    "arm": "whole",
+    "hand_vs_measured": 0.06,
+    "shift_one_arm": -0.296,
+    "shift_both_arms": -0.136
+   },
+   "grip": true
+  },
+  "M073": {
+   "shoulder": null,
+   "grip": true
+  },
+  "M074": {
+   "shoulder": {
+    "old_elevation": 118,
+    "new_elevation": 22,
+    "shift": -0.208,
+    "arm": "whole",
+    "hand_vs_measured": 0.1,
+    "shift_one_arm": -0.281,
+    "shift_both_arms": -0.135
+   },
+   "grip": false
+  },
+  "M075": {
+   "shoulder": {
+    "old_elevation": 102,
+    "new_elevation": 22,
+    "shift": -0.187,
+    "arm": "whole",
+    "hand_vs_measured": 0.15,
+    "shift_one_arm": -0.248,
+    "shift_both_arms": -0.126
+   },
+   "grip": false
+  },
+  "M078": {
+   "shoulder": null,
+   "grip": true
+  },
+  "M080": {
+   "shoulder": null,
+   "grip": true
+  }
+ },
+ "left_out": {
+  "M080": "measured joints disagree with the draft",
+  "M082": "measured joints disagree with the draft"
+ },
+ "lift": {
+  "0": 0.0,
+  "30": 0.0,
+  "45": 0.052000000000000005,
+  "75": 0.11049999999999999,
+  "105": 0.1965,
+  "150": 0.23450000000000001,
+  "180": 0.23450000000000001
+ }
+}

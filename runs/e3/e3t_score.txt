@@ -1,0 +1,7 @@
+F   blue paint in 31/58 cases, median layout share 0.59; off-layout paint 1.84% of R (descriptive); no-edit 1
+Q2  blue paint in 44/58 cases, median layout share 0.33; off-layout paint 6.71% of R (descriptive); no-edit 0
+QT  blue paint in 43/58 cases, median layout share 0.58; off-layout paint 4.05% of R (descriptive); no-edit 0
+N   blue paint in 40/58 cases, median layout share 0.29; off-layout paint 7.10% of R (descriptive); no-edit 0
+A  QT vs Q2: b=20 c=6 pairs=35 p=0.0094
+B  F vs N:   b=16 c=5 pairs=27 p=0.0266
+READING (E3t): A PASS: direct text access keeps the references' paint in the layout's shape (refs cut from output); B PASS: also with the output open, cutting direct text access unshapes the paint
