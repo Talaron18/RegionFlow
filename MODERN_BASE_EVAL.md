@@ -7039,17 +7039,20 @@ Reviewed ledger `7692a0d845665968`. The key was closed until this was pushed.
 **How firm.**
 - The first pass gives the same reading (good hands 0, 10, 15; G3 against G2 6 to 1, p = .0625).
 - The user's verdict on the four chest books does not decide it: with those four counted as right, G3 has 14 good hands against 10 (5 to 1, p = .11), and the reading is the same.
-- Every unclear panel left read against G2: 7 to 2, p = .09, no win. So G2's win leans on some unclear panels.
+- **G2's better grip is firm.** Without its two unclear wins (018, 026) it is still 8 to 0, p = .004. Only if the three flat hands on the blob's balls (027, 043, 045) also counted as holding, against the approved rule, would it be 7 to 2, p = .09.
+- **The harm check is the tight part.** G2 has 7 computer-made objects against 5, and 2 more is the limit. One more would have made it "gain with harm". The user's review hardly touched the objects, and the user had been stricter than Claude on them before.
 - Known holds 8 of 8. Known faults 6 of 6, but Claude had recognised four of them.
 - The user did not confirm having looked at all 48 hands, as the registration asked.
 
 **What it says.**
 - The user's reading holds for the grip: with the same model, setting, prompt and seed, the map alone takes the hands from holding in 0 of 16 to 14 or 15 of 16, and the fists from 7 to 0.
 - It is not shown that the finer hand (joints, finger shapes) adds anything over the simple thumb.
-- **Post hoc: G3 fails in one grip.** All four `wrong_hand` cases are the four chest books, the grip with the fingers in front and the thumb hidden (0 of 4 good; G2 2 of 4). On the other 12 photos G3 has 10 good hands, G2 8. That grip was Claude's reading of the user's first photo; the user's second photo and review say that it does not look right.
+- **Post hoc: G3 fails in one grip.** All four `wrong_hand` cases are the four chest books, the grip with the fingers in front and the thumb hidden (0 of 4 good; G2 2 of 4). On the other 12 photos G3 has 10 good hands, G2 8. That grip was Claude's design; the user's review says that it does not look right.
+- **The likely cause is our map, not the training** (measured after the score, not tested). In the user's photo the wrist runs in line with the fingers. In the chest-book maps the hand is bent sideways at the wrist by 14 to 35 degrees, and by 57 to 62 if the forearm lies in the picture plane, as the flat map shows it. The other books and the balls have no sideways bend. A real wrist bends much less sideways than up and down, but the code used one limit of 45 degrees for all directions.
+- Post hoc, in favour of the 3D hand: held-up and hanging books 6 of 6 good (G2 5 of 6), balls 3 of 3 (G2 2 of 3). Holding the trophy by the stem, the user's correction, gave a good hand in M017 (G2 does not hold there).
 - More computer-made objects with G3 are books without pages (blob 4, G2 5, G3 7 of 10) and the helmet. The cause was not tested.
 - The helmet fails with all three maps.
 
-**What follows by the rule.** G2 goes on to new photos. Since G3 gave wrong hands, the training renders are checked for wrong hands and twisted wrists next.
+**What follows by the rule.** G2 goes on to new photos. Since G3 gave wrong hands, the rule also sends the training renders to a check for wrong hands and twisted wrists. The better reason for it are the earlier cases with the blob map (M028 wrong hand; M004, M074, M075 twisted), not the four chest books.
 
 **Limits.** 16 development photos on which the maps were tuned, one seed, and not blind in practice.
