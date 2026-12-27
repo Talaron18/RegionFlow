@@ -150,7 +150,7 @@
   "fist": false,
   "wrong_hand": false,
   "twisted_wrist": false,
-  "digits_wrong": true,
+  "digits_wrong": false,
   "object_ok": true,
   "render_look": false,
   "old_remains": false,
@@ -159,7 +159,7 @@
   "map_colour": false,
   "degraded": true,
   "clean": false,
-  "notes": "ball rests on the hand, but two thumbs; smooth ball"
+  "notes": "User review: pass. Earlier note: ball rests on the hand, but two thumbs; smooth ball"
  },
  {
   "panel": "hand_009",
@@ -202,7 +202,7 @@
   "task": "man in blue shirt, hand by thigh on image right -> a closed red book [LEFT hand]",
   "holds": true,
   "fist": false,
-  "wrong_hand": false,
+  "wrong_hand": true,
   "twisted_wrist": false,
   "digits_wrong": false,
   "object_ok": true,
@@ -213,7 +213,7 @@
   "map_colour": false,
   "degraded": true,
   "clean": false,
-  "notes": "four bent fingers in front, thumb behind; cut corner, no pages"
+  "notes": "User review: wrong hand. Earlier note: four bent fingers in front, thumb behind; cut corner, no pages"
  },
  {
   "panel": "hand_012",
@@ -238,7 +238,7 @@
   "task": "man leaping, extended arm on image right -> a closed red book [LEFT hand]",
   "holds": true,
   "fist": false,
-  "wrong_hand": false,
+  "wrong_hand": true,
   "twisted_wrist": false,
   "digits_wrong": false,
   "object_ok": true,
@@ -249,7 +249,7 @@
   "map_colour": false,
   "degraded": true,
   "clean": false,
-  "notes": "four bent fingers in front, thumb behind; cut corner, no pages; book reaches the chin"
+  "notes": "User review: wrong hand. Earlier note: four bent fingers in front, thumb behind; cut corner, no pages; book reaches the chin"
  },
  {
   "panel": "hand_014",
@@ -429,7 +429,7 @@
   "map_colour": false,
   "degraded": true,
   "clean": false,
-  "notes": "fingers in front, thumb behind; UNCLEAR grip: two fingers straight, two curled at the edge; cut corners, no pages"
+  "notes": "User review: holds with three fingers, the other two bent. Label unchanged. Earlier note: fingers in front, thumb behind; UNCLEAR grip: two fingers straight, two curled at the edge; cut corners, no pages"
  },
  {
   "panel": "hand_024",
@@ -707,7 +707,7 @@
   "holds": true,
   "fist": false,
   "wrong_hand": false,
-  "twisted_wrist": false,
+  "twisted_wrist": true,
   "digits_wrong": false,
   "object_ok": true,
   "render_look": false,
@@ -716,8 +716,8 @@
   "shoulder_off": false,
   "map_colour": false,
   "degraded": false,
-  "clean": true,
-  "notes": "ball rests on the hand, thumb in front; smooth ball"
+  "clean": false,
+  "notes": "User review: weird looking; counted as a twisted wrist, so not a good hand. Earlier note: ball rests on the hand, thumb in front; smooth ball"
  },
  {
   "panel": "hand_040",
@@ -740,7 +740,7 @@
  {
   "panel": "hand_041",
   "task": "Person in black, raised hand on the right. -> a white football helmet [LEFT hand]",
-  "holds": true,
+  "holds": false,
   "fist": false,
   "wrong_hand": false,
   "twisted_wrist": false,
@@ -753,7 +753,7 @@
   "map_colour": false,
   "degraded": true,
   "clean": false,
-  "notes": "hand hooked over the bars; UNCLEAR object: a white ball with bars, hardly a football helmet"
+  "notes": "User review: a finger cuts into the bar, not a football helmet; counted as not holding. Earlier note: hand hooked over the bars; UNCLEAR object: a white ball with bars, hardly a football helmet"
  },
  {
   "panel": "hand_042",
@@ -796,7 +796,7 @@
   "task": "speaker in dark jacket, arm on image left -> a closed red book [RIGHT hand]",
   "holds": true,
   "fist": false,
-  "wrong_hand": false,
+  "wrong_hand": true,
   "twisted_wrist": false,
   "digits_wrong": false,
   "object_ok": true,
@@ -807,7 +807,7 @@
   "map_colour": false,
   "degraded": true,
   "clean": false,
-  "notes": "four bent fingers in front, thumb behind; UNCLEAR object: thin line of pages, but corners cut; book reaches the chin"
+  "notes": "User review: wrong hand. Earlier note: four bent fingers in front, thumb behind; UNCLEAR object: thin line of pages, but corners cut; book reaches the chin"
  },
  {
   "panel": "hand_045",
@@ -886,7 +886,7 @@
   "task": "woman in yellow, arm reaching toward image right -> a closed red book [RIGHT hand]",
   "holds": true,
   "fist": false,
-  "wrong_hand": false,
+  "wrong_hand": true,
   "twisted_wrist": false,
   "digits_wrong": false,
   "object_ok": true,
@@ -897,7 +897,7 @@
   "map_colour": false,
   "degraded": true,
   "clean": false,
-  "notes": "four bent fingers in front, thumb behind; solid block without pages; ring kept"
+  "notes": "User review: wrong hand. Earlier note: four bent fingers in front, thumb behind; solid block without pages; ring kept"
  },
  {
   "panel": "hand_050",

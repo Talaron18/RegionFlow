@@ -7005,3 +7005,10 @@ The user's words, with a photo of their own left hand (not stored here): "This i
 - **Planned labels:** 008 passes (`digits_wrong` off). 023 holds and stays a good hand. 039 is not a good hand. 041 is not a good hand (a finger runs into the bar); its object already counts as not recognisable.
 - **Open, asked before unblinding:** are 011 and 013 wrong or right? Compared with the photo, the finger order fits a left hand (little finger on the left, index on the right), but the wrist comes in from the side and the thumb is hidden. 044 and 049 show the same grip mirrored, with a right hand, and should get the same answer.
 - Also open: whether all other hands were looked at.
+
+### Hand map test: the user's review, part 2 (27 December 2026, before unblinding)
+
+Reviewed ledger `7692a0d845665968`. The key was closed until this was pushed.
+- 011, 013, 044 and 049 are wrong (the user, for all four): `wrong_hand`.
+- 008 passes: `digits_wrong` off. 023 unchanged. 039 "weird looking": put down as `twisted_wrist`, the closest label. 041: `holds` off.
+- The other hands keep the first rating. The registration asks for a review of all 48 hands. The user was asked twice whether all were looked at and did not say so; the result is read with that reservation.
