@@ -7064,3 +7064,12 @@ Reviewed ledger `7692a0d845665968`. The key was closed until this was pushed.
 - **What the photo tests do show:** facts of the kind a graph holds matter a lot when they reach the map. "Object in front of the fingers, thumb on top" took holding from 0 to 14 of 16. That the graph is the best way to get them is not shown.
 - **Reusable as it is:** the combined setting, the LoRA, the drawing rule, most of G2. **Not reusable:** the specs, the prompts, the grip per photo.
 - **A test that would answer it** (proposed, not registered): new photos, image side fixed, three sources of the spec: by hand, a VLM alone, a VLM with a graph (parsed parts, contacts, order, rule checks). The choice is the user's.
+
+### Design direction from the user: the graph designs the hand, no renderer (27 December 2026; not registered)
+
+**The user:** a renderer is not the ideal way to a hand reference. Better if the graph lets an LLM or VLM design a pseudo-3D hand that follows ground truth and restrictions and moves like a real human.
+
+- **What exists.** The hand maps on photos did not use Blender: `bench/hand_map.py` is a small numpy skeleton with joint limits, contact and front/back order. Blender made the training renders and the E3 scenes. What is missing is the graph part: the grip of every photo was chosen by hand (`GRIPS`), with three corrections by the user.
+- **Division of labour, proposed.** The VLM names relations only: which hand, which grip, which edge or part is held, what lies in front, what must stay. It gives no finger coordinates. A small solver turns them into joints within human limits and paints the flat map. Checks send a failed answer back with the reason (wrong side, wrist beyond its limit, no contact, cut-through).
+- **What must improve.** Wrist limits per direction (sideways much less than up and down; the chest books failed there). Limits and usual grips from measured human data, not from Claude's guesses; sources and licences are to be checked.
+- **What it has to show.** The detailed hand was not better than G2, so more detail is not the goal. The result would be: the same good hands as with maps made by hand, without anyone drawing or choosing, also for new objects.
