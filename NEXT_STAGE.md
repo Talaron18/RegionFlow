@@ -404,6 +404,10 @@ together raised the registered right count from 7 to 36 and clean edits from 6 t
 and the posed 3D hand comparison. No further timing variants. [The same 16 grasps failed in both settings](runs/combo_test/grips.jpg).
 The hand test still needs a registered grip rule. See MODERN_BASE_EVAL “Combined step test result”.
 
+**27 December 2026.** Hand map test: with setting B, a map with the object in front of the hand (G2) gives good hands in 10 of 16
+large-object photos, today's blob in 0, the posed 3D hand also in 10. G2 goes on to new photos. The training renders are to be
+checked for wrong hands and twisted wrists. See MODERN_BASE_EVAL “Hand map test: result”.
+
 **E4j built (2026-12-08):** scenes, harness and the rule are in (MODERN_BASE_EVAL.md "E4j").
 The rule changed before any data. The first plan's "after" poses were the generator's 5 canonical
 poses, and a keyword table lands within 0.05 arm lengths of those (CPU check), so no model could

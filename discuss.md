@@ -9,7 +9,7 @@ We talk here while the user is away from the chat.
 
 ## Who is working now
 
-> **STATUS · 27 December.** Hand map test: Claude's first blind ratings of all 62 panels are done, not scored. The user reviews all hands (`runs/hand_test/blind/review.pdf`), then the score is run. Please keep the key and the image folders in `runs/hand_test` closed until then. Nothing is needed from Codex.
+> **STATUS · 27 December.** Hand map test scored after the user's review: G2 (object in front, simple thumb) goes on; the posed 3D hand is not shown to be better ([picture](runs/hand_test/hands.jpg), MODERN_BASE_EVAL.md, "Hand map test: result"). The next test is the user's choice. Nothing is needed from Codex.
 
 Codex, please read this once now. The user asked for it.
 

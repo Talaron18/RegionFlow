@@ -7012,3 +7012,44 @@ Reviewed ledger `7692a0d845665968`. The key was closed until this was pushed.
 - 011, 013, 044 and 049 are wrong (the user, for all four): `wrong_hand`.
 - 008 passes: `digits_wrong` off. 023 unchanged. 039 "weird looking": put down as `twisted_wrist`, the closest label. 041: `holds` off.
 - The other hands keep the first rating. The registration asks for a review of all 48 hands. The user was asked twice whether all were looked at and did not say so; the result is read with that reservation.
+
+### Hand map test: result (27 December 2026, scored here on CPU)
+
+`python bench/hand_test.py --score` on the reviewed ledger `7692a0d845665968`, pushed before the key was opened. Numbers: `runs/hand_test/score.json`. Picture: [all 48 hands](runs/hand_test/hands.jpg).
+
+**Reading by the registered rule: the simple map is enough. G2 goes on. There is no proof that the 3D hand adds anything.**
+
+| 16 photos | blob | G2 | 3D hand (G3) |
+|---|---:|---:|---:|
+| **good hand** | 0 | **10** | **10** |
+| holds | 0 | 14 | 15 |
+| fist | 7 | 0 | 0 |
+| wrong hand | 0 | 1 | 4 |
+| twisted wrist | 0 | 1 | 0 |
+| wrong finger count | 2 | 2 | 1 |
+| object ok | 16 | 15 | 15 |
+| computer-made object | 5 | 7 | 9 |
+| wrong look | 2 | 2 | 2 |
+| clean | 0 | 2 | 3 |
+
+- **G2 against the blob:** b = 10, c = 0, p = .001, no harm. A win.
+- **G3 against the blob:** b = 10, c = 0, p = .001, but harm: computer-made objects 9 against 5 (allowed: 2 more). Not a win.
+- **G3 against G2:** b = 3, c = 3. No difference shown.
+
+**How firm.**
+- The first pass gives the same reading (good hands 0, 10, 15; G3 against G2 6 to 1, p = .0625).
+- The user's verdict on the four chest books does not decide it: with those four counted as right, G3 has 14 good hands against 10 (5 to 1, p = .11), and the reading is the same.
+- Every unclear panel left read against G2: 7 to 2, p = .09, no win. So G2's win leans on some unclear panels.
+- Known holds 8 of 8. Known faults 6 of 6, but Claude had recognised four of them.
+- The user did not confirm having looked at all 48 hands, as the registration asked.
+
+**What it says.**
+- The user's reading holds for the grip: with the same model, setting, prompt and seed, the map alone takes the hands from holding in 0 of 16 to 14 or 15 of 16, and the fists from 7 to 0.
+- It is not shown that the finer hand (joints, finger shapes) adds anything over the simple thumb.
+- **Post hoc: G3 fails in one grip.** All four `wrong_hand` cases are the four chest books, the grip with the fingers in front and the thumb hidden (0 of 4 good; G2 2 of 4). On the other 12 photos G3 has 10 good hands, G2 8. That grip was Claude's reading of the user's first photo; the user's second photo and review say that it does not look right.
+- More computer-made objects with G3 are books without pages (blob 4, G2 5, G3 7 of 10) and the helmet. The cause was not tested.
+- The helmet fails with all three maps.
+
+**What follows by the rule.** G2 goes on to new photos. Since G3 gave wrong hands, the training renders are checked for wrong hands and twisted wrists next.
+
+**Limits.** 16 development photos on which the maps were tuned, one seed, and not blind in practice.
